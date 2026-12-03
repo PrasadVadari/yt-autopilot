@@ -1,0 +1,160 @@
+"""Voice-over agent: Kokoro-82M (Apache-2.0, runs offline on CPU) Hindi voices.
+
+To sound less robotic: synthesis is done sentence by sentence with natural pauses, questions get a slightly
+livelier speed, numbers become Hindi words, a pronunciation lexicon fixes acronyms, and the final mix is
+EQ'd, compressed and loudness-normalised in the editor.
+Output per scene: audio/scene_XXX.wav + timings (for exact subtitles).
+"""
+from __future__ import annotations
+
+import re
+from functools import lru_cache
+from pathlib import Path
+
+import numpy as np
+import soundfile as sf
+
+from ..hindi_numbers import numbers_to_hindi
+from ..llm import read_json, write_json
+from ..log import get_logger
+
+log = get_logger("voice")
+SR = 24000
+_SENT = re.compile(r"(?<=[।?!.])\s+")
+
+
+@lru_cache(maxsize=2)
+def _kokoro(model_path: str, voices_path: str):
+    from kokoro_onnx import Kokoro
+    if not Path(model_path).exists() or not Path(voices_path).exists():
+        raise FileNotFoundError(f"Kokoro model files missing ({model_path}). Run the setup script again.")
+    return Kokoro(model_path, voices_path)
+
+
+def prepare_text(text: str, lexicon: dict) -> str:
+    for k, val in sorted(lexicon.items(), key=lambda kv: -len(kv[0])):
+        if re.match(r"^\w+$", k):
+            text = re.sub(rf"\b{re.escape(k)}\b", val, text)
+        else:
+            text = text.replace(k, val)
+    text = numbers_to_hindi(text)
+    text = re.sub(r"\s+", " ", text).strip()
+    return text
+
+
+def split_sentences(text: str) -> list[str]:
+    parts = [p.strip() for p in _SENT.split(text) if p.strip()]
+    out: list[str] = []
+    for p in parts:  # split very long sentences at commas for steadier prosody
+        if len(p.split()) > 28 and "," in p:
+            chunks = [c.strip() for c in p.split(",") if c.strip()]
+            for i, c in enumerate(chunks):
+                out.append(c + ("," if i < len(chunks) - 1 else ""))
+        else:
+            out.append(p)
+    return out
+
+
+class Voice:
+    def __init__(self, cfg):
+        self.cfg = cfg
+        self.voice = cfg.get("voice.voice", "hm_omega")
+        self.speed = float(cfg.get("voice.speed", 0.95))
+        self.q_speed = float(cfg.get("voice.question_speed", 1.0))
+        self.sent_pause = int(cfg.get("voice.sentence_pause_ms", 260)) / 1000
+        self.scene_pause = int(cfg.get("voice.scene_pause_ms", 420)) / 1000
+        self.lexicon = cfg.get("voice.lexicon", {}) or {}
+        self.mock = bool(cfg.get("voice.mock", False))
+
+    def synth(self, sentence: str) -> np.ndarray:
+        if self.mock:  # test mode: soft tone, ~0.065s per character
+            dur = max(0.6, 0.065 * len(sentence))
+            t = np.linspace(0, dur, int(SR * dur), endpoint=False)
+            return (0.05 * np.sin(2 * np.pi * 220 * t)).astype(np.float32)
+        k = _kokoro(str(self.cfg.path(self.cfg.get("voice.model_path"))),
+                    str(self.cfg.path(self.cfg.get("voice.voices_path"))))
+        speed = self.q_speed if sentence.endswith("?") else self.speed
+        samples, sr = k.create(sentence, voice=self.voice, speed=speed, lang="hi")
+        if sr != SR:
+            raise RuntimeError(f"unexpected sample rate {sr}")
+        return _trim(np.asarray(samples, dtype=np.float32))
+
+    def scene(self, narration: str, out_wav: Path) -> dict:
+        text = prepare_text(narration, self.lexicon)
+        sentences = split_sentences(text) or [text]
+        orig = split_sentences(re.sub(r"\s+", " ", narration).strip()) or [narration]
+        if len(orig) != len(sentences):
+            orig = sentences  # fall back to spoken text for subtitles
+        pieces, timings, t = [], [], 0.0
+        for i, s in enumerate(sentences):
+            audio = self.synth(s)
+            d = len(audio) / SR
+            timings.append({"text": orig[i], "start": round(t, 3), "end": round(t + d, 3)})
+            pieces.append(audio)
+            pause = self.sent_pause * (1.4 if s.endswith("?") else 1.0)
+            if i < len(sentences) - 1:
+                pieces.append(np.zeros(int(SR * pause), dtype=np.float32))
+                t += d + pause
+            else:
+                t += d
+        pieces.append(np.zeros(int(SR * self.scene_pause), dtype=np.float32))
+        t += self.scene_pause
+        audio = np.concatenate(pieces)
+        out_wav.parent.mkdir(parents=True, exist_ok=True)
+        sf.write(out_wav, audio, SR, subtype="PCM_16")
+        return {"wav": out_wav.name, "duration": round(len(audio) / SR, 3), "sentences": timings}
+
+
+def _trim(a: np.ndarray, thresh: float = 0.01) -> np.ndarray:
+    idx = np.where(np.abs(a) > thresh)[0]
+    if len(idx) == 0:
+        return a
+    lo = max(0, idx[0] - int(0.03 * SR))
+    hi = min(len(a), idx[-1] + int(0.08 * SR))
+    return a[lo:hi]
+
+
+def run(cfg, db, vid: int) -> dict:
+    v = db.get_video(vid)
+    wd = cfg.path(v["workdir"])
+    out = wd / "voice.json"
+    if out.exists():
+        return read_json(out)
+    script = read_json(wd / "script.json")
+    voice = Voice(cfg)
+    scenes = []
+    for sc in script["scenes"]:
+        wav = wd / "audio" / f"scene_{sc['id']:03d}.wav"
+        info = voice.scene(sc["narration"], wav)
+        info["id"] = sc["id"]
+        scenes.append(info)
+        log.info("voice scene %d: %.1fs", sc["id"], info["duration"])
+    for sh_i, sh in enumerate(script.get("shorts", [])):
+        if sh.get("hook_narration"):
+            info = voice.scene(sh["hook_narration"], wd / "audio" / f"short_hook_{sh_i + 1}.wav")
+            sh["hook_audio"] = info
+    write_json(wd / "script.json", script)
+    total = sum(s["duration"] for s in scenes)
+    result = {"voice": voice.voice, "total_seconds": round(total, 2), "scenes": scenes}
+    write_json(out, result)
+    log.info("voice total: %.1f min", total / 60)
+    return result
+
+
+SAMPLE = ("क्या आपने कभी सोचा है कि दस मिनट में सामान पहुँचाने वाली कंपनियाँ पैसा कैसे कमाती हैं? "
+          "हर ऑर्डर पर डिलीवरी, गोदाम और डिस्काउंट का खर्च आता है। दो हज़ार चौबीस में यह बाज़ार तेज़ी से बढ़ा, "
+          "लेकिन मुनाफ़ा अभी भी एक बड़ा सवाल है। आज हम इसे आसान भाषा में समझेंगे।")
+
+
+def voice_test(cfg, out_dir: Path) -> list[Path]:
+    """Render the same paragraph with every Hindi voice at two speeds, so you can pick the most natural."""
+    out_dir.mkdir(parents=True, exist_ok=True)
+    files = []
+    for name in ("hf_alpha", "hf_beta", "hm_omega", "hm_psi"):
+        for speed in (0.9, 1.0):
+            c = cfg.with_overrides({"voice.voice": name, "voice.speed": speed, "voice.question_speed": speed + 0.05})
+            p = out_dir / f"{name}_speed{speed}.wav"
+            Voice(c).scene(SAMPLE, p)
+            files.append(p)
+            log.info("voice sample: %s", p.name)
+    return files

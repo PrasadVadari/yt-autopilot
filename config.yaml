@@ -1,0 +1,113 @@
+# ============================================================
+#  YT Autopilot — main settings
+#  Change only the values on the right; keep the names on the left.
+# ============================================================
+
+channel:
+  name: "Dhande Ki Baat"           # your channel name
+  language: "hi"                    # narration language
+  niche: "Indian business and economy explainers: how companies, markets and money actually work"
+  audience: "Indians aged 18-35 who prefer Hinglish; students, young professionals, small business owners"
+  # Starting keywords the research agent uses to find trends and competitors
+  seed_keywords:
+    - "business case study hindi"
+    - "how company makes money hindi"
+    - "indian economy explained hindi"
+    - "startup failure india"
+    - "business model explained"
+  # Topics the channel must never cover
+  banned_topics:
+    - "stock tips / which stock to buy"
+    - "crypto price predictions"
+    - "politics and elections"
+    - "religious controversy"
+
+production:
+  long_videos_per_run: 1            # long videos made per night run (2 nights/week = 2 videos/week)
+  shorts_per_video: 2               # Shorts cut from each long video
+  target_minutes: [8, 12]           # target length of a long video, in minutes
+
+publishing:
+  timezone: "Asia/Kolkata"
+  long_video_days: ["Wed", "Sat"]   # days long videos go public
+  long_video_time: "18:30"
+  shorts_time: "13:00"              # time Shorts go public (one per day, on the days after the long video)
+  require_review: true              # true = nothing uploads until you click Approve in the dashboard
+  contains_synthetic_media: true    # AI voice disclosure (recommended: true)
+  category_id: "27"                 # 27 = Education
+  made_for_kids: false
+  default_tags: ["business hindi", "case study", "indian economy"]
+
+claude:
+  binary: "claude"                  # Claude Code CLI (login with your Pro plan)
+  model: ""                         # empty = Claude Code's default model
+  timeout_sec: 1200
+  max_retries: 2
+  mock: false                       # true = test mode without Claude (for checking the system)
+
+voice:
+  model_path: "models/kokoro-v1.0.onnx"
+  voices_path: "models/voices-v1.0.bin"
+  voice: "hm_psi"                   # Hindi voices: hf_alpha, hf_beta (female), hm_omega, hm_psi (male)
+  speed: 1.0
+  question_speed: 1.05
+  sentence_pause_ms: 260
+  comma_pause_ms: 120
+  scene_pause_ms: 420
+  # Fix pronunciation: written word -> what is spoken
+  lexicon:
+    "AI": "एआई"
+    "GST": "जीएसटी"
+    "IPO": "आईपीओ"
+    "EMI": "ईएमआई"
+    "UPI": "यूपीआई"
+    "%": " प्रतिशत"
+
+video:
+  width: 1920
+  height: 1080
+  fps: 30
+  crf: 20
+  preset: "veryfast"
+  music_volume: 0.07                # background music volume (0 = no music)
+  theme:
+    bg: "#0E1726"
+    panel: "#16233A"
+    text: "#F4F1EA"
+    muted: "#9AA8BD"
+    accent: "#F5B83D"
+    accent2: "#3DD6C6"
+    bad: "#F06A6A"
+    good: "#5BD68A"
+
+shorts:
+  width: 1080
+  height: 1920
+  max_seconds: 58
+
+stock:
+  pexels_api_key_env: "PEXELS_API_KEY"
+  pixabay_api_key_env: "PIXABAY_API_KEY"
+  max_stock_share: 0.15             # at most 15% of scenes use stock clips; the rest are original graphics
+
+quality:
+  min_words: 1000
+  max_words: 1900
+  min_scenes: 18
+  max_scenes: 45
+  min_sources: 3
+  max_similarity: 0.35              # how much a new script may resemble old ones (0-1)
+  banned_phrases: ["खरीद लीजिए", "ज़रूर खरीदें", "गारंटीड रिटर्न", "पक्का मुनाफ़ा", "buy now", "guaranteed returns"]
+
+analytics:
+  assumed_rpm_inr: 100              # estimated income per 1,000 long-form views (₹), until YPP
+  assumed_shorts_rpm_inr: 10
+  monetized: false                  # set true after YPP approval (then real revenue is pulled)
+  optimize_every_days: 7
+
+storage:
+  keep_published_video_days: 21     # delete local video files this many days after publishing (saves disk)
+
+dashboard:
+  host: "127.0.0.1"
+  port: 8050

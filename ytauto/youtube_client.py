@@ -1,0 +1,80 @@
+"""Google OAuth + YouTube Data / Analytics API clients (free; your own Google Cloud project)."""
+from __future__ import annotations
+
+from pathlib import Path
+
+from .log import get_logger
+
+log = get_logger("youtube")
+
+SCOPES = [
+    "https://www.googleapis.com/auth/youtube.upload",
+    "https://www.googleapis.com/auth/youtube.force-ssl",      # thumbnails, captions, comments
+    "https://www.googleapis.com/auth/youtube.readonly",
+    "https://www.googleapis.com/auth/yt-analytics.readonly",
+    "https://www.googleapis.com/auth/yt-analytics-monetary.readonly",  # revenue after YPP
+]
+
+
+class NotAuthorized(RuntimeError):
+    pass
+
+
+def _paths(cfg) -> tuple[Path, Path]:
+    return cfg.secrets_dir / "client_secret.json", cfg.secrets_dir / "token.json"
+
+
+def authorize_interactive(cfg) -> None:
+    """One-time browser login. Run: python run.py auth"""
+    from google_auth_oauthlib.flow import InstalledAppFlow
+
+    secret, token = _paths(cfg)
+    if not secret.exists():
+        raise NotAuthorized(f"Missing {secret}. Download the OAuth client JSON from Google Cloud (see guide).")
+    flow = InstalledAppFlow.from_client_secrets_file(str(secret), SCOPES)
+    creds = flow.run_local_server(port=0, prompt="consent", access_type="offline")
+    token.write_text(creds.to_json(), encoding="utf-8")
+    log.info("YouTube authorization saved to %s", token)
+
+
+def credentials(cfg):
+    from google.auth.transport.requests import Request
+    from google.oauth2.credentials import Credentials
+
+    _, token = _paths(cfg)
+    if not token.exists():
+        raise NotAuthorized("YouTube not connected yet. Run: python run.py auth")
+    creds = Credentials.from_authorized_user_file(str(token), SCOPES)
+    if not creds.valid:
+        if creds.expired and creds.refresh_token:
+            try:
+                creds.refresh(Request())
+            except Exception as e:
+                raise NotAuthorized(f"YouTube login expired ({e}). Run again: python run.py auth") from e
+            token.write_text(creds.to_json(), encoding="utf-8")
+        else:
+            raise NotAuthorized("YouTube login invalid. Run: python run.py auth")
+    return creds
+
+
+def is_authorized(cfg) -> bool:
+    try:
+        credentials(cfg)
+        return True
+    except Exception:
+        return False
+
+
+def youtube(cfg):
+    from googleapiclient.discovery import build
+    return build("youtube", "v3", credentials=credentials(cfg), cache_discovery=False)
+
+
+def analytics(cfg):
+    from googleapiclient.discovery import build
+    return build("youtubeAnalytics", "v2", credentials=credentials(cfg), cache_discovery=False)
+
+
+def is_quota_error(e: Exception) -> bool:
+    s = str(e)
+    return "quotaExceeded" in s or "uploadLimitExceeded" in s or "rateLimitExceeded" in s

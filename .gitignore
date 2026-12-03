@@ -1,0 +1,13 @@
+.venv/
+.env
+secrets/*
+!secrets/README.txt
+models/*.onnx
+models/*.bin
+work/
+output/
+logs/
+data/*.db
+data/run.lock
+__pycache__/
+*.pyc
