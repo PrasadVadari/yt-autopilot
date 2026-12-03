@@ -71,8 +71,9 @@ def trend_signals(cfg, db) -> list[dict]:
     return out[:25]
 
 
-def past_topics(db) -> list[str]:
-    return [v["topic"] for v in db.list_videos(kind="long") if v.get("topic")]
+def past_topics(db, cfg=None) -> list[str]:
+    seeded = list(cfg.get("channel.past_topics", []) or []) if cfg is not None else []
+    return seeded + [v["topic"] for v in db.list_videos(kind="long") if v.get("topic")]
 
 
 def _similar(a: str, b: str) -> float:
@@ -154,7 +155,7 @@ def run(cfg, db, claude, vid: int) -> dict:
     if out_path.exists():
         return read_json(out_path)
     learnings = read_json(cfg.data_dir / "learnings.json", {}) or {}
-    history = past_topics(db)
+    history = past_topics(db, cfg)
     signals = trend_signals(cfg, db)
     write_json(cfg.path(v["workdir"]) / "trend_signals.json", signals)
     candidates = propose_topics(cfg, claude, signals, history, learnings)

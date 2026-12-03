@@ -1,0 +1,238 @@
+"""Cloud mode: runs inside GitHub Actions so the laptop is not needed.
+
+Flow
+  1. produce  : make the video, then upload it (and its Shorts) to YouTube as PRIVATE and open a GitHub issue
+                "Review #N" that links to it. Prasad watches on the YouTube Studio app.
+  2. decide   : Prasad comments `approve` or `reject` on that issue (GitHub mobile app). Approve schedules the
+                private uploads with publishAt; reject deletes them.
+  3. daily    : analytics + a pinned "Channel status" issue = the mobile dashboard.
+State (SQLite DB + small JSON files) lives on the `state` branch, saved after every run.
+"""
+from __future__ import annotations
+
+import os
+import re
+from datetime import datetime, timezone
+from zoneinfo import ZoneInfo
+
+import requests
+
+from .llm import read_json
+from .log import get_logger
+from . import youtube_client as ytc
+
+log = get_logger("cloud")
+API = "https://api.github.com"
+
+
+# ------------------------------------------------------------------ GitHub REST helpers
+def _repo() -> str:
+    r = os.environ.get("GITHUB_REPOSITORY")
+    if not r:
+        raise RuntimeError("GITHUB_REPOSITORY not set (cloud commands run inside GitHub Actions)")
+    return r
+
+
+def gh(method: str, path: str, **kw):
+    token = os.environ.get("GITHUB_TOKEN")
+    if not token:
+        raise RuntimeError("GITHUB_TOKEN not set")
+    r = requests.request(method, f"{API}/repos/{_repo()}{path}", timeout=30,
+                         headers={"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json",
+                                  "X-GitHub-Api-Version": "2022-11-28"}, **kw)
+    if r.status_code >= 400:
+        raise RuntimeError(f"GitHub API {method} {path} failed: {r.status_code} {r.text[:300]}")
+    return r.json() if r.text else {}
+
+
+def owner() -> str:
+    return os.environ.get("GITHUB_REPOSITORY_OWNER") or _repo().split("/")[0]
+
+
+def ist(cfg, iso: str | None) -> str:
+    if not iso:
+        return "—"
+    try:
+        dt = datetime.fromisoformat(str(iso))
+        return dt.astimezone(ZoneInfo(cfg.get("publishing.timezone", "Asia/Kolkata"))).strftime("%a %d %b, %I:%M %p")
+    except Exception:
+        return str(iso)
+
+
+# ------------------------------------------------------------------ review upload
+def upload_for_review(cfg, db, vid: int) -> int | None:
+    """Uploads a finished video + Shorts as Private and opens the review issue. Returns the issue number."""
+    from .agents.publisher import _extras, _upload
+
+    v = db.get_video(vid)
+    if v["status"] != "awaiting_review":
+        return None
+    wd = cfg.path(v["workdir"])
+    seo = read_json(wd / "seo.json")
+    yt = ytc.youtube(cfg)
+    if not v.get("youtube_id"):
+        yid = _upload(yt, cfg, wd / "final.mp4", seo["title"], seo["description"], seo["tags"], None)
+        for n in _extras(yt, wd, yid, wd / seo["thumbnail"], wd / "captions_hi.srt"):
+            db.event("WARNING", n, vid, "review-upload")
+        db.update_video(vid, youtube_id=yid)
+        db.event("INFO", f"uploaded private for review: {yid}", vid, "review-upload")
+    yid = db.get_video(vid)["youtube_id"]
+    for sh in sorted(db.list_videos(kind="short", parent_id=vid), key=lambda x: x["id"]):
+        if sh.get("youtube_id") or sh["status"] != "awaiting_review":
+            continue
+        sm = sh["meta"]
+        title = (sm.get("title") or sm.get("hook_text") or seo["title"])[:90]
+        if "#shorts" not in title.lower():
+            title = f"{title} #Shorts"
+        desc = (f"{sm.get('hook_text', '')}\n\nपूरा वीडियो देखें: https://youtu.be/{yid}\n\n"
+                f"इस वीडियो की आवाज़ AI वॉइस से बनी है। केवल शिक्षा के लिए, निवेश सलाह नहीं।\n#Shorts")
+        syid = _upload(yt, cfg, wd / sm["file"], title, desc, seo["tags"][:10], None)
+        db.update_video(sh["id"], youtube_id=syid, title=title)
+    v = db.get_video(vid)
+    if v["meta"].get("issue"):
+        return v["meta"]["issue"]
+    issue = gh("POST", "/issues", json={"title": f"Review #{vid}: {seo['title']}"[:250],
+                                        "body": review_body(cfg, db, vid), "labels": ["review"]})
+    db.merge_meta(vid, issue=issue["number"])
+    db.event("INFO", f"review issue #{issue['number']} opened", vid, "review-upload")
+    return issue["number"]
+
+
+def review_body(cfg, db, vid: int) -> str:
+    v = db.get_video(vid)
+    wd = cfg.path(v["workdir"])
+    script = read_json(wd / "script.json", {}) or {}
+    render = read_json(wd / "render.json", {}) or {}
+    seo = read_json(wd / "seo.json", {}) or {}
+    shorts = sorted(db.list_videos(kind="short", parent_id=vid), key=lambda x: x["id"])
+    lines = [
+        f"@{owner()} naya video review ke liye taiyaar hai.",
+        "",
+        f"**Title:** {seo.get('title', '')}",
+        f"**Length:** {round((render.get('seconds') or 0) / 60, 1)} min",
+        "",
+        "### Dekhein (YouTube Studio app mein, abhi Private hai)",
+        f"- Long video: https://studio.youtube.com/video/{v.get('youtube_id')}/edit · https://youtu.be/{v.get('youtube_id')}",
+    ]
+    for i, sh in enumerate(shorts, 1):
+        if sh.get("youtube_id"):
+            lines.append(f"- Short {i}: https://youtu.be/{sh['youtube_id']} ({sh.get('title', '')})")
+    lines += ["", "### Check karein (~15 min)",
+              "1. Video 1.5x par dekhein: awaaz aur visuals theek?",
+              "2. Neeche ke sources mein 2–3 bade numbers milayein, aur unki **date** dekhein.",
+              "3. Title aaj ke din sach hai?",
+              "", "### Faisla",
+              "Is issue par comment karein: **`approve`** (schedule ho jayega) ya **`reject`** (video delete ho jayega).",
+              "", f"### Summary\n{script.get('summary', '')}", "", "### Sources"]
+    for s in (script.get("sources") or [])[:15]:
+        lines.append(f"- [{s.get('title', '')}]({s.get('url', '')}) — {s.get('used_for', '')}")
+    return "\n".join(lines)[:60000]
+
+
+# ------------------------------------------------------------------ decision
+DECISION = re.compile(r"^\s*(approve|approved|ok|reject|rejected)\b", re.I)
+
+
+def parse_decision(comment: str) -> tuple[str | None, str]:
+    m = DECISION.search(comment or "")
+    if not m:
+        return None, ""
+    word = m.group(1).lower()
+    note = (comment or "")[m.end():].strip()
+    return ("approve" if word in ("approve", "approved", "ok") else "reject"), note
+
+
+def apply_decision(cfg, db, issue_number: int, comment: str) -> str:
+    from .agents.publisher import delete_video, next_long_slot, schedule_existing, short_slots
+
+    decision, note = parse_decision(comment)
+    if not decision:
+        return "ignored"
+    vids = [v for v in db.list_videos(kind="long") if v["meta"].get("issue") == issue_number]
+    if not vids:
+        gh("POST", f"/issues/{issue_number}/comments", json={"body": "⚠️ Is issue ka video database mein nahi mila."})
+        return "not-found"
+    v = vids[0]
+    vid = v["id"]
+    if v["status"] != "awaiting_review":
+        gh("POST", f"/issues/{issue_number}/comments", json={"body": f"Yeh video pehle se **{v['status']}** hai."})
+        return "already"
+    yt = ytc.youtube(cfg)
+    shorts = sorted(db.list_videos(kind="short", parent_id=vid), key=lambda x: x["id"])
+    if decision == "approve":
+        slot = next_long_slot(cfg, db)
+        schedule_existing(yt, cfg, v["youtube_id"], slot)
+        db.update_video(vid, status="scheduled", publish_at=slot.replace(microsecond=0).isoformat(), review_note=note)
+        lines = [f"✅ Approved. Long video public hoga: **{ist(cfg, slot.isoformat())}**"]
+        live = [s for s in shorts if s.get("youtube_id")]
+        for sh, sslot in zip(live, short_slots(cfg, db, slot, len(live))):
+            schedule_existing(yt, cfg, sh["youtube_id"], sslot)
+            db.update_video(sh["id"], status="scheduled", publish_at=sslot.replace(microsecond=0).isoformat())
+            lines.append(f"- Short: {sh.get('title', '')} → **{ist(cfg, sslot.isoformat())}**")
+        db.event("INFO", f"approved via issue #{issue_number}", vid, "review")
+    else:
+        for x in [v, *shorts]:
+            if x.get("youtube_id"):
+                try:
+                    delete_video(yt, x["youtube_id"])
+                except Exception as e:
+                    db.event("WARNING", f"delete failed: {e}", x["id"], "review")
+            db.update_video(x["id"], status="rejected", review_note=note)
+        lines = ["❌ Rejected. Private uploads YouTube se delete kar diye gaye."]
+        if note:
+            lines.append(f"Note: {note}")
+        db.event("INFO", f"rejected via issue #{issue_number}: {note}", vid, "review")
+    gh("POST", f"/issues/{issue_number}/comments", json={"body": "\n".join(lines)})
+    gh("PATCH", f"/issues/{issue_number}", json={"state": "closed"})
+    return decision
+
+
+# ------------------------------------------------------------------ mobile dashboard
+def status_markdown(cfg, db) -> str:
+    from .agents.analytics import summary
+    s = summary(cfg, db)
+    metrics = db.video_metrics_map()
+    rev = s["revenue_28d_inr"] if s["revenue_28d_inr"] is not None else s["estimated_revenue_28d_inr"]
+    rev_label = "Revenue (actual)" if s["revenue_28d_inr"] is not None else "Estimated revenue if monetized"
+    subs, hours = s["subscribers"] or 0, s["watch_hours_long_365d"] or 0
+    now = datetime.now(timezone.utc).isoformat()
+    out = [f"_Updated: {ist(cfg, now)} (India time)_", "",
+           "| | |", "|---|---|",
+           f"| Subscribers | **{subs}** / 1,000 ({min(100, subs / 10):.0f}%) |",
+           f"| Long-form watch hours (365 days) | **{hours}** / 8,000 ({min(100, hours / 80):.1f}%) |",
+           f"| Views, last 28 days | **{s['views_28d']}** |",
+           f"| {rev_label}, 28 days | **₹{rev:,.0f}** |", "",
+           "### Videos", "| # | Type | Title | Status | Public (IST) | Views |", "|---|---|---|---|---|---|"]
+    for v in db.list_videos(limit=20):
+        m = metrics.get(v.get("youtube_id") or "", {})
+        title = (v.get("title") or v.get("topic") or "-").replace("|", "/")[:70]
+        issue = v["meta"].get("issue")
+        st = v["status"] + (f" ([#{issue}](../issues/{issue}))" if issue and v["status"] == "awaiting_review" else "")
+        out.append(f"| {v['id']} | {v['kind']} | {title} | {st} | {ist(cfg, v.get('publish_at')) if v.get('publish_at') else ''} | {m.get('views', '') if m else ''} |")
+    errs = [e for e in db.events(limit=200) if e["level"] in ("ERROR", "WARNING")][:6]
+    out += ["", "### Recent errors / warnings"]
+    out += [f"- {ist(cfg, e['ts'])} · {e.get('step') or ''}: {e['message'][:200]}" for e in errs] or ["- none ✅"]
+    out += ["", "CTR / impressions are not in the API: check them in the YouTube Studio app."]
+    return "\n".join(out)
+
+
+def update_status_issue(cfg, db) -> None:
+    body = status_markdown(cfg, db)
+    found = gh("GET", "/issues?labels=status&state=open&per_page=5")
+    if found:
+        gh("PATCH", f"/issues/{found[0]['number']}", json={"body": body})
+    else:
+        gh("POST", "/issues", json={"title": "📊 Channel status (dashboard)", "body": body, "labels": ["status"]})
+
+
+def report_failure(cfg, db, where: str, err: Exception) -> None:
+    """Puts a clear error on the status issue so it is visible on the phone."""
+    db.event("ERROR", f"{where}: {err}", None, where)
+    try:
+        update_status_issue(cfg, db)
+    except Exception as e:  # never hide the original error
+        log.error("could not update status issue: %s", e)
+
+
+def pending_review_uploads(db) -> list[int]:
+    return [v["id"] for v in db.list_videos(kind="long", status="awaiting_review") if not v["meta"].get("issue")]

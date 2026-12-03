@@ -15,6 +15,10 @@ channel:
     - "indian economy explained hindi"
     - "startup failure india"
     - "business model explained"
+  # Topics already published before the cloud database existed (so they are never repeated)
+  past_topics:
+    - "Repo rate 5.50% and how it changes a home loan EMI and tenure"
+    - "Weak rupee 2026: how the falling rupee raised petrol, smartphone, study-abroad and dollar costs, and who gained"
   # Topics the channel must never cover
   banned_topics:
     - "stock tips / which stock to buy"

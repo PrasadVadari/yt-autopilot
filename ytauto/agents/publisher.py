@@ -51,7 +51,27 @@ def short_slots(cfg, db, after: datetime, count: int) -> list[datetime]:
     return out
 
 
-def _upload(yt, cfg, path: Path, title: str, description: str, tags: list[str], publish_at: datetime) -> str:
+def _status_body(cfg, publish_at: datetime | None) -> dict:
+    st = {"privacyStatus": "private",
+          "selfDeclaredMadeForKids": bool(cfg.get("publishing.made_for_kids", False)),
+          "containsSyntheticMedia": bool(cfg.get("publishing.contains_synthetic_media", True)),
+          "embeddable": True, "license": "youtube", "publicStatsViewable": True}
+    if publish_at is not None:
+        st["publishAt"] = publish_at.astimezone(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+    return st
+
+
+def schedule_existing(yt, cfg, youtube_id: str, publish_at: datetime) -> None:
+    """Turns an already-uploaded private video into a scheduled one (used by cloud review)."""
+    yt.videos().update(part="status", body={"id": youtube_id, "status": _status_body(cfg, publish_at)}).execute()
+
+
+def delete_video(yt, youtube_id: str) -> None:
+    yt.videos().delete(id=youtube_id).execute()
+
+
+def _upload(yt, cfg, path: Path, title: str, description: str, tags: list[str], publish_at: datetime | None) -> str:
+    """publish_at=None uploads as plain Private (for review on the YouTube app)."""
     from googleapiclient.errors import HttpError
     from googleapiclient.http import MediaFileUpload
 
@@ -59,11 +79,7 @@ def _upload(yt, cfg, path: Path, title: str, description: str, tags: list[str], 
         "snippet": {"title": title[:100], "description": description[:4900], "tags": tags,
                     "categoryId": str(cfg.get("publishing.category_id", "27")),
                     "defaultLanguage": "hi", "defaultAudioLanguage": "hi"},
-        "status": {"privacyStatus": "private",
-                   "publishAt": publish_at.replace(microsecond=0).isoformat().replace("+00:00", "Z"),
-                   "selfDeclaredMadeForKids": bool(cfg.get("publishing.made_for_kids", False)),
-                   "containsSyntheticMedia": bool(cfg.get("publishing.contains_synthetic_media", True)),
-                   "embeddable": True, "license": "youtube"},
+        "status": _status_body(cfg, publish_at),
     }
     media = MediaFileUpload(str(path), chunksize=8 * 1024 * 1024, resumable=True, mimetype="video/mp4")
     req = yt.videos().insert(part="snippet,status", body=body, media_body=media)

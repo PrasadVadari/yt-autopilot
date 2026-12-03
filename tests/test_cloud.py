@@ -1,0 +1,98 @@
+"""Cloud review flow with fake YouTube + fake GitHub API (no network)."""
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+
+from ytauto.config import load_config  # noqa: E402
+from ytauto.db import DB  # noqa: E402
+from ytauto.llm import write_json  # noqa: E402
+from tests.test_youtube_flow import FakeYT, _Req  # noqa: E402
+
+
+class FakeYT2(FakeYT):
+    def __init__(self):
+        super().__init__()
+        self.updates, self.deleted = [], []
+
+    def videos(self):
+        base = super().videos()
+        outer = self
+
+        class V:
+            def insert(self, part, body, media_body):
+                return base.insert(part, body, media_body)
+
+            def update(self, part, body):
+                outer.updates.append(body)
+                return _Req({}, outer.log, "videos.update")
+
+            def delete(self, id):
+                outer.deleted.append(id)
+                return _Req({}, outer.log, "videos.delete")
+        return V()
+
+
+def _setup(tmp_path, monkeypatch):
+    from ytauto import cloud, youtube_client as ytc
+    cfg = load_config()
+    cfg.root = tmp_path
+    (tmp_path / "data").mkdir()
+    wd = tmp_path / "work" / "video_0001"
+    (wd / "short_1").mkdir(parents=True)
+    for f in ("final.mp4", "thumbnail.jpg", "captions_hi.srt", "short_1/short.mp4"):
+        (wd / f).write_bytes(b"0" * 100)
+    write_json(wd / "seo.json", {"title": "Test Title", "description": "D", "tags": ["a"], "thumbnail": "thumbnail.jpg"})
+    write_json(wd / "script.json", {"summary": "S", "sources": [{"title": "Src", "url": "https://x.y", "used_for": "n"}]})
+    write_json(wd / "render.json", {"seconds": 600})
+    db = DB(tmp_path / "data" / "ytauto.db")
+    vid = db.create_video(status="awaiting_review", workdir="work/video_0001", topic="t", title="Test Title")
+    db.create_video(kind="short", parent_id=vid, status="awaiting_review", workdir="work/video_0001",
+                    meta={"file": "short_1/short.mp4", "hook_text": "HOOK", "title": "Short A"})
+    fake = FakeYT2()
+    monkeypatch.setattr(ytc, "youtube", lambda c: fake)
+    calls = []
+
+    def fake_gh(method, path, **kw):
+        calls.append((method, path, kw.get("json")))
+        if method == "POST" and path == "/issues":
+            return {"number": 7}
+        if method == "GET":
+            return []
+        return {}
+    monkeypatch.setattr(cloud, "gh", fake_gh)
+    monkeypatch.setenv("GITHUB_REPOSITORY", "PrasadVadari/yt-autopilot")
+    return cfg, db, vid, fake, calls
+
+
+def test_parse_decision():
+    from ytauto.cloud import parse_decision
+    assert parse_decision("Approve") == ("approve", "")
+    assert parse_decision("reject: numbers galat hain") == ("reject", ": numbers galat hain")
+    assert parse_decision("nice video") == (None, "")
+
+
+def test_review_upload_and_approve(tmp_path, monkeypatch):
+    from ytauto import cloud
+    cfg, db, vid, fake, calls = _setup(tmp_path, monkeypatch)
+    assert cloud.upload_for_review(cfg, db, vid) == 7
+    assert all("publishAt" not in b["status"] for b in fake.bodies)          # private, not scheduled
+    issue = [c for c in calls if c[1] == "/issues"][0][2]
+    assert "studio.youtube.com/video/yt1" in issue["body"] and "approve" in issue["body"]
+    assert cloud.upload_for_review(cfg, db, vid) == 7                         # idempotent
+    assert len(fake.bodies) == 2
+    assert cloud.apply_decision(cfg, db, 7, "approve") == "approve"
+    assert db.get_video(vid)["status"] == "scheduled"
+    assert len(fake.updates) == 2 and all(u["status"]["publishAt"].endswith("Z") for u in fake.updates)
+    assert any(c[0] == "PATCH" and c[2] == {"state": "closed"} for c in calls)
+    md = cloud.status_markdown(cfg, db)
+    assert "Subscribers" in md and "Test Title" in md
+
+
+def test_reject_deletes(tmp_path, monkeypatch):
+    from ytauto import cloud
+    cfg, db, vid, fake, calls = _setup(tmp_path, monkeypatch)
+    cloud.upload_for_review(cfg, db, vid)
+    assert cloud.apply_decision(cfg, db, 7, "reject wrong numbers") == "reject"
+    assert fake.deleted == ["yt1", "yt2"] and db.get_video(vid)["status"] == "rejected"

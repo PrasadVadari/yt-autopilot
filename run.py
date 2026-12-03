@@ -13,6 +13,12 @@
   python run.py dashboard     open the dashboard at http://127.0.0.1:8050
   python run.py nightly       what the scheduled night task runs
   python run.py daily         what the scheduled evening task runs
+
+  Cloud (GitHub Actions) commands:
+  python run.py cloud-produce   make a video, upload Private, open a review issue
+  python run.py cloud-decide    apply an approve/reject comment (ISSUE_NUMBER, COMMENT_BODY env vars)
+  python run.py cloud-daily     analytics + refresh the status issue
+  python run.py cloud-demo      demo video in the cloud without Claude or YouTube (setup test)
 """
 from __future__ import annotations
 
@@ -66,7 +72,8 @@ def cmd_check(cfg) -> int:
 def main() -> int:
     ap = argparse.ArgumentParser(description="YT Autopilot")
     ap.add_argument("command", choices=["check", "voice-test", "demo", "auth", "produce", "resume", "publish",
-                                        "analytics", "optimize", "niche-review", "dashboard", "nightly", "daily"])
+                                        "analytics", "optimize", "niche-review", "dashboard", "nightly", "daily",
+                                        "cloud-produce", "cloud-decide", "cloud-daily", "cloud-demo"])
     ap.add_argument("--count", type=int, default=None)
     ap.add_argument("--no-browser", action="store_true")
     args = ap.parse_args()
@@ -89,6 +96,8 @@ def main() -> int:
         return 0
 
     from ytauto.pipeline import Pipeline
+    if args.command.startswith("cloud-"):
+        return cloud_main(cfg, args.command)
     if args.command == "demo":
         from ytauto import mock_llm
         demo_cfg = cfg.with_overrides(mock_llm.DEMO_OVERRIDES)
@@ -132,6 +141,79 @@ def main() -> int:
         print("Claude Pro usage limit reached. The system will continue automatically on the next run.\n", e)
         return 2
     return 0
+
+
+def _write_cloud_secrets(cfg) -> None:
+    """GitHub secrets arrive as environment variables; write them where the code expects files."""
+    for env, name in (("GOOGLE_CLIENT_SECRET_JSON", "client_secret.json"), ("YOUTUBE_TOKEN_JSON", "token.json")):
+        val = os.environ.get(env, "").strip()
+        if val:
+            (cfg.secrets_dir / name).write_text(val, encoding="utf-8")
+
+
+def cloud_main(cfg, command: str) -> int:
+    from ytauto import cloud
+    from ytauto.llm import UsageLimitError
+    from ytauto.pipeline import Pipeline
+
+    if command == "cloud-demo":
+        from ytauto import mock_llm
+        p = Pipeline(cfg.with_overrides(mock_llm.DEMO_OVERRIDES), mock_handler=mock_llm.handler)
+        vid = p.new_video()
+        ok = p.advance(vid)
+        v = p.db.get_video(vid)
+        print(f"CLOUD DEMO video #{vid}: {v['status']} {v.get('error') or ''}")
+        return 0 if ok else 1
+
+    _write_cloud_secrets(cfg)
+    p = Pipeline(cfg)
+    if command == "cloud-decide":
+        result = cloud.apply_decision(cfg, p.db, int(os.environ["ISSUE_NUMBER"]), os.environ.get("COMMENT_BODY", ""))
+        print("decision:", result)
+        try:
+            cloud.update_status_issue(cfg, p.db)
+        except Exception as e:
+            print("status issue update failed:", e)
+        return 0
+
+    rc = 0
+    try:
+        from ytauto.agents import publisher
+        publisher.mark_published(p.db)
+        p.analytics()
+        if command == "cloud-produce":
+            # Cloud runs keep only JSON between runs (no audio/video files), so a video that failed after the
+            # script step cannot be resumed: it is abandoned and a fresh video is made instead.
+            for v in p.db.list_videos(kind="long", status="failed"):
+                if v.get("step") not in ("research", "script") and v.get("attempts", 0) < 3:
+                    p.db.update_video(v["id"], attempts=3)
+            for v in p.db.list_videos(kind="long", status=["voiced", "visuals_ready", "rendered", "packaged"]):
+                p.db.update_video(v["id"], status="failed", attempts=3, error="interrupted cloud run (media not kept)")
+            try:
+                p.optimize()
+                p.resume_failed()
+                made = p.produce()
+                print("made:", made)
+            except UsageLimitError as e:
+                cloud.report_failure(cfg, p.db, "produce", e)
+            for vid in cloud.pending_review_uploads(p.db):
+                try:
+                    print("review issue:", cloud.upload_for_review(cfg, p.db, vid))
+                except Exception as e:
+                    p.db.update_video(vid, status="failed", step="review-upload", attempts=3, error=str(e)[:2000])
+                    cloud.report_failure(cfg, p.db, "review-upload", e)
+                    rc = 1
+        if command == "cloud-daily":
+            publisher.post_pinned_comments(cfg, p.db)
+    except Exception as e:
+        cloud.report_failure(cfg, p.db, command, e)
+        rc = 1
+    finally:
+        try:
+            cloud.update_status_issue(cfg, p.db)
+        except Exception as e:
+            print("status issue update failed:", e)
+    return rc
 
 
 if __name__ == "__main__":
