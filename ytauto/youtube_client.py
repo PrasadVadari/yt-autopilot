@@ -78,3 +78,31 @@ def analytics(cfg):
 def is_quota_error(e: Exception) -> bool:
     s = str(e)
     return "quotaExceeded" in s or "uploadLimitExceeded" in s or "rateLimitExceeded" in s
+
+
+def channel_scheduled_times(yt, max_pages: int = 3) -> dict[str, str]:
+    """youtube_id -> publishAt (UTC iso, '+00:00') for this channel's private videos that have a schedule.
+    Lets the cloud avoid slots already used by videos it does not know about (e.g. ones scheduled from the laptop)."""
+    from datetime import datetime, timezone
+    ch = yt.channels().list(part="contentDetails", mine=True).execute()
+    items = ch.get("items") or []
+    if not items:
+        return {}
+    uploads = items[0]["contentDetails"]["relatedPlaylists"]["uploads"]
+    ids: list[str] = []
+    token = None
+    for _ in range(max_pages):
+        r = yt.playlistItems().list(part="contentDetails", playlistId=uploads, maxResults=50, pageToken=token).execute()
+        ids += [i["contentDetails"]["videoId"] for i in r.get("items", [])]
+        token = r.get("nextPageToken")
+        if not token:
+            break
+    out: dict[str, str] = {}
+    for k in range(0, len(ids), 50):
+        r = yt.videos().list(part="status", id=",".join(ids[k:k + 50])).execute()
+        for v in r.get("items", []):
+            pa = (v.get("status") or {}).get("publishAt")
+            if pa:
+                dt = datetime.fromisoformat(pa.replace("Z", "+00:00")).astimezone(timezone.utc).replace(microsecond=0)
+                out[v["id"]] = dt.isoformat()
+    return out

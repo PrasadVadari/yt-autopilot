@@ -16,16 +16,17 @@ log = get_logger("publisher")
 DAYS = {"Mon": 0, "Tue": 1, "Wed": 2, "Thu": 3, "Fri": 4, "Sat": 5, "Sun": 6}
 
 
-def _used_slots(db) -> set[str]:
-    return {v["publish_at"] for v in db.list_videos(status=["scheduled", "published"]) if v.get("publish_at")}
+def _used_slots(db, extra=None) -> set[str]:
+    used = {v["publish_at"] for v in db.list_videos(status=["scheduled", "published"]) if v.get("publish_at")}
+    return used | set(extra or ())
 
 
-def next_long_slot(cfg, db, now: datetime | None = None) -> datetime:
+def next_long_slot(cfg, db, now: datetime | None = None, extra=None) -> datetime:
     tz = ZoneInfo(cfg.get("publishing.timezone", "Asia/Kolkata"))
     now = (now or datetime.now(timezone.utc)).astimezone(tz)
     hh, mm = map(int, str(cfg.get("publishing.long_video_time", "18:30")).split(":"))
     days = {DAYS[d] for d in cfg.get("publishing.long_video_days", ["Wed", "Sat"])}
-    used = _used_slots(db)
+    used = _used_slots(db, extra)
     for i in range(0, 120):
         day = now + timedelta(days=i)
         cand = day.replace(hour=hh, minute=mm, second=0, microsecond=0)
@@ -35,10 +36,10 @@ def next_long_slot(cfg, db, now: datetime | None = None) -> datetime:
     raise RuntimeError("no free publishing slot in the next 120 days")
 
 
-def short_slots(cfg, db, after: datetime, count: int) -> list[datetime]:
+def short_slots(cfg, db, after: datetime, count: int, extra=None) -> list[datetime]:
     tz = ZoneInfo(cfg.get("publishing.timezone", "Asia/Kolkata"))
     hh, mm = map(int, str(cfg.get("publishing.shorts_time", "13:00")).split(":"))
-    used = _used_slots(db)
+    used = _used_slots(db, extra)
     base = after.astimezone(tz)
     out: list[datetime] = []
     i = 1

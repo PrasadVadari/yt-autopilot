@@ -160,12 +160,14 @@ def apply_decision(cfg, db, issue_number: int, comment: str) -> str:
     yt = ytc.youtube(cfg)
     shorts = sorted(db.list_videos(kind="short", parent_id=vid), key=lambda x: x["id"])
     if decision == "approve":
-        slot = next_long_slot(cfg, db)
+        mine = {x.get("youtube_id") for x in [v, *shorts]}
+        extra = foreign_slots(yt, db, exclude=mine)
+        slot = next_long_slot(cfg, db, extra=extra)
         schedule_existing(yt, cfg, v["youtube_id"], slot)
         db.update_video(vid, status="scheduled", publish_at=slot.replace(microsecond=0).isoformat(), review_note=note)
         lines = [f"✅ Approved. Long video public hoga: **{ist(cfg, slot.isoformat())}**"]
         live = [s for s in shorts if s.get("youtube_id")]
-        for sh, sslot in zip(live, short_slots(cfg, db, slot, len(live))):
+        for sh, sslot in zip(live, short_slots(cfg, db, slot, len(live), extra=extra)):
             schedule_existing(yt, cfg, sh["youtube_id"], sslot)
             db.update_video(sh["id"], status="scheduled", publish_at=sslot.replace(microsecond=0).isoformat())
             lines.append(f"- Short: {sh.get('title', '')} → **{ist(cfg, sslot.isoformat())}**")
@@ -185,6 +187,60 @@ def apply_decision(cfg, db, issue_number: int, comment: str) -> str:
     gh("POST", f"/issues/{issue_number}/comments", json={"body": "\n".join(lines)})
     gh("PATCH", f"/issues/{issue_number}", json={"state": "closed"})
     return decision
+
+
+def foreign_slots(yt, db, exclude=()) -> set[str]:
+    """Publish times already taken on YouTube by videos this database does not manage."""
+    try:
+        sched = ytc.channel_scheduled_times(yt)
+    except Exception as e:
+        log.warning("could not read channel schedule: %s", e)
+        return set()
+    known = {v.get("youtube_id") for v in db.list_videos() if v.get("youtube_id")} - set(exclude)
+    return {iso for yid, iso in sched.items() if yid not in known and yid not in exclude}
+
+
+def fix_slot_clashes(cfg, db, yt=None) -> list[str]:
+    """Moves our scheduled (not yet public) videos off slots that another channel video already uses.
+    A clashing long video gets the next free long slot and its Shorts follow it."""
+    from .agents.publisher import next_long_slot, schedule_existing, short_slots
+    yt = yt or ytc.youtube(cfg)
+    try:
+        sched = ytc.channel_scheduled_times(yt)
+    except Exception as e:
+        log.warning("could not read channel schedule: %s", e)
+        return []
+    ours = {v.get("youtube_id") for v in db.list_videos() if v.get("youtube_id")}
+    foreign = {iso for yid, iso in sched.items() if yid not in ours}
+    now = datetime.now(timezone.utc).isoformat()
+    msgs: list[str] = []
+    for v in db.list_videos(kind="long", status="scheduled"):
+        if not v.get("publish_at") or v["publish_at"] <= now:
+            continue
+        shorts = sorted([s for s in db.list_videos(kind="short", parent_id=v["id"])
+                         if s.get("youtube_id") and s["status"] == "scheduled" and (s.get("publish_at") or "") > now],
+                        key=lambda x: x["id"])
+        if v["publish_at"] not in foreign and not any(s["publish_at"] in foreign for s in shorts):
+            continue
+        for x in [v, *shorts]:  # free our own slots before choosing new ones
+            db.update_video(x["id"], status="awaiting_review")
+        slot = next_long_slot(cfg, db, extra=foreign)
+        schedule_existing(yt, cfg, v["youtube_id"], slot)
+        db.update_video(v["id"], status="scheduled", publish_at=slot.replace(microsecond=0).isoformat())
+        lines = [f"🔁 Slot clash theek kiya. Long video ab public hoga: **{ist(cfg, slot.isoformat())}**"]
+        for sh, sslot in zip(shorts, short_slots(cfg, db, slot, len(shorts), extra=foreign)):
+            schedule_existing(yt, cfg, sh["youtube_id"], sslot)
+            db.update_video(sh["id"], status="scheduled", publish_at=sslot.replace(microsecond=0).isoformat())
+            lines.append(f"- Short: {sh.get('title', '')} → **{ist(cfg, sslot.isoformat())}**")
+        db.event("INFO", "rescheduled to avoid slot clash", v["id"], "schedule")
+        issue = v["meta"].get("issue")
+        if issue:
+            try:
+                gh("POST", f"/issues/{issue}/comments", json={"body": "\n".join(lines)})
+            except Exception as e:
+                log.warning("could not comment on #%s: %s", issue, e)
+        msgs.append("\n".join(lines))
+    return msgs
 
 
 # ------------------------------------------------------------------ mobile dashboard

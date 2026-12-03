@@ -96,3 +96,24 @@ def test_reject_deletes(tmp_path, monkeypatch):
     cloud.upload_for_review(cfg, db, vid)
     assert cloud.apply_decision(cfg, db, 7, "reject wrong numbers") == "reject"
     assert fake.deleted == ["yt1", "yt2"] and db.get_video(vid)["status"] == "rejected"
+
+
+def test_avoids_and_fixes_foreign_slot_clash(tmp_path, monkeypatch):
+    from datetime import datetime, timedelta, timezone
+    from ytauto import cloud, youtube_client as ytc
+    from ytauto.agents.publisher import next_long_slot
+    cfg, db, vid, fake, calls = _setup(tmp_path, monkeypatch)
+    cloud.upload_for_review(cfg, db, vid)
+    first = next_long_slot(cfg, db).replace(microsecond=0)
+    taken = {"laptopvid": first.isoformat()}
+    monkeypatch.setattr(ytc, "channel_scheduled_times", lambda yt: dict(taken))
+    # approve skips the slot already used by a video scheduled outside this database
+    cloud.apply_decision(cfg, db, 7, "approve")
+    assert db.get_video(vid)["publish_at"] != first.isoformat()
+    # an older clash (scheduled before this fix) is moved by fix_slot_clashes
+    clash = datetime.fromisoformat(db.get_video(vid)["publish_at"])
+    taken["other"] = clash.isoformat()
+    msgs = cloud.fix_slot_clashes(cfg, db, fake)
+    new = db.get_video(vid)["publish_at"]
+    assert msgs and new not in taken.values() and db.get_video(vid)["status"] == "scheduled"
+    assert datetime.fromisoformat(new) > clash - timedelta(days=1) and datetime.fromisoformat(new).tzinfo == timezone.utc

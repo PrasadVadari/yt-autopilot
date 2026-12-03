@@ -203,6 +203,12 @@ def cloud_main(cfg, command: str) -> int:
                     p.db.update_video(vid, status="failed", step="review-upload", attempts=3, error=str(e)[:2000])
                     cloud.report_failure(cfg, p.db, "review-upload", e)
                     rc = 1
+        if command in ("cloud-daily", "cloud-produce"):
+            try:
+                for m in cloud.fix_slot_clashes(cfg, p.db):
+                    print(m)
+            except Exception as e:
+                cloud.report_failure(cfg, p.db, "slot-check", e)
         if command == "cloud-daily":
             publisher.post_pinned_comments(cfg, p.db)
     except Exception as e:
