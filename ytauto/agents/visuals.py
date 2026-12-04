@@ -10,6 +10,7 @@ import hashlib
 import math
 import os
 import random
+import re
 from functools import lru_cache
 from pathlib import Path
 
@@ -408,8 +409,8 @@ def r_quote(p: Painter, v: dict, dur: float) -> Frames:
     return _seq(p, fr, dur, anim=0.8)
 
 
-def caption_overlay(p: Painter, text: str) -> Image.Image:
-    """Transparent lower-third caption for stock footage."""
+def caption_overlay(p: Painter, text: str, top: bool = False) -> Image.Image:
+    """Transparent caption for stock footage / photos (top-left in style v2, so burned captions stay clear)."""
     img = Image.new("RGBA", (p.W, p.H), (0, 0, 0, 0))
     if not text:
         return img
@@ -417,7 +418,7 @@ def caption_overlay(p: Painter, text: str) -> Image.Image:
     size, lines = p.f.fit(str(text), "black", p.px(64), p.W - p.px(400), 2)
     h = int(len(lines) * size * 1.25 + p.px(50))
     w = max(p.f.width(l, "black", size) for l in lines) + p.px(80)
-    x0, y0 = p.px(110), p.H - p.px(140) - h
+    x0, y0 = p.px(110), (p.px(80) if top else p.H - p.px(140) - h)
     d.rounded_rectangle((x0, y0, x0 + w, y0 + h), radius=p.px(18), fill=hex_rgb(p.cfg.get("video.theme.bg"), 215))
     d.rectangle((x0, y0, x0 + p.px(10), y0 + h), fill=p.c["accent"] + (255,))
     for i, ln in enumerate(lines):
@@ -430,7 +431,40 @@ def r_stock_fallback(p: Painter, v: dict, dur: float) -> Frames:
     return r_title(p, {"text": v.get("caption") or v.get("query", ""), "subtitle": ""}, dur)
 
 
-RENDERERS = {"title": r_title, "stat": r_stat, "chart": r_chart, "list": r_list, "timeline": r_timeline,
+def r_kinetic(p: Painter, v: dict, dur: float) -> Frames:
+    """Punchline: words pop in one by one, the accent word in the accent colour."""
+    words = str(v.get("words", "")).split()[:6] or [""]
+    accent = str(v.get("accent", "")).strip().lower()
+    size, lines = p.f.fit(" ".join(words).upper(), "black", p.px(150), p.W - p.px(260), 3, min_size=p.px(70))
+    fps, step = 20, 0.22
+    frames: Frames = []
+    n = len(words)
+    for k in range(1, n + 1):
+        img = p.background()
+        d = ImageDraw.Draw(img)
+        shown = words[:k]
+        rows, cur = [], []
+        for w in shown:  # same line breaks as the full text
+            cur.append(w)
+            if len(rows) < len(lines) and len(" ".join(cur)) >= len(lines[len(rows)]):
+                rows.append(cur)
+                cur = []
+        if cur:
+            rows.append(cur)
+        lh = int(size * 1.12)
+        y0 = p.H / 2 - len(lines) * lh / 2
+        for i, row in enumerate(rows):
+            full = " ".join(row).upper()
+            x = p.W / 2 - p.f.width(full, "black", size) / 2
+            for w in row:
+                col = p.c["accent"] if w.strip(",.!?").lower() == accent else p.c["text"]
+                p.f.draw(d, (x, y0 + i * lh), w.upper(), "black", size, col)
+                x += p.f.width(w.upper() + " ", "black", size)
+        frames.append((img, step if k < n else max(0.3, dur - step * (n - 1))))
+    return frames
+
+
+RENDERERS = {"kinetic": r_kinetic, "title": r_title, "stat": r_stat, "chart": r_chart, "list": r_list, "timeline": r_timeline,
              "compare": r_compare, "quote": r_quote}
 
 
@@ -512,6 +546,82 @@ class Stock:
         return None
 
 
+# ------------------------------------------------------------------ style v2: beats (shot list)
+def _norm_len(t: str) -> int:
+    return len(re.sub(r"\s+", "", t or ""))
+
+
+def beat_durations(scene_voice: dict, beats: list[dict]) -> list[float]:
+    """Seconds for each beat. A beat's share of the scene = its share of the narration characters, mapped
+    through the real sentence timings, so a shot changes close to when its words are spoken."""
+    total = float(scene_voice["duration"])
+    lens = [max(1, _norm_len(str(b.get("text", "")))) for b in beats]
+    if len(beats) <= 1:
+        return [total]
+    sents = scene_voice.get("sentences") or []
+    marks = []  # (cumulative chars, time) at each sentence end
+    c = 0
+    for snt in sents:
+        c += _norm_len(snt.get("text", ""))
+        marks.append((c, float(snt.get("end", 0))))
+    spoken = marks[-1][0] if marks else sum(lens)
+    scale = spoken / sum(lens)
+
+    def time_at(chars: float) -> float:
+        prev_c, prev_t = 0, 0.0
+        for i, (mc, mt) in enumerate(marks):
+            if chars <= mc:
+                start = float(sents[i].get("start", prev_t))
+                frac = (chars - prev_c) / max(1, mc - prev_c)
+                return start + frac * (mt - start)
+            prev_c, prev_t = mc, mt
+        return marks[-1][1] if marks else total * chars / max(1, spoken)
+
+    cuts, acc = [], 0
+    for ln in lens[:-1]:
+        acc += ln
+        cuts.append(time_at(acc * scale))
+    edges = [0.0, *cuts, total]
+    durs = [max(0.8, b - a) for a, b in zip(edges, edges[1:])]
+    over = sum(durs) - total  # keep the exact scene length (audio sync)
+    durs[-1] = max(0.8, durs[-1] - over)
+    durs[-1] += total - sum(durs)
+    return [round(d, 3) for d in durs]
+
+
+def render_beat(painter: Painter, images, vis: dict, dur: float, bdir: Path, credits: list,
+                memo: dict | None = None) -> dict:
+    t = vis.get("type")
+    memo = memo if memo is not None else {}
+    if t == "image":
+        found = images.find(str(vis.get("query", "")), [str(x) for x in (vis.get("alt") or [])][:2])
+        if not found and memo.get("last_image"):  # reuse the scene's last photo with a different camera move
+            found = (Path(memo["last_image"]), None)
+            vis = {**vis, "motion": {"zoom_in": "pan_left", "pan_left": "zoom_out"}.get(memo.get("last_motion"), "zoom_in")}
+        if found:
+            path, credit = found
+            bdir.mkdir(parents=True, exist_ok=True)
+            entry = {"mode": "image", "image": str(path), "motion": vis.get("motion") or "zoom_in", "duration": dur}
+            if vis.get("caption"):
+                caption_overlay(painter, str(vis["caption"]), top=True).save(bdir / "overlay.png")
+                entry["overlay"] = "overlay.png"
+            if credit:
+                credits.append(credit)
+            memo.update(last_image=str(path), last_motion=entry["motion"])
+            return entry
+        if vis.get("caption"):
+            vis, t = {"type": "kinetic", "words": vis["caption"], "accent": ""}, "kinetic"
+        else:
+            vis, t = {"type": "title", "text": memo.get("section", "")}, "title"
+    fn = RENDERERS.get(t, r_title)
+    try:
+        frames = fn(painter, vis, dur)
+    except Exception as e:
+        log.warning("beat visual failed (%s); using title card", e)
+        frames = r_title(painter, {"text": str(vis.get("title") or vis.get("text") or "")}, dur)
+    return {"mode": "frames", "frames": save_frames(frames, bdir), "duration": dur, "motion": "push"}
+
+
 # ------------------------------------------------------------------ agent entry
 def save_frames(frames: Frames, out_dir: Path) -> list[dict]:
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -539,10 +649,27 @@ def run(cfg, db, vid: int) -> dict:
     W, H = int(cfg.get("video.width", 1920)), int(cfg.get("video.height", 1080))
     painter = Painter(cfg, W, H, cfg.get("channel.name", ""))
     stock = Stock(cfg)
+    images = None
     result, credits = [], []
     for sc in script["scenes"]:
         sid = sc["id"]
         dur = voice[sid]["duration"]
+        if sc.get("beats"):
+            if images is None:
+                from ..images import ImageFinder
+                images = ImageFinder(cfg)
+            sdir = wd / "visuals" / f"scene_{sid:03d}"
+            subs, memo = [], {"section": sc.get("section", "")}
+            for bi, (beat, bd) in enumerate(zip(sc["beats"], beat_durations(voice[sid], sc["beats"])), 1):
+                bdir = sdir / f"beat_{bi:02d}"
+                sub = render_beat(painter, images, beat.get("visual") or {}, bd, bdir, credits, memo)
+                sub["dir"] = str(bdir.relative_to(wd))
+                sub["type"] = (beat.get("visual") or {}).get("type")
+                subs.append(sub)
+            result.append({"id": sid, "type": "beats", "mode": "beats", "duration": dur, "beats": subs,
+                           "dir": str(sdir.relative_to(wd))})
+            log.info("visual scene %d: %d beats (%s)", sid, len(subs), ",".join(str(b["type"]) for b in subs))
+            continue
         vis = sc.get("visual") or {"type": "title", "text": sc.get("section", "")}
         sdir = wd / "visuals" / f"scene_{sid:03d}"
         entry = {"id": sid, "type": vis.get("type"), "duration": dur}

@@ -1,0 +1,123 @@
+"""Stage A quality pilot: re-make an existing topic in the new style (v2) and put it next to the old video.
+
+Runs only from the separate "Pilot video" workflow. It never saves state, never schedules or publishes:
+the pilot video is uploaded as Private (for watching in the YouTube Studio app) and a comparison issue is
+opened. Nothing here changes the normal Tue/Fri automation.
+"""
+from __future__ import annotations
+
+import json
+import os
+import shutil
+import time
+
+from . import cloud
+from . import youtube_client as ytc
+from .llm import read_json, write_json
+from .log import get_logger
+
+log = get_logger("pilot")
+
+PILOT_OVERRIDES = {
+    "production.style": "v2",
+    "quality.max_similarity": 1.0,  # same topic as the old video on purpose
+}
+
+
+def _pick_source(cfg, db, source_id: int | None) -> dict:
+    vids = [v for v in db.list_videos(kind="long") if v.get("workdir")]
+    if source_id:
+        vids = [v for v in vids if v["id"] == source_id]
+    for v in sorted(vids, key=lambda x: x["id"], reverse=True):
+        if (cfg.path(v["workdir"]) / "topic.json").exists():
+            return v
+    raise RuntimeError("no earlier video with topic.json found in state")
+
+
+def run(cfg, label: str = "v2", source_id: int | None = None, voice: str | None = None,
+        upload: bool = True) -> dict:
+    from .pipeline import Pipeline
+
+    overrides = dict(PILOT_OVERRIDES)
+    if voice:
+        overrides["voice.voice"] = voice
+    pcfg = cfg.with_overrides(overrides)
+    p = Pipeline(pcfg)
+    src = _pick_source(pcfg, p.db, source_id)
+    vid = p.new_video()
+    wd = pcfg.path(p.db.get_video(vid)["workdir"])
+    shutil.copy(pcfg.path(src["workdir"]) / "topic.json", wd / "topic.json")
+    p.db.update_video(vid, status="researched", topic=src.get("topic"))
+    t0 = time.time()
+    steps: dict[str, float] = {}
+    for name in ("script", "voice", "visuals", "render", "package"):
+        s = time.time()
+        if name == "package":  # no Shorts for the pilot
+            from .agents import package
+            package.run(pcfg, p.db, p.claude, vid)
+        else:
+            p._step(name, vid)
+        steps[name] = round(time.time() - s, 1)
+        log.info("pilot step %s done in %.0fs", name, steps[name])
+    script = read_json(wd / "script.json")
+    visuals = read_json(wd / "visuals.json")
+    render = read_json(wd / "render.json")
+    seo = read_json(wd / "seo.json")
+    beats = [b for sc in visuals["scenes"] for b in sc.get("beats", [])]
+    kinds: dict[str, int] = {}
+    for b in beats:
+        k = "image" if b.get("mode") == "image" else str(b.get("type"))
+        kinds[k] = kinds.get(k, 0) + 1
+    report = {
+        "label": label, "source_video": src["id"], "source_youtube": src.get("youtube_id"),
+        "title": seo.get("title"), "seconds": render.get("seconds"), "scenes": len(script["scenes"]),
+        "beats": len(beats), "avg_beat_seconds": round(render.get("seconds", 0) / max(1, len(beats)), 1),
+        "beat_types": kinds, "images_found": sum(1 for b in beats if b.get("mode") == "image"),
+        "credits": len(visuals.get("credits", [])), "step_seconds": steps,
+        "pipeline_minutes": round((time.time() - t0) / 60, 1), "claude": p.claude.usage_summary(),
+        "voice": pcfg.get("voice.voice"),
+    }
+    write_json(wd / "pilot_report.json", report)
+    print(json.dumps({k: v for k, v in report.items() if k != "claude"}, ensure_ascii=False, indent=1))
+    if upload:
+        from .agents.publisher import _upload
+        yt = ytc.youtube(pcfg)
+        title = f"[PILOT {label}] {seo['title']}"[:100]
+        desc = ("PILOT TEST VIDEO - not for publishing. Stage A quality comparison.\n\n" + seo["description"])
+        yid = _upload(yt, pcfg, wd / "final.mp4", title, desc, seo.get("tags", [])[:10], None)
+        report["youtube_id"] = yid
+        write_json(wd / "pilot_report.json", report)
+        issue = cloud.gh("POST", "/issues", json={"title": f"Pilot {label}: {seo['title']}"[:250],
+                                                  "body": pilot_body(report), "labels": ["pilot"]})
+        report["issue"] = issue.get("number")
+        log.info("pilot issue #%s opened", report["issue"])
+    return report
+
+
+def pilot_body(r: dict) -> str:
+    c = r.get("claude") or {}
+    old = r.get("source_youtube")
+    tok_in = int(c.get("input_tokens", 0) + c.get("cache_read_tokens", 0) + c.get("cache_write_tokens", 0))
+    lines = [
+        f"@{cloud.owner()} pilot video ({r['label']}) taiyaar hai. Yeh **sirf test** hai: na schedule hoga, na publish.",
+        "",
+        "## Dono videos dekhein (YouTube Studio app)",
+        f"- **Purana style (v1):** https://youtu.be/{old}" if old else "- Purana style (v1): pichhla video",
+        f"- **Naya style ({r['label']}):** https://studio.youtube.com/video/{r.get('youtube_id')}/edit · https://youtu.be/{r.get('youtube_id')}",
+        "",
+        "## Kya check karein",
+        "1. Pehle 30 second: kya aap aage dekhna chahenge?",
+        "2. Kya screen par wahi dikh raha hai jo bola ja raha hai?",
+        "3. Captions, music aur photos kaise lage?",
+        "",
+        "Is issue par comment karke batayein: kya pasand aaya, kya nahi.",
+        "",
+        "## Numbers (capacity planning)",
+        f"- Length: {round((r.get('seconds') or 0) / 60, 1)} min, {r['scenes']} scenes, {r['beats']} shots "
+        f"(average {r['avg_beat_seconds']} s per shot; pehle ~16 s tha)",
+        f"- Shot types: {r['beat_types']} · photos mile: {r['images_found']}",
+        f"- Pipeline time: {r['pipeline_minutes']} min · steps (sec): {r['step_seconds']}",
+        f"- Claude: {c.get('calls', 0)} calls, {c.get('seconds', 0)} s, input ~{tok_in:,} tokens "
+        f"(cache incl.), output {int(c.get('output_tokens', 0)):,} tokens",
+    ]
+    return "\n".join(lines)

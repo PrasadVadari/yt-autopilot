@@ -39,6 +39,57 @@ Visual fields (ALL on-screen text in English/Roman script only, never Devanagari
 - stock:    {"type":"stock","query":"2-4 English words for stock footage search","caption":"max 6 words"}"""
 
 
+SCHEMA_DOC_V2 = """{
+  "working_title": "English working title",
+  "summary": "2-sentence English summary of the argument",
+  "open_loop": "the question planted in the first 20 seconds that the ending answers (English)",
+  "scenes": [
+    {
+      "id": 1,
+      "section": "Short English chapter name (same value for consecutive scenes of one chapter)",
+      "narration": "Hindi (Devanagari) narration for this scene, 25-60 words",
+      "emphasis": ["1-3 key words copied EXACTLY from this narration, highlighted in captions"],
+      "beats": [
+        {"text": "the exact part of the narration this shot covers (copy it word for word)",
+         "visual": { "type": "image|stat|chart|compare|timeline|list|quote|title|kinetic", ...fields below... }}
+      ]
+    }
+  ],
+  "sources": [{"title": "...", "url": "https://...", "used_for": "which facts"}],
+  "shorts": [{"scene_ids": [3,4,5], "hook_narration": "Hindi hook line, max 15 words", "hook_text": "ENGLISH HOOK MAX 6 WORDS"}],
+  "thumbnail_idea": {"text": "2-4 WORDS ENGLISH/ROMAN HINGLISH", "highlight": "one word from text", "visual_scene_id": 5}
+}
+Beats = the SHOT LIST. Each beat is one shot of about 3-7 seconds (one sentence, or two short ones).
+The beats' "text" values, joined in order, must equal the scene narration exactly.
+Visual fields (ALL on-screen text in English/Roman script only, never Devanagari; keep it short):
+- image:    {"type":"image","query":"3-6 English words: a REAL photo of an object, place or activity (no logos,
+             no brand names, no famous or identifiable people)","alt":["2 other search phrasings"],
+             "caption":"max 6 words or empty","motion":"zoom_in|zoom_out|pan_left|pan_right"}
+- kinetic:  {"type":"kinetic","words":"max 5 words, the punchline","accent":"one of those words"}
+- title:    {"type":"title","text":"max 6 words","subtitle":"max 8 words"}
+- stat:     {"type":"stat","value":"₹1,200 Cr","label":"max 6 words","trend":"up|down|none"}
+- chart:    {"type":"chart","kind":"bar|line|hbar","title":"...","labels":["FY21","FY22"],"values":[12.5, 18],"unit":"₹ Cr","highlight":1}
+- compare:  {"type":"compare","title":"...","left":{"name":"...","points":["max 4 short points"]},"right":{"name":"...","points":["..."]}}
+- timeline: {"type":"timeline","title":"...","items":[{"when":"2015","what":"max 6 words"}]}   (2-5 items)
+- list:     {"type":"list","title":"...","items":["max 6 words each"]}                       (2-5 items)
+- quote:    {"type":"quote","text":"max 20 words","by":"name, role"}"""
+
+V2_RULES = """SHOT LIST RULES (style v2 — this is what makes the video watchable, follow strictly):
+- Every scene is split into beats of 3-7 seconds (about 8-18 narration words each). The screen must change on
+  every beat. Never let one visual stay longer than 8 seconds.
+- What the narrator says in a beat must be what the viewer SEES: a number -> stat/chart; a thing, place or
+  everyday situation -> image of exactly that; a contrast -> compare; a punchline -> kinetic.
+- Mix: about 35-50% image beats, the rest data graphics and a few kinetic punchlines. Never 3 beats of the
+  same type in a row. Use kinetic for at most 1 beat in 6.
+- Image queries must describe a concrete, photographable subject that a free photo site would have
+  (e.g. "construction workers building apartment", "bank loan documents desk", "indian family new home keys").
+  Never ask for logos, brand names, screenshots, charts, or famous/identifiable people.
+- Hook: the first beat states the most surprising number or fact of the video. No greetings, no intro.
+- Plant the "open_loop" question in the first 20 seconds; answer it near the end. Add a small reveal every
+  60-90 seconds so there is always a reason to keep watching.
+- Ending: a memorable last line that pays off the open loop, then one short natural subscribe line."""
+
+
 def build_prompt(cfg, topic: dict, structure: str, learnings: dict, prev_titles: list[str]) -> str:
     lo, hi = cfg.get("production.target_minutes", [8, 12])
     words_lo, words_hi = int(lo * 125), int(hi * 135)
@@ -85,6 +136,41 @@ Reply with ONLY valid JSON in exactly this schema:
 {SCHEMA_DOC}"""
 
 
+def is_v2(cfg) -> bool:
+    return str(cfg.get("production.style", "v1")) == "v2"
+
+
+def build_prompt_v2(cfg, topic: dict, structure: str, learnings: dict, prev_titles: list[str]) -> str:
+    base = build_prompt(cfg, topic, structure, learnings, prev_titles)
+    head, _, _ = base.partition("Visual rules:")
+    return head + V2_RULES + """
+- Charts: 3-8 data points, real values from sources, consistent units.
+- Choose 2 Shorts: each a self-contained 25-55 second idea made of consecutive scenes, plus a strong hook.
+
+Reply with ONLY valid JSON in exactly this schema:
+""" + SCHEMA_DOC_V2
+
+
+def boring_prompt(script: dict) -> str:
+    return f"""You are the Retention Editor of a top YouTube explainer channel. A viewer can leave at any second.
+Read this shot-list script JSON as a viewer would and FIX it directly:
+1. Hook: the first 2 beats must create curiosity with a concrete surprising fact. Cut any warm-up.
+2. Find every place a viewer would get bored (repetition, slow explanation, abstract talk without an example,
+   two similar facts in a row) and tighten or cut it. Prefer a concrete example over a general statement.
+3. Make sure an open question is planted early and paid off at the end. Add a small reveal every 60-90 s.
+4. Check every beat: does the visual show exactly what is being said at that moment? Fix mismatches. Screen
+   must change every 3-7 seconds; split long beats. Image queries must be concrete and photographable,
+   never logos, brands or famous people.
+5. Keep facts, numbers and sources unchanged (they were already fact-checked). Keep narration Devanagari only,
+   numbers as Hindi words. Keep "emphasis" words copied exactly from narration. Each scene's beats "text",
+   joined, must equal its narration.
+Keep the same JSON schema and 22-40 scenes.
+Reply with ONLY JSON: {{"changes": ["short list"], "script": <the full improved script JSON>}}
+
+SCRIPT:
+{json.dumps(script, ensure_ascii=False)}"""
+
+
 def critic_prompt(script: dict) -> str:
     today = date.today().isoformat()
     return f"""You are the Script Critic (a separate, skeptical editor). Review this script JSON for a Hinglish
@@ -128,12 +214,18 @@ def run(cfg, db, claude, vid: int) -> dict:
     topic = read_json(wd / "topic.json")["chosen"]
     learnings = read_json(cfg.data_dir / "learnings.json", {}) or {}
     prev_titles = [x["title"] for x in db.list_videos(kind="long") if x.get("title")]
-    draft = claude.ask("script", build_prompt(cfg, topic, topic.get("structure", ""), learnings, prev_titles),
+    make = build_prompt_v2 if is_v2(cfg) else build_prompt
+    draft = claude.ask("script", make(cfg, topic, topic.get("structure", ""), learnings, prev_titles),
                        tools=["WebSearch", "WebFetch"], max_turns=60)
     write_json(wd / "script_draft.json", draft)
     reviewed = claude.ask("critic", critic_prompt(draft), tools=["WebSearch", "WebFetch"], max_turns=40)
     script = reviewed.get("script", draft) if isinstance(reviewed, dict) else draft
     write_json(wd / "critic_notes.json", {"issues_found": reviewed.get("issues_found", []) if isinstance(reviewed, dict) else []})
+    if is_v2(cfg):
+        tightened = claude.ask("retention", boring_prompt(script), max_turns=10)
+        if isinstance(tightened, dict) and isinstance(tightened.get("script"), dict) and tightened["script"].get("scenes"):
+            script = tightened["script"]
+            write_json(wd / "retention_notes.json", {"changes": tightened.get("changes", [])})
     prev = previous_narrations(cfg, db, exclude_id=vid)
     for attempt in range(2):
         problems = check_script(cfg, script, prev)

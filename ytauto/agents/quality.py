@@ -7,7 +7,7 @@ from ..llm import read_json
 
 DEVANAGARI = re.compile(r"[ऀ-ॿ]")
 LATIN = re.compile(r"[A-Za-z]")
-VISUAL_TYPES = {"title", "stat", "chart", "compare", "timeline", "list", "quote", "stock"}
+VISUAL_TYPES = {"title", "stat", "chart", "compare", "timeline", "list", "quote", "stock", "image", "kinetic"}
 GRAPHIC_TYPES = VISUAL_TYPES - {"stock"}
 
 
@@ -59,6 +59,37 @@ def _visual_strings(vis: dict) -> list[str]:
     return out
 
 
+def _norm(t: str) -> str:
+    return re.sub(r"[\s।?!,.\-—\"']+", "", t or "")
+
+
+def _check_beats(sc: dict) -> list[str]:
+    """Style v2: a scene is a list of beats (shots). Checks the shot list, not the art."""
+    p, sid = [], sc.get("id")
+    beats = sc.get("beats") or []
+    joined = _norm("".join(str(b.get("text", "")) for b in beats))
+    nar = _norm(sc.get("narration", ""))
+    if nar and (len(joined) < 0.85 * len(nar) or len(joined) > 1.15 * len(nar)):
+        p.append(f"scene {sid}: beats text must cover the narration exactly (joined beats != narration)")
+    for i, b in enumerate(beats, 1):
+        vis = b.get("visual") or {}
+        t = vis.get("type")
+        if t not in VISUAL_TYPES or t == "stock":
+            p.append(f"scene {sid} beat {i}: unknown visual type {t!r}")
+            continue
+        if t == "image" and not str(vis.get("query", "")).strip():
+            p.append(f"scene {sid} beat {i}: image beat needs a query")
+        if any(DEVANAGARI.search(x) for x in _visual_strings(vis)):
+            p.append(f"scene {sid} beat {i}: on-screen visual text must be English/Roman, not Devanagari")
+        if t == "chart":
+            labels, values = vis.get("labels") or [], vis.get("values") or []
+            if len(labels) != len(values) or not 2 <= len(values) <= 10:
+                p.append(f"scene {sid} beat {i}: chart needs 2-10 labels with matching values")
+            elif not all(isinstance(x, (int, float)) for x in values):
+                p.append(f"scene {sid} beat {i}: chart values must be numbers")
+    return p
+
+
 def check_script(cfg, script: dict, previous: list[str]) -> list[str]:
     p: list[str] = []
     scenes = script.get("scenes") or []
@@ -82,6 +113,9 @@ def check_script(cfg, script: dict, previous: list[str]) -> list[str]:
             p.append(f"scene {sid}: empty narration")
         if LATIN.search(nar):
             p.append(f"scene {sid}: narration contains Roman letters; transliterate to Devanagari")
+        if sc.get("beats"):
+            p += _check_beats(sc)
+            continue
         vis = sc.get("visual") or {}
         t = vis.get("type")
         if t not in VISUAL_TYPES:

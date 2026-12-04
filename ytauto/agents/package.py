@@ -15,15 +15,25 @@ log = get_logger("package")
 
 
 # ------------------------------------------------------------------ Thumbnail
+def _scene_visuals(sc: dict) -> list[dict]:
+    """A v1 scene has one visual; a v2 scene has one per beat."""
+    if sc.get("beats"):
+        return [b.get("visual") or {} for b in sc["beats"]]
+    return [sc.get("visual") or {}]
+
+
 def _pick_visual(script: dict, scene_id) -> dict:
     scenes = script.get("scenes", [])
-    by_id = {sc.get("id"): sc.get("visual") or {} for sc in scenes}
-    if scene_id in by_id and by_id[scene_id].get("type") in ("stat", "chart"):
-        return by_id[scene_id]
+    for sc in scenes:
+        if sc.get("id") == scene_id:
+            for v in _scene_visuals(sc):
+                if v.get("type") in ("stat", "chart"):
+                    return v
     for t in ("stat", "chart"):
         for sc in scenes:
-            if (sc.get("visual") or {}).get("type") == t:
-                return sc["visual"]
+            for v in _scene_visuals(sc):
+                if v.get("type") == t:
+                    return v
     return {}
 
 

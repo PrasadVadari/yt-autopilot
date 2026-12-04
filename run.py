@@ -73,7 +73,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description="YT Autopilot")
     ap.add_argument("command", choices=["check", "voice-test", "demo", "auth", "produce", "resume", "publish",
                                         "analytics", "optimize", "niche-review", "dashboard", "nightly", "daily",
-                                        "cloud-produce", "cloud-decide", "cloud-daily", "cloud-demo"])
+                                        "cloud-produce", "cloud-decide", "cloud-daily", "cloud-demo", "cloud-pilot"])
     ap.add_argument("--count", type=int, default=None)
     ap.add_argument("--no-browser", action="store_true")
     args = ap.parse_args()
@@ -166,6 +166,13 @@ def cloud_main(cfg, command: str) -> int:
         return 0 if ok else 1
 
     _write_cloud_secrets(cfg)
+    if command == "cloud-pilot":
+        from ytauto import pilot
+        src = os.environ.get("PILOT_SOURCE", "").strip()
+        rep = pilot.run(cfg, label=os.environ.get("PILOT_LABEL", "v2") or "v2", source_id=int(src) if src else None,
+                        voice=os.environ.get("PILOT_VOICE", "").strip() or None)
+        print("pilot issue:", rep.get("issue"), "youtube:", rep.get("youtube_id"))
+        return 0
     p = Pipeline(cfg)
     if command == "cloud-decide":
         result = cloud.apply_decision(cfg, p.db, int(os.environ["ISSUE_NUMBER"]), os.environ.get("COMMENT_BODY", ""))

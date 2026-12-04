@@ -80,6 +80,7 @@ class Claude:
         self.retries = int(cfg.get("claude.max_retries", 2))
         self.mock = bool(cfg.get("claude.mock", False))
         self.mock_handler = mock_handler
+        self.usage: list[dict] = []  # one entry per Claude call: tokens, seconds, turns (for capacity planning)
 
     def available(self) -> bool:
         return self.mock or shutil.which(self.binary) is not None
@@ -115,11 +116,35 @@ class Claude:
                 raise UsageLimitError(msg)
             raise LLMError(f"Claude CLI failed (exit {proc.returncode}): {msg}")
         result = str(payload.get("result", ""))
+        self._record_usage(payload)
         if payload.get("is_error") or payload.get("subtype", "success") != "success":
             if _LIMIT_PAT.search(result + err):
                 raise UsageLimitError(result or err)
             raise LLMError(f"Claude returned an error: {(result or err)[:1500]}")
         return result
+
+    def _record_usage(self, payload: dict) -> None:
+        u = payload.get("usage") or {}
+        entry = {"task": getattr(self, "_task", ""), "seconds": round((payload.get("duration_ms") or 0) / 1000, 1),
+                 "turns": payload.get("num_turns"), "input_tokens": u.get("input_tokens", 0),
+                 "output_tokens": u.get("output_tokens", 0),
+                 "cache_read_tokens": u.get("cache_read_input_tokens", 0),
+                 "cache_write_tokens": u.get("cache_creation_input_tokens", 0)}
+        self.usage.append(entry)
+        try:
+            path = self.cfg.data_dir / "claude_usage.jsonl"
+            path.parent.mkdir(parents=True, exist_ok=True)
+            with open(path, "a", encoding="utf-8") as f:
+                f.write(json.dumps({"ts": time.strftime("%Y-%m-%dT%H:%M:%S"), **entry}) + "\n")
+        except Exception:
+            pass
+
+    def usage_summary(self) -> dict:
+        keys = ("seconds", "input_tokens", "output_tokens", "cache_read_tokens", "cache_write_tokens")
+        tot = {k: round(sum(float(e.get(k) or 0) for e in self.usage), 1) for k in keys}
+        tot["calls"] = len(self.usage)
+        tot["by_task"] = self.usage
+        return tot
 
     def ask(self, task: str, prompt: str, *, tools: list[str] | None = None, expect_json: bool = True,
             max_turns: int = 30) -> Any:
@@ -129,6 +154,7 @@ class Claude:
                 raise LLMError("mock mode enabled but no mock handler")
             log.info("[mock] Claude task=%s", task)
             return self.mock_handler(task, prompt)
+        self._task = task
         last_err: Exception | None = None
         current = prompt
         for attempt in range(1, self.retries + 2):

@@ -21,10 +21,60 @@ def _posix_rel(target: Path, start: Path) -> str:
     return os.path.relpath(target, start).replace("\\", "/")
 
 
+def _motion_filter(motion: str, W: int, H: int, dur: float) -> str:
+    """Slow camera move so no shot is ever a frozen frame (style v2)."""
+    D = max(dur, 0.5)
+    cover = f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H}"
+    if motion == "zoom_out":
+        return f"{cover},scale=w='{W}*(1.12-0.12*t/{D:.3f})':h=-2:eval=frame,crop={W}:{H}"
+    if motion in ("pan_left", "pan_right"):
+        x = f"(iw-{W})*t/{D:.3f}" if motion == "pan_right" else f"(iw-{W})*(1-t/{D:.3f})"
+        return f"scale={int(W * 1.15)}:{int(H * 1.15)}:force_original_aspect_ratio=increase,crop={W}:{H}:x='{x}':y='(ih-{H})/2'"
+    if motion == "push":
+        return f"scale={W}:{H},scale=w='{W}*(1+0.035*t/{D:.3f})':h=-2:eval=frame,crop={W}:{H}"
+    return f"{cover},scale=w='{W}*(1+0.12*t/{D:.3f})':h=-2:eval=frame,crop={W}:{H}"
+
+
+def render_beat_clip(cfg, wd: Path, b: dict, out: Path, W: int, H: int, fps: int) -> None:
+    dur = float(b["duration"])
+    bdir = wd / b["dir"]
+    enc = video_encode_args(cfg)
+    if b.get("mode") == "image":
+        mf = _motion_filter(b.get("motion", "zoom_in"), W, H, dur)
+        inputs = ["-loop", "1", "-framerate", str(fps), "-t", f"{dur:.3f}", "-i", str(b["image"])]
+        if b.get("overlay"):
+            inputs += ["-i", str(bdir / b["overlay"])]
+            fc = f"[0:v]{mf},setsar=1,eq=contrast=1.04:saturation=1.05[base];[base][1:v]overlay=0:0,format=yuv420p[v]"
+        else:
+            fc = f"[0:v]{mf},setsar=1,eq=contrast=1.04:saturation=1.05,format=yuv420p[v]"
+        run_ffmpeg([*inputs, "-filter_complex", fc, "-map", "[v]", "-t", f"{dur:.3f}", "-an", "-r", str(fps),
+                    *enc, str(out.resolve())])
+        return
+    lst = bdir / "frames.txt"
+    lines = []
+    for fr in b["frames"]:
+        lines += [f"file '{fr['file']}'", f"duration {max(fr['sec'], 1 / fps):.4f}"]
+    lines.append(f"file '{b['frames'][-1]['file']}'")
+    lst.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    vf = (f"fps={fps},scale={W}:{H},setsar=1,tpad=stop_mode=clone:stop_duration=3,"
+          f"{_motion_filter(b.get('motion', 'push'), W, H, dur)},format=yuv420p")
+    run_ffmpeg(["-f", "concat", "-safe", "0", "-i", "frames.txt", "-vf", vf, "-t", f"{dur:.3f}", "-an",
+                "-r", str(fps), *enc, str(out.resolve())], cwd=bdir)
+
+
 def render_scene(cfg, wd: Path, entry: dict, out: Path, W: int, H: int, fps: int) -> None:
     dur = float(entry["duration"])
     sdir = wd / entry["dir"]
     enc = video_encode_args(cfg)
+    if entry.get("mode") == "beats":
+        parts = []
+        for i, b in enumerate(entry["beats"], 1):
+            part = out.with_name(f"{out.stem}_b{i:02d}.mp4")
+            if not part.exists():
+                render_beat_clip(cfg, wd, b, part, W, H, fps)
+            parts.append(part)
+        _concat(parts, out)
+        return
     if entry.get("mode") == "stock":
         clip = Path(entry["clip"])
         vf = (f"[0:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},setsar=1,fps={fps},"
@@ -52,6 +102,8 @@ def _concat(files: list[Path], out: Path, copy: bool = True) -> None:
 
 def pick_music(cfg, seed: int) -> Path | None:
     files = sorted([p for p in cfg.music_dir.glob("*") if p.suffix.lower() in (".mp3", ".wav", ".m4a", ".ogg")])
+    real = [p for p in files if not p.name.startswith("_gen")]
+    files = real or files  # a generated pad is used only when no real track exists
     if not files or float(cfg.get("video.music_volume", 0)) <= 0:
         return None
     return random.Random(seed).choice(files)
@@ -99,6 +151,56 @@ def build_srt(voice: dict, max_words: int = 12) -> tuple[str, list[float]]:
     return "\n".join(lines), starts
 
 
+ASS_HEAD = """[Script Info]
+ScriptType: v4.00+
+PlayResX: {W}
+PlayResY: {H}
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Kar,Noto Sans Devanagari,{size},&H00FFFFFF,&H00A0A0A0,&H00101010,&H78000000,1,0,0,0,100,100,0,0,1,4,1,2,160,160,{margin},1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+"""
+
+
+def _ts(x: float) -> str:
+    cs = int(round(max(0.0, x) * 100))
+    h, cs = divmod(cs, 360000)
+    m, cs = divmod(cs, 6000)
+    sec, cs = divmod(cs, 100)
+    return f"{h}:{m:02d}:{sec:02d}.{cs:02d}"
+
+
+def build_karaoke_ass(cfg, script: dict, voice: dict, W: int, H: int, max_words: int = 6) -> str:
+    """Burned captions: words light up as they are spoken; emphasis words in the accent colour."""
+    accent = str(cfg.get("video.theme.accent", "#F5B83D")).lstrip("#")
+    acc_bgr = f"&H00{accent[4:6]}{accent[2:4]}{accent[0:2]}&"
+    emph_by_scene = {sc.get("id"): {str(w).strip("।?!,. ") for w in (sc.get("emphasis") or [])}
+                     for sc in script.get("scenes", [])}
+    lines, offset = [], 0.0
+    for sc in voice["scenes"]:
+        emph = emph_by_scene.get(sc.get("id"), set())
+        for snt in sc["sentences"]:
+            for a, b, chunk in subtitle_chunks(snt["text"], offset + snt["start"], offset + snt["end"], max_words):
+                words = chunk.split()
+                total_chars = sum(len(w) for w in words) or 1
+                span = max(0.2, b - a)
+                parts = []
+                for w in words:
+                    k = max(1, int(round(span * 100 * len(w) / total_chars)))
+                    clean = w.strip("।?!,. ")
+                    hit = clean in emph or any(e and e in clean for e in emph if len(e) > 2)
+                    parts.append(("{\\kf%d\\1c%s}" % (k, acc_bgr) if hit else "{\\kf%d}" % k) + w +
+                                 ("{\\1c&H00FFFFFF&}" if hit else ""))
+                lines.append(f"Dialogue: 0,{_ts(a)},{_ts(b)},Kar,,0,0,0,,{' '.join(parts)}")
+        offset += sc["duration"]
+    head = ASS_HEAD.format(W=W, H=H, size=int(cfg.get("video.caption_size", 64)), margin=int(cfg.get("video.caption_margin", 56)))
+    return head + "\n".join(lines) + "\n"
+
+
 def build_chapters(script: dict, starts: list[float], total: float) -> list[tuple[float, str]]:
     chapters: list[tuple[float, str]] = []
     for sc, st in zip(script["scenes"], starts):
@@ -123,6 +225,9 @@ def run(cfg, db, vid: int) -> dict:
     if out_json.exists() and (wd / "final.mp4").exists():
         return read_json(out_json)
     W, H, fps = int(cfg.get("video.width", 1920)), int(cfg.get("video.height", 1080)), int(cfg.get("video.fps", 30))
+    if str(cfg.get("production.style", "v1")) == "v2":
+        from ..music_synth import ensure_music
+        ensure_music(cfg)
     script = read_json(wd / "script.json")
     voice = read_json(wd / "voice.json")
     visuals = read_json(wd / "visuals.json")
@@ -143,8 +248,16 @@ def run(cfg, db, vid: int) -> dict:
     audio = wd / "mix.m4a"
     mix_audio(cfg, narration, audio, total, seed=vid)
     final = wd / "final.mp4"
-    run_ffmpeg(["-i", str(video_only), "-i", str(audio), "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "copy",
-                "-t", f"{total:.3f}", "-movflags", "+faststart", str(final)])
+    if str(cfg.get("production.style", "v1")) == "v2" and cfg.get("video.burn_captions", True):
+        (wd / "karaoke.ass").write_text(build_karaoke_ass(cfg, script, voice, W, H), encoding="utf-8")
+        fontsdir = _posix_rel(cfg.fonts_dir, wd)
+        run_ffmpeg(["-i", "video_only.mp4", "-i", "mix.m4a", "-filter_complex",
+                    f"[0:v]ass=karaoke.ass:fontsdir={fontsdir}:shaping=complex,format=yuv420p[v]", "-map", "[v]", "-map", "1:a",
+                    *video_encode_args(cfg), "-c:a", "copy", "-t", f"{total:.3f}", "-movflags", "+faststart",
+                    "final.mp4"], cwd=wd)
+    else:
+        run_ffmpeg(["-i", str(video_only), "-i", str(audio), "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "copy",
+                    "-t", f"{total:.3f}", "-movflags", "+faststart", str(final)])
     srt, starts = build_srt(voice)
     (wd / "captions_hi.srt").write_text(srt, encoding="utf-8")
     chapters = build_chapters(script, starts, total)
@@ -235,7 +348,7 @@ def render_short(cfg, wd: Path, sh_index: int, short: dict, script: dict, voice:
           f"[a]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},boxblur=30:2,eq=brightness=-0.25[bg];"
           f"[b]scale={W}:{fg_h}[fg];[bg][fg]overlay=0:{int(H * 0.30)}[v1];"
           f"[v1][1:v]overlay=0:{int(H * 0.08)}[v2];"
-          f"[v2]subtitles=captions.ass:fontsdir={fontsdir},format=yuv420p[v]")
+          f"[v2]ass=captions.ass:fontsdir={fontsdir}:shaping=complex,format=yuv420p[v]")
     out = sdir / "short.mp4"
     run_ffmpeg(["-i", "segment.mp4", "-i", "hook.png", "-i", "mix.m4a", "-filter_complex", fc,
                 "-map", "[v]", "-map", "2:a", "-t", f"{total:.3f}", "-r", str(cfg.get('video.fps', 30)),

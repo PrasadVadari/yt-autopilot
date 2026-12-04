@@ -34,7 +34,43 @@ DEMO_SCRIPT = {
 }
 
 
+IMAGE_QUERIES = ["delivery rider scooter city", "grocery warehouse shelves", "milk bread kitchen table",
+                 "smartphone shopping app hand", "city traffic evening", "cash notes counting"]
+
+
+def to_v2(script: dict) -> dict:
+    """Demo shot list: each sentence becomes one beat (image / the scene's graphic / punchline)."""
+    import re
+    out = copy.deepcopy(script)
+    out["open_loop"] = "Who really pays for the magic?"
+    for i, sc in enumerate(out["scenes"]):
+        parts = [p.strip() + " " for p in re.split(r"(?<=[।?])\s+", sc["narration"]) if p.strip()]
+        vis = sc.pop("visual", {"type": "title", "text": sc.get("section", "")})
+        if vis.get("type") == "stock":
+            vis = {"type": "image", "query": vis.get("query", ""), "caption": vis.get("caption", "")}
+        beats = []
+        for k, txt in enumerate(parts):
+            if k == 0:
+                v = vis
+            elif k % 2 == 1:
+                v = {"type": "image", "query": IMAGE_QUERIES[(i + k) % len(IMAGE_QUERIES)], "caption": "",
+                     "motion": ["zoom_in", "pan_left", "zoom_out", "pan_right"][(i + k) % 4]}
+            else:
+                v = {"type": "kinetic", "words": "WHO PAYS THE BILL", "accent": "PAYS"}
+            beats.append({"text": txt, "visual": v})
+        sc["beats"] = beats
+        sc["emphasis"] = [w for w in sc["narration"].split()[:12] if len(w) > 4][:2]
+    return out
+
+
 def handler(task: str, prompt: str):
+    if task in ("script", "fix_script", "critic", "retention") and ("SHOT LIST RULES" in prompt or '"beats"' in prompt):
+        v2 = to_v2(DEMO_SCRIPT)
+        if task == "critic":
+            return {"issues_found": ["demo: none"], "script": v2}
+        if task == "retention":
+            return {"changes": ["demo: none"], "script": v2}
+        return v2
     if task == "topics":
         return {"candidates": [
             {"topic": "DEMO: How quick commerce makes money", "angle": "follow one ₹500 order", "why_now": "demo",
