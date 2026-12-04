@@ -235,7 +235,7 @@ def render_short(cfg, wd: Path, sh_index: int, short: dict, script: dict, voice:
           f"[a]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},boxblur=30:2,eq=brightness=-0.25[bg];"
           f"[b]scale={W}:{fg_h}[fg];[bg][fg]overlay=0:{int(H * 0.30)}[v1];"
           f"[v1][1:v]overlay=0:{int(H * 0.08)}[v2];"
-          f"[v2]subtitles=captions.ass:fontsdir={fontsdir},format=yuv420p[v]")
+          f"[v2]ass=captions.ass:fontsdir={fontsdir}:shaping=complex,format=yuv420p[v]")
     out = sdir / "short.mp4"
     run_ffmpeg(["-i", "segment.mp4", "-i", "hook.png", "-i", "mix.m4a", "-filter_complex", fc,
                 "-map", "[v]", "-map", "2:a", "-t", f"{total:.3f}", "-r", str(cfg.get('video.fps', 30)),
