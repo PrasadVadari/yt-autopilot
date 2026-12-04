@@ -11,7 +11,9 @@ from __future__ import annotations
 import hashlib
 import os
 import re
+import time
 from io import BytesIO
+from urllib.parse import unquote
 from pathlib import Path
 
 import requests
@@ -21,7 +23,26 @@ from .log import get_logger
 
 log = get_logger("images")
 
-UA = {"User-Agent": "ytauto-pilot/1.0 (educational YouTube explainers)"}
+# Wikimedia asks bots for a descriptive User-Agent with a contact, and for thumbnails instead of originals.
+UA = {"User-Agent": "ytauto/1.0 (https://github.com/PrasadVadari/yt-autopilot; educational explainer videos) python-requests"}
+STOP = {"a", "an", "and", "the", "of", "in", "on", "with", "for", "to", "at", "by", "or", "photo", "image",
+        "picture", "close", "up", "view", "indian", "india"}
+
+
+def _wikimedia_thumb(url: str, width: int = 1920) -> str:
+    """upload.wikimedia.org/wikipedia/commons/a/ab/File.jpg -> .../commons/thumb/a/ab/File.jpg/1920px-File.jpg"""
+    m = re.match(r"(https://upload\.wikimedia\.org/wikipedia/commons)/(\w)/(\w\w)/([^/]+)$", url)
+    if not m or "/thumb/" in url:
+        return url
+    base, a, ab, name = m.groups()
+    return f"{base}/thumb/{a}/{ab}/{name}/{width}px-{name}"
+
+
+def relevant(query: str, text: str) -> bool:
+    """Cheap relevance guard: at least one meaningful query word (or its stem) appears in the title/tags."""
+    words = [w for w in re.findall(r"[a-z]+", query.lower()) if w not in STOP and len(w) > 2]
+    low = text.lower()
+    return any(w in low or (len(w) > 5 and w[:5] in low) for w in words)
 OK_LICENSES = {"cc0": "CC0", "pdm": "Public Domain", "by": "CC BY"}
 RISKY = re.compile(r"\b(logo|trademark|brand|poster|screenshot|meme|selfie|portrait|celebrity|actor|actress|"
                    r"politician|minister|album cover|movie|film still|wallpaper|watermark)\b", re.I)
@@ -43,7 +64,14 @@ class ImageFinder:
         if out.exists() and out.stat().st_size > 20_000:
             return out
         try:
-            r = requests.get(url, headers=UA, timeout=60)
+            for u in dict.fromkeys([_wikimedia_thumb(url), url]):  # thumbnail first, original if that fails
+                for attempt in range(3):
+                    r = requests.get(u, headers=UA, timeout=60)
+                    if r.status_code != 429:
+                        break
+                    time.sleep(4 * (attempt + 1))  # polite back-off
+                if r.ok:
+                    break
             r.raise_for_status()
             img = Image.open(BytesIO(r.content))
             img = img.convert("RGB")
@@ -69,12 +97,13 @@ class ImageFinder:
                 continue
             text = " ".join(str(hit.get(k, "")) for k in ("title", "description"))
             text += " " + " ".join(str(t.get("name", "")) for t in hit.get("tags") or [])
-            if RISKY.search(text):
+            if RISKY.search(text) or not relevant(query, text):
                 continue
             key = "ov_" + hashlib.md5(str(hit.get("id")).encode()).hexdigest()[:12]
             if key in self.used or not hit.get("url"):
                 continue
             path = self._fetch(hit["url"], key)
+            time.sleep(1.0)  # at most ~1 download per second
             if not path:
                 continue
             self.used.add(key)

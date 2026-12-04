@@ -34,8 +34,17 @@ def _pick_source(cfg, db, source_id: int | None) -> dict:
     raise RuntimeError("no earlier video with topic.json found in state")
 
 
+def _reused_script(reuse_dir: str | None):
+    """script.json from an earlier pilot run's artifact (saves Claude usage when only visuals changed)."""
+    if not reuse_dir:
+        return None
+    from pathlib import Path
+    found = sorted(Path(reuse_dir).rglob("script.json"))
+    return found[-1] if found else None
+
+
 def run(cfg, label: str = "v2", source_id: int | None = None, voice: str | None = None,
-        upload: bool = True) -> dict:
+        upload: bool = True, reuse_dir: str | None = None) -> dict:
     from .pipeline import Pipeline
 
     overrides = dict(PILOT_OVERRIDES)
@@ -48,9 +57,15 @@ def run(cfg, label: str = "v2", source_id: int | None = None, voice: str | None 
     wd = pcfg.path(p.db.get_video(vid)["workdir"])
     shutil.copy(pcfg.path(src["workdir"]) / "topic.json", wd / "topic.json")
     p.db.update_video(vid, status="researched", topic=src.get("topic"))
+    reused = _reused_script(reuse_dir)
+    names = ["script", "voice", "visuals", "render", "package"]
+    if reused:
+        shutil.copy(reused, wd / "script.json")
+        names.remove("script")
+        log.info("reusing script from earlier pilot: %s", reused)
     t0 = time.time()
     steps: dict[str, float] = {}
-    for name in ("script", "voice", "visuals", "render", "package"):
+    for name in names:
         s = time.time()
         if name == "package":  # no Shorts for the pilot
             from .agents import package
@@ -75,7 +90,7 @@ def run(cfg, label: str = "v2", source_id: int | None = None, voice: str | None 
         "beat_types": kinds, "images_found": sum(1 for b in beats if b.get("mode") == "image"),
         "credits": len(visuals.get("credits", [])), "step_seconds": steps,
         "pipeline_minutes": round((time.time() - t0) / 60, 1), "claude": p.claude.usage_summary(),
-        "voice": pcfg.get("voice.voice"),
+        "voice": pcfg.get("voice.voice"), "script_reused": bool(reused),
     }
     write_json(wd / "pilot_report.json", report)
     print(json.dumps({k: v for k, v in report.items() if k != "claude"}, ensure_ascii=False, indent=1))
@@ -117,7 +132,8 @@ def pilot_body(r: dict) -> str:
         f"(average {r['avg_beat_seconds']} s per shot; pehle ~16 s tha)",
         f"- Shot types: {r['beat_types']} · photos mile: {r['images_found']}",
         f"- Pipeline time: {r['pipeline_minutes']} min · steps (sec): {r['step_seconds']}",
-        f"- Claude: {c.get('calls', 0)} calls, {c.get('seconds', 0)} s, input ~{tok_in:,} tokens "
-        f"(cache incl.), output {int(c.get('output_tokens', 0)):,} tokens",
+        ("- Script pichhle pilot se liya (Claude use nahi hua)" if r.get("script_reused") else
+         f"- Claude: {c.get('calls', 0)} calls, {c.get('seconds', 0)} s, input ~{tok_in:,} tokens "
+        f"(cache incl.), output {int(c.get('output_tokens', 0)):,} tokens"),
     ]
     return "\n".join(lines)

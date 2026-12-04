@@ -14,10 +14,14 @@ on:
       voice:
         description: "Kokoro voice override (empty = config)"
         default: ""
+      reuse_run:
+        description: "Earlier pilot run id whose script to reuse (no Claude use). Empty = write new script"
+        default: ""
 
 permissions:
   contents: read
   issues: write
+  actions: read
 
 jobs:
   pilot:
@@ -33,11 +37,20 @@ jobs:
       PILOT_LABEL: ${{ inputs.label }}
       PILOT_SOURCE: ${{ inputs.source }}
       PILOT_VOICE: ${{ inputs.voice }}
+      PILOT_REUSE_DIR: ${{ inputs.reuse_run != '' && '/tmp/reuse' || '' }}
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/setup
       - name: Restore state (read only, never saved)
         run: scripts/state.sh restore
+      - name: Get script from earlier pilot run
+        if: inputs.reuse_run != ''
+        uses: actions/download-artifact@v4
+        with:
+          name: pilot-${{ inputs.reuse_run }}
+          run-id: ${{ inputs.reuse_run }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: /tmp/reuse
       - name: Make pilot video and open comparison issue
         run: python run.py cloud-pilot
       - name: Keep pilot report and log for 7 days
