@@ -83,38 +83,62 @@ class Voice:
 
     def pregenerate(self, narrations: list[str], cache_dir: Path) -> dict:
         """Chatterbox is slow to load, so every sentence of the video is made in one worker run (own Python
-        environment). Returns the worker's quality report summary."""
+        environment). Very short sentences are spoken together with their neighbour (alone, Chatterbox tends to
+        babble after them) and the audio is split back at the pause between them. Returns a report summary."""
         import hashlib
         import subprocess
         if self.mock or self.engine != "chatterbox":
             return {}
         cache_dir.mkdir(parents=True, exist_ok=True)
-        items, seen = [], set()
+        min_words = int(self.cfg.get("voice.chatterbox_min_words", 5))
+        units: list[list[str]] = []
         for nar in narrations:
-            for sent in self.sentences_for(nar):
-                sid = "s_" + hashlib.sha1(sent.encode("utf-8")).hexdigest()[:16]
-                self.cache[sent] = cache_dir / f"{sid}.wav"
-                if sid not in seen:
-                    seen.add(sid)
-                    items.append({"id": sid, "text": sent})
+            group: list[str] = []
+            sents = self.sentences_for(nar)
+            for i, sent in enumerate(sents):
+                group.append(sent)
+                words = sum(len(x.split()) for x in group)
+                if words >= min_words or i == len(sents) - 1:
+                    units.append(group)
+                    group = []
+            if len(units) >= 2 and len(units[-1]) == 1 and len(units[-1][0].split()) < min_words \
+                    and units[-2] and units[-2][-1] in sents:  # a short last sentence joins the previous unit
+                units[-2] = units[-2] + units.pop()
+        items, seen = [], set()
+        for g in units:
+            text = " ".join(g)
+            uid = "u_" + hashlib.sha1(text.encode("utf-8")).hexdigest()[:16]
+            if uid not in seen:
+                seen.add(uid)
+                items.append({"id": uid, "text": text, "_parts": g})
         todo = [it for it in items if not (cache_dir / f"{it['id']}.wav").exists()]
         if todo:
-            job = {"out_dir": str(cache_dir), "language": self.language, "items": todo,
+            job = {"out_dir": str(cache_dir), "language": self.language,
+                   "items": [{"id": it["id"], "text": it["text"]} for it in todo],
                    "params": dict(self.cfg.get("voice.chatterbox_params", {}) or {}),
                    "attempts": int(self.cfg.get("voice.chatterbox_attempts", 3)),
-                   "min_similarity": float(self.cfg.get("voice.chatterbox_min_similarity", 0.8)),
-                   "asr_model": str(self.cfg.get("voice.asr_model", "small"))}
+                   "asr_model": str(self.cfg.get("voice.asr_model", "") or "")}
             job_path = cache_dir / "job.json"
             job_path.write_text(json.dumps(job, ensure_ascii=False), encoding="utf-8")
             py = os.environ.get("CHATTERBOX_PYTHON") or str(self.cfg.get("voice.chatterbox_python", "/tmp/cb/bin/python"))
             worker = Path(__file__).resolve().parents[1] / "tts_chatterbox_worker.py"
-            log.info("chatterbox: %d sentences to make", len(todo))
+            log.info("chatterbox: %d speech units to make", len(todo))
             subprocess.run([py, str(worker), str(job_path)], check=True)
+        for it in items:  # one wav per sentence, as the rest of the pipeline expects
+            wav, sr = sf.read(cache_dir / f"{it['id']}.wav", dtype="float32")
+            parts = it["_parts"]
+            if len(parts) == 1:
+                self.cache[parts[0]] = cache_dir / f"{it['id']}.wav"
+                continue
+            for k, (sent, piece) in enumerate(zip(parts, split_at_pauses(wav, sr, parts))):
+                path = cache_dir / f"{it['id']}_{k}.wav"
+                sf.write(path, piece, sr, subtype="PCM_16")
+                self.cache[sent] = path
         report = json.loads((cache_dir / "report.json").read_text(encoding="utf-8")) if (cache_dir / "report.json").exists() else []
         weak = [r for r in report if not r.get("ok")]
-        return {"sentences": len(items), "weak": len(weak),
-                "weak_examples": [{"text": r["text"], "heard": r["takes"][-1]["heard"],
-                                   "similarity": max(t["similarity"] for t in r["takes"])} for r in weak[:10]]}
+        return {"sentences": sum(len(it["_parts"]) for it in items), "units": len(items), "weak": len(weak),
+                "weak_examples": [{"text": r["text"], "verdict": r["takes"][-1].get("verdict"),
+                                   "heard": r.get("heard", "")} for r in weak[:10]]}
 
     def synth(self, sentence: str) -> np.ndarray:
         if self.engine == "chatterbox" and not self.mock:
@@ -161,6 +185,29 @@ class Voice:
         out_wav.parent.mkdir(parents=True, exist_ok=True)
         sf.write(out_wav, audio, SR, subtype="PCM_16")
         return {"wav": out_wav.name, "duration": round(len(audio) / SR, 3), "sentences": timings}
+
+
+def split_at_pauses(wav: np.ndarray, sr: int, parts: list[str]) -> list[np.ndarray]:
+    """Cut audio of several sentences into one piece per sentence: start from the point given by the share of
+    characters, then move to the quietest 40 ms within 0.45 s (the pause between the sentences)."""
+    total = sum(len(p) for p in parts) or 1
+    cuts, acc = [], 0
+    win, reach = int(0.04 * sr), int(0.45 * sr)
+    for p in parts[:-1]:
+        acc += len(p)
+        guess = int(len(wav) * acc / total)
+        lo, hi = max(win, guess - reach), min(len(wav) - win, guess + reach)
+        best, best_e = guess, None
+        for c in range(lo, hi, win // 2):
+            e = float(np.mean(wav[c - win // 2:c + win // 2] ** 2))
+            if best_e is None or e < best_e:
+                best, best_e = c, e
+        cuts.append(best)
+    pieces, prev = [], 0
+    for c in cuts + [len(wav)]:
+        pieces.append(_trim(wav[prev:c].astype(np.float32), 0.005) if c > prev else np.zeros(int(0.2 * sr), np.float32))
+        prev = c
+    return pieces
 
 
 def _trim(a: np.ndarray, thresh: float = 0.01) -> np.ndarray:

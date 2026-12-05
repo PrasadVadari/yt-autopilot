@@ -1,7 +1,7 @@
 """Voice B (Chatterbox Multilingual) through the real voice pipeline, in variants, for Prasad's ears.
 Feedback 6 Dec: B sounds best, but had a strange background sound and stopped early / rushed.
-Fixes tried here: sentence by sentence with a Whisper check (re-make a sentence that misses words), cut at the
-first/last spoken word (no stray sounds), calmer settings, longer pauses, optional denoise.
+Fixes tried here (v2): speech length capped from the text (no babble after short sentences), very short
+sentences spoken with their neighbour, trimmed at the silence, calmer settings, longer pauses, optional denoise.
 Usage: CHATTERBOX_PYTHON=/tmp/cb/bin/python python scripts/voice_samples_b.py /tmp/samples"""
 import json
 import subprocess

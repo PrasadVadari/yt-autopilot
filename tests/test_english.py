@@ -61,12 +61,21 @@ def test_no_double_currency():
 def test_chatterbox_worker_helpers():
     from ytauto import tts_chatterbox_worker as w
     import numpy as np
-    assert w.similarity("रोहित ने फ़्लैट बुक किया।", "रोहित ने फ्लैट बुक किया") > 0.95
-    assert w.similarity("एक दो तीन चार पाँच छह", "एक दो") < 0.6
     assert w.tts_text("सिर्फ़ तीस लाख।", "hi") == "सिर्फ़ तीस लाख."
-    wav = np.ones(24000 * 3, dtype=np.float32)
-    cut = w.cut_to_words(wav, [(0.5, 0.9), (1.0, 2.0)])
-    assert abs(len(cut) / 24000 - (2.18 - 0.44)) < 0.01
+    t = "रोहित ने एक करोड़ रुपये का फ़्लैट बुक किया."
+    assert 90 <= w.expected_tokens(t) <= 120
+    assert w.judge(100, 180, t) == "ok" and w.judge(179, 180, t) == "too_long" and w.judge(30, 180, t) == "too_short"
+    wav = np.concatenate([np.zeros(12000), 0.3 * np.ones(24000), np.zeros(24000)]).astype(np.float32)
+    assert abs(len(w.trim_silence(wav)) / 24000 - 1.16) < 0.05
+
+
+def test_split_at_pauses():
+    import numpy as np
+    from ytauto.agents.voice import split_at_pauses
+    sr = 24000
+    wav = np.concatenate([0.3 * np.ones(sr), np.zeros(int(0.3 * sr)), 0.3 * np.ones(sr)]).astype(np.float32)
+    a, b = split_at_pauses(wav, sr, ["एक दो तीन", "चार पाँच छह"])
+    assert 0.9 < len(a) / sr < 1.25 and 0.9 < len(b) / sr < 1.25
 
 
 def test_chatterbox_voice_uses_pregenerated_audio(tmp_path, monkeypatch):
@@ -83,6 +92,6 @@ def test_chatterbox_voice_uses_pregenerated_audio(tmp_path, monkeypatch):
         open(f"{job['out_dir']}/report.json", "w").write("[]")
     monkeypatch.setattr(subprocess, "run", fake_run)
     rep = v.pregenerate(["पहला वाक्य। दूसरा वाक्य?"], tmp_path / "tts")
-    assert rep["sentences"] == 2 and rep["weak"] == 0
+    assert rep["sentences"] == 2 and rep["units"] == 1 and rep["weak"] == 0  # two short ones spoken together
     info = v.scene("पहला वाक्य। दूसरा वाक्य?", tmp_path / "s.wav")
     assert len(info["sentences"]) == 2 and info["duration"] > 1.0
