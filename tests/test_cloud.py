@@ -117,3 +117,11 @@ def test_avoids_and_fixes_foreign_slot_clash(tmp_path, monkeypatch):
     new = db.get_video(vid)["publish_at"]
     assert msgs and new not in taken.values() and db.get_video(vid)["status"] == "scheduled"
     assert datetime.fromisoformat(new) > clash - timedelta(days=1) and datetime.fromisoformat(new).tzinfo == timezone.utc
+
+
+def test_recent_long_video_guard(tmp_path, monkeypatch):
+    from ytauto import cloud
+    cfg, db, vid, fake, calls = _setup(tmp_path, monkeypatch)
+    assert cloud.recent_long_video(db, hours=30)["id"] == vid
+    db.update_video(vid, created_at="2020-01-01T00:00:00+00:00")
+    assert cloud.recent_long_video(db, hours=30) is None

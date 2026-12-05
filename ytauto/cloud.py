@@ -12,7 +12,7 @@ from __future__ import annotations
 
 import os
 import re
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
 import requests
@@ -187,6 +187,24 @@ def apply_decision(cfg, db, issue_number: int, comment: str) -> str:
     gh("POST", f"/issues/{issue_number}/comments", json={"body": "\n".join(lines)})
     gh("PATCH", f"/issues/{issue_number}", json={"state": "closed"})
     return decision
+
+
+def recent_long_video(db, hours: float = 30):
+    """The newest long video created within `hours`, if any (guards against late or duplicate cron runs)."""
+    cutoff = datetime.now(timezone.utc) - timedelta(hours=hours)
+    for v in sorted(db.list_videos(kind="long"), key=lambda x: x["id"], reverse=True):
+        ts = v.get("created_at")
+        if not ts:
+            continue
+        try:
+            t = datetime.fromisoformat(str(ts).replace("Z", "+00:00"))
+        except ValueError:
+            continue
+        if t.tzinfo is None:
+            t = t.replace(tzinfo=timezone.utc)
+        if t >= cutoff and v.get("status") != "failed":
+            return v
+    return None
 
 
 def foreign_slots(yt, db, exclude=()) -> set[str]:
