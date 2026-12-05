@@ -1,0 +1,44 @@
+name: Voice samples
+# Manual only. Makes the same short Hindi narration with several free voices (Kokoro, Chatterbox, Indic
+# Parler-TTS) and pushes the audio to the "voice-samples" branch for a blind listening test.
+# Nothing is uploaded to YouTube and the normal automation is not touched.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  samples:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+      - name: Kokoro voices (current engine)
+        continue-on-error: true
+        run: python scripts/voice_samples.py kokoro /tmp/samples
+      - name: Chatterbox Multilingual (MIT, built-in voice)
+        continue-on-error: true
+        run: |
+          python -m venv /tmp/cb && . /tmp/cb/bin/activate
+          pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install -q chatterbox-tts
+          python scripts/voice_samples.py chatterbox /tmp/samples
+      - name: Indic Parler-TTS (Apache-2.0; needs HF_TOKEN with access, else skipped)
+        continue-on-error: true
+        run: |
+          python -m venv /tmp/pt && . /tmp/pt/bin/activate
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -q git+https://github.com/huggingface/parler-tts.git soundfile
+          python scripts/voice_samples.py parler /tmp/samples
+      - name: Convert to mp3 and push to the voice-samples branch
+        run: |
+          cd /tmp/samples
+          for f in *.wav; do ffmpeg -loglevel error -y -i "$f" -af loudnorm=I=-16:TP=-1.5 -b:a 160k "${f%.wav}.mp3" && rm "$f"; done
+          ls -la
+          git init -q && git checkout -q -b voice-samples && git add -A
+          git -c user.name=ytauto-bot -c user.email=ytauto-bot@users.noreply.github.com commit -q -m "voice samples $(date -u +%FT%TZ)"
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" voice-samples
