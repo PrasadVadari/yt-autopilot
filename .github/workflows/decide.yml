@@ -1,5 +1,6 @@
 name: Review decision
-# Comment "approve" or "reject" on a "Review #N" issue (works from the GitHub mobile app).
+# Comment "approve" or "reject" on a "Review #N" issue, or "pause all" / "resume all" on the status
+# (dashboard) issue. Works from the GitHub mobile app.
 on:
   issue_comment:
     types: [created]
@@ -11,7 +12,7 @@ permissions:
 jobs:
   decide:
     if: >-
-      contains(github.event.issue.labels.*.name, 'review') &&
+      (contains(github.event.issue.labels.*.name, 'review') || contains(github.event.issue.labels.*.name, 'status')) &&
       github.event.comment.user.login == github.repository_owner
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -23,6 +24,7 @@ jobs:
       GOOGLE_CLIENT_SECRET_JSON: ${{ secrets.GOOGLE_CLIENT_SECRET_JSON }}
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       ISSUE_NUMBER: ${{ github.event.issue.number }}
+      ISSUE_LABELS: ${{ join(github.event.issue.labels.*.name, ',') }}
       COMMENT_BODY: ${{ github.event.comment.body }}
     steps:
       - uses: actions/checkout@v4

@@ -1,8 +1,12 @@
 name: Make video
-# Tue + Fri 22:00 India time (16:30 UTC). GitHub may start scheduled runs a few minutes late.
+# Tue + Fri nights, India time. GitHub sometimes skips or delays scheduled runs by hours (seen on 4-5 Dec),
+# so there are three tries: 22:00, 00:00 and 02:00 IST. The 30-hour guard in cloud-produce makes sure only
+# the first successful try makes a video; the later tries just exit. All tries are at night (office rule).
 on:
   schedule:
     - cron: "30 16 * * 2,5"
+    - cron: "30 18 * * 2,5"
+    - cron: "30 20 * * 2,5"
   workflow_dispatch:
     inputs:
       demo:

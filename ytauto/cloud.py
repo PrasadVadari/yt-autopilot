@@ -142,6 +142,53 @@ def parse_decision(comment: str) -> tuple[str | None, str]:
     return ("approve" if word in ("approve", "approved", "ok") else "reject"), note
 
 
+CONTROL = re.compile(r"^\s*(pause|resume|start|stop)\b\s*(all|automation|videos?)?\s*$", re.I | re.M)
+
+
+def parse_control(comment: str) -> str | None:
+    """Mobile commands on the status issue: "pause all" / "resume all" (also "stop" / "start")."""
+    m = CONTROL.search(comment or "")
+    if not m:
+        return None
+    return "pause" if m.group(1).lower() in ("pause", "stop") else "resume"
+
+
+def is_paused(db) -> bool:
+    return bool(db.kv_get("paused", False))
+
+
+def apply_control(cfg, db, issue_number: int, comment: str) -> str:
+    cmd = parse_control(comment)
+    if not cmd:
+        return "ignored"
+    db.kv_set("paused", cmd == "pause")
+    db.event("INFO", f"automation {'paused' if cmd == 'pause' else 'resumed'} from mobile", None, "control")
+    msg = ("⏸ **Automation paused.** Koi naya video nahi banega (Claude ka use bhi nahi hoga) jab tak aap "
+           "`resume all` nahi likhte. Pehle se scheduled videos apne time par public honge."
+           if cmd == "pause" else
+           "▶️ **Automation resumed.** Agle scheduled din se video phir se banenge.")
+    try:
+        gh("POST", f"/issues/{issue_number}/comments", json={"body": msg})
+    except Exception as e:
+        log.warning("could not reply on #%s: %s", issue_number, e)
+    return cmd
+
+
+def videos_this_week(db) -> int:
+    cutoff = datetime.now(timezone.utc) - timedelta(days=7)
+    n = 0
+    for v in db.list_videos(kind="long"):
+        try:
+            t = datetime.fromisoformat(str(v.get("created_at")).replace("Z", "+00:00"))
+        except ValueError:
+            continue
+        if t.tzinfo is None:
+            t = t.replace(tzinfo=timezone.utc)
+        if t >= cutoff and v.get("status") != "failed":
+            n += 1
+    return n
+
+
 def apply_decision(cfg, db, issue_number: int, comment: str) -> str:
     from .agents.publisher import delete_video, next_long_slot, schedule_existing, short_slots
 
@@ -270,7 +317,10 @@ def status_markdown(cfg, db) -> str:
     rev_label = "Revenue (actual)" if s["revenue_28d_inr"] is not None else "Estimated revenue if monetized"
     subs, hours = s["subscribers"] or 0, s["watch_hours_long_365d"] or 0
     now = datetime.now(timezone.utc).isoformat()
+    paused = is_paused(db)
     out = [f"_Updated: {ist(cfg, now)} (India time)_", "",
+           ("> ⏸ **Automation PAUSED** — comment `resume all` here to start again." if paused else
+            "> ▶️ Automation on. Comment `pause all` here to stop new videos (e.g. when you need Claude for office)."), "",
            "| | |", "|---|---|",
            f"| Subscribers | **{subs}** / 1,000 ({min(100, subs / 10):.0f}%) |",
            f"| Long-form watch hours (365 days) | **{hours}** / 8,000 ({min(100, hours / 80):.1f}%) |",
