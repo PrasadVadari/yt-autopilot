@@ -37,7 +37,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     concurrency:
-      group: ytauto-state-${{ needs.route.outputs.channel }}
+      group: ytauto-state${{ needs.route.outputs.channel != 'dhande' && format('-{0}', needs.route.outputs.channel) || '' }}
       cancel-in-progress: false
     env:
       YT_CHANNEL: ${{ needs.route.outputs.channel }}

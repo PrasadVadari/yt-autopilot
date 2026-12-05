@@ -39,7 +39,7 @@ jobs:
       matrix:
         channel: ${{ fromJSON(needs.plan.outputs.channels) }}
     concurrency:
-      group: ytauto-state-${{ matrix.channel }}
+      group: ytauto-state${{ matrix.channel != 'dhande' && format('-{0}', matrix.channel) || '' }}
       cancel-in-progress: false
     env:
       YT_CHANNEL: ${{ matrix.channel }}
