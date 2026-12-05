@@ -11,3 +11,6 @@ data/*.db
 data/run.lock
 __pycache__/
 *.pyc
+
+# Claude usage log (written by every run, also by tests)
+data/*.jsonl
