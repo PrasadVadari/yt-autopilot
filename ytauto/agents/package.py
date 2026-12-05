@@ -96,8 +96,69 @@ DISCLOSURE = ("इस वीडियो की आवाज़ AI वॉइस 
               "यह जानकारी केवल शिक्षा के लिए है, निवेश सलाह नहीं।")
 
 
+TITLE_RULES_V3 = """TITLE RULES (the owner found earlier titles boring, e.g. "₹1 Crore Ka Flat: Paisa Kahan Jata Hai? Zameen Ka Khel"):
+- A title must make an Indian viewer feel "yeh toh mujhe jaanna hai": a surprising specific number, a contrast
+  or a hidden truth, in natural Roman Hinglish, 40-65 characters.
+- Good patterns: contrast ("₹1 Crore Ka Flat, Par Eent-Cement Sirf ₹30 Lakh Ka!"), hidden winner ("Aapke Flat
+  Par Builder Se Zyada Bank Kamata Hai"), personal stake ("₹1.8 Crore Ki EMI: Yeh Hisaab Koi Nahi Batata").
+- No generic labels ("Paisa Kahan Jata Hai", "Explained", "Ka Sach", "Ka Khel"), no ALL CAPS sentences, no
+  emoji, no false promises. Every number in the title must appear in the video.
+- Write 5 candidates, then pick the best. Thumbnail text: max 4 words that ADD to the title, not repeat it.
+"""
+
+
+def make_wb_thumbnail(cfg, wd, text: str, highlight: str, script: dict, scene_id=None):
+    """Whiteboard-style thumbnail: big handwritten words, one highlighted, and a doodle."""
+    from PIL import Image, ImageDraw
+    from .. import whiteboard as wb
+
+    W, H = 1280, 720
+    img = Image.new("RGB", (W, H), wb.BG)
+    d = ImageDraw.Draw(img)
+    hand = wb.Hand(cfg.fonts_dir)
+    tidea = script.get("thumbnail_idea") or {}
+    kind = str(tidea.get("doodle") or "notes")
+    cast = (script.get("cast") or [{}])[0]
+    el = wb.El({"type": "object"}, 0)
+    if kind in ("person", "") and cast:
+        strokes = wb.person_strokes(wb.PALETTE.get(str(cast.get("color", "blue")), wb.PALETTE["blue"]), "shocked")
+    else:
+        strokes = wb.doodle(kind, wb.PALETTE["blue"])
+    el.place(strokes, 1010, 640, 1.7)
+    for pts, fill, w, c in el.strokes:
+        if fill is not None and len(pts) > 2:
+            d.polygon(pts, fill=fill)
+        d.line(pts, fill=c or wb.INK, width=w + 2, joint="curve")
+    words = str(text).upper().split()[:5] if all(ord(ch) < 128 for ch in str(text)) else str(text).split()[:5]
+    rows, cur = [], []
+    for w in words:
+        cur.append(w)
+        if len(cur) == 2:
+            rows.append(cur)
+            cur = []
+    if cur:
+        rows.append(cur)
+    size = 150 if len(rows) <= 2 else 118
+    y = 110 + size * 0.5
+    hl = str(highlight).strip().lower()
+    for row in rows:
+        x = 70
+        for w in row:
+            col = wb.PALETTE["red"] if w.strip("!?,.").lower() == hl else wb.INK
+            ww = hand.width(w, size)
+            hand.draw(d, x + ww / 2, y, w, size, col, stroke=6)
+            x += ww + size * 0.28
+        y += size * 1.12
+    d.line(wb.wobble([(60, y - size * 0.35), (min(820, 60 + 760), y - size * 0.4)], 3, 2.0), fill=wb.PALETTE["orange"], width=12)
+    out = wd / "thumbnail.jpg"
+    img.save(out, quality=92)
+    return out
+
+
 def seo_prompt(cfg, script: dict, chapters: list, learnings: dict) -> str:
-    return f"""You are the SEO agent for the Hinglish YouTube channel "{cfg.get('channel.name')}" ({cfg.get('channel.niche')}).
+    v3 = str(cfg.get("production.style", "v1")) == "v3"
+    rules = TITLE_RULES_V3 if v3 else ""
+    return rules + f"""You are the SEO agent for the Hinglish YouTube channel "{cfg.get('channel.name')}" ({cfg.get('channel.niche')}).
 Video summary: {script.get('summary')}
 Working title: {script.get('working_title')}
 Chapters: {json.dumps([c[1] for c in chapters])}
@@ -112,7 +173,7 @@ or include the month/year. Titles in Roman-script Hinglish or English, 45-70 cha
 the main search phrase people in India would type. Description intro in simple Hinglish (Roman or Devanagari),
 2-3 sentences, first sentence contains the main keyword.
 
-Reply ONLY JSON: {{"titles": ["t1","t2","t3"], "best": 0, "description_intro": "...",
+Reply ONLY JSON: {{"titles": ["t1","t2","t3","t4","t5"], "best": 0, "description_intro": "...",
 "tags": ["10-18 tags, mix of Hindi-search and English phrases"], "hashtags": ["#a","#b","#c"],
 "pinned_comment": "a genuine question to viewers in Hinglish", "thumbnail_text": "2-4 WORDS",
 "thumbnail_highlight": "one word", "short_titles": ["title for short 1 under 60 chars", "title for short 2"]}}"""
@@ -163,7 +224,8 @@ def run(cfg, db, claude, vid: int) -> dict:
     desc = build_description(meta.get("description_intro", ""), chapters, script.get("sources", []),
                              visuals.get("credits", []), meta.get("hashtags", []), extra)
     tidea = script.get("thumbnail_idea", {}) or {}
-    thumb = make_thumbnail(cfg, wd, meta.get("thumbnail_text") or tidea.get("text") or best,
+    maker = make_wb_thumbnail if str(cfg.get("production.style", "v1")) == "v3" else make_thumbnail
+    thumb = maker(cfg, wd, meta.get("thumbnail_text") or tidea.get("text") or best,
                            meta.get("thumbnail_highlight") or tidea.get("highlight", ""), script,
                            tidea.get("visual_scene_id"))
     data = {"title": best, "title_options": titles, "description": desc, "tags": tags,

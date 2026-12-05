@@ -66,6 +66,9 @@ def render_scene(cfg, wd: Path, entry: dict, out: Path, W: int, H: int, fps: int
     dur = float(entry["duration"])
     sdir = wd / entry["dir"]
     enc = video_encode_args(cfg)
+    if entry.get("mode") == "clip":  # pre-rendered (whiteboard) scene
+        shutil.copy(wd / entry["clip"], out)
+        return
     if entry.get("mode") == "beats":
         parts = []
         for i, b in enumerate(entry["beats"], 1):
@@ -201,6 +204,33 @@ def build_karaoke_ass(cfg, script: dict, voice: dict, W: int, H: int, max_words:
     return head + "\n".join(lines) + "\n"
 
 
+PLAIN_HEAD = """[Script Info]
+ScriptType: v4.00+
+PlayResX: {W}
+PlayResY: {H}
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Noto Sans Devanagari,{size},&H00222222,&H00222222,&H00FFFFFF,&H00FFFFFF,1,0,0,0,100,100,0,0,1,5,0,2,160,160,{margin},1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+"""
+
+
+def build_plain_ass(cfg, voice: dict, W: int, H: int, max_words: int = 7) -> str:
+    """Normal captions (Prasad, 5 Dec): whole phrase at once, dark text with a white outline for the whiteboard."""
+    lines, offset = [], 0.0
+    for sc in voice["scenes"]:
+        for snt in sc["sentences"]:
+            for a, b, chunk in subtitle_chunks(snt["text"], offset + snt["start"], offset + snt["end"], max_words):
+                lines.append(f"Dialogue: 0,{_ts(a)},{_ts(b)},Cap,,0,0,0,,{chunk}")
+        offset += sc["duration"]
+    head = PLAIN_HEAD.format(W=W, H=H, size=int(cfg.get("video.caption_size", 60)), margin=int(cfg.get("video.caption_margin", 40)))
+    return head + "\n".join(lines) + "\n"
+
+
 def build_chapters(script: dict, starts: list[float], total: float) -> list[tuple[float, str]]:
     chapters: list[tuple[float, str]] = []
     for sc, st in zip(script["scenes"], starts):
@@ -225,7 +255,7 @@ def run(cfg, db, vid: int) -> dict:
     if out_json.exists() and (wd / "final.mp4").exists():
         return read_json(out_json)
     W, H, fps = int(cfg.get("video.width", 1920)), int(cfg.get("video.height", 1080)), int(cfg.get("video.fps", 30))
-    if str(cfg.get("production.style", "v1")) == "v2":
+    if str(cfg.get("production.style", "v1")) in ("v2", "v3"):
         from ..music_synth import ensure_music
         ensure_music(cfg)
     script = read_json(wd / "script.json")
@@ -248,8 +278,10 @@ def run(cfg, db, vid: int) -> dict:
     audio = wd / "mix.m4a"
     mix_audio(cfg, narration, audio, total, seed=vid)
     final = wd / "final.mp4"
-    if str(cfg.get("production.style", "v1")) == "v2" and cfg.get("video.burn_captions", True):
-        (wd / "karaoke.ass").write_text(build_karaoke_ass(cfg, script, voice, W, H), encoding="utf-8")
+    style = str(cfg.get("production.style", "v1"))
+    if style in ("v2", "v3") and cfg.get("video.burn_captions", True):
+        ass = build_plain_ass(cfg, voice, W, H) if style == "v3" else build_karaoke_ass(cfg, script, voice, W, H)
+        (wd / "karaoke.ass").write_text(ass, encoding="utf-8")
         fontsdir = _posix_rel(cfg.fonts_dir, wd)
         run_ffmpeg(["-i", "video_only.mp4", "-i", "mix.m4a", "-filter_complex",
                     f"[0:v]ass=karaoke.ass:fontsdir={fontsdir}:shaping=complex,format=yuv420p[v]", "-map", "[v]", "-map", "1:a",

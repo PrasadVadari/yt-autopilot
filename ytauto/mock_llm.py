@@ -63,7 +63,48 @@ def to_v2(script: dict) -> dict:
     return out
 
 
+KINDS = ["scooter", "phone", "shop", "notes", "building", "cart", "bank", "calendar"]
+
+
+def to_v3(script: dict) -> dict:
+    """Demo whiteboard story: one character, objects, money flows, stacks and counters per sentence."""
+    import re
+    out = copy.deepcopy(script)
+    out["open_loop"] = "Who really pays for 10-minute delivery?"
+    out["cast"] = [{"id": "neha", "name": "नेहा", "role": "customer", "color": "teal"},
+                   {"id": "ravi", "name": "रवि", "role": "rider", "color": "orange", "hat": True}]
+    for i, sc in enumerate(out["scenes"]):
+        sc.pop("visual", None)
+        n = max(1, len([p for p in re.split(r"(?<=[।?!])\s*", sc["narration"]) if p.strip()]))
+        board = []
+        if i % 3 == 0:
+            board.append({"at": 0, "type": "person", "id": "p", "who": "neha", "mood": ["happy", "worried", "shocked"][i % 3]})
+            board.append({"at": min(1, n - 1), "type": "object", "id": "o", "kind": KINDS[i % len(KINDS)], "label": sc.get("section", "")[:14]})
+            board.append({"at": min(1, n - 1), "type": "flow", "from": "p", "to": "o", "label": "₹500"})
+            if n > 2:
+                board.append({"at": 2, "type": "bubble", "who": "p", "text": "इतना सस्ता कैसे?"})
+        elif i % 3 == 1:
+            board.append({"at": 0, "type": "text", "text": "₹500 कहाँ गए?", "pos": "top"})
+            for k, (lab, val, col) in enumerate([("सामान", 380, "green"), ("डिलीवरी", 75, "orange"), ("मुनाफ़ा", 5, "red")]):
+                board.append({"at": min(k, n - 1), "type": "stack", "id": f"s{k}", "label": lab, "value": val, "unit": "", "color": col})
+            board.append({"at": n - 1, "type": "circle", "target": "s2", "delay": 0.6})
+        else:
+            board.append({"at": 0, "type": "person", "id": "r", "who": "ravi", "mood": "worried", "pos": "left"})
+            board.append({"at": 0, "type": "object", "id": "w", "kind": "building", "label": "dark store", "pos": "right"})
+            board.append({"at": min(1, n - 1), "type": "counter", "label": "हर ऑर्डर", "from": 0, "to": 45, "unit": ""})
+        sc["board"] = board
+    out["thumbnail_idea"] = {"text": "₹500 KA SACH", "highlight": "SACH", "doodle": "scooter"}
+    return out
+
+
 def handler(task: str, prompt: str):
+    if task in ("script", "fix_script", "critic", "retention") and ("STORY RULES" in prompt or '"board"' in prompt):
+        v3 = to_v3(DEMO_SCRIPT)
+        if task == "critic":
+            return {"issues_found": ["demo: none"], "script": v3}
+        if task == "retention":
+            return {"changes": ["demo: none"], "script": v3}
+        return v3
     if task in ("script", "fix_script", "critic", "retention") and ("SHOT LIST RULES" in prompt or '"beats"' in prompt):
         v2 = to_v2(DEMO_SCRIPT)
         if task == "critic":

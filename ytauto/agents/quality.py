@@ -90,6 +90,57 @@ def _check_beats(sc: dict) -> list[str]:
     return p
 
 
+BOARD_TYPES = {"person", "object", "bubble", "flow", "arrow", "stack", "compare", "counter", "text", "circle", "cross"}
+
+
+def _sentence_count(narration: str) -> int:
+    return max(1, len([x for x in re.split(r"(?<=[।?!])\s*", narration or "") if x.strip()]))
+
+
+def _check_board(sc: dict, cast_ids: set) -> list[str]:
+    """Style v3 (whiteboard): the scene's board events must be drawable."""
+    p, sid = [], sc.get("id")
+    board = sc.get("board") or []
+    if not board:
+        return [f"scene {sid}: board is empty (each scene needs 2-6 board elements)"]
+    nsent = _sentence_count(sc.get("narration", ""))
+    ids = {str(e.get("id")) for e in board if e.get("id") is not None}
+    slots = 0
+    for i, e in enumerate(board, 1):
+        t = e.get("type")
+        if t not in BOARD_TYPES:
+            p.append(f"scene {sid} board {i}: unknown type {t!r}")
+            continue
+        try:
+            at = int(e.get("at", 0))
+        except (TypeError, ValueError):
+            at = -1
+        if not 0 <= at < nsent:
+            p.append(f"scene {sid} board {i}: 'at' must be a sentence index 0-{nsent - 1}")
+        if t in ("person", "object"):
+            slots += 1
+        if t == "person" and str(e.get("who")) not in cast_ids:
+            p.append(f"scene {sid} board {i}: person 'who' must be a cast id")
+        for ref in ("from", "to", "target"):
+            if t in ("flow", "arrow", "circle", "cross") and ref in e and str(e[ref]) not in ids:
+                p.append(f"scene {sid} board {i}: {ref} {e[ref]!r} is not an element id in this scene")
+        if t == "bubble" and str(e.get("who")) not in ids:
+            p.append(f"scene {sid} board {i}: bubble 'who' must be an element id in this scene")
+        if t == "stack":
+            try:
+                float(e.get("value"))
+            except (TypeError, ValueError):
+                p.append(f"scene {sid} board {i}: stack value must be a number")
+        if t == "counter":
+            try:
+                float(e.get("to"))
+            except (TypeError, ValueError):
+                p.append(f"scene {sid} board {i}: counter 'to' must be a number")
+    if slots > 3:
+        p.append(f"scene {sid}: max 3 people/objects per board (has {slots})")
+    return p
+
+
 def check_script(cfg, script: dict, previous: list[str]) -> list[str]:
     p: list[str] = []
     scenes = script.get("scenes") or []
@@ -113,6 +164,9 @@ def check_script(cfg, script: dict, previous: list[str]) -> list[str]:
             p.append(f"scene {sid}: empty narration")
         if LATIN.search(nar):
             p.append(f"scene {sid}: narration contains Roman letters; transliterate to Devanagari")
+        if "board" in sc:
+            p += _check_board(sc, {str(c.get("id")) for c in script.get("cast") or []})
+            continue
         if sc.get("beats"):
             p += _check_beats(sc)
             continue

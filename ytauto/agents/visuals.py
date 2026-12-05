@@ -622,6 +622,31 @@ def render_beat(painter: Painter, images, vis: dict, dur: float, bdir: Path, cre
     return {"mode": "frames", "frames": save_frames(frames, bdir), "duration": dur, "motion": "push"}
 
 
+# ------------------------------------------------------------------ style v3: whiteboard
+def run_whiteboard(cfg, script: dict, voice: dict, wd: Path, out: Path) -> dict:
+    from .. import whiteboard
+    from .editor import video_encode_args
+
+    cast = {str(c.get("id")): c for c in script.get("cast") or []}
+    fps = int(cfg.get("video.fps", 30))
+    result = []
+    for sc in script["scenes"]:
+        sid = sc["id"]
+        sv = voice[sid]
+        sdir = wd / "visuals" / f"scene_{sid:03d}"
+        sdir.mkdir(parents=True, exist_ok=True)
+        clip = sdir / "board.mp4"
+        if not clip.exists():
+            whiteboard.render_scene_clip(cfg.fonts_dir, cast, sc.get("board") or [], whiteboard.sentence_times(sv),
+                                         float(sv["duration"]), clip, fps=fps, encode_args=video_encode_args(cfg))
+        result.append({"id": sid, "type": "board", "mode": "clip", "clip": str(clip.relative_to(wd)),
+                       "duration": sv["duration"], "dir": str(sdir.relative_to(wd))})
+        log.info("whiteboard scene %d: %d elements, %.1fs", sid, len(sc.get("board") or []), sv["duration"])
+    data = {"scenes": result, "credits": []}
+    write_json(out, data)
+    return data
+
+
 # ------------------------------------------------------------------ agent entry
 def save_frames(frames: Frames, out_dir: Path) -> list[dict]:
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -648,6 +673,8 @@ def run(cfg, db, vid: int) -> dict:
     voice = {s["id"]: s for s in read_json(wd / "voice.json")["scenes"]}
     W, H = int(cfg.get("video.width", 1920)), int(cfg.get("video.height", 1080))
     painter = Painter(cfg, W, H, cfg.get("channel.name", ""))
+    if str(cfg.get("production.style", "v1")) == "v3":
+        return run_whiteboard(cfg, script, voice, wd, out)
     stock = Stock(cfg)
     images = None
     result, credits = [], []

@@ -140,6 +140,90 @@ def is_v2(cfg) -> bool:
     return str(cfg.get("production.style", "v1")) == "v2"
 
 
+def is_v3(cfg) -> bool:
+    return str(cfg.get("production.style", "v1")) == "v3"
+
+
+OBJECT_KINDS = ("building, house, bank, shop, factory, hospital, school, government, car, scooter, truck, plane, "
+                "phone, laptop, cart, bag, coins, notes, money_bag, gold, bricks, land, tree, calendar, clock, lock, "
+                "chart_up, chart_down, document, gift, plate, fuel")
+
+SCHEMA_DOC_V3 = """{
+  "working_title": "English working title",
+  "summary": "2-sentence English summary",
+  "open_loop": "the question planted in the first 20 seconds that the ending answers (English)",
+  "cast": [{"id": "rohit", "name": "रोहित", "role": "home buyer", "color": "blue|green|red|orange|purple|teal|pink|brown", "hat": false}],
+  "scenes": [
+    {
+      "id": 1,
+      "section": "Short English chapter name (same for consecutive scenes of one chapter)",
+      "narration": "Hindi (Devanagari) narration, 2-5 sentences, 20-45 words",
+      "board": [ {"at": 0, "type": "...", ...}, ... ]
+    }
+  ],
+  "sources": [{"title": "...", "url": "https://...", "used_for": "which facts"}],
+  "shorts": [{"scene_ids": [3,4,5], "hook_narration": "Hindi hook line, max 15 words", "hook_text": "ENGLISH HOOK MAX 6 WORDS"}],
+  "thumbnail_idea": {"text": "2-4 words, Roman Hinglish or Hindi", "highlight": "one word from text", "doodle": "one object kind or person"}
+}
+BOARD = what the pen draws on the whiteboard while the narrator speaks. Each scene is a fresh board.
+"at" = index of the narration sentence (0 = first sentence of the scene) when the element starts to be drawn.
+Every sentence should bring something new onto the board (2-6 elements per scene). Element types:
+- person:  {"type":"person","id":"r","who":"<cast id>","mood":"neutral|happy|worried|shocked","pos":"left|center|right"}
+- object:  {"type":"object","id":"b","kind":"<one of: OBJECT_KINDS>","label":"short Hindi/English label","value":"₹1 Cr (optional)","color":"blue|green|red|orange|...","pos":"left|center|right"}
+- bubble:  {"type":"bubble","who":"<element id>","text":"thought or speech, max 8 words"}
+- flow:    {"type":"flow","from":"<element id>","to":"<element id>","label":"optional, e.g. ₹15,000/महीना"}   (money notes flying)
+- arrow:   {"type":"arrow","from":"<element id>","to":"<element id>","label":"short label"}
+- stack:   {"type":"stack","id":"s1","label":"short label","value":40,"unit":"L|Cr|%|K|","color":"green|red|orange|brown|blue|grey"}   (bars of one scene form a hand-drawn chart; values in the SAME unit)
+- compare: {"type":"compare","left":{"label":"...","value":100},"right":{"label":"...","value":87},"unit":"L"}
+- counter: {"type":"counter","label":"ब्याज","from":0,"to":87,"unit":"लाख","years":[2026,2046]}   (a big number counting up during that sentence; years optional)
+- text:    {"type":"text","text":"max 7 words","pos":"top|center|bottom","size":"normal|big","color":"red|green|"}   (big = punchline)
+- circle:  {"type":"circle","target":"<element id>","delay":0.6}   (red ring to highlight)
+- cross:   {"type":"cross","target":"<element id>"}   (red X: "this is wrong")
+Max 3 people/objects per scene (they share the left/center/right slots). A scene with stacks/compare is a chart
+board: people/objects there are drawn small at the top. Text on the board: short, Hindi (Devanagari) or Roman;
+numbers as digits (₹40 L, 8.5%, 2046). Never draw logos or brand marks; a company is a "shop"/"building" with its
+name as the label."""
+
+V3_RULES = """STORY RULES (style v3 — whiteboard storytelling; the owner rejected slide-style videos, follow strictly):
+- Tell it as a STORY about one ordinary Indian person (from "cast", max 3 characters) facing a real money
+  situation. The viewer should feel "yeh toh mere saath hota hai". Not a lecture, not a company presentation.
+- Structure: hook (the most surprising number/fact in the first sentence) -> the character's assumption ->
+  "lekin..." twist -> reveal step by step with the real numbers -> the final payoff that answers the open loop
+  -> one practical takeaway the viewer can use (no investment advice).
+- Plant the open loop in the first 20 seconds, answer it at the end; a mini-reveal every 45-60 seconds.
+- Talk like a friend: short sentences, questions to the viewer ("सोचिए…", "अंदाज़ा लगाइए…"), small humour is ok.
+- 16-26 scenes, 650-800 narration words total (about 5-6 minutes). Cut anything that does not move the story.
+- Board: draw what is said, when it is said. A number appears as a stack, counter or labelled object at the
+  moment it is spoken. People show emotion (mood) that matches the story.
+- Ending: a memorable last line, then one short natural subscribe line."""
+
+
+def build_prompt_v3(cfg, topic: dict, structure: str, learnings: dict, prev_titles: list[str]) -> str:
+    base = build_prompt(cfg, topic, structure, learnings, prev_titles)
+    head, _, _ = base.partition("STEP 2 — WRITE")
+    narr = base.partition("Narration rules")[2].partition("Visual rules:")[0]
+    return (head + "STEP 2 — WRITE an original whiteboard story script.\n" + V3_RULES + "\nNarration rules" + narr +
+            "- Choose 2 Shorts: each a self-contained 25-55 second idea made of consecutive scenes, plus a strong hook.\n\n"
+            "Reply with ONLY valid JSON in exactly this schema:\n" + SCHEMA_DOC_V3.replace("OBJECT_KINDS", OBJECT_KINDS))
+
+
+def retention_prompt_v3(script: dict) -> str:
+    return f"""You are the Retention Editor of a top Hindi YouTube storytelling channel. A viewer can leave at any second.
+Read this whiteboard story script JSON as a viewer would and FIX it directly:
+1. First sentence must hook with a concrete surprising fact. Cut any warm-up.
+2. Make it feel like a story about the character, not a lecture: add the character's reaction where it helps,
+   questions to the viewer, a twist ("लेकिन…"). Remove repetition and abstract talk; keep 650-800 words.
+3. Open loop planted early and paid off at the end; a mini-reveal every 45-60 seconds.
+4. Board: every sentence brings something new; what is drawn matches what is said at that moment; numbers
+   appear exactly when spoken; max 3 people/objects per scene; ids referenced by flow/arrow/bubble/circle exist.
+5. Keep facts, numbers and sources unchanged (already fact-checked). Narration in Devanagari only, numbers as
+   Hindi words in narration (digits only on the board).
+Keep the same JSON schema. Reply with ONLY JSON: {{"changes": ["short list"], "script": <the full improved script JSON>}}
+
+SCRIPT:
+{json.dumps(script, ensure_ascii=False)}"""
+
+
 def build_prompt_v2(cfg, topic: dict, structure: str, learnings: dict, prev_titles: list[str]) -> str:
     base = build_prompt(cfg, topic, structure, learnings, prev_titles)
     head, _, _ = base.partition("Visual rules:")
@@ -171,8 +255,14 @@ SCRIPT:
 {json.dumps(script, ensure_ascii=False)}"""
 
 
-def critic_prompt(script: dict) -> str:
+def critic_prompt(script: dict, v3: bool = False) -> str:
     today = date.today().isoformat()
+    p5 = ("5. Board text (labels, bubbles, text) is short, Hindi (Devanagari) or Roman; numbers as digits. Board "
+          "numbers must match the narration exactly." if v3 else
+          "5. Visual text must be English/Roman only and short. Charts must use values that match the narration.")
+    p7 = ("7. Keep 16-26 scenes, 650-800 narration words, and the same JSON schema (cast, board events). Keep the "
+          "\"shorts\" and \"thumbnail_idea\" fields valid." if v3 else
+          "7. Keep 22-40 scenes and the same JSON schema. Keep the \"shorts\" and \"thumbnail_idea\" fields valid.")
     return f"""You are the Script Critic (a separate, skeptical editor). Review this script JSON for a Hinglish
 YouTube explainer. Check and FIX directly:
 1. Facts: any number or claim that is not supported by the listed sources, internally inconsistent, or likely
@@ -181,11 +271,11 @@ YouTube explainer. Check and FIX directly:
 3. Voice: rewrite sentences that sound robotic, repetitive, too formal, or too long (>20 words). Keep narration
    Devanagari only, numbers as Hindi words, English words transliterated in Devanagari.
 4. Originality: remove generic filler ("आज के इस वीडियो में", "तो चलिए शुरू करते हैं"), cliches and padding.
-5. Visual text must be English/Roman only and short. Charts must use values that match the narration.
+{p5}
 6. Freshness: today is {today}. Any number older than 60 days must be clearly dated in narration and on screen,
    and must not be called current. If newer data exists (check with web search), use it or mention the change.
    "working_title" and "thumbnail_idea.text" must be true TODAY (no outdated records or prices).
-7. Keep 22-40 scenes and the same JSON schema. Keep the "shorts" and "thumbnail_idea" fields valid.
+{p7}
 
 Reply with ONLY JSON: {{"issues_found": ["short list"], "script": <the full corrected script JSON>}}
 
@@ -214,15 +304,15 @@ def run(cfg, db, claude, vid: int) -> dict:
     topic = read_json(wd / "topic.json")["chosen"]
     learnings = read_json(cfg.data_dir / "learnings.json", {}) or {}
     prev_titles = [x["title"] for x in db.list_videos(kind="long") if x.get("title")]
-    make = build_prompt_v2 if is_v2(cfg) else build_prompt
+    make = build_prompt_v3 if is_v3(cfg) else (build_prompt_v2 if is_v2(cfg) else build_prompt)
     draft = claude.ask("script", make(cfg, topic, topic.get("structure", ""), learnings, prev_titles),
                        tools=["WebSearch", "WebFetch"], max_turns=60)
     write_json(wd / "script_draft.json", draft)
-    reviewed = claude.ask("critic", critic_prompt(draft), tools=["WebSearch", "WebFetch"], max_turns=40)
+    reviewed = claude.ask("critic", critic_prompt(draft, is_v3(cfg)), tools=["WebSearch", "WebFetch"], max_turns=40)
     script = reviewed.get("script", draft) if isinstance(reviewed, dict) else draft
     write_json(wd / "critic_notes.json", {"issues_found": reviewed.get("issues_found", []) if isinstance(reviewed, dict) else []})
-    if is_v2(cfg):
-        tightened = claude.ask("retention", boring_prompt(script), max_turns=10)
+    if is_v2(cfg) or is_v3(cfg):
+        tightened = claude.ask("retention", (retention_prompt_v3 if is_v3(cfg) else boring_prompt)(script), max_turns=10)
         if isinstance(tightened, dict) and isinstance(tightened.get("script"), dict) and tightened["script"].get("scenes"):
             script = tightened["script"]
             write_json(wd / "retention_notes.json", {"changes": tightened.get("changes", [])})

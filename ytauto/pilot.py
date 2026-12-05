@@ -1,4 +1,4 @@
-"""Stage A quality pilot: re-make an existing topic in the new style (v2) and put it next to the old video.
+"""Stage A quality pilot: re-make an existing topic in the new style (v3 whiteboard) and put it next to the old video.
 
 Runs only from the separate "Pilot video" workflow. It never saves state, never schedules or publishes:
 the pilot video is uploaded as Private (for watching in the YouTube Studio app) and a comparison issue is
@@ -18,8 +18,15 @@ from .log import get_logger
 
 log = get_logger("pilot")
 
+V3_OVERRIDES = {  # whiteboard storytelling, 5-6 minutes (Prasad, 5 Dec 2026)
+    "production.style": "v3",
+    "production.target_minutes": [5, 6],
+    "quality.min_scenes": 14, "quality.max_scenes": 28,
+    "quality.min_words": 600, "quality.max_words": 900,
+}
+
 PILOT_OVERRIDES = {
-    "production.style": "v2",
+    **V3_OVERRIDES,
     "quality.max_similarity": 1.0,  # same topic as the old video on purpose
 }
 
@@ -79,6 +86,8 @@ def run(cfg, label: str = "v2", source_id: int | None = None, voice: str | None 
     render = read_json(wd / "render.json")
     seo = read_json(wd / "seo.json")
     beats = [b for sc in visuals["scenes"] for b in sc.get("beats", [])]
+    if not beats:  # whiteboard: count board elements instead of shots
+        beats = [{"type": e.get("type")} for sc in script["scenes"] for e in sc.get("board") or []]
     kinds: dict[str, int] = {}
     for b in beats:
         k = "image" if b.get("mode") == "image" else str(b.get("type"))
