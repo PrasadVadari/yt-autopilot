@@ -197,6 +197,13 @@ def cloud_main(cfg, command: str) -> int:
                     p.db.update_video(v["id"], attempts=3)
             for v in p.db.list_videos(kind="long", status=["voiced", "visuals_ready", "rendered", "packaged"]):
                 p.db.update_video(v["id"], status="failed", attempts=3, error="interrupted cloud run (media not kept)")
+            recent = cloud.recent_long_video(p.db, hours=30)
+            if recent and os.environ.get("FORCE_PRODUCE", "").lower() not in ("1", "true", "yes"):
+                # GitHub can start a scheduled run hours late. If a video was already made in the last 30 hours,
+                # this run must not make a second one (5 Dec: a 5-hour-late run made an extra video).
+                print(f"skip: video #{recent['id']} was already made at {recent['created_at']} (guard 30 h)")
+                p.db.event("INFO", f"produce skipped: video #{recent['id']} made in the last 30 h", None, "produce")
+                return 0
             try:
                 p.optimize()
                 p.resume_failed()
