@@ -40,8 +40,15 @@ elif engine == "parler":
     import torch
     from parler_tts import ParlerTTSForConditionalGeneration
     from transformers import AutoTokenizer
-    repo = "ai4bharat/indic-parler-tts"
-    model = ParlerTTSForConditionalGeneration.from_pretrained(repo)
+    model = None
+    for repo in ("ai4bharat/indic-parler-tts", "ai4bharat/indic-parler-tts-pretrained"):
+        try:
+            model = ParlerTTSForConditionalGeneration.from_pretrained(repo)
+            break
+        except Exception as e:  # gated without an HF token with access
+            print("cannot load", repo, type(e).__name__, str(e)[:200])
+    if model is None:
+        sys.exit("Indic Parler-TTS not available (needs a free Hugging Face token with model access)")
     tok = AutoTokenizer.from_pretrained(repo)
     dtok = AutoTokenizer.from_pretrained(model.config.text_encoder._name_or_path)
     for name, desc in [("rohit", "Rohit speaks with a clear, expressive and engaging tone at a moderate pace, like a friendly storyteller. The recording is very high quality with no background noise."),
