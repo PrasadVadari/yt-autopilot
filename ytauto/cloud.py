@@ -139,6 +139,8 @@ def upload_for_review(cfg, db, vid: int) -> int | None:
         from .lang import ai_disclosure, full_video_line
         desc = f"{sm.get('hook_text', '')}\n\n{full_video_line(cfg, yid)}\n\n{ai_disclosure(cfg)}\n#Shorts"
         syid = _upload(yt, cfg, wd / sm["file"], title, desc, seo["tags"][:10], None)
+        for n in _extras(yt, wd, syid, None, (wd / sm["file"]).parent / "captions.srt", caption_language(cfg)):
+            db.event("WARNING", n, sh["id"], "upload")
         db.update_video(sh["id"], youtube_id=syid, title=title)
     v = db.get_video(vid)
     if v["meta"].get("issue"):

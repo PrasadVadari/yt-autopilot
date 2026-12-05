@@ -386,6 +386,10 @@ def render_short(cfg, wd: Path, sh_index: int, short: dict, script: dict, voice:
         t += vmap[sid]["duration"]
     events = [(a, min(b, total), x) for a, b, x in events if a < total]
     (sdir / "captions.ass").write_text(_ass(cfg, events, W, H), encoding="utf-8")
+    # caption file for YouTube's CC track (uploaded with the Short)
+    (sdir / "captions.srt").write_text("\n".join(f"{i}\n{fmt_ts(a)} --> {fmt_ts(b)}\n{x}\n"
+                                                 for i, (a, b, x) in enumerate(events, 1)), encoding="utf-8")
+    burn = bool(cfg.get("shorts.burn_captions", True))
     _hook_png(cfg, short.get("hook_text", ""), sdir / "hook.png", W)
     fontsdir = _posix_rel(cfg.fonts_dir, sdir)
     fg_h = int(W * 9 / 16)
@@ -399,13 +403,15 @@ def render_short(cfg, wd: Path, sh_index: int, short: dict, script: dict, voice:
               f"[0:v]tpad=start_duration={hook_d:.3f}:start_mode=clone,crop={cw}:1080:{(1920 - cw) // 2}:0,"
               f"scale={W}:{fg_h}[fg];[bg][fg]overlay=0:{int(H * 0.27)}:shortest=1[v1];"
               f"[v1][1:v]overlay=0:{int(H * 0.06)}[v2];"
-              f"[v2]ass=captions.ass:fontsdir={fontsdir}:shaping=complex,format=yuv420p[v]")
+              + (f"[v2]ass=captions.ass:fontsdir={fontsdir}:shaping=complex,format=yuv420p[v]" if burn
+                 else "[v2]format=yuv420p[v]"))
     else:
         fc = (f"[0:v]tpad=start_duration={hook_d:.3f}:start_mode=clone,split=2[a][b];"
               f"[a]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},boxblur=30:2,eq=brightness=-0.25[bg];"
               f"[b]scale={W}:{fg_h}[fg];[bg][fg]overlay=0:{int(H * 0.30)}[v1];"
               f"[v1][1:v]overlay=0:{int(H * 0.08)}[v2];"
-              f"[v2]ass=captions.ass:fontsdir={fontsdir}:shaping=complex,format=yuv420p[v]")
+              + (f"[v2]ass=captions.ass:fontsdir={fontsdir}:shaping=complex,format=yuv420p[v]" if burn
+                 else "[v2]format=yuv420p[v]"))
     out = sdir / "short.mp4"
     run_ffmpeg(["-i", "segment.mp4", "-i", "hook.png", "-i", "mix.m4a", "-filter_complex", fc,
                 "-map", "[v]", "-map", "2:a", "-t", f"{total:.3f}", "-r", str(cfg.get('video.fps', 30)),

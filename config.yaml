@@ -70,6 +70,9 @@ voice:
 video:
   width: 1920
   height: 1080
+  # No captions drawn on the picture (Prasad, 6 Dec 2026): viewers turn them on with YouTube's CC button.
+  # The caption file is uploaded as a YouTube caption track for every long video and Short.
+  burn_captions: false
   fps: 30
   crf: 20
   preset: "veryfast"
@@ -88,6 +91,7 @@ shorts:
   width: 1080
   height: 1920
   max_seconds: 58
+  burn_captions: false
 
 stock:
   pexels_api_key_env: "PEXELS_API_KEY"

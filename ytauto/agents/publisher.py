@@ -166,6 +166,8 @@ def upload_shorts(cfg, db, yt, parent_id: int) -> None:
                 title = f"{title} #Shorts"
             desc = f"{sm.get('hook_text', '')}\n\n{full_video_line(cfg, yid)}\n\n{ai_disclosure(cfg)}\n#Shorts"
             syid = _upload(yt, cfg, wd / sm["file"], title, desc, (seo.get("tags") or [])[:10], sslot)
+            for n in _extras(yt, wd, syid, None, (wd / sm["file"]).parent / "captions.srt", caption_language(cfg)):
+                db.event("WARNING", n, sh["id"], "upload")
             db.update_video(sh["id"], status="scheduled", youtube_id=syid,
                             publish_at=sslot.replace(microsecond=0).isoformat(), title=title, error=None)
             db.event("INFO", f"uploaded short {syid}, public {sslot.isoformat()}", sh["id"], "publish")
