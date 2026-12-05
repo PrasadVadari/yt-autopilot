@@ -150,6 +150,18 @@ OBJECT_KINDS = ("building, house, bank, shop, factory, hospital, school, governm
                 "phone, laptop, cart, bag, coins, notes, money_bag, gold, bricks, land, tree, calendar, clock, lock, "
                 "chart_up, chart_down, document, gift, plate, fuel")
 
+EXTRA_OBJECT_KINDS = ("rocket, satellite, planet, moon, mars, earth, telescope, credit_card, piggy_bank, wallet")
+
+
+def object_kinds(cfg) -> str:
+    """Doodles the script may use. The first channel keeps its original list (production.extra_object_kinds
+    false); English channels and any channel that sets it get the space and personal-money doodles too."""
+    extra = cfg.get("production.extra_object_kinds", None)
+    if extra is None:
+        extra = is_en(cfg)
+    return OBJECT_KINDS + (", " + EXTRA_OBJECT_KINDS if extra else "")
+
+
 SCHEMA_DOC_V3 = """{
   "working_title": "English working title",
   "summary": "2-sentence English summary",
@@ -206,7 +218,7 @@ def build_prompt_v3(cfg, topic: dict, structure: str, learnings: dict, prev_titl
     narr = base.partition("Narration rules")[2].partition("Visual rules:")[0]
     return (head + "STEP 2 — WRITE an original whiteboard story script.\n" + V3_RULES + "\nNarration rules" + narr +
             "- Choose 2 Shorts: each a self-contained 25-55 second idea made of consecutive scenes, plus a strong hook.\n\n"
-            "Reply with ONLY valid JSON in exactly this schema:\n" + SCHEMA_DOC_V3.replace("OBJECT_KINDS", OBJECT_KINDS))
+            "Reply with ONLY valid JSON in exactly this schema:\n" + SCHEMA_DOC_V3.replace("OBJECT_KINDS", object_kinds(cfg)))
 
 
 def retention_prompt_v3(script: dict) -> str:
@@ -310,7 +322,7 @@ def run(cfg, db, claude, vid: int) -> dict:
     if english and not is_v3(cfg):
         raise RuntimeError("English channels support only the whiteboard style: set production.style: v3")
     if english:
-        prompt = build_prompt_v3_en(cfg, topic, topic.get("structure", ""), learnings, prev_titles, OBJECT_KINDS)
+        prompt = build_prompt_v3_en(cfg, topic, topic.get("structure", ""), learnings, prev_titles, object_kinds(cfg))
     else:
         make = build_prompt_v3 if is_v3(cfg) else (build_prompt_v2 if is_v2(cfg) else build_prompt)
         prompt = make(cfg, topic, topic.get("structure", ""), learnings, prev_titles)

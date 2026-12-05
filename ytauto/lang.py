@@ -34,3 +34,8 @@ def ai_disclosure(cfg) -> str:
 
 def full_video_line(cfg, yid: str) -> str:
     return (f"Full video: https://youtu.be/{yid}" if is_en(cfg) else f"पूरा वीडियो देखें: https://youtu.be/{yid}")
+
+
+def currency_symbol(cfg) -> str:
+    """Money prefix drawn on the whiteboard (stacks, counters, compare): channel.currency or by language."""
+    return str(cfg.get("channel.currency", "") or ("$" if is_en(cfg) else "₹"))

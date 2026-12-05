@@ -327,6 +327,34 @@ def doodle(kind: str, color) -> list:
             x = -105 + i * 40
             s.append(_r(x, 20, x + 18, 138, fill=(255, 255, 255), w=4))
         return s
+    if k in ("rocket", "launch"):
+        return [_poly([(-30, 30), (30, 30), (30, 190), (0, 250), (-30, 190)], fill=(255, 255, 255)),
+                _circ(0, 165, 14, fill=(150, 200, 235), w=3), _poly([(-30, 30), (-60, 0), (-30, 90)], fill=color),
+                _poly([(30, 30), (60, 0), (30, 90)], fill=color), _poly([(-18, 30), (0, -30), (18, 30)], fill=(245, 160, 50), w=3)]
+    if k in ("satellite", "starlink"):
+        return [_r(-25, 70, 25, 130, fill=(200, 200, 205)), _r(-140, 85, -40, 115, fill=(90, 130, 200), w=3),
+                _r(40, 85, 140, 115, fill=(90, 130, 200), w=3), _line([(-40, 100), (-25, 100)], w=4), _line([(25, 100), (40, 100)], w=4),
+                _line([(0, 130), (0, 165)], w=4), _circ(0, 172, 9, fill=color, w=3)]
+    if k in ("planet", "mars", "moon", "earth"):
+        fill = {"mars": (214, 110, 70), "moon": (210, 210, 215), "earth": (110, 160, 220)}.get(k, color)
+        s = [_circ(0, 100, 85, fill=fill)]
+        if k == "earth":
+            s.append(_poly([(-40, 130), (0, 150), (20, 110), (-20, 90)], fill=(110, 180, 100), w=3))
+        elif k in ("moon", "mars"):
+            s += [_circ(-30, 120, 14, w=3, c=MUTED), _circ(25, 70, 10, w=3, c=MUTED)]
+        else:
+            s.append(([(x, -y) for x, y in ellipse_pts(0, 100, 140, 28)], None, 5, None))
+        return s
+    if k in ("telescope",):
+        return [_poly([(-90, 120), (60, 190), (75, 160), (-75, 92)], fill=color), _line([(-10, 140), (-50, 0)], w=6), _line([(-10, 140), (30, 0)], w=6)]
+    if k in ("credit_card", "card", "debit_card"):
+        return [_r(-110, 20, 110, 160, fill=color), _r(-110, 110, 110, 135, fill=INK, w=3), _r(-85, 45, -40, 80, fill=(245, 200, 70), w=3)]
+    if k in ("piggy_bank", "savings"):
+        return [([(x, -y) for x, y in ellipse_pts(0, 90, 100, 70)], (240, 170, 190), 5, None), _circ(95, 100, 22, fill=(240, 170, 190), w=4),
+                _r(-60, 0, -35, 30, fill=(240, 170, 190), w=4), _r(35, 0, 60, 30, fill=(240, 170, 190), w=4), _r(-20, 155, 20, 162, fill=INK, w=3)]
+    if k in ("wallet", "purse"):
+        return [_r(-100, 0, 100, 130, fill=(150, 100, 70)), _r(30, 45, 110, 90, fill=(120, 80, 55), w=4), _circ(55, 67, 8, fill=(245, 200, 70), w=3),
+                _r(-80, 125, 60, 150, fill=NOTE_GREEN, w=3)]
     if k in ("question", "?"):
         return []
     # default: a labelled box
@@ -389,6 +417,8 @@ def fmt_value(v: float, unit: str = "", prefix: str = "₹") -> str:
     num = f"{v:,.0f}" if abs(v) >= 10 or float(v).is_integer() else f"{v:,.1f}"
     if u == "%":
         return f"{num}%"
+    if prefix == "$" and u in ("K", "M", "B", "T"):  # US style: $67M
+        return f"${num}{u}"
     return f"{prefix}{num}{(' ' + u) if u else ''}"
 
 
@@ -398,7 +428,9 @@ class Board:
     SLOTS = {"left": 400, "center": 960, "right": 1520, "left2": 680, "right2": 1240}
     ORDER = ["left", "right", "center", "left2", "right2"]
 
-    def __init__(self, fonts_dir: Path, cast: dict, events: list[dict], sent_times: list[tuple], duration: float):
+    def __init__(self, fonts_dir: Path, cast: dict, events: list[dict], sent_times: list[tuple], duration: float,
+                 currency: str = "₹"):
+        self.currency = currency
         self.hand = Hand(fonts_dir)
         self.cast = cast
         self.duration = duration
@@ -568,7 +600,7 @@ class Board:
                         d.line([(x0 + 4, yy), (x1 - 4, yy)], fill=mix(col, INK, 0.25), width=2)
                     d.line(pts, fill=INK, width=5, joint="curve")
                 unit = str(e.ev.get("unit", ""))
-                prefix = "" if unit == "%" else str(e.ev.get("prefix", "₹"))
+                prefix = "" if unit == "%" else str(e.ev.get("prefix", self.currency))
                 self._write(img, e.x, e.y - h - 45, fmt_value(e.val * grow, unit, prefix), 52, INK, clamp((t - e.t0) / 0.4))
                 self._write(img, e.x, e.y + 60, str(e.ev.get("label", "")), 38, INK,
                             clamp((t - e.t0 - 0.3) / self._wtime(e.ev.get("label", ""))), max_w=e.bw + 160)
@@ -576,13 +608,14 @@ class Board:
             elif ty == "compare":
                 grow = ease(clamp((t - e.t0) / 1.3))
                 unit = str(e.ev.get("unit", ""))
+                cmp_prefix = e.ev.get("prefix", self.currency)
                 for x, v, lab, col in e.bars:
                     h = 420 * v / e.mx * grow
                     pts = wobble(rect_pts(x - 90, 900 - h, x + 90, 900), e.seed + x)
                     if h > 2:
                         d.polygon(pts, fill=mix(BG, col, 0.75))
                         d.line(pts, fill=INK, width=5, joint="curve")
-                    self._write(img, x, 900 - h - 45, fmt_value(v * grow, unit), 56, INK, clamp((t - e.t0) / 0.4))
+                    self._write(img, x, 900 - h - 45, fmt_value(v * grow, unit, "" if unit == "%" else str(cmp_prefix)), 56, INK, clamp((t - e.t0) / 0.4))
                     self._write(img, x, 960, str(lab), 42, INK, clamp((t - e.t0 - 0.3) / self._wtime(lab)), max_w=420)
                     d = ImageDraw.Draw(img)
             elif ty == "flow":
@@ -648,7 +681,7 @@ class Board:
                 q = ease(clamp((t - e.t0) / span))
                 v0, v1 = _parse_num(e.ev.get("from", 0)), _parse_num(e.ev.get("to", 0))
                 unit = str(e.ev.get("unit", ""))
-                prefix = "" if unit == "%" else str(e.ev.get("prefix", "₹"))
+                prefix = "" if unit == "%" else str(e.ev.get("prefix", self.currency))
                 col = PALETTE.get(str(e.ev.get("color", "red")), PALETTE["red"])
                 ytop = getattr(e, "ty", 300)
                 if e.ev.get("years"):
@@ -709,8 +742,9 @@ class Board:
 
 # ------------------------------------------------------------------ scene clip
 def render_scene_clip(fonts_dir: Path, cast: dict, events: list[dict], sent_times: list[tuple], duration: float,
-                      out: Path, fps: int = 30, encode_args: list[str] | None = None, wipe: bool = True) -> Path:
-    board = Board(fonts_dir, cast, events, sent_times, duration)
+                      out: Path, fps: int = 30, encode_args: list[str] | None = None, wipe: bool = True,
+                      currency: str = "₹") -> Path:
+    board = Board(fonts_dir, cast, events, sent_times, duration, currency)
     n = max(1, int(round(duration * fps)))
     enc = encode_args or ["-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p"]
     proc = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",

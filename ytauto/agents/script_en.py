@@ -30,9 +30,9 @@ Every sentence should bring something new onto the board (2-6 elements per scene
 - bubble:  {"type":"bubble","who":"<element id>","text":"thought or speech, max 8 words"}
 - flow:    {"type":"flow","from":"<element id>","to":"<element id>","label":"optional, e.g. $2,400/month"}   (money notes flying)
 - arrow:   {"type":"arrow","from":"<element id>","to":"<element id>","label":"short label"}
-- stack:   {"type":"stack","id":"s1","label":"short label","value":40,"unit":"K|M|B|%|","color":"green|red|orange|brown|blue|grey"}   (bars of one scene form a hand-drawn chart; values in the SAME unit)
-- compare: {"type":"compare","left":{"label":"...","value":100},"right":{"label":"...","value":87},"unit":"K"}
-- counter: {"type":"counter","label":"interest","from":0,"to":87,"unit":"K","years":[2026,2056]}   (a big number counting up during that sentence; years optional)
+- stack:   {"type":"stack","id":"s1","label":"short label","value":40,"unit":"K|M|B|%|","color":"green|red|orange|brown|blue|grey","prefix":"$ for money, \"\" for counts"}   (bars of one scene form a hand-drawn chart; values in the SAME unit)
+- compare: {"type":"compare","left":{"label":"...","value":100},"right":{"label":"...","value":87},"unit":"K","prefix":"$ or \"\""}
+- counter: {"type":"counter","label":"interest","from":0,"to":87,"unit":"K","prefix":"$ or \"\"","years":[2026,2056]}   (a big number counting up during that sentence; years optional)
 - text:    {"type":"text","text":"max 7 words","pos":"top|center|bottom","size":"normal|big","color":"red|green|"}   (big = punchline)
 - circle:  {"type":"circle","target":"<element id>","delay":0.6}   (red ring to highlight)
 - cross:   {"type":"cross","target":"<element id>"}   (red X: "this is wrong")

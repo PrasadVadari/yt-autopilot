@@ -41,3 +41,12 @@ def test_english_voice_text_keeps_numbers(monkeypatch):
     from ytauto.agents.voice import prepare_text
     assert prepare_text("It cost 40 dollars.", {}, "en") == "It cost 40 dollars."
     assert "40" not in prepare_text("कीमत 40 रुपये।", {}, "hi")
+
+
+def test_currency_on_board(monkeypatch):
+    from ytauto import whiteboard as wb
+    from ytauto.lang import currency_symbol
+    assert currency_symbol(_en(monkeypatch)) == "$" and currency_symbol(load_config()) == "₹"
+    assert wb.fmt_value(67, "M", "$") == "$67M"
+    assert wb.fmt_value(40, "L") == "₹40 L"  # Hindi default unchanged
+    assert wb.fmt_value(8.5, "%", "$") == "8.5%"
