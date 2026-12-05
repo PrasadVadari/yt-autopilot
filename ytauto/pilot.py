@@ -90,6 +90,11 @@ def run(cfg, label: str = "v2", source_id: int | None = None, voice: str | None 
             p._step(name, vid)
         steps[name] = round(time.time() - s, 1)
         log.info("pilot step %s done in %.0fs", name, steps[name])
+    from .agents import inspector
+    try:
+        inspection = inspector.run(pcfg, p.db, vid)
+    except Exception as e:
+        inspection = {"ok": False, "problems": [f"inspector crashed: {e}"], "warnings": []}
     script = read_json(wd / "script.json")
     visuals = read_json(wd / "visuals.json")
     render = read_json(wd / "render.json")
@@ -109,7 +114,8 @@ def run(cfg, label: str = "v2", source_id: int | None = None, voice: str | None 
         "beat_types": kinds, "images_found": sum(1 for b in beats if b.get("mode") == "image"),
         "credits": len(visuals.get("credits", [])), "step_seconds": steps,
         "pipeline_minutes": round((time.time() - t0) / 60, 1), "claude": p.claude.usage_summary(),
-        "voice": pcfg.get("voice.voice"), "script_reused": bool(reused),
+        "voice": pcfg.get("voice.voice"), "voice_engine": pcfg.get("voice.engine", "kokoro"),
+        "script_reused": bool(reused), "inspection": inspection,
     }
     write_json(wd / "pilot_report.json", report)
     print(json.dumps({k: v for k, v in report.items() if k != "claude"}, ensure_ascii=False, indent=1))
@@ -119,6 +125,10 @@ def run(cfg, label: str = "v2", source_id: int | None = None, voice: str | None 
         title = f"[PILOT {label}] {seo['title']}"[:100]
         desc = ("PILOT TEST VIDEO - not for publishing. Stage A quality comparison.\n\n" + seo["description"])
         yid = _upload(yt, pcfg, wd / "final.mp4", title, desc, seo.get("tags", [])[:10], None)
+        from .agents.publisher import _extras
+        from .lang import caption_language
+        report["upload_notes"] = _extras(yt, wd, yid, wd / seo.get("thumbnail", "thumbnail.jpg"),
+                                         wd / "captions_hi.srt", caption_language(pcfg))
         report["youtube_id"] = yid
         write_json(wd / "pilot_report.json", report)
         issue = cloud.gh("POST", "/issues", json={"title": f"Pilot {label}: {seo['title']}"[:250],
@@ -130,6 +140,7 @@ def run(cfg, label: str = "v2", source_id: int | None = None, voice: str | None 
 
 
 def pilot_body(r: dict) -> str:
+    from .agents.inspector import summary_md
     c = r.get("claude") or {}
     old = r.get("source_youtube")
     tok_in = int(c.get("input_tokens", 0) + c.get("cache_read_tokens", 0) + c.get("cache_write_tokens", 0))
@@ -143,7 +154,10 @@ def pilot_body(r: dict) -> str:
         "## Kya check karein",
         "1. Pehle 30 second: kya aap aage dekhna chahenge?",
         "2. Kya screen par wahi dikh raha hai jo bola ja raha hai?",
-        "3. Captions, music aur photos kaise lage?",
+        f"3. Awaaz ({r.get('voice_engine', 'kokoro')}) kaisi lagi? Beech me rukti ya ajeeb aawaz to nahi?",
+        "4. Screen par captions nahi hain; YouTube ka CC button dabane par dikhne chahiye (upload hone ke kuch der baad).",
+        "",
+        summary_md(r.get("inspection") or {}),
         "",
         "Is issue par comment karke batayein: kya pasand aaya, kya nahi.",
         "",
