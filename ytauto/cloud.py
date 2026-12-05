@@ -318,9 +318,17 @@ def status_markdown(cfg, db) -> str:
     subs, hours = s["subscribers"] or 0, s["watch_hours_long_365d"] or 0
     now = datetime.now(timezone.utc).isoformat()
     paused = is_paused(db)
-    out = [f"_Updated: {ist(cfg, now)} (India time)_", "",
-           ("> ⏸ **Automation PAUSED** — comment `resume all` here to start again." if paused else
-            "> ▶️ Automation on. Comment `pause all` here to stop new videos (e.g. when you need Claude for office)."), "",
+    try:
+        wf_on = gh("GET", "/actions/workflows/produce.yml").get("state") == "active"
+    except Exception:
+        wf_on = True
+    if not wf_on:
+        state_line = "> ⏸ **Video banana abhi band hai** (naya whiteboard style tayyar ho raha hai)."
+    elif paused:
+        state_line = "> ⏸ **Automation PAUSED** — comment `resume all` here to start again."
+    else:
+        state_line = "> ▶️ Automation on. Comment `pause all` here to stop new videos (e.g. when you need Claude for office)."
+    out = [f"_Updated: {ist(cfg, now)} (India time)_", "", state_line, "",
            "| | |", "|---|---|",
            f"| Subscribers | **{subs}** / 1,000 ({min(100, subs / 10):.0f}%) |",
            f"| Long-form watch hours (365 days) | **{hours}** / 8,000 ({min(100, hours / 80):.1f}%) |",
