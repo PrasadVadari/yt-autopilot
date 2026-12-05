@@ -29,7 +29,7 @@ permissions:
 jobs:
   pilot:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 150
     env:
       CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
       YT_CHANNEL: ${{ inputs.channel }}
@@ -37,13 +37,22 @@ jobs:
       PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
       PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      CHATTERBOX_PYTHON: /tmp/cb/bin/python
       PILOT_LABEL: ${{ inputs.label }}
       PILOT_SOURCE: ${{ inputs.source }}
       PILOT_VOICE: ${{ inputs.voice }}
       PILOT_REUSE_DIR: ${{ inputs.reuse_run != '' && '/tmp/reuse' || '' }}
     steps:
       - uses: actions/checkout@v4
+      - id: eng
+        name: Which voice engine does this channel use?
+        run: |
+          f="channels/${YT_CHANNEL:-dhande}.yaml"
+          if [ -f "$f" ] && grep -Eq '^\s*engine:\s*chatterbox' "$f"; then e=chatterbox; else e=kokoro; fi
+          echo "engine=$e" >> "$GITHUB_OUTPUT"; echo "voice engine: $e"
       - uses: ./.github/actions/setup
+        with:
+          chatterbox: ${{ steps.eng.outputs.engine == 'chatterbox' && 'true' || 'false' }}
       - name: Restore state (read only, never saved)
         run: scripts/state.sh restore "$YT_CHANNEL"
       - name: Get script from earlier pilot run

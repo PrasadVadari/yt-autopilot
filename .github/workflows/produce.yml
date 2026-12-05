@@ -73,7 +73,7 @@ jobs:
     needs: plan
     if: needs.plan.outputs.any == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 150
+    timeout-minutes: 180
     strategy:
       fail-fast: false
       max-parallel: 1
@@ -104,8 +104,12 @@ jobs:
         run: python run.py cloud-precheck
       - if: steps.pre.outputs.go == 'true'
         uses: ./.github/actions/setup
+        with:
+          chatterbox: ${{ steps.pre.outputs.engine == 'chatterbox' && 'true' || 'false' }}
       - name: Make video and open review issue
         if: steps.pre.outputs.go == 'true'
+        env:
+          CHATTERBOX_PYTHON: /tmp/cb/bin/python
         run: python run.py cloud-produce
       - name: Save state
         if: always() && steps.pre.outputs.go == 'true'

@@ -171,6 +171,7 @@ def cmd_cloud_precheck(cfg) -> int:
     if out:
         with open(out, "a", encoding="utf-8") as f:
             f.write(f"go={'false' if blocker else 'true'}\n")
+            f.write(f"engine={cfg.get('voice.engine', 'kokoro')}\n")
     return 0
 
 

@@ -9,5 +9,9 @@ auth:
 production:
   # nights when a new long video is made (India time); the cron tries 22:00, 00:00 and 02:00
   days: [Tue, Fri]
+voice:
+  # Hindi voice "B" chosen by Prasad (6 Dec): Chatterbox Multilingual, checked sentence by sentence with Whisper
+  engine: chatterbox
+  sentence_pause_ms: 380
 limits:
   max_long_videos_per_week: 2
