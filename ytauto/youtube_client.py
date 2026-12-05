@@ -21,7 +21,11 @@ class NotAuthorized(RuntimeError):
 
 
 def _paths(cfg) -> tuple[Path, Path]:
-    return cfg.secrets_dir / "client_secret.json", cfg.secrets_dir / "token.json"
+    """Each channel has its own token; all channels share one Google OAuth client (secrets/client_secret.json)."""
+    secret = cfg.secrets_dir / "client_secret.json"
+    if not secret.exists():
+        secret = cfg.root / "secrets" / "client_secret.json"
+    return secret, cfg.secrets_dir / "token.json"
 
 
 def authorize_interactive(cfg) -> None:

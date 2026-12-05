@@ -1,0 +1,45 @@
+name: New channel
+# "➕ New channel" issue form -> channels/<id>.yaml (switched off). Comment `activate` / `deactivate` on that
+# issue to switch the channel on or off. Only the repository owner can do this.
+on:
+  issues:
+    types: [opened]
+  issue_comment:
+    types: [created]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: ytauto-channels-config
+  cancel-in-progress: false
+
+jobs:
+  onboard:
+    if: >-
+      contains(github.event.issue.labels.*.name, 'new-channel') &&
+      github.event.sender.login == github.repository_owner &&
+      (github.event_name == 'issues' || github.event.comment.user.login == github.repository_owner)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      ISSUE_NUMBER: ${{ github.event.issue.number }}
+      ISSUE_BODY: ${{ github.event_name == 'issues' && github.event.issue.body || '' }}
+      ISSUE_LABELS: ${{ join(github.event.issue.labels.*.name, ',') }}
+      COMMENT_BODY: ${{ github.event_name == 'issue_comment' && github.event.comment.body || '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+        with:
+          full: "false"
+      - name: Create or switch channel
+        run: python run.py cloud-onboard
+      - name: Save channel file
+        run: |
+          git add channels/
+          if git diff --cached --quiet; then echo "nothing to save"; exit 0; fi
+          git -c user.name="yt-autopilot-bot" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -m "channel config from issue #${ISSUE_NUMBER}"
+          git push

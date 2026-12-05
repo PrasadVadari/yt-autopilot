@@ -38,7 +38,9 @@ def _pick_source(cfg, db, source_id: int | None) -> dict:
     for v in sorted(vids, key=lambda x: x["id"], reverse=True):
         if (cfg.path(v["workdir"]) / "topic.json").exists():
             return v
-    raise RuntimeError("no earlier video with topic.json found in state")
+    if source_id:
+        raise RuntimeError(f"video #{source_id} has no topic.json in state")
+    return None  # new channel: the pilot researches its own first topic
 
 
 def _reused_script(reuse_dir: str | None):
@@ -55,6 +57,10 @@ def run(cfg, label: str = "v2", source_id: int | None = None, voice: str | None 
     from .pipeline import Pipeline
 
     overrides = dict(PILOT_OVERRIDES)
+    from .lang import is_en
+    if is_en(cfg):  # English channels keep their own word/scene limits (channels/<id>.yaml)
+        for k in ("quality.min_words", "quality.max_words"):
+            overrides.pop(k, None)
     if voice:
         overrides["voice.voice"] = voice
     pcfg = cfg.with_overrides(overrides)
@@ -62,10 +68,13 @@ def run(cfg, label: str = "v2", source_id: int | None = None, voice: str | None 
     src = _pick_source(pcfg, p.db, source_id)
     vid = p.new_video()
     wd = pcfg.path(p.db.get_video(vid)["workdir"])
-    shutil.copy(pcfg.path(src["workdir"]) / "topic.json", wd / "topic.json")
-    p.db.update_video(vid, status="researched", topic=src.get("topic"))
-    reused = _reused_script(reuse_dir)
     names = ["script", "voice", "visuals", "render", "package"]
+    if src:
+        shutil.copy(pcfg.path(src["workdir"]) / "topic.json", wd / "topic.json")
+        p.db.update_video(vid, status="researched", topic=src.get("topic"))
+    else:
+        names.insert(0, "research")
+    reused = _reused_script(reuse_dir)
     if reused:
         shutil.copy(reused, wd / "script.json")
         names.remove("script")
@@ -93,7 +102,8 @@ def run(cfg, label: str = "v2", source_id: int | None = None, voice: str | None 
         k = "image" if b.get("mode") == "image" else str(b.get("type"))
         kinds[k] = kinds.get(k, 0) + 1
     report = {
-        "label": label, "source_video": src["id"], "source_youtube": src.get("youtube_id"),
+        "label": label, "source_video": src["id"] if src else None,
+        "source_youtube": src.get("youtube_id") if src else None, "channel": pcfg.channel_id,
         "title": seo.get("title"), "seconds": render.get("seconds"), "scenes": len(script["scenes"]),
         "beats": len(beats), "avg_beat_seconds": round(render.get("seconds", 0) / max(1, len(beats)), 1),
         "beat_types": kinds, "images_found": sum(1 for b in beats if b.get("mode") == "image"),
@@ -112,7 +122,8 @@ def run(cfg, label: str = "v2", source_id: int | None = None, voice: str | None 
         report["youtube_id"] = yid
         write_json(wd / "pilot_report.json", report)
         issue = cloud.gh("POST", "/issues", json={"title": f"Pilot {label}: {seo['title']}"[:250],
-                                                  "body": pilot_body(report), "labels": ["pilot"]})
+                                                  "body": pilot_body(report),
+                                                  "labels": cloud.issue_labels(pcfg, "pilot")})
         report["issue"] = issue.get("number")
         log.info("pilot issue #%s opened", report["issue"])
     return report

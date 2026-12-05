@@ -59,3 +59,88 @@ def test_new_video_folder_per_channel(tmp_path, monkeypatch):
     assert p.db.get_video(vid)["workdir"] == f"work/launch-ledger/video_{vid:04d}"
     assert (tmp_path / "data" / "launch-ledger").is_dir()
     assert (tmp_path / "work" / "launch-ledger" / f"video_{vid:04d}").is_dir()
+
+
+FORM = """### Channel id
+
+launch-ledger
+
+### Channel name
+
+Launch Ledger
+
+### Language
+
+en (English, US audience)
+
+### Niche
+
+Space economy explained with numbers
+
+### Audience
+
+US adults 18-45
+
+### Seed keywords
+
+space economy
+rocket launch cost
+- satellite business
+
+### Never cover
+
+_No response_
+
+### Production night (India time, 22:00-02:00)
+
+Wed
+
+### Day the long video goes public
+
+Thu
+
+### Public time (channel's time zone, HH:MM)
+
+12:00
+
+### Time zone of the audience
+
+America/New_York
+"""
+
+
+def test_onboard_form_to_channel(tmp_path, monkeypatch):
+    from ytauto import onboard
+    form = onboard.parse_form(FORM)
+    assert form["id"] == "launch-ledger" and form["banned"] == ""
+    assert onboard.validate(form, set()) == []
+    assert onboard.validate(form, {"launch-ledger"})  # duplicate id
+    assert onboard.validate({**form, "id": "Bad Id"}, set())
+    data = onboard.channel_yaml(form)
+    assert data["active"] is False and data["channel"]["language"] == "en"
+    assert data["channel"]["seed_keywords"] == ["space economy", "rocket launch cost", "satellite business"]
+    assert data["auth"]["youtube_token_secret"] == "YOUTUBE_TOKEN_JSON_LAUNCH_LEDGER"
+    (tmp_path / "channels").mkdir()
+    onboard.write_channel(tmp_path, data, "launch-ledger", 12)
+    from ytauto.config import list_channels
+    chans = list_channels(tmp_path)
+    assert chans == [{"id": "launch-ledger", "name": "Launch Ledger", "active": False,
+                      "state_branch": "state-launch-ledger", "days": ["Wed"]}]
+    onboard.set_active(tmp_path, "launch-ledger", True)
+    assert list_channels(tmp_path)[0]["active"] is True
+
+
+def test_new_channel_config_does_not_leak_first_channel(tmp_path, monkeypatch):
+    """A channel made from the form must not inherit Dhande Ki Baat's keywords, topics or Hindi phrases."""
+    import shutil
+    from ytauto import onboard
+    from ytauto.config import ROOT
+    shutil.copy(ROOT / "config.yaml", tmp_path / "config.yaml")
+    (tmp_path / "channels").mkdir()
+    onboard.write_channel(tmp_path, onboard.channel_yaml(onboard.parse_form(FORM)), "launch-ledger")
+    cfg = load_config(tmp_path / "config.yaml", channel="launch-ledger")
+    assert cfg.get("channel.past_topics") == []
+    assert "business hindi" not in " ".join(cfg.get("channel.seed_keywords"))
+    assert cfg.get("publishing.default_tags") == []
+    assert cfg.get("quality.min_words") == 700
+    assert all("ी" not in x for x in cfg.get("quality.banned_phrases"))

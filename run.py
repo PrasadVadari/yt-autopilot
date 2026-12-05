@@ -74,7 +74,7 @@ def main() -> int:
     ap.add_argument("command", choices=["check", "voice-test", "demo", "auth", "produce", "resume", "publish",
                                         "analytics", "optimize", "niche-review", "dashboard", "nightly", "daily",
                                         "cloud-produce", "cloud-decide", "cloud-daily", "cloud-demo", "cloud-pilot",
-                                        "cloud-plan"])
+                                        "cloud-plan", "cloud-onboard"])
     ap.add_argument("--count", type=int, default=None)
     ap.add_argument("--no-browser", action="store_true")
     args = ap.parse_args()
@@ -104,6 +104,8 @@ def main() -> int:
 
     if args.command == "cloud-plan":
         return cmd_cloud_plan(cfg)
+    if args.command == "cloud-onboard":
+        return cmd_cloud_onboard(cfg)
     from ytauto.pipeline import Pipeline
     if args.command.startswith("cloud-"):
         return cloud_main(cfg, args.command)
@@ -169,6 +171,44 @@ def cmd_cloud_plan(cfg) -> int:
         with open(out, "a", encoding="utf-8") as f:
             f.write(f"channels={_json.dumps(due)}\n")
             f.write(f"any={'true' if due else 'false'}\n")
+    return 0
+
+
+def cmd_cloud_onboard(cfg) -> int:
+    """New-channel issue form -> channels/<id>.yaml (off); `activate` / `deactivate` comments switch it.
+    The workflow commits the file afterwards."""
+    import re as _re
+    from ytauto import cloud, onboard
+    from ytauto.config import channel_files
+    num = int(os.environ["ISSUE_NUMBER"])
+    comment = os.environ.get("COMMENT_BODY", "")
+
+    def reply(msg: str) -> None:
+        cloud.gh("POST", f"/issues/{num}/comments", json={"body": msg})
+
+    if not comment:  # issue opened
+        form = onboard.parse_form(os.environ.get("ISSUE_BODY", ""))
+        problems = onboard.validate(form, set(channel_files(cfg.root)))
+        if problems:
+            reply("❌ Channel nahi bana. Issue ko edit karke theek karein, phir naya issue kholein:\n- " + "\n- ".join(problems))
+            return 0
+        cid = form["id"].strip().lower()
+        onboard.write_channel(cfg.root, onboard.channel_yaml(form), cid, num)
+        cloud.gh("POST", f"/issues/{num}/labels", json={"labels": [f"ch:{cid}"]})
+        reply(onboard.next_steps(cid, form["name"].strip()))
+        print("created channel", cid)
+        return 0
+    m = _re.match(r"^\s*(activate|deactivate)\b", comment, _re.I)
+    labels = [x.strip() for x in os.environ.get("ISSUE_LABELS", "").split(",")]
+    cid = cloud.channel_from_labels(labels)
+    if not m or not cid or cid not in channel_files(cfg.root):
+        print("ignored comment")
+        return 0
+    on = m.group(1).lower() == "activate"
+    onboard.set_active(cfg.root, cid, on)
+    reply(f"▶️ Channel `{cid}` **ON** — apni production raat par video banega (review ke baad hi upload)." if on else
+          f"⏸ Channel `{cid}` **OFF** — naya video nahi banega. Wapas chalu karne ke liye `activate` likhein.")
+    print(("activated " if on else "deactivated ") + cid)
     return 0
 
 

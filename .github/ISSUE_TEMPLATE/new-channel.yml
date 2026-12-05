@@ -1,0 +1,81 @@
+name: "➕ New channel"
+description: "Add a new YouTube channel to the autopilot (it starts switched off)"
+title: "New channel: "
+labels: ["new-channel"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Fill this in from your phone. The bot creates `channels/<id>.yaml` with **active: false** and replies with the
+        next steps (YouTube login for the new channel + one GitHub secret). Nothing is made or uploaded until you
+        approve a pilot video and write `activate` on this issue.
+  - type: input
+    id: id
+    attributes:
+      label: Channel id
+      description: "Short id: lowercase letters, digits and -, e.g. launch-ledger"
+    validations: {required: true}
+  - type: input
+    id: name
+    attributes:
+      label: Channel name
+      description: "Exactly as on YouTube"
+    validations: {required: true}
+  - type: dropdown
+    id: language
+    attributes:
+      label: Language
+      options: ["en (English, US audience)", "hi (Hinglish, India)"]
+    validations: {required: true}
+  - type: textarea
+    id: niche
+    attributes:
+      label: Niche
+      description: "One sentence: what the channel explains"
+    validations: {required: true}
+  - type: textarea
+    id: audience
+    attributes:
+      label: Audience
+      description: "Who watches (age, country, interests)"
+    validations: {required: true}
+  - type: textarea
+    id: keywords
+    attributes:
+      label: Seed keywords
+      description: "One per line, 4-8 phrases people search"
+    validations: {required: true}
+  - type: textarea
+    id: banned
+    attributes:
+      label: Never cover
+      description: "One per line"
+      value: |
+        investment advice / which stock to buy
+        politics and elections
+        religious controversy
+  - type: dropdown
+    id: night
+    attributes:
+      label: Production night (India time, 22:00-02:00)
+      description: "Keep channels on different nights so Claude and the YouTube quota are never shared in one night"
+      options: [Mon, Tue, Wed, Thu, Fri, Sat, Sun]
+    validations: {required: true}
+  - type: dropdown
+    id: publish_day
+    attributes:
+      label: Day the long video goes public
+      options: [Mon, Tue, Wed, Thu, Fri, Sat, Sun]
+    validations: {required: true}
+  - type: input
+    id: publish_time
+    attributes:
+      label: Public time (channel's time zone, HH:MM)
+      value: "12:00"
+    validations: {required: true}
+  - type: dropdown
+    id: timezone
+    attributes:
+      label: Time zone of the audience
+      options: [America/New_York, America/Chicago, America/Los_Angeles, Europe/London, Asia/Kolkata]
+    validations: {required: true}
