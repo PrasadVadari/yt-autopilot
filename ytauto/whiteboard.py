@@ -52,6 +52,44 @@ def mix(c1, c2, a):
 
 
 # ------------------------------------------------------------------ text (mixed fonts)
+GLYPH_FIX = {"→": "->", "⟶": "->", "➝": "->", "⇒": "=>", "←": "<-", "↑": "+", "↓": "-", "–": "-", "—": "-",
+             "“": '"', "”": '"', "‘": "'", "’": "'", "…": "...", "×": "x"}
+
+
+_CMAP: set | None = None
+
+
+def _known_chars() -> set:
+    global _CMAP
+    if _CMAP is None:
+        try:
+            from fontTools.ttLib import TTFont
+            d = Path(__file__).resolve().parents[1] / "assets" / "fonts"
+            _CMAP = set(TTFont(str(d / "Kalam-Bold.ttf")).getBestCmap()) | set(TTFont(str(d / "PatrickHand-Regular.ttf")).getBestCmap())
+        except Exception:
+            _CMAP = set()
+    return _CMAP
+
+
+def clean_text(text: str) -> str:
+    """Handwriting fonts lack some symbols (they would show as boxes): map them to plain text or drop them."""
+    import unicodedata
+    t = str(text)
+    for a, b in GLYPH_FIX.items():
+        t = t.replace(a, b)
+    known = _known_chars()
+    if not known:
+        return t
+    out = []
+    for ch in t:
+        if ord(ch) in known or ch.isspace():
+            out.append(ch)
+            continue
+        alt = unicodedata.normalize("NFKD", ch).replace("\u2044", "/")  # ⅔ -> 2/3
+        out.append("".join(c for c in alt if ord(c) in known))
+    return "".join(out)
+
+
 _LATIN = re.compile(r"[0-9A-Za-z.,:%+\-/()&'\"!?#@ ]+")
 
 
@@ -62,6 +100,7 @@ class Hand:
         self.dir = fonts_dir
 
     def _runs(self, text: str):
+        text = clean_text(text)
         runs, pos = [], 0
         for m in _LATIN.finditer(text):
             if m.start() > pos:
@@ -82,7 +121,7 @@ class Hand:
         return sum(self.font(k, size).getlength(r) for r, k in self._runs(text))
 
     def wrap(self, text: str, size: int, max_w: float, max_lines: int = 3) -> list[str]:
-        words, lines, cur = str(text).split(), [], ""
+        words, lines, cur = clean_text(text).split(), [], ""
         for w in words:
             t = (cur + " " + w).strip()
             if self.width(t, size) <= max_w or not cur:
@@ -96,6 +135,7 @@ class Hand:
 
     def draw(self, d: ImageDraw.ImageDraw, cx: float, cy: float, text: str, size: int, color, stroke=0):
         """Centered single line."""
+        text = clean_text(text)
         x = cx - self.width(text, size) / 2
         base = cy + size * 0.32
         for r, k in self._runs(text):
@@ -378,8 +418,8 @@ class Board:
         has_chart = any(e.type in ("stack", "compare") for e in self.els)
         has_top = any(e.type in ("counter", "text", "bubble") for e in self.els)
         # no chart and nothing above: bring the row up and draw bigger, so the board never looks empty
-        row_y = 560 if has_chart else (860 if has_top else 800)
-        row_scale = 0.62 if has_chart else (1.0 if has_top else 1.15)
+        row_y = 560 if has_chart else (880 if has_top else 840)
+        row_scale = 0.62 if has_chart else (1.3 if has_top else 1.5)
         used: set[str] = set()
         stacks = [e for e in self.els if e.type == "stack"]
         for e in self.els:
@@ -418,6 +458,21 @@ class Board:
                 s.bbox = (s.x - s.bw / 2, s.y - s.h, s.x + s.bw / 2, s.y)
                 if s.id:
                     self.by_id[str(s.id)] = s
+        has_row = any(e.type in ("person", "object") for e in self.els)
+        top = 120
+        for e in self.els:  # stack text/counters in the free band above the drawings, in order of appearance
+            if e.type == "counter":
+                e.ty = top + 95
+                top += 215
+            elif e.type == "text":
+                big = str(e.ev.get("size", "normal")) == "big"
+                h = 140 if big else 95
+                pos = str(e.ev.get("pos", "top"))
+                if not has_row and not has_chart and pos in ("center", "bottom"):
+                    e.ty = {"center": 520, "bottom": 880}[pos]
+                else:
+                    e.ty = top + h / 2
+                    top += h + 20
         for e in self.els:
             if e.type == "compare":
                 L, R = e.ev.get("left") or {}, e.ev.get("right") or {}
@@ -595,7 +650,7 @@ class Board:
                 unit = str(e.ev.get("unit", ""))
                 prefix = "" if unit == "%" else str(e.ev.get("prefix", "₹"))
                 col = PALETTE.get(str(e.ev.get("color", "red")), PALETTE["red"])
-                ytop = 300 if not any(x.type in ("person", "object") for x in self.els) else 210
+                ytop = getattr(e, "ty", 300)
                 if e.ev.get("years"):
                     ys = e.ev["years"]
                     try:
@@ -609,8 +664,7 @@ class Board:
                 d = ImageDraw.Draw(img)
             elif ty == "text":
                 big = str(e.ev.get("size", "normal")) == "big"
-                pos = str(e.ev.get("pos", "top"))
-                y = {"top": 150, "center": 520, "bottom": 900}.get(pos, 150)
+                y = getattr(e, "ty", 150)
                 col = PALETTE.get(str(e.ev.get("color", "")), INK)
                 txt = str(e.ev.get("text", ""))
                 self._write(img, 960, y, txt, 110 if big else 66, col, clamp((t - e.t0) / self._wtime(txt)), max_w=1600, lines=2)
