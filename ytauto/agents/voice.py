@@ -103,7 +103,13 @@ class Voice:
                     group = []
             if len(units) >= 2 and len(units[-1]) == 1 and len(units[-1][0].split()) < min_words \
                     and units[-2] and units[-2][-1] in sents:  # a short last sentence joins the previous unit
-                units[-2] = units[-2] + units.pop()
+                last = units.pop()
+                units[-1] = units[-1] + last
+        wanted = [x for nar in narrations for x in self.sentences_for(nar)]
+        covered = {x for g in units for x in g}
+        missing = [x for x in wanted if x not in covered]
+        if missing:  # checked before the long generation starts
+            raise RuntimeError(f"voice units lost {len(missing)} sentence(s): {missing[0][:60]}")
         items, seen = [], set()
         for g in units:
             text = " ".join(g)

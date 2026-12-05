@@ -95,3 +95,22 @@ def test_chatterbox_voice_uses_pregenerated_audio(tmp_path, monkeypatch):
     assert rep["sentences"] == 2 and rep["units"] == 1 and rep["weak"] == 0  # two short ones spoken together
     info = v.scene("पहला वाक्य। दूसरा वाक्य?", tmp_path / "s.wav")
     assert len(info["sentences"]) == 2 and info["duration"] > 1.0
+
+
+def test_chatterbox_units_keep_every_sentence(tmp_path, monkeypatch):
+    """6 Dec pilot bug: a short last sentence merged into the wrong unit, so a sentence had no audio."""
+    import json, subprocess, numpy as np, soundfile as sf
+    from ytauto.agents.voice import Voice
+    cfg = load_config().with_overrides({"voice": {**load_config().get("voice"), "engine": "chatterbox"}})
+    v = Voice(cfg)
+    def fake_run(cmd, check):
+        job = json.loads(open(cmd[2], encoding="utf-8").read())
+        for it in job["items"]:
+            sf.write(f"{job['out_dir']}/{it['id']}.wav", 0.2 * np.ones(48000, dtype=np.float32), 24000)
+    monkeypatch.setattr(subprocess, "run", fake_run)
+    nar = ["पहला लंबा वाक्य जिसमें कई शब्द हैं यहाँ। दूसरा भी लंबा वाक्य है जिसमें शब्द हैं। ठीक है।",
+           "तीसरा दृश्य का लंबा वाक्य है जिसमें पाँच से ज़्यादा शब्द हैं। हाँ।"]
+    v.pregenerate(nar, tmp_path / "tts")
+    for n in nar:
+        for s in v.sentences_for(n):
+            assert s in v.cache and v.cache[s].exists(), s

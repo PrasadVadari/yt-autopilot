@@ -74,8 +74,11 @@ def judge(n_tokens: int, cap: int, text: str) -> str:
     return "ok"
 
 
+TIMES = {"t3": 0.0, "s3gen": 0.0}
+
+
 def generate(model, text: str, language: str, max_new_tokens: int, exaggeration=0.5, cfg_weight=0.5,
-             temperature=0.7, repetition_penalty=2.0, min_p=0.05, top_p=1.0):
+             temperature=0.7, repetition_penalty=2.0, min_p=0.05, top_p=1.0, cfm_steps=None):
     """ChatterboxMultilingualTTS.generate (MIT) with a max_new_tokens limit (the library fixes it at 1000)."""
     import torch
     import torch.nn.functional as F
@@ -89,13 +92,18 @@ def generate(model, text: str, language: str, max_new_tokens: int, exaggeration=
     tokens = torch.cat([tokens, tokens], dim=0)
     tokens = F.pad(tokens, (1, 0), value=model.t3.hp.start_text_token)
     tokens = F.pad(tokens, (0, 1), value=model.t3.hp.stop_text_token)
+    t_a = time.time()
     with torch.inference_mode():
         speech = model.t3.inference(t3_cond=model.conds.t3, text_tokens=tokens, max_new_tokens=max_new_tokens,
                                     temperature=temperature, cfg_weight=cfg_weight,
                                     repetition_penalty=repetition_penalty, min_p=min_p, top_p=top_p)
         speech = M.drop_invalid_tokens(speech[0]).to(model.device)
         n = int(speech.shape[-1])
-        wav, _ = model.s3gen.inference(speech_tokens=speech, ref_dict=model.conds.gen)
+        t_b = time.time()
+        wav, _ = model.s3gen.inference(speech_tokens=speech, ref_dict=model.conds.gen,
+                                       n_cfm_timesteps=int(cfm_steps) if cfm_steps else None)
+        TIMES["t3"] += t_b - t_a
+        TIMES["s3gen"] += time.time() - t_b
         wav = wav.squeeze(0).detach().cpu().numpy()
         wav = model.watermarker.apply_watermark(wav, sample_rate=model.sr)  # keep the built-in AI watermark
     return np.asarray(wav, dtype=np.float32), n
@@ -151,7 +159,8 @@ def main(job_path: str) -> int:
         report_path.write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
         print(f"[{n}/{len(job['items'])}] {item['id']} {best['verdict']} tokens={best['tokens']}/{round(exp)} "
               f"takes={len(takes)} {sum(t['gen_seconds'] for t in takes):.0f}s", flush=True)
-    print(f"done in {time.time() - t0:.0f}s", flush=True)
+    print(f"done in {time.time() - t0:.0f}s (speech tokens {TIMES['t3']:.0f}s, vocoder {TIMES['s3gen']:.0f}s, "
+          f"threads {torch.get_num_threads()})", flush=True)
     return 0
 
 
