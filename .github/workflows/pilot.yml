@@ -6,8 +6,8 @@ on:
   workflow_dispatch:
     inputs:
       label:
-        description: "Pilot label, e.g. v2 or v3-voiceB"
-        default: "v2"
+        description: "Pilot label, e.g. v3-whiteboard"
+        default: "v3-whiteboard"
       source:
         description: "Earlier video id to re-make (empty = latest)"
         default: ""
@@ -19,7 +19,7 @@ on:
         default: ""
 
 permissions:
-  contents: read
+  contents: write
   issues: write
   actions: read
 
@@ -53,6 +53,9 @@ jobs:
           path: /tmp/reuse
       - name: Make pilot video and open comparison issue
         run: python run.py cloud-pilot
+      - name: Push preview frames for review
+        if: success()
+        run: scripts/pilot_preview.sh
       - name: Keep pilot report and log for 7 days
         if: always()
         uses: actions/upload-artifact@v4
