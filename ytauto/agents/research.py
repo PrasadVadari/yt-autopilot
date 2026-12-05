@@ -13,6 +13,7 @@ import json
 from datetime import datetime, timedelta, timezone
 
 from ..llm import read_json, write_json
+from ..lang import is_en, lang, region
 from ..log import get_logger
 
 log = get_logger("research")
@@ -46,7 +47,7 @@ def trend_signals(cfg, db) -> list[dict]:
     for kw in picked:
         try:
             res = yt.search().list(part="id", q=kw, type="video", order="viewCount", maxResults=15,
-                                   regionCode="IN", relevanceLanguage="hi", publishedAfter=after).execute()
+                                   regionCode=region(cfg), relevanceLanguage=lang(cfg), publishedAfter=after).execute()
             ids += [it["id"]["videoId"] for it in res.get("items", [])]
         except Exception as e:
             log.warning("search failed for %r: %s", kw, e)
@@ -81,12 +82,20 @@ def _similar(a: str, b: str) -> float:
 
 
 def propose_topics(cfg, claude, signals: list[dict], history: list[str], learnings: dict) -> list[dict]:
+    if is_en(cfg):
+        language_line = "English narration (American English)"
+        task1 = (f"1. Use web search to check what is currently in the news or being searched in {region(cfg)} about this\n"
+                 "   niche (last 30 days), and which evergreen questions people ask.")
+    else:
+        language_line = "Hinglish narration (Hindi in Devanagari, common English business words kept)"
+        task1 = ("1. Use web search to check what is currently in the news or being searched in India in business, companies,\n"
+                 "   startups, the economy, prices and consumer money (last 30 days), and which evergreen questions people ask.")
     prompt = f"""You are the Trend Research and Content Strategy agent for a faceless YouTube channel.
 
 CHANNEL: {cfg.get('channel.name')}
 NICHE: {cfg.get('channel.niche')}
 AUDIENCE: {cfg.get('channel.audience')}
-LANGUAGE: Hinglish narration (Hindi in Devanagari, common English business words kept)
+LANGUAGE: {language_line}
 NEVER COVER: {json.dumps(cfg.get('channel.banned_topics', []), ensure_ascii=False)}
 TODAY: {datetime.now().strftime('%Y-%m-%d')}
 
@@ -100,8 +109,7 @@ LEARNINGS FROM OUR OWN ANALYTICS:
 {json.dumps(learnings, ensure_ascii=False) if learnings else '(no data yet)'}
 
 TASK:
-1. Use web search to check what is currently in the news or being searched in India in business, companies,
-   startups, the economy, prices and consumer money (last 30 days), and which evergreen questions people ask.
+{task1}
 2. Propose 8 specific video topics. Each must be answerable with real, citable public data (annual reports,
    government statistics, reputable news). Prefer topics where competitor demand is proven but our angle is
    different. Explanation only — no investment advice, no stock recommendations.

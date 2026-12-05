@@ -6,8 +6,10 @@ import json
 import re
 from datetime import date
 
+from ..lang import is_en
 from ..llm import read_json, write_json
 from ..log import get_logger
+from .script_en import build_prompt_v3_en, critic_prompt_en, retention_prompt_v3_en
 
 log = get_logger("script")
 
@@ -304,15 +306,23 @@ def run(cfg, db, claude, vid: int) -> dict:
     topic = read_json(wd / "topic.json")["chosen"]
     learnings = read_json(cfg.data_dir / "learnings.json", {}) or {}
     prev_titles = [x["title"] for x in db.list_videos(kind="long") if x.get("title")]
-    make = build_prompt_v3 if is_v3(cfg) else (build_prompt_v2 if is_v2(cfg) else build_prompt)
-    draft = claude.ask("script", make(cfg, topic, topic.get("structure", ""), learnings, prev_titles),
-                       tools=["WebSearch", "WebFetch"], max_turns=60)
+    english = is_en(cfg)
+    if english and not is_v3(cfg):
+        raise RuntimeError("English channels support only the whiteboard style: set production.style: v3")
+    if english:
+        prompt = build_prompt_v3_en(cfg, topic, topic.get("structure", ""), learnings, prev_titles, OBJECT_KINDS)
+    else:
+        make = build_prompt_v3 if is_v3(cfg) else (build_prompt_v2 if is_v2(cfg) else build_prompt)
+        prompt = make(cfg, topic, topic.get("structure", ""), learnings, prev_titles)
+    draft = claude.ask("script", prompt, tools=["WebSearch", "WebFetch"], max_turns=60)
     write_json(wd / "script_draft.json", draft)
-    reviewed = claude.ask("critic", critic_prompt(draft, is_v3(cfg)), tools=["WebSearch", "WebFetch"], max_turns=40)
+    reviewed = claude.ask("critic", critic_prompt_en(draft) if english else critic_prompt(draft, is_v3(cfg)),
+                          tools=["WebSearch", "WebFetch"], max_turns=40)
     script = reviewed.get("script", draft) if isinstance(reviewed, dict) else draft
     write_json(wd / "critic_notes.json", {"issues_found": reviewed.get("issues_found", []) if isinstance(reviewed, dict) else []})
     if is_v2(cfg) or is_v3(cfg):
-        tightened = claude.ask("retention", (retention_prompt_v3 if is_v3(cfg) else boring_prompt)(script), max_turns=10)
+        retention = retention_prompt_v3_en if english else (retention_prompt_v3 if is_v3(cfg) else boring_prompt)
+        tightened = claude.ask("retention", retention(script), max_turns=10)
         if isinstance(tightened, dict) and isinstance(tightened.get("script"), dict) and tightened["script"].get("scenes"):
             script = tightened["script"]
             write_json(wd / "retention_notes.json", {"changes": tightened.get("changes", [])})

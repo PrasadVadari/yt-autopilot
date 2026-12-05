@@ -142,6 +142,8 @@ def _check_board(sc: dict, cast_ids: set) -> list[str]:
 
 
 def check_script(cfg, script: dict, previous: list[str]) -> list[str]:
+    from ..lang import is_en
+    english = is_en(cfg)
     p: list[str] = []
     scenes = script.get("scenes") or []
     if not isinstance(scenes, list) or not scenes:
@@ -162,7 +164,10 @@ def check_script(cfg, script: dict, previous: list[str]) -> list[str]:
         nar = sc.get("narration", "")
         if not nar.strip():
             p.append(f"scene {sid}: empty narration")
-        if LATIN.search(nar):
+        if english:
+            if DEVANAGARI.search(nar):
+                p.append(f"scene {sid}: narration must be English only")
+        elif LATIN.search(nar):
             p.append(f"scene {sid}: narration contains Roman letters; transliterate to Devanagari")
         if "board" in sc:
             p += _check_board(sc, {str(c.get("id")) for c in script.get("cast") or []})

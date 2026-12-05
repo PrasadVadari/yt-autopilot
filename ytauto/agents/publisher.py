@@ -8,6 +8,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+from ..lang import ai_disclosure, caption_language, full_video_line
 from ..llm import read_json
 from ..log import get_logger
 from .. import youtube_client as ytc
@@ -79,7 +80,7 @@ def _upload(yt, cfg, path: Path, title: str, description: str, tags: list[str], 
     body = {
         "snippet": {"title": title[:100], "description": description[:4900], "tags": tags,
                     "categoryId": str(cfg.get("publishing.category_id", "27")),
-                    "defaultLanguage": "hi", "defaultAudioLanguage": "hi"},
+                    "defaultLanguage": caption_language(cfg), "defaultAudioLanguage": caption_language(cfg)},
         "status": _status_body(cfg, publish_at),
     }
     media = MediaFileUpload(str(path), chunksize=8 * 1024 * 1024, resumable=True, mimetype="video/mp4")
@@ -105,7 +106,8 @@ def _upload(yt, cfg, path: Path, title: str, description: str, tags: list[str], 
     return response["id"]
 
 
-def _extras(yt, wd: Path, youtube_id: str, thumb: Path | None, captions: Path | None) -> list[str]:
+def _extras(yt, wd: Path, youtube_id: str, thumb: Path | None, captions: Path | None,
+            cap_lang: str = "hi") -> list[str]:
     from googleapiclient.http import MediaFileUpload
     notes = []
     if thumb and thumb.exists():
@@ -115,8 +117,9 @@ def _extras(yt, wd: Path, youtube_id: str, thumb: Path | None, captions: Path | 
             notes.append(f"thumbnail not set ({e}); verify your channel phone number to enable custom thumbnails")
     if captions and captions.exists():
         try:
-            yt.captions().insert(part="snippet", body={"snippet": {"videoId": youtube_id, "language": "hi",
-                                                                   "name": "Hindi", "isDraft": False}},
+            yt.captions().insert(part="snippet", body={"snippet": {"videoId": youtube_id, "language": cap_lang,
+                                                                   "name": "English" if cap_lang == "en" else "Hindi",
+                                                                   "isDraft": False}},
                                  media_body=MediaFileUpload(str(captions), mimetype="application/octet-stream")).execute()
         except Exception as e:
             notes.append(f"captions not uploaded ({e})")
@@ -132,7 +135,7 @@ def publish_video(cfg, db, vid: int) -> str:
     yt = ytc.youtube(cfg)
     slot = next_long_slot(cfg, db)
     yid = _upload(yt, cfg, wd / "final.mp4", seo["title"], seo["description"], seo["tags"], slot)
-    notes = _extras(yt, wd, yid, wd / seo["thumbnail"], wd / "captions_hi.srt")
+    notes = _extras(yt, wd, yid, wd / seo["thumbnail"], wd / "captions_hi.srt", caption_language(cfg))
     db.update_video(vid, status="scheduled", youtube_id=yid,
                     publish_at=slot.replace(microsecond=0).isoformat(), error=None)
     db.event("INFO", f"uploaded long video {yid}, goes public {slot.isoformat()}", vid, "publish")
@@ -161,8 +164,7 @@ def upload_shorts(cfg, db, yt, parent_id: int) -> None:
             title = (sm.get("title") or sm.get("hook_text") or seo.get("title", ""))[:90]
             if "#shorts" not in title.lower():
                 title = f"{title} #Shorts"
-            desc = (f"{sm.get('hook_text', '')}\n\nपूरा वीडियो देखें: https://youtu.be/{yid}\n\n"
-                    f"इस वीडियो की आवाज़ AI वॉइस से बनी है। केवल शिक्षा के लिए, निवेश सलाह नहीं।\n#Shorts")
+            desc = f"{sm.get('hook_text', '')}\n\n{full_video_line(cfg, yid)}\n\n{ai_disclosure(cfg)}\n#Shorts"
             syid = _upload(yt, cfg, wd / sm["file"], title, desc, (seo.get("tags") or [])[:10], sslot)
             db.update_video(sh["id"], status="scheduled", youtube_id=syid,
                             publish_at=sslot.replace(microsecond=0).isoformat(), title=title, error=None)

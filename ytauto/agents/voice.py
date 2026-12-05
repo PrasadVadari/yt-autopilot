@@ -31,13 +31,14 @@ def _kokoro(model_path: str, voices_path: str):
     return Kokoro(model_path, voices_path)
 
 
-def prepare_text(text: str, lexicon: dict) -> str:
+def prepare_text(text: str, lexicon: dict, language: str = "hi") -> str:
     for k, val in sorted(lexicon.items(), key=lambda kv: -len(kv[0])):
         if re.match(r"^\w+$", k):
             text = re.sub(rf"\b{re.escape(k)}\b", val, text)
         else:
             text = text.replace(k, val)
-    text = numbers_to_hindi(text)
+    if language == "hi":
+        text = numbers_to_hindi(text)
     text = re.sub(r"\s+", " ", text).strip()
     return text
 
@@ -65,6 +66,9 @@ class Voice:
         self.scene_pause = int(cfg.get("voice.scene_pause_ms", 420)) / 1000
         self.lexicon = cfg.get("voice.lexicon", {}) or {}
         self.mock = bool(cfg.get("voice.mock", False))
+        from ..lang import lang
+        self.language = lang(cfg)
+        self.kokoro_lang = "en-us" if self.language == "en" else "hi"
 
     def synth(self, sentence: str) -> np.ndarray:
         if self.mock:  # test mode: soft tone, ~0.065s per character
@@ -74,13 +78,13 @@ class Voice:
         k = _kokoro(str(self.cfg.path(self.cfg.get("voice.model_path"))),
                     str(self.cfg.path(self.cfg.get("voice.voices_path"))))
         speed = self.q_speed if sentence.endswith("?") else self.speed
-        samples, sr = k.create(sentence, voice=self.voice, speed=speed, lang="hi")
+        samples, sr = k.create(sentence, voice=self.voice, speed=speed, lang=self.kokoro_lang)
         if sr != SR:
             raise RuntimeError(f"unexpected sample rate {sr}")
         return _trim(np.asarray(samples, dtype=np.float32))
 
     def scene(self, narration: str, out_wav: Path) -> dict:
-        text = prepare_text(narration, self.lexicon)
+        text = prepare_text(narration, self.lexicon, self.language)
         sentences = split_sentences(text) or [text]
         orig = split_sentences(re.sub(r"\s+", " ", narration).strip()) or [narration]
         if len(orig) != len(sentences):

@@ -17,6 +17,7 @@ from zoneinfo import ZoneInfo
 
 import requests
 
+from .lang import caption_language
 from .llm import read_json
 from .log import get_logger
 from . import youtube_client as ytc
@@ -123,7 +124,7 @@ def upload_for_review(cfg, db, vid: int) -> int | None:
     yt = ytc.youtube(cfg)
     if not v.get("youtube_id"):
         yid = _upload(yt, cfg, wd / "final.mp4", seo["title"], seo["description"], seo["tags"], None)
-        for n in _extras(yt, wd, yid, wd / seo["thumbnail"], wd / "captions_hi.srt"):
+        for n in _extras(yt, wd, yid, wd / seo["thumbnail"], wd / "captions_hi.srt", caption_language(cfg)):
             db.event("WARNING", n, vid, "review-upload")
         db.update_video(vid, youtube_id=yid)
         db.event("INFO", f"uploaded private for review: {yid}", vid, "review-upload")
@@ -135,8 +136,8 @@ def upload_for_review(cfg, db, vid: int) -> int | None:
         title = (sm.get("title") or sm.get("hook_text") or seo["title"])[:90]
         if "#shorts" not in title.lower():
             title = f"{title} #Shorts"
-        desc = (f"{sm.get('hook_text', '')}\n\nपूरा वीडियो देखें: https://youtu.be/{yid}\n\n"
-                f"इस वीडियो की आवाज़ AI वॉइस से बनी है। केवल शिक्षा के लिए, निवेश सलाह नहीं।\n#Shorts")
+        from .lang import ai_disclosure, full_video_line
+        desc = f"{sm.get('hook_text', '')}\n\n{full_video_line(cfg, yid)}\n\n{ai_disclosure(cfg)}\n#Shorts"
         syid = _upload(yt, cfg, wd / sm["file"], title, desc, seo["tags"][:10], None)
         db.update_video(sh["id"], youtube_id=syid, title=title)
     v = db.get_video(vid)

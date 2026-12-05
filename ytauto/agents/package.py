@@ -155,7 +155,45 @@ def make_wb_thumbnail(cfg, wd, text: str, highlight: str, script: dict, scene_id
     return out
 
 
+DISCLOSURE_EN = ("The narration in this video uses an AI voice; research, script and fact-checking were reviewed by a "
+                 "human. For education only, not financial advice.")
+
+TITLE_RULES_EN = """TITLE RULES:
+- A title must make the viewer think "wait, really?": a surprising specific number, a contrast or a hidden truth,
+  40-65 characters, plain American English.
+- Good patterns: contrast ("A $40 Rocket Part Costs NASA $4,000"), hidden winner ("The Real Winner of Every
+  Satellite Launch Isn't SpaceX"), personal stake ("Your Phone Uses 31 Satellites Every Day").
+- No generic labels ("Explained", "The Truth About", "Everything You Need to Know"), no ALL CAPS sentences, no
+  emoji, no false promises. Every number in the title must appear in the video.
+- Write 5 candidates, then pick the best. Thumbnail text: max 4 words that ADD to the title, not repeat it.
+"""
+
+
+def seo_prompt_en(cfg, script: dict, chapters: list, learnings: dict) -> str:
+    return TITLE_RULES_EN + f"""You are the SEO agent for the English YouTube channel "{cfg.get('channel.name')}" ({cfg.get('channel.niche')}).
+Audience: {cfg.get('channel.audience')}
+Video summary: {script.get('summary')}
+Working title: {script.get('working_title')}
+Chapters: {json.dumps([c[1] for c in chapters])}
+Thumbnail idea: {json.dumps(script.get('thumbnail_idea', {}))}
+Learnings from our analytics: {json.dumps(learnings.get('title_patterns', []) if learnings else [], ensure_ascii=False)}
+
+TODAY'S DATE: {date.today().isoformat()}
+Write metadata that is accurate (no clickbait that the video does not deliver; misleading metadata violates
+YouTube policy). Title and thumbnail text must be TRUE TODAY: never put an old record or price in them as if it
+were current; for fast-changing numbers prefer wording without the number, or include the month/year. Include the
+main search phrase people would type. Description intro: 2-3 plain sentences, first one contains the main keyword.
+
+Reply ONLY JSON: {{"titles": ["t1","t2","t3","t4","t5"], "best": 0, "description_intro": "...",
+"tags": ["10-18 search phrases"], "hashtags": ["#a","#b","#c"],
+"pinned_comment": "a genuine question to viewers", "thumbnail_text": "2-4 WORDS",
+"thumbnail_highlight": "one word", "short_titles": ["title for short 1 under 60 chars", "title for short 2"]}}"""
+
+
 def seo_prompt(cfg, script: dict, chapters: list, learnings: dict) -> str:
+    from ..lang import is_en
+    if is_en(cfg):
+        return seo_prompt_en(cfg, script, chapters, learnings)
     v3 = str(cfg.get("production.style", "v1")) == "v3"
     rules = TITLE_RULES_V3 if v3 else ""
     return rules + f"""You are the SEO agent for the Hinglish YouTube channel "{cfg.get('channel.name')}" ({cfg.get('channel.niche')}).
@@ -180,7 +218,7 @@ Reply ONLY JSON: {{"titles": ["t1","t2","t3","t4","t5"], "best": 0, "description
 
 
 def build_description(intro: str, chapters: list, sources: list, credits: list, hashtags: list,
-                      extra: str = "") -> str:
+                      extra: str = "", disclosure: str = DISCLOSURE) -> str:
     parts = [intro.strip(), ""]
     if chapters:
         parts.append("⏱ Chapters")
@@ -196,7 +234,7 @@ def build_description(intro: str, chapters: list, sources: list, credits: list, 
         parts.append("")
     if extra:
         parts += [extra.strip(), ""]
-    parts.append(DISCLOSURE)
+    parts.append(disclosure)
     parts.append("")
     parts.append(" ".join(hashtags[:3]))
     desc = "\n".join(parts)
@@ -204,6 +242,7 @@ def build_description(intro: str, chapters: list, sources: list, credits: list, 
 
 
 def run(cfg, db, claude, vid: int) -> dict:
+    from ..lang import is_en
     v = db.get_video(vid)
     wd = cfg.path(v["workdir"])
     out = wd / "seo.json"
@@ -222,7 +261,8 @@ def run(cfg, db, claude, vid: int) -> dict:
         tags.pop()
     extra = cfg.get("publishing.description_footer", "") or ""
     desc = build_description(meta.get("description_intro", ""), chapters, script.get("sources", []),
-                             visuals.get("credits", []), meta.get("hashtags", []), extra)
+                             visuals.get("credits", []), meta.get("hashtags", []), extra,
+                             DISCLOSURE_EN if is_en(cfg) else DISCLOSURE)
     tidea = script.get("thumbnail_idea", {}) or {}
     maker = make_wb_thumbnail if str(cfg.get("production.style", "v1")) == "v3" else make_thumbnail
     thumb = maker(cfg, wd, meta.get("thumbnail_text") or tidea.get("text") or best,
