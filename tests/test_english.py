@@ -50,3 +50,9 @@ def test_currency_on_board(monkeypatch):
     assert wb.fmt_value(67, "M", "$") == "$67M"
     assert wb.fmt_value(40, "L") == "₹40 L"  # Hindi default unchanged
     assert wb.fmt_value(8.5, "%", "$") == "8.5%"
+
+
+def test_no_double_currency():
+    from ytauto import whiteboard as wb
+    assert wb.fmt_value(3138, "₹/महीना") == "3,138 ₹/महीना"
+    assert wb.fmt_value(2400, "$/month", "$") == "2,400 $/month"

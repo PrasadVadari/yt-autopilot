@@ -417,6 +417,8 @@ def fmt_value(v: float, unit: str = "", prefix: str = "₹") -> str:
     num = f"{v:,.0f}" if abs(v) >= 10 or float(v).is_integer() else f"{v:,.1f}"
     if u == "%":
         return f"{num}%"
+    if prefix and prefix in u:  # unit "₹/महीना" already carries the symbol: no "₹3,138 ₹/महीना"
+        prefix = ""
     if prefix == "$" and u in ("K", "M", "B", "T"):  # US style: $67M
         return f"${num}{u}"
     return f"{prefix}{num}{(' ' + u) if u else ''}"
