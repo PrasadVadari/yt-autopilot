@@ -94,12 +94,21 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/setup
+        with:
+          full: "false"
       - name: Restore state
         run: scripts/state.sh restore "$YT_CHANNEL"
+      # the 2nd/3rd nightly tries normally skip: decide that before the heavy setup (saves GitHub minutes)
+      - id: pre
+        name: Will this run make a video?
+        run: python run.py cloud-precheck
+      - if: steps.pre.outputs.go == 'true'
+        uses: ./.github/actions/setup
       - name: Make video and open review issue
+        if: steps.pre.outputs.go == 'true'
         run: python run.py cloud-produce
       - name: Save state
-        if: always()
+        if: always() && steps.pre.outputs.go == 'true'
         run: scripts/state.sh save "$YT_CHANNEL"
       - name: Keep log for 7 days
         if: always()

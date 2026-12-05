@@ -161,3 +161,15 @@ def test_channel_labels(monkeypatch):
     assert cloud.issue_labels(load_config(channel="launch-ledger"), "review") == ["review", "ch:launch-ledger"]
     assert cloud.channel_from_labels(["review", "ch:launch-ledger"]) == "launch-ledger"
     assert cloud.channel_from_labels(["ch:../x", "status"]) is None
+
+
+def test_produce_blocker_matches_produce_rules(tmp_path, monkeypatch):
+    from ytauto import cloud
+    cfg, db, vid, fake, calls = _setup(tmp_path, monkeypatch)
+    db.update_video(vid, status="scheduled")
+    assert "guard 30 h" in cloud.produce_blocker(cfg, db)
+    assert cloud.produce_blocker(cfg, db, force=True) is None
+    db.update_video(vid, status="voiced")  # half-made, abandoned by cloud-produce: does not block
+    assert cloud.produce_blocker(cfg, db) is None
+    db.kv_set("paused", True)
+    assert "paused" in cloud.produce_blocker(cfg, db, force=True)

@@ -74,7 +74,7 @@ def main() -> int:
     ap.add_argument("command", choices=["check", "voice-test", "demo", "auth", "produce", "resume", "publish",
                                         "analytics", "optimize", "niche-review", "dashboard", "nightly", "daily",
                                         "cloud-produce", "cloud-decide", "cloud-daily", "cloud-demo", "cloud-pilot",
-                                        "cloud-plan", "cloud-onboard"])
+                                        "cloud-plan", "cloud-onboard", "cloud-precheck"])
     ap.add_argument("--count", type=int, default=None)
     ap.add_argument("--no-browser", action="store_true")
     args = ap.parse_args()
@@ -106,6 +106,8 @@ def main() -> int:
         return cmd_cloud_plan(cfg)
     if args.command == "cloud-onboard":
         return cmd_cloud_onboard(cfg)
+    if args.command == "cloud-precheck":
+        return cmd_cloud_precheck(cfg)
     from ytauto.pipeline import Pipeline
     if args.command.startswith("cloud-"):
         return cloud_main(cfg, args.command)
@@ -151,6 +153,24 @@ def main() -> int:
     except UsageLimitError as e:
         print("Claude Pro usage limit reached. The system will continue automatically on the next run.\n", e)
         return 2
+    return 0
+
+
+def _forced() -> bool:
+    return os.environ.get("FORCE_PRODUCE", "").lower() in ("1", "true", "yes")
+
+
+def cmd_cloud_precheck(cfg) -> int:
+    """Cheap check before the heavy setup (FFmpeg, voice model, Claude Code): will cloud-produce make a video?
+    Saves GitHub minutes on the 2nd/3rd nightly tries, which normally just skip. Changes nothing."""
+    from ytauto import cloud
+    from ytauto.db import DB
+    blocker = cloud.produce_blocker(cfg, DB(cfg.data_dir / "ytauto.db"), force=_forced())
+    print("precheck:", f"skip ({blocker})" if blocker else "go")
+    out = os.environ.get("GITHUB_OUTPUT")
+    if out:
+        with open(out, "a", encoding="utf-8") as f:
+            f.write(f"go={'false' if blocker else 'true'}\n")
     return 0
 
 
@@ -277,22 +297,12 @@ def cloud_main(cfg, command: str) -> int:
             for v in p.db.list_videos(kind="long", status="failed"):
                 if v.get("step") not in ("research", "script") and v.get("attempts", 0) < 3:
                     p.db.update_video(v["id"], attempts=3)
-            for v in p.db.list_videos(kind="long", status=["voiced", "visuals_ready", "rendered", "packaged"]):
+            for v in p.db.list_videos(kind="long", status=list(cloud.INTERRUPTED)):
                 p.db.update_video(v["id"], status="failed", attempts=3, error="interrupted cloud run (media not kept)")
-            if cloud.is_paused(p.db, check_global=True):
-                print("skip: automation paused from mobile (comment `resume all` on the status issue)")
-                return 0
-            cap = int(cfg.get("limits.max_long_videos_per_week", 2))
-            if cloud.videos_this_week(p.db) >= cap and os.environ.get("FORCE_PRODUCE", "").lower() not in ("1", "true", "yes"):
-                print(f"skip: weekly limit reached ({cap} long videos in 7 days) - protects Claude usage for office work")
-                p.db.event("INFO", f"produce skipped: weekly limit {cap} reached", None, "produce")
-                return 0
-            recent = cloud.recent_long_video(p.db, hours=30)
-            if recent and os.environ.get("FORCE_PRODUCE", "").lower() not in ("1", "true", "yes"):
-                # GitHub can start a scheduled run hours late. If a video was already made in the last 30 hours,
-                # this run must not make a second one (5 Dec: a 5-hour-late run made an extra video).
-                print(f"skip: video #{recent['id']} was already made at {recent['created_at']} (guard 30 h)")
-                p.db.event("INFO", f"produce skipped: video #{recent['id']} made in the last 30 h", None, "produce")
+            blocker = cloud.produce_blocker(cfg, p.db, force=_forced())
+            if blocker:
+                print("skip:", blocker)
+                p.db.event("INFO", f"produce skipped: {blocker}", None, "produce")
                 return 0
             try:
                 p.optimize()
