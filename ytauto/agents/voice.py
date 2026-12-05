@@ -7,6 +7,8 @@ Output per scene: audio/scene_XXX.wav + timings (for exact subtitles).
 """
 from __future__ import annotations
 
+import json
+import os
 import re
 from functools import lru_cache
 from pathlib import Path
@@ -69,8 +71,60 @@ class Voice:
         from ..lang import lang
         self.language = lang(cfg)
         self.kokoro_lang = "en-us" if self.language == "en" else "hi"
+        self.engine = str(cfg.get("voice.engine", "kokoro")).lower()
+        if self.engine == "chatterbox":
+            self.voice = "chatterbox-multilingual"
+        self.cache: dict[str, Path] = {}
+
+    # ---------------------------------------------------------------- Chatterbox (Hindi voice "B")
+    def sentences_for(self, narration: str) -> list[str]:
+        text = prepare_text(narration, self.lexicon, self.language)
+        return split_sentences(text) or [text]
+
+    def pregenerate(self, narrations: list[str], cache_dir: Path) -> dict:
+        """Chatterbox is slow to load, so every sentence of the video is made in one worker run (own Python
+        environment). Returns the worker's quality report summary."""
+        import hashlib
+        import subprocess
+        if self.mock or self.engine != "chatterbox":
+            return {}
+        cache_dir.mkdir(parents=True, exist_ok=True)
+        items, seen = [], set()
+        for nar in narrations:
+            for sent in self.sentences_for(nar):
+                sid = "s_" + hashlib.sha1(sent.encode("utf-8")).hexdigest()[:16]
+                self.cache[sent] = cache_dir / f"{sid}.wav"
+                if sid not in seen:
+                    seen.add(sid)
+                    items.append({"id": sid, "text": sent})
+        todo = [it for it in items if not (cache_dir / f"{it['id']}.wav").exists()]
+        if todo:
+            job = {"out_dir": str(cache_dir), "language": self.language, "items": todo,
+                   "params": dict(self.cfg.get("voice.chatterbox_params", {}) or {}),
+                   "attempts": int(self.cfg.get("voice.chatterbox_attempts", 3)),
+                   "min_similarity": float(self.cfg.get("voice.chatterbox_min_similarity", 0.8)),
+                   "asr_model": str(self.cfg.get("voice.asr_model", "small"))}
+            job_path = cache_dir / "job.json"
+            job_path.write_text(json.dumps(job, ensure_ascii=False), encoding="utf-8")
+            py = os.environ.get("CHATTERBOX_PYTHON") or str(self.cfg.get("voice.chatterbox_python", "/tmp/cb/bin/python"))
+            worker = Path(__file__).resolve().parents[1] / "tts_chatterbox_worker.py"
+            log.info("chatterbox: %d sentences to make", len(todo))
+            subprocess.run([py, str(worker), str(job_path)], check=True)
+        report = json.loads((cache_dir / "report.json").read_text(encoding="utf-8")) if (cache_dir / "report.json").exists() else []
+        weak = [r for r in report if not r.get("ok")]
+        return {"sentences": len(items), "weak": len(weak),
+                "weak_examples": [{"text": r["text"], "heard": r["takes"][-1]["heard"],
+                                   "similarity": max(t["similarity"] for t in r["takes"])} for r in weak[:10]]}
 
     def synth(self, sentence: str) -> np.ndarray:
+        if self.engine == "chatterbox" and not self.mock:
+            path = self.cache.get(sentence)
+            if not path or not path.exists():
+                raise RuntimeError(f"chatterbox audio missing for: {sentence[:60]}")
+            a, sr = sf.read(path, dtype="float32")
+            if sr != SR:
+                raise RuntimeError(f"unexpected sample rate {sr}")
+            return a if a.ndim == 1 else a.mean(axis=1)
         if self.mock:  # test mode: soft tone, ~0.065s per character
             dur = max(0.6, 0.065 * len(sentence))
             t = np.linspace(0, dur, int(SR * dur), endpoint=False)
@@ -126,6 +180,8 @@ def run(cfg, db, vid: int) -> dict:
         return read_json(out)
     script = read_json(wd / "script.json")
     voice = Voice(cfg)
+    hooks = [sh["hook_narration"] for sh in script.get("shorts", []) if sh.get("hook_narration")]
+    tts_report = voice.pregenerate([sc["narration"] for sc in script["scenes"]] + hooks, wd / "audio" / "tts")
     scenes = []
     for sc in script["scenes"]:
         wav = wd / "audio" / f"scene_{sc['id']:03d}.wav"
@@ -140,6 +196,8 @@ def run(cfg, db, vid: int) -> dict:
     write_json(wd / "script.json", script)
     total = sum(s["duration"] for s in scenes)
     result = {"voice": voice.voice, "total_seconds": round(total, 2), "scenes": scenes}
+    if tts_report:
+        result["tts_report"] = tts_report
     write_json(out, result)
     log.info("voice total: %.1f min", total / 60)
     return result

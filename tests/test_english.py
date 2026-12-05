@@ -56,3 +56,33 @@ def test_no_double_currency():
     from ytauto import whiteboard as wb
     assert wb.fmt_value(3138, "₹/महीना") == "3,138 ₹/महीना"
     assert wb.fmt_value(2400, "$/month", "$") == "2,400 $/month"
+
+
+def test_chatterbox_worker_helpers():
+    from ytauto import tts_chatterbox_worker as w
+    import numpy as np
+    assert w.similarity("रोहित ने फ़्लैट बुक किया।", "रोहित ने फ्लैट बुक किया") > 0.95
+    assert w.similarity("एक दो तीन चार पाँच छह", "एक दो") < 0.6
+    assert w.tts_text("सिर्फ़ तीस लाख।", "hi") == "सिर्फ़ तीस लाख."
+    wav = np.ones(24000 * 3, dtype=np.float32)
+    cut = w.cut_to_words(wav, [(0.5, 0.9), (1.0, 2.0)])
+    assert abs(len(cut) / 24000 - (2.18 - 0.44)) < 0.01
+
+
+def test_chatterbox_voice_uses_pregenerated_audio(tmp_path, monkeypatch):
+    import numpy as np, soundfile as sf, subprocess
+    from ytauto.agents.voice import Voice
+    cfg = load_config().with_overrides({"voice": {**load_config().get("voice"), "engine": "chatterbox"}})
+    v = Voice(cfg)
+
+    def fake_run(cmd, check):  # stands in for the worker: writes one wav per job item
+        import json
+        job = json.loads(open(cmd[2], encoding="utf-8").read())
+        for it in job["items"]:
+            sf.write(f"{job['out_dir']}/{it['id']}.wav", np.zeros(12000, dtype=np.float32), 24000)
+        open(f"{job['out_dir']}/report.json", "w").write("[]")
+    monkeypatch.setattr(subprocess, "run", fake_run)
+    rep = v.pregenerate(["पहला वाक्य। दूसरा वाक्य?"], tmp_path / "tts")
+    assert rep["sentences"] == 2 and rep["weak"] == 0
+    info = v.scene("पहला वाक्य। दूसरा वाक्य?", tmp_path / "s.wav")
+    assert len(info["sentences"]) == 2 and info["duration"] > 1.0

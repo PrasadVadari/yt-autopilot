@@ -4,6 +4,11 @@ name: Voice samples
 # Nothing is uploaded to YouTube and the normal automation is not touched.
 on:
   workflow_dispatch:
+    inputs:
+      only_b:
+        description: "Only voice B (Chatterbox) variants through the real voice pipeline"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -17,10 +22,22 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/setup
+        with:
+          chatterbox: ${{ inputs.only_b && 'true' || 'false' }}
+      - name: Voice B variants (Chatterbox, real pipeline with Whisper check)
+        if: inputs.only_b
+        env:
+          CHATTERBOX_PYTHON: /tmp/cb/bin/python
+        run: |
+          [ -z "${HF_TOKEN:-}" ] && unset HF_TOKEN
+          python scripts/voice_samples_b.py /tmp/samples
+          rm -rf /tmp/samples/_tts
       - name: Kokoro voices (current engine)
+        if: ${{ !inputs.only_b }}
         continue-on-error: true
         run: python scripts/voice_samples.py kokoro /tmp/samples
       - name: Chatterbox Multilingual (MIT, built-in voice)
+        if: ${{ !inputs.only_b }}
         continue-on-error: true
         run: |
           [ -z "$HF_TOKEN" ] && unset HF_TOKEN
@@ -29,6 +46,7 @@ jobs:
           pip install -q chatterbox-tts
           python scripts/voice_samples.py chatterbox /tmp/samples
       - name: Indic Parler-TTS (Apache-2.0; needs HF_TOKEN with access, else skipped)
+        if: ${{ !inputs.only_b }}
         continue-on-error: true
         run: |
           [ -z "$HF_TOKEN" ] && unset HF_TOKEN
