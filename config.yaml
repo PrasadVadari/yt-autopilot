@@ -115,3 +115,7 @@ storage:
 dashboard:
   host: "127.0.0.1"
   port: 8050
+
+limits:
+  # Protects Claude Pro usage for office work (Prasad, 4 Dec): no more long videos than this per 7 days.
+  max_long_videos_per_week: 2

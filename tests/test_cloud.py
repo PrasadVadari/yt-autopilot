@@ -125,3 +125,15 @@ def test_recent_long_video_guard(tmp_path, monkeypatch):
     assert cloud.recent_long_video(db, hours=30)["id"] == vid
     db.update_video(vid, created_at="2020-01-01T00:00:00+00:00")
     assert cloud.recent_long_video(db, hours=30) is None
+
+
+def test_pause_resume_and_weekly_cap(tmp_path, monkeypatch):
+    from ytauto import cloud
+    cfg, db, vid, fake, calls = _setup(tmp_path, monkeypatch)
+    assert cloud.parse_control("pause all") == "pause" and cloud.parse_control("Resume all") == "resume"
+    assert cloud.parse_control("please pause it later") is None
+    cloud.apply_control(cfg, db, 1, "pause all")
+    assert cloud.is_paused(db)
+    cloud.apply_control(cfg, db, 1, "resume all")
+    assert not cloud.is_paused(db)
+    assert cloud.videos_this_week(db) == 1

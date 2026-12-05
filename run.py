@@ -168,7 +168,11 @@ def cloud_main(cfg, command: str) -> int:
     _write_cloud_secrets(cfg)
     p = Pipeline(cfg)
     if command == "cloud-decide":
-        result = cloud.apply_decision(cfg, p.db, int(os.environ["ISSUE_NUMBER"]), os.environ.get("COMMENT_BODY", ""))
+        labels = [x.strip() for x in os.environ.get("ISSUE_LABELS", "").split(",") if x.strip()]
+        if "status" in labels:  # mobile commands on the dashboard issue
+            result = cloud.apply_control(cfg, p.db, int(os.environ["ISSUE_NUMBER"]), os.environ.get("COMMENT_BODY", ""))
+        else:
+            result = cloud.apply_decision(cfg, p.db, int(os.environ["ISSUE_NUMBER"]), os.environ.get("COMMENT_BODY", ""))
         print("decision:", result)
         try:
             cloud.update_status_issue(cfg, p.db)
@@ -189,6 +193,14 @@ def cloud_main(cfg, command: str) -> int:
                     p.db.update_video(v["id"], attempts=3)
             for v in p.db.list_videos(kind="long", status=["voiced", "visuals_ready", "rendered", "packaged"]):
                 p.db.update_video(v["id"], status="failed", attempts=3, error="interrupted cloud run (media not kept)")
+            if cloud.is_paused(p.db):
+                print("skip: automation paused from mobile (comment `resume all` on the status issue)")
+                return 0
+            cap = int(cfg.get("limits.max_long_videos_per_week", 2))
+            if cloud.videos_this_week(p.db) >= cap and os.environ.get("FORCE_PRODUCE", "").lower() not in ("1", "true", "yes"):
+                print(f"skip: weekly limit reached ({cap} long videos in 7 days) - protects Claude usage for office work")
+                p.db.event("INFO", f"produce skipped: weekly limit {cap} reached", None, "produce")
+                return 0
             recent = cloud.recent_long_video(p.db, hours=30)
             if recent and os.environ.get("FORCE_PRODUCE", "").lower() not in ("1", "true", "yes"):
                 # GitHub can start a scheduled run hours late. If a video was already made in the last 30 hours,
