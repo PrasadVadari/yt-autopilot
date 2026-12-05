@@ -339,6 +339,19 @@ def _hook_png(cfg, text: str, path: Path, W: int) -> None:
     img.save(path)
 
 
+def _paper_colour(video: Path) -> str:
+    """Board background as it looks after encoding (a fixed RGB value shows a visible seam around the board)."""
+    from ..whiteboard import BG
+    png = video.with_name("paper.png")
+    try:
+        run_ffmpeg(["-i", str(video), "-frames:v", "1", "-vf", "crop=8:8:4:4", str(png)])
+        with Image.open(png) as im:
+            r, g, b = im.convert("RGB").getpixel((4, 4))
+        return "0x%02X%02X%02X" % (r, g, b)
+    except Exception:
+        return "0x%02X%02X%02X" % tuple(BG[:3])
+
+
 def render_short(cfg, wd: Path, sh_index: int, short: dict, script: dict, voice: dict) -> dict:
     W, H = int(cfg.get("shorts.width", 1080)), int(cfg.get("shorts.height", 1920))
     max_s = float(cfg.get("shorts.max_seconds", 58))
@@ -376,11 +389,23 @@ def render_short(cfg, wd: Path, sh_index: int, short: dict, script: dict, voice:
     _hook_png(cfg, short.get("hook_text", ""), sdir / "hook.png", W)
     fontsdir = _posix_rel(cfg.fonts_dir, sdir)
     fg_h = int(W * 9 / 16)
-    fc = (f"[0:v]tpad=start_duration={hook_d:.3f}:start_mode=clone,split=2[a][b];"
-          f"[a]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},boxblur=30:2,eq=brightness=-0.25[bg];"
-          f"[b]scale={W}:{fg_h}[fg];[bg][fg]overlay=0:{int(H * 0.30)}[v1];"
-          f"[v1][1:v]overlay=0:{int(H * 0.08)}[v2];"
-          f"[v2]ass=captions.ass:fontsdir={fontsdir}:shaping=complex,format=yuv420p[v]")
+    if str(cfg.get("production.style", "v1")) == "v3":
+        # whiteboard: no blurred copy; crop the drawing area (slots sit at x 400-1520 of 1920) and put it large
+        # on the same paper colour, so a phone screen shows big drawings instead of a small strip
+        cw = 1480
+        fg_h = int(round(1080 * W / cw / 2) * 2)
+        paper = _paper_colour(seg)
+        fc = (f"color=c={paper}:s={W}x{H}:r={cfg.get('video.fps', 30)}[bg];"
+              f"[0:v]tpad=start_duration={hook_d:.3f}:start_mode=clone,crop={cw}:1080:{(1920 - cw) // 2}:0,"
+              f"scale={W}:{fg_h}[fg];[bg][fg]overlay=0:{int(H * 0.27)}:shortest=1[v1];"
+              f"[v1][1:v]overlay=0:{int(H * 0.06)}[v2];"
+              f"[v2]ass=captions.ass:fontsdir={fontsdir}:shaping=complex,format=yuv420p[v]")
+    else:
+        fc = (f"[0:v]tpad=start_duration={hook_d:.3f}:start_mode=clone,split=2[a][b];"
+              f"[a]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},boxblur=30:2,eq=brightness=-0.25[bg];"
+              f"[b]scale={W}:{fg_h}[fg];[bg][fg]overlay=0:{int(H * 0.30)}[v1];"
+              f"[v1][1:v]overlay=0:{int(H * 0.08)}[v2];"
+              f"[v2]ass=captions.ass:fontsdir={fontsdir}:shaping=complex,format=yuv420p[v]")
     out = sdir / "short.mp4"
     run_ffmpeg(["-i", "segment.mp4", "-i", "hook.png", "-i", "mix.m4a", "-filter_complex", fc,
                 "-map", "[v]", "-map", "2:a", "-t", f"{total:.3f}", "-r", str(cfg.get('video.fps', 30)),

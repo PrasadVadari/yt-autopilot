@@ -94,7 +94,11 @@ BOARD_TYPES = {"person", "object", "bubble", "flow", "arrow", "stack", "compare"
 
 
 def _sentence_count(narration: str) -> int:
-    return max(1, len([x for x in re.split(r"(?<=[।?!])\s*", narration or "") if x.strip()]))
+    """Same split as the voice step (।/?/!/. and very long sentences at commas), because board "at" indexes
+    the voice's sentences. English needs the ".", which the old Hindi-only split missed."""
+    from .voice import split_sentences
+    text = re.sub(r"\s+", " ", narration or "").strip()
+    return max(1, len(split_sentences(text)))
 
 
 def _check_board(sc: dict, cast_ids: set) -> list[str]:

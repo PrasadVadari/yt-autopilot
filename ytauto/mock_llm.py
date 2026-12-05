@@ -97,7 +97,61 @@ def to_v3(script: dict) -> dict:
     return out
 
 
+EN_SCRIPT = {
+    "working_title": "DEMO: Where a $67M Rocket Launch Really Goes",
+    "summary": "Demo English whiteboard story. Follows one launch bill.",
+    "open_loop": "If fuel is under 1%, what costs $67 million?",
+    "cast": [{"id": "maya", "name": "Maya", "role": "engineer", "color": "teal"}],
+    "scenes": [
+        {"id": 1, "section": "The bill", "narration": "A single rocket launch costs about sixty seven million dollars. "
+         "But the fuel is less than one percent of that. So where does the rest go?",
+         "board": [{"at": 0, "type": "object", "id": "r", "kind": "rocket", "label": "Falcon 9", "value": "$67M", "pos": "right"},
+                   {"at": 1, "type": "text", "text": "Fuel < 1%", "pos": "top", "size": "big", "color": "red"},
+                   {"at": 2, "type": "circle", "target": "r"}]},
+        {"id": 2, "section": "The bill", "narration": "Maya started her first job at a launch company in Texas. "
+         "She expected fuel to be the big cost. She was wrong.",
+         "board": [{"at": 0, "type": "person", "id": "m", "who": "maya", "mood": "happy", "pos": "left"},
+                   {"at": 1, "type": "bubble", "who": "m", "text": "Fuel must be expensive!"},
+                   {"at": 2, "type": "cross", "target": "m"}]},
+        {"id": 3, "section": "Where it goes", "narration": "Most of the money pays for the rocket itself. "
+         "Engines, tanks and computers take the biggest share. People and checks take the rest.",
+         "board": [{"at": 0, "type": "stack", "id": "s1", "label": "hardware", "value": 45, "unit": "M", "prefix": "$", "color": "blue"},
+                   {"at": 1, "type": "stack", "id": "s2", "label": "people", "value": 15, "unit": "M", "prefix": "$", "color": "orange"},
+                   {"at": 2, "type": "stack", "id": "s3", "label": "fuel", "value": 0.5, "unit": "M", "prefix": "$", "color": "red"}]},
+        {"id": 4, "section": "Reuse", "narration": "That is why landing the booster matters so much. "
+         "Fly it ten times, and the hardware cost is shared ten ways.",
+         "board": [{"at": 0, "type": "object", "id": "b", "kind": "rocket", "label": "booster", "pos": "left"},
+                   {"at": 1, "type": "counter", "label": "flights", "from": 1, "to": 10, "unit": "", "prefix": ""},
+                   {"at": 1, "type": "arrow", "from": "b", "to": "b", "label": "again"}]},
+        {"id": 5, "section": "Payoff", "narration": "So the real price of space is not fuel. It is throwing the rocket away. "
+         "Subscribe if you want the next bill explained.",
+         "board": [{"at": 0, "type": "person", "id": "m", "who": "maya", "mood": "shocked", "pos": "left"},
+                   {"at": 0, "type": "object", "id": "e", "kind": "earth", "label": "orbit", "pos": "right"},
+                   {"at": 1, "type": "text", "text": "Reuse = cheap space", "pos": "top", "size": "big", "color": "green"}]},
+    ],
+    "sources": [{"title": "Demo source", "url": "https://example.com/demo", "used_for": "demo"}],
+    "shorts": [{"scene_ids": [1, 2, 3], "hook_narration": "Rocket fuel is under one percent of the bill.",
+                "hook_text": "FUEL IS CHEAP"}],
+    "thumbnail_idea": {"text": "FUEL IS CHEAP", "highlight": "CHEAP", "doodle": "rocket"},
+}
+
+
 def handler(task: str, prompt: str):
+    english = ("English YouTube channel" in prompt or "faceless English YouTube" in prompt
+               or EN_SCRIPT["working_title"] in prompt)
+    if english and task in ("script", "fix_script", "critic", "retention"):
+        sc = copy.deepcopy(EN_SCRIPT)
+        if task == "critic":
+            return {"issues_found": ["demo: none"], "script": sc}
+        if task == "retention":
+            return {"changes": ["demo: none"], "script": sc}
+        return sc
+    if english and task == "seo":
+        return {"titles": ["DEMO: Rocket Fuel Is Under 1% of a $67M Launch"], "best": 0,
+                "description_intro": "Demo: where the money in a rocket launch really goes.",
+                "tags": ["rocket launch cost", "space economy", "demo"], "hashtags": ["#Space", "#Economy", "#Demo"],
+                "pinned_comment": "What did you think the biggest cost was?", "thumbnail_text": "FUEL IS CHEAP",
+                "thumbnail_highlight": "CHEAP", "short_titles": ["Rocket fuel is the cheapest part"]}
     if task in ("script", "fix_script", "critic", "retention") and ("STORY RULES" in prompt or '"board"' in prompt):
         v3 = to_v3(DEMO_SCRIPT)
         if task == "critic":
