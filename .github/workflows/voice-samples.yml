@@ -23,6 +23,7 @@ jobs:
       - name: Chatterbox Multilingual (MIT, built-in voice)
         continue-on-error: true
         run: |
+          [ -z "$HF_TOKEN" ] && unset HF_TOKEN
           python -m venv /tmp/cb && . /tmp/cb/bin/activate
           pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
           pip install -q chatterbox-tts
@@ -30,9 +31,10 @@ jobs:
       - name: Indic Parler-TTS (Apache-2.0; needs HF_TOKEN with access, else skipped)
         continue-on-error: true
         run: |
+          [ -z "$HF_TOKEN" ] && unset HF_TOKEN
           python -m venv /tmp/pt && . /tmp/pt/bin/activate
-          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
           pip install -q git+https://github.com/huggingface/parler-tts.git soundfile
+          pip install -q --force-reinstall --no-deps torch torchaudio --index-url https://download.pytorch.org/whl/cpu
           python scripts/voice_samples.py parler /tmp/samples
       - name: Convert to mp3 and push to the voice-samples branch
         run: |
