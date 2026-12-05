@@ -121,6 +121,13 @@ def upload_for_review(cfg, db, vid: int) -> int | None:
         return None
     wd = cfg.path(v["workdir"])
     seo = read_json(wd / "seo.json")
+    if not (wd / "inspection.json").exists():
+        from .agents import inspector
+        try:
+            inspector.run(cfg, db, vid)
+        except Exception as e:  # an inspector crash must never pass a video
+            from .llm import write_json
+            write_json(wd / "inspection.json", {"ok": False, "problems": [f"inspector crashed: {e}"], "warnings": []})
     yt = ytc.youtube(cfg)
     if not v.get("youtube_id"):
         yid = _upload(yt, cfg, wd / "final.mp4", seo["title"], seo["description"], seo["tags"], None)
@@ -145,6 +152,13 @@ def upload_for_review(cfg, db, vid: int) -> int | None:
     v = db.get_video(vid)
     if v["meta"].get("issue"):
         return v["meta"]["issue"]
+    insp = read_json(wd / "inspection.json", {}) or {}
+    if insp.get("ok") and not cfg.get("publishing.require_review", True):
+        # review switched off for this channel and the inspector passed: schedule it now, no notification
+        lines = schedule_approved(cfg, db, vid, "auto: inspector passed")
+        db.merge_meta(vid, auto_published=True)
+        db.event("INFO", "auto-scheduled (inspector passed, review off): " + " | ".join(lines), vid, "review")
+        return None
     issue = gh("POST", "/issues", json={"title": f"Review #{vid}: {seo['title']}"[:250],
                                         "body": review_body(cfg, db, vid), "labels": issue_labels(cfg, "review")})
     db.merge_meta(vid, issue=issue["number"])
@@ -159,8 +173,12 @@ def review_body(cfg, db, vid: int) -> str:
     render = read_json(wd / "render.json", {}) or {}
     seo = read_json(wd / "seo.json", {}) or {}
     shorts = sorted(db.list_videos(kind="short", parent_id=vid), key=lambda x: x["id"])
+    insp = read_json(wd / "inspection.json", {}) or {}
+    from .agents.inspector import summary_md
     lines = [
         f"@{owner()} naya video review ke liye taiyaar hai.",
+        "",
+        summary_md(insp),
         "",
         f"**Title:** {seo.get('title', '')}",
         f"**Length:** {round((render.get('seconds') or 0) / 60, 1)} min",
@@ -277,6 +295,26 @@ def videos_this_week(db) -> int:
     return n
 
 
+def schedule_approved(cfg, db, vid: int, note: str = "", yt=None) -> list[str]:
+    """Gives the video and its Shorts their public times (same rules for a human approve and auto-publish)."""
+    from .agents.publisher import next_long_slot, schedule_existing, short_slots
+    yt = yt or ytc.youtube(cfg)
+    v = db.get_video(vid)
+    shorts = sorted(db.list_videos(kind="short", parent_id=vid), key=lambda x: x["id"])
+    mine = {x.get("youtube_id") for x in [v, *shorts]}
+    extra = foreign_slots(yt, db, exclude=mine)
+    slot = next_long_slot(cfg, db, extra=extra)
+    schedule_existing(yt, cfg, v["youtube_id"], slot)
+    db.update_video(vid, status="scheduled", publish_at=slot.replace(microsecond=0).isoformat(), review_note=note)
+    lines = [f"✅ Approved. Long video public hoga: **{ist(cfg, slot.isoformat())}**"]
+    live = [s for s in shorts if s.get("youtube_id")]
+    for sh, sslot in zip(live, short_slots(cfg, db, slot, len(live), extra=extra)):
+        schedule_existing(yt, cfg, sh["youtube_id"], sslot)
+        db.update_video(sh["id"], status="scheduled", publish_at=sslot.replace(microsecond=0).isoformat())
+        lines.append(f"- Short: {sh.get('title', '')} → **{ist(cfg, sslot.isoformat())}**")
+    return lines
+
+
 def apply_decision(cfg, db, issue_number: int, comment: str) -> str:
     from .agents.publisher import delete_video, next_long_slot, schedule_existing, short_slots
 
@@ -295,17 +333,7 @@ def apply_decision(cfg, db, issue_number: int, comment: str) -> str:
     yt = ytc.youtube(cfg)
     shorts = sorted(db.list_videos(kind="short", parent_id=vid), key=lambda x: x["id"])
     if decision == "approve":
-        mine = {x.get("youtube_id") for x in [v, *shorts]}
-        extra = foreign_slots(yt, db, exclude=mine)
-        slot = next_long_slot(cfg, db, extra=extra)
-        schedule_existing(yt, cfg, v["youtube_id"], slot)
-        db.update_video(vid, status="scheduled", publish_at=slot.replace(microsecond=0).isoformat(), review_note=note)
-        lines = [f"✅ Approved. Long video public hoga: **{ist(cfg, slot.isoformat())}**"]
-        live = [s for s in shorts if s.get("youtube_id")]
-        for sh, sslot in zip(live, short_slots(cfg, db, slot, len(live), extra=extra)):
-            schedule_existing(yt, cfg, sh["youtube_id"], sslot)
-            db.update_video(sh["id"], status="scheduled", publish_at=sslot.replace(microsecond=0).isoformat())
-            lines.append(f"- Short: {sh.get('title', '')} → **{ist(cfg, sslot.isoformat())}**")
+        lines = schedule_approved(cfg, db, vid, note, yt)
         db.event("INFO", f"approved via issue #{issue_number}", vid, "review")
     else:
         for x in [v, *shorts]:

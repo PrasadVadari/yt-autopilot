@@ -173,3 +173,34 @@ def test_produce_blocker_matches_produce_rules(tmp_path, monkeypatch):
     assert cloud.produce_blocker(cfg, db) is None
     db.kv_set("paused", True)
     assert "paused" in cloud.produce_blocker(cfg, db, force=True)
+
+
+def test_inspector_parts(tmp_path):
+    import numpy as np, soundfile as sf
+    from ytauto.agents import inspector
+    sr = 24000
+    voice = np.concatenate([0.2 * np.ones(sr), np.zeros(int(sr * 3)), 0.2 * np.ones(sr)]).astype(np.float32)
+    sf.write(tmp_path / "n.wav", voice, sr)
+    probs, info = inspector.check_narration(tmp_path / "n.wav")
+    assert probs and info["longest_silence_s"] >= 2.9
+    sf.write(tmp_path / "ok.wav", 0.2 * np.ones(sr * 3, dtype=np.float32), sr)
+    assert inspector.check_narration(tmp_path / "ok.wav")[0] == []
+    script = {"scenes": [{"narration": "x", "board": [{"type": "stack", "value": 108, "unit": "L"}]}]}
+    assert inspector.check_title({"title": "₹108 L Ka Byaj"}, script) == []
+    assert inspector.check_title({"title": "₹99 L Ka Byaj"}, script)
+
+
+def test_auto_publish_when_review_off(tmp_path, monkeypatch):
+    from ytauto import cloud
+    from ytauto.llm import write_json
+    cfg, db, vid, fake, calls = _setup(tmp_path, monkeypatch)
+    cfg = cfg.with_overrides({"publishing.require_review": False}); cfg.root = tmp_path
+    write_json(tmp_path / "work" / "video_0001" / "inspection.json", {"ok": True, "problems": [], "warnings": []})
+    done = []
+    monkeypatch.setattr(cloud, "schedule_approved", lambda c, d, v, note="", yt=None: done.append(v) or ["ok"])
+    assert cloud.upload_for_review(cfg, db, vid) is None
+    assert done == [vid] and not any(m == "POST" and p == "/issues" for m, p, _ in calls)
+    # a failed inspection always goes to Prasad, even with review off
+    vid2 = db.create_video(status="awaiting_review", workdir="work/video_0001", topic="t", title="T2")
+    write_json(tmp_path / "work" / "video_0001" / "inspection.json", {"ok": False, "problems": ["x"], "warnings": []})
+    assert cloud.upload_for_review(cfg, db, vid2) == 7

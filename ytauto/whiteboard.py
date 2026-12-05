@@ -545,6 +545,17 @@ class Board:
         if p <= 0 or not text:
             return
         rows = self.hand.wrap(text, size, max_w, lines)
+        n_words = len(clean_text(str(text)).split())
+        floor = int(size * 0.6)
+        while len(" ".join(rows).split()) < n_words and size > floor:  # shrink instead of cutting words off
+            size = max(floor, int(size * 0.9))
+            rows = self.hand.wrap(text, size, max_w, lines)
+        if getattr(self, "_boxes", None) is not None:  # inspection: where every text lands on the board
+            bw = max(self.hand.width(r, size) for r in rows)
+            lh = size * 1.15
+            top = cy - lh * (len(rows) - 1) / 2 - size * 0.55
+            self._boxes.append({"text": str(text), "box": (cx - bw / 2, top, cx + bw / 2, top + lh * len(rows)),
+                                "cut": len(" ".join(rows).split()) < len(clean_text(str(text)).split())})
         layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
         ld = ImageDraw.Draw(layer)
         lh = size * 1.15
@@ -574,6 +585,33 @@ class Board:
             return None
         x0, y0, x1, y1 = e.bbox
         return ((x0 + x1) / 2, (y0 + y1) / 2)
+
+    def inspect(self) -> list[str]:
+        """Problems a viewer would see on the fully drawn board: text cut off, text off the screen, or two
+        texts on top of each other. Used by the inspector before upload."""
+        self._boxes = []
+        try:
+            self.render(max(e.t0 for e in self.els) + 3.0 if self.els else 0.0)
+            boxes = self._boxes
+        finally:
+            self._boxes = None
+        problems = []
+        for b in boxes:
+            x0, y0, x1, y1 = b["box"]
+            if b["cut"]:
+                problems.append(f"text cut (too long for its space): {b['text']!r}")
+            if x0 < 10 or y0 < 10 or x1 > W - 10 or y1 > H - 10:
+                problems.append(f"text goes off the screen: {b['text']!r}")
+        for i in range(len(boxes)):
+            for j in range(i + 1, len(boxes)):
+                a, c = boxes[i]["box"], boxes[j]["box"]
+                ix = min(a[2], c[2]) - max(a[0], c[0])
+                iy = min(a[3], c[3]) - max(a[1], c[1])
+                if ix > 0 and iy > 0:
+                    small = min((a[2] - a[0]) * (a[3] - a[1]), (c[2] - c[0]) * (c[3] - c[1])) or 1
+                    if ix * iy / small > 0.12 and boxes[i]["text"] != boxes[j]["text"]:
+                        problems.append(f"texts overlap: {boxes[i]['text']!r} / {boxes[j]['text']!r}")
+        return problems
 
     def render(self, t: float) -> Image.Image:
         img = Image.new("RGBA", (W, H), BG + (255,))
