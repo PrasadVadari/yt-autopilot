@@ -73,11 +73,18 @@ def main() -> int:
     ap = argparse.ArgumentParser(description="YT Autopilot")
     ap.add_argument("command", choices=["check", "voice-test", "demo", "auth", "produce", "resume", "publish",
                                         "analytics", "optimize", "niche-review", "dashboard", "nightly", "daily",
-                                        "cloud-produce", "cloud-decide", "cloud-daily", "cloud-demo", "cloud-pilot"])
+                                        "cloud-produce", "cloud-decide", "cloud-daily", "cloud-demo", "cloud-pilot",
+                                        "cloud-plan"])
     ap.add_argument("--count", type=int, default=None)
     ap.add_argument("--no-browser", action="store_true")
     args = ap.parse_args()
     setup_logging()
+    # a comment on a channel's issue carries a ch:<id> label; that picks the channel for cloud-decide
+    if not os.environ.get("YT_CHANNEL"):
+        from ytauto.cloud import channel_from_labels
+        ch = channel_from_labels(os.environ.get("ISSUE_LABELS", "").split(","))
+        if ch:
+            os.environ["YT_CHANNEL"] = ch
     cfg = load_config()
 
     if args.command == "check":
@@ -95,6 +102,8 @@ def main() -> int:
         print("YouTube connected.")
         return 0
 
+    if args.command == "cloud-plan":
+        return cmd_cloud_plan(cfg)
     from ytauto.pipeline import Pipeline
     if args.command.startswith("cloud-"):
         return cloud_main(cfg, args.command)
@@ -143,10 +152,39 @@ def main() -> int:
     return 0
 
 
+def cmd_cloud_plan(cfg) -> int:
+    """Prints (and writes to GITHUB_OUTPUT) the JSON list of channels that make a video in this run."""
+    import json as _json
+    from ytauto import cloud
+    from ytauto.config import list_channels
+    requested = os.environ.get("PLAN_CHANNEL", "").strip()
+    chans = list_channels(cfg.root)
+    mode = os.environ.get("PLAN_MODE", "produce").strip() or "produce"
+    due = cloud.plan_channels(chans, requested=requested, mode=mode,
+                              paused_all=mode == "produce" and bool(os.environ.get("GITHUB_TOKEN")) and cloud.globally_paused())
+    print("channels:", ", ".join(f"{c['id']}({'on' if c['active'] else 'off'} {'/'.join(c['days'] or [])})" for c in chans))
+    print("production night:", cloud.production_day(), "-> due:", due or "none")
+    out = os.environ.get("GITHUB_OUTPUT")
+    if out:
+        with open(out, "a", encoding="utf-8") as f:
+            f.write(f"channels={_json.dumps(due)}\n")
+            f.write(f"any={'true' if due else 'false'}\n")
+    return 0
+
+
 def _write_cloud_secrets(cfg) -> None:
     """GitHub secrets arrive as environment variables; write them where the code expects files."""
-    for env, name in (("GOOGLE_CLIENT_SECRET_JSON", "client_secret.json"), ("YOUTUBE_TOKEN_JSON", "token.json")):
-        val = os.environ.get(env, "").strip()
+    # ALL_SECRETS (toJSON(secrets)) lets each channel pick its own token secret by name.
+    import json as _json
+    try:
+        allsec = _json.loads(os.environ.get("ALL_SECRETS", "") or "{}")
+    except ValueError:
+        allsec = {}
+    token_name = cfg.get("auth.youtube_token_secret", "YOUTUBE_TOKEN_JSON")
+    client_name = cfg.get("auth.client_secret_secret", "GOOGLE_CLIENT_SECRET_JSON")
+    cfg.secrets_dir.mkdir(parents=True, exist_ok=True)
+    for env, name in ((client_name, "client_secret.json"), (token_name, "token.json")):
+        val = (allsec.get(env) or os.environ.get(env, "")).strip()
         if val:
             (cfg.secrets_dir / name).write_text(val, encoding="utf-8")
 
@@ -201,7 +239,7 @@ def cloud_main(cfg, command: str) -> int:
                     p.db.update_video(v["id"], attempts=3)
             for v in p.db.list_videos(kind="long", status=["voiced", "visuals_ready", "rendered", "packaged"]):
                 p.db.update_video(v["id"], status="failed", attempts=3, error="interrupted cloud run (media not kept)")
-            if cloud.is_paused(p.db):
+            if cloud.is_paused(p.db, check_global=True):
                 print("skip: automation paused from mobile (comment `resume all` on the status issue)")
                 return 0
             cap = int(cfg.get("limits.max_long_videos_per_week", 2))

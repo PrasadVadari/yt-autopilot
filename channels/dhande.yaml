@@ -1,0 +1,13 @@
+# Channel: Dhande Ki Baat (the first channel). config.yaml already holds its settings, so only the
+# channel-specific switches live here. A new channel = a new file like this one + one GitHub secret.
+active: true
+channel:
+  name: "Dhande Ki Baat"
+auth:
+  # GitHub secret that holds this channel's YouTube token (token.json content)
+  youtube_token_secret: YOUTUBE_TOKEN_JSON
+production:
+  # nights when a new long video is made (India time); the cron tries 22:00, 00:00 and 02:00
+  days: [Tue, Fri]
+limits:
+  max_long_videos_per_week: 2

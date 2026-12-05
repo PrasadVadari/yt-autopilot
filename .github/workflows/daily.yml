@@ -1,5 +1,6 @@
 name: Daily update
-# Every day 23:30 India time (18:00 UTC): analytics, finish pending uploads, refresh the status issue.
+# Every day 23:30 India time (18:00 UTC), for every active channel in channels/: analytics, finish pending
+# uploads, refresh that channel's status issue. Runs even when paused (it never uses Claude).
 on:
   schedule:
     - cron: "0 18 * * *"
@@ -11,15 +12,38 @@ permissions:
   actions: read
 
 jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      channels: ${{ steps.plan.outputs.channels }}
+      any: ${{ steps.plan.outputs.any }}
+    env:
+      PLAN_MODE: all
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+        with:
+          full: "false"
+      - id: plan
+        run: python run.py cloud-plan
+
   daily:
+    needs: plan
+    if: needs.plan.outputs.any == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        channel: ${{ fromJSON(needs.plan.outputs.channels) }}
     concurrency:
-      group: ytauto-state
+      group: ytauto-state-${{ matrix.channel }}
       cancel-in-progress: false
     env:
-      YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
-      GOOGLE_CLIENT_SECRET_JSON: ${{ secrets.GOOGLE_CLIENT_SECRET_JSON }}
+      YT_CHANNEL: ${{ matrix.channel }}
+      ALL_SECRETS: ${{ toJSON(secrets) }}
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
       - uses: actions/checkout@v4
@@ -27,9 +51,9 @@ jobs:
         with:
           full: "false"
       - name: Restore state
-        run: scripts/state.sh restore
+        run: scripts/state.sh restore "$YT_CHANNEL"
       - name: Daily update
         run: python run.py cloud-daily
       - name: Save state
         if: always()
-        run: scripts/state.sh save
+        run: scripts/state.sh save "$YT_CHANNEL"

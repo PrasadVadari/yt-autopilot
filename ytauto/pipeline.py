@@ -135,7 +135,8 @@ class Pipeline:
 
     def new_video(self) -> int:
         vid = self.db.create_video(kind="long", status="new")
-        wd = f"work/video_{vid:04d}"
+        # relative to the project root: work/video_NNNN (first channel) or work/<channel>/video_NNNN
+        wd = (self.cfg.work_dir / f"video_{vid:04d}").relative_to(self.cfg.root).as_posix()
         (self.cfg.root / wd).mkdir(parents=True, exist_ok=True)
         self.db.update_video(vid, workdir=wd)
         self.db.event("INFO", "new video started", vid, "new")

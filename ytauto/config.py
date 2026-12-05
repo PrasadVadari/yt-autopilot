@@ -23,10 +23,45 @@ def _load_env(path: Path) -> None:
         os.environ.setdefault(key.strip(), val.strip().strip('"').strip("'"))
 
 
+DEFAULT_CHANNEL = "dhande"
+
+
+def deep_merge(base: dict, over: dict) -> dict:
+    out = copy.deepcopy(base)
+    for k, v in (over or {}).items():
+        if isinstance(v, dict) and isinstance(out.get(k), dict):
+            out[k] = deep_merge(out[k], v)
+        else:
+            out[k] = copy.deepcopy(v)
+    return out
+
+
+def channel_files(root: Path = ROOT) -> dict[str, Path]:
+    d = root / "channels"
+    return {p.stem: p for p in sorted(d.glob("*.yaml"))} if d.exists() else {}
+
+
+def list_channels(root: Path = ROOT) -> list[dict]:
+    """Every channel config in channels/*.yaml: id, name, active, state branch, production days."""
+    out = []
+    for cid, path in channel_files(root).items():
+        with open(path, encoding="utf-8") as f:
+            data = yaml.safe_load(f) or {}
+        out.append({"id": cid, "name": (data.get("channel") or {}).get("name", cid),
+                    "active": bool(data.get("active", True)),
+                    "state_branch": "state" if cid == DEFAULT_CHANNEL else f"state-{cid}",
+                    "days": (data.get("production") or {}).get("days")})
+    return out
+
+
 class Config:
     def __init__(self, data: dict, root: Path = ROOT):
         self.data = data
         self.root = root
+
+    @property
+    def channel_id(self) -> str:
+        return str(self.get("channel.id", DEFAULT_CHANNEL))
 
     def get(self, dotted: str, default: Any = None) -> Any:
         cur: Any = self.data
@@ -53,15 +88,24 @@ class Config:
     # Common directories
     @property
     def work_dir(self) -> Path:
-        return self.root / "work"
+        # the first channel keeps the original folders, so its history needs no migration
+        cid = self.channel_id
+        return self.root / "work" if cid == DEFAULT_CHANNEL else self.root / "work" / cid
 
     @property
     def data_dir(self) -> Path:
-        return self.root / "data"
+        cid = self.channel_id
+        return self.root / "data" if cid == DEFAULT_CHANNEL else self.root / "data" / cid
+
+    @property
+    def state_branch(self) -> str:
+        cid = self.channel_id
+        return "state" if cid == DEFAULT_CHANNEL else f"state-{cid}"
 
     @property
     def secrets_dir(self) -> Path:
-        return self.root / "secrets"
+        cid = self.channel_id
+        return self.root / "secrets" if cid == DEFAULT_CHANNEL else self.root / "secrets" / cid
 
     @property
     def fonts_dir(self) -> Path:
@@ -72,11 +116,19 @@ class Config:
         return self.root / "assets" / "music"
 
 
-def load_config(path: str | Path | None = None) -> Config:
+def load_config(path: str | Path | None = None, channel: str | None = None) -> Config:
+    """config.yaml holds the defaults; channels/<id>.yaml overrides them for one channel.
+    The channel comes from the argument, the YT_CHANNEL environment variable, or the default channel."""
     cfg_path = Path(path) if path else ROOT / "config.yaml"
     _load_env(ROOT / ".env")
     with open(cfg_path, encoding="utf-8") as f:
         data = yaml.safe_load(f) or {}
+    cid = (channel or os.environ.get("YT_CHANNEL", "") or DEFAULT_CHANNEL).strip()
+    over_path = cfg_path.parent / "channels" / f"{cid}.yaml"
+    if over_path.exists():
+        with open(over_path, encoding="utf-8") as f:
+            data = deep_merge(data, yaml.safe_load(f) or {})
+    data.setdefault("channel", {})["id"] = cid
     cfg = Config(data, ROOT)
     for d in ("work", "data", "logs", "secrets", "output"):
         (ROOT / d).mkdir(exist_ok=True)

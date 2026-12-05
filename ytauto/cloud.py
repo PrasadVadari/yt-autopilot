@@ -60,6 +60,57 @@ def ist(cfg, iso: str | None) -> str:
 
 
 # ------------------------------------------------------------------ review upload
+GLOBAL_PAUSE_LABEL = "paused-all"
+
+
+def channel_label(cfg) -> str | None:
+    """Issues of the first channel carry no channel label (as in v1); every other channel's issues carry ch:<id>."""
+    from .config import DEFAULT_CHANNEL
+    return None if cfg.channel_id == DEFAULT_CHANNEL else f"ch:{cfg.channel_id}"
+
+
+def issue_labels(cfg, kind: str) -> list[str]:
+    lab = channel_label(cfg)
+    return [kind] + ([lab] if lab else [])
+
+
+CHANNEL_ID = re.compile(r"^[a-z0-9][a-z0-9-]{0,39}$")
+
+
+def channel_from_labels(labels) -> str | None:
+    for lab in labels or []:
+        lab = str(lab).strip()
+        if lab.startswith("ch:") and CHANNEL_ID.match(lab[3:]):
+            return lab[3:]
+    return None
+
+
+DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+
+
+def production_day(now: datetime | None = None) -> str:
+    """The production night a run belongs to. Tries run 22:00-02:00 India time, so 6 hours are taken off:
+    a 01:00 Wednesday try still counts as Tuesday night."""
+    now = now or datetime.now(timezone.utc)
+    return DAYS[(now.astimezone(ZoneInfo("Asia/Kolkata")) - timedelta(hours=6)).weekday()]
+
+
+def plan_channels(channels: list[dict], requested: str = "", now: datetime | None = None,
+                  paused_all: bool = False, mode: str = "produce") -> list[str]:
+    """Which channels make a video in this run. A manual run names one channel; a scheduled run takes every
+    active channel whose production night is today. `pause all` stops every channel.
+    mode "all" (daily update): every active channel, paused or not (dashboards and uploads keep working)."""
+    if mode == "all":
+        return [c["id"] for c in channels if c.get("active")]
+    if paused_all:
+        return []
+    ids = {c["id"] for c in channels}
+    if requested:
+        return [requested] if requested in ids else []
+    day = production_day(now)
+    return [c["id"] for c in channels if c.get("active") and day in (c.get("days") or ["Tue", "Fri"])]
+
+
 def upload_for_review(cfg, db, vid: int) -> int | None:
     """Uploads a finished video + Shorts as Private and opens the review issue. Returns the issue number."""
     from .agents.publisher import _extras, _upload
@@ -92,7 +143,7 @@ def upload_for_review(cfg, db, vid: int) -> int | None:
     if v["meta"].get("issue"):
         return v["meta"]["issue"]
     issue = gh("POST", "/issues", json={"title": f"Review #{vid}: {seo['title']}"[:250],
-                                        "body": review_body(cfg, db, vid), "labels": ["review"]})
+                                        "body": review_body(cfg, db, vid), "labels": issue_labels(cfg, "review")})
     db.merge_meta(vid, issue=issue["number"])
     db.event("INFO", f"review issue #{issue['number']} opened", vid, "review-upload")
     return issue["number"]
@@ -142,31 +193,65 @@ def parse_decision(comment: str) -> tuple[str | None, str]:
     return ("approve" if word in ("approve", "approved", "ok") else "reject"), note
 
 
-CONTROL = re.compile(r"^\s*(pause|resume|start|stop)\b\s*(all|automation|videos?)?\s*$", re.I | re.M)
+CONTROL = re.compile(r"^\s*(pause|resume|start|stop)\b\s*(all|automation|videos?|channel|this)?\s*$", re.I | re.M)
 
 
 def parse_control(comment: str) -> str | None:
-    """Mobile commands on the status issue: "pause all" / "resume all" (also "stop" / "start")."""
+    """Mobile commands on a status issue: "pause all" / "resume all" (every channel) or
+    "pause" / "resume" / "pause channel" (only this channel). Also "stop" / "start"."""
     m = CONTROL.search(comment or "")
     if not m:
         return None
     return "pause" if m.group(1).lower() in ("pause", "stop") else "resume"
 
 
-def is_paused(db) -> bool:
-    return bool(db.kv_get("paused", False))
+def control_scope(comment: str) -> str:
+    m = CONTROL.search(comment or "")
+    word = (m.group(2) or "").lower() if m else ""
+    return "all" if word in ("all", "automation") else "channel"
+
+
+def globally_paused(fail_safe: bool = True) -> bool:
+    """`pause all` puts the paused-all label on a status issue; it stops every channel until `resume all`.
+    If GitHub cannot answer, production treats it as paused (fail_safe) - a missed video is better than
+    using Claude when he asked us to stop."""
+    try:
+        return bool(gh("GET", f"/issues?labels={GLOBAL_PAUSE_LABEL}&state=open&per_page=1"))
+    except Exception as e:
+        log.warning("global pause check failed: %s", e)
+        return fail_safe
+
+
+def is_paused(db, check_global: bool = False, fail_safe: bool = True) -> bool:
+    return bool(db.kv_get("paused", False)) or (check_global and globally_paused(fail_safe))
 
 
 def apply_control(cfg, db, issue_number: int, comment: str) -> str:
     cmd = parse_control(comment)
     if not cmd:
         return "ignored"
-    db.kv_set("paused", cmd == "pause")
-    db.event("INFO", f"automation {'paused' if cmd == 'pause' else 'resumed'} from mobile", None, "control")
-    msg = ("⏸ **Automation paused.** Koi naya video nahi banega (Claude ka use bhi nahi hoga) jab tak aap "
-           "`resume all` nahi likhte. Pehle se scheduled videos apne time par public honge."
+    scope = control_scope(comment)
+    if scope == "channel":
+        db.kv_set("paused", cmd == "pause")
+    elif cmd == "resume":
+        db.kv_set("paused", False)  # v1 kept `pause all` in this channel's switch; clear it too
+    db.event("INFO", f"{'all channels' if scope == 'all' else 'channel'} {'paused' if cmd == 'pause' else 'resumed'} "
+                     f"from mobile", None, "control")
+    if scope == "all":
+        try:
+            if cmd == "pause":
+                gh("POST", f"/issues/{issue_number}/labels", json={"labels": [GLOBAL_PAUSE_LABEL]})
+            else:
+                for it in gh("GET", f"/issues?labels={GLOBAL_PAUSE_LABEL}&state=open&per_page=20") or []:
+                    gh("DELETE", f"/issues/{it['number']}/labels/{GLOBAL_PAUSE_LABEL}")
+        except Exception as e:
+            log.warning("global pause label change failed: %s", e)
+    who = "Sabhi channels" if scope == "all" else f"Channel **{cfg.get('channel.name', cfg.channel_id)}**"
+    undo = "resume all" if scope == "all" else "resume"
+    msg = (f"⏸ **{who} paused.** Koi naya video nahi banega (Claude ka use bhi nahi hoga) jab tak aap "
+           f"`{undo}` nahi likhte. Pehle se scheduled videos apne time par public honge."
            if cmd == "pause" else
-           "▶️ **Automation resumed.** Agle scheduled din se video phir se banenge.")
+           f"▶️ **{who} resumed.** Agle scheduled din se video phir se banenge.")
     try:
         gh("POST", f"/issues/{issue_number}/comments", json={"body": msg})
     except Exception as e:
@@ -317,7 +402,7 @@ def status_markdown(cfg, db) -> str:
     rev_label = "Revenue (actual)" if s["revenue_28d_inr"] is not None else "Estimated revenue if monetized"
     subs, hours = s["subscribers"] or 0, s["watch_hours_long_365d"] or 0
     now = datetime.now(timezone.utc).isoformat()
-    paused = is_paused(db)
+    paused = is_paused(db, check_global=True, fail_safe=False)
     try:
         wf_on = gh("GET", "/actions/workflows/produce.yml").get("state") == "active"
     except Exception:
@@ -350,11 +435,16 @@ def status_markdown(cfg, db) -> str:
 
 def update_status_issue(cfg, db) -> None:
     body = status_markdown(cfg, db)
-    found = gh("GET", "/issues?labels=status&state=open&per_page=5")
-    if found:
-        gh("PATCH", f"/issues/{found[0]['number']}", json={"body": body})
+    lab = channel_label(cfg)
+    found = gh("GET", f"/issues?labels=status{',' + lab if lab else ''}&state=open&per_page=30") or []
+    # the first channel's dashboard is the status issue without any ch: label
+    mine = [it for it in found
+            if channel_from_labels([(x.get("name") if isinstance(x, dict) else x) for x in it.get("labels", [])]) == (lab[3:] if lab else None)]
+    if mine:
+        gh("PATCH", f"/issues/{mine[0]['number']}", json={"body": body})
     else:
-        gh("POST", "/issues", json={"title": "📊 Channel status (dashboard)", "body": body, "labels": ["status"]})
+        title = "📊 Channel status (dashboard)" if not lab else f"📊 {cfg.get('channel.name', cfg.channel_id)} — status (dashboard)"
+        gh("POST", "/issues", json={"title": title, "body": body, "labels": issue_labels(cfg, "status")})
 
 
 def report_failure(cfg, db, where: str, err: Exception) -> None:

@@ -1,0 +1,29 @@
+# NEW CHANNEL: copy this file to channels/<id>.yaml (id = lowercase letters, digits, "-"), fill it in,
+# and add one GitHub secret with the name in auth.youtube_token_secret (that channel's token.json).
+# Everything not written here comes from config.yaml - so lists like seed_keywords MUST be set here,
+# otherwise the new channel would reuse Dhande Ki Baat's keywords.
+active: false              # true only after the first pilot video is approved
+channel:
+  name: "Launch Ledger"
+  language: "en"
+  niche: "Space industry economics and engineering explained with numbers"
+  audience: "US adults 18-45 curious about space, business and engineering"
+  seed_keywords: ["space economy explained", "rocket launch cost", "satellite business"]
+  past_topics: []
+  banned_topics: ["investment advice", "politics and elections", "conspiracy theories"]
+auth:
+  youtube_token_secret: YOUTUBE_TOKEN_JSON_LAUNCH_LEDGER
+production:
+  style: v3
+  days: [Wed]                # production nights (India time 22:00-02:00); keep channels on different nights
+  target_minutes: [5, 6]
+publishing:
+  timezone: "America/New_York"
+  long_video_days: ["Thu"]
+  long_video_time: "12:00"
+  shorts_time: "10:00"
+  default_tags: ["space economy", "explained"]
+voice:
+  voice: "am_michael"
+limits:
+  max_long_videos_per_week: 1

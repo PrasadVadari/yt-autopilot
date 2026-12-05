@@ -132,8 +132,32 @@ def test_pause_resume_and_weekly_cap(tmp_path, monkeypatch):
     cfg, db, vid, fake, calls = _setup(tmp_path, monkeypatch)
     assert cloud.parse_control("pause all") == "pause" and cloud.parse_control("Resume all") == "resume"
     assert cloud.parse_control("please pause it later") is None
-    cloud.apply_control(cfg, db, 1, "pause all")
+    cloud.apply_control(cfg, db, 1, "pause")
     assert cloud.is_paused(db)
-    cloud.apply_control(cfg, db, 1, "resume all")
+    cloud.apply_control(cfg, db, 1, "resume")
     assert not cloud.is_paused(db)
+    cloud.apply_control(cfg, db, 1, "pause all")  # every channel: label on the issue, not this channel's switch
+    assert ("POST", "/issues/1/labels", {"labels": ["paused-all"]}) in calls
+    assert cloud.control_scope("pause all") == "all" and cloud.control_scope("pause") == "channel"
     assert cloud.videos_this_week(db) == 1
+
+
+def test_global_pause_fail_safe(monkeypatch, tmp_path):
+    from ytauto import cloud
+    cfg, db, vid, fake, calls = _setup(tmp_path, monkeypatch)
+    monkeypatch.setattr(cloud, "gh", lambda m, p, **k: [{"number": 3}])
+    assert cloud.is_paused(db, check_global=True)
+    def broken(m, p, **k):
+        raise RuntimeError("github down")
+    monkeypatch.setattr(cloud, "gh", broken)
+    assert cloud.is_paused(db, check_global=True)  # production: unknown = paused
+    assert not cloud.is_paused(db, check_global=True, fail_safe=False)  # dashboard text only
+
+
+def test_channel_labels(monkeypatch):
+    from ytauto import cloud
+    from ytauto.config import load_config
+    assert cloud.issue_labels(load_config(channel="dhande"), "review") == ["review"]
+    assert cloud.issue_labels(load_config(channel="launch-ledger"), "review") == ["review", "ch:launch-ledger"]
+    assert cloud.channel_from_labels(["review", "ch:launch-ledger"]) == "launch-ledger"
+    assert cloud.channel_from_labels(["ch:../x", "status"]) is None
