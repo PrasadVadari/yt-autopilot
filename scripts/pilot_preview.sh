@@ -2,7 +2,8 @@
 # Pushes a few frames, the thumbnail and the script of the latest pilot video to the orphan branch
 # "pilot-previews", so Claude can look at the result without downloading the video.
 set -euo pipefail
-wd=$(ls -d work/video_* | sort | tail -1)
+ch="${YT_CHANNEL:-dhande}"; if [ "$ch" = "dhande" ]; then base=work; else base="work/$ch"; fi
+wd=$(ls -d "$base"/video_* | sort | tail -1)
 out=$(mktemp -d)
 dur=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$wd/final.mp4")
 for pct in 2 8 15 25 35 45 55 65 75 85 95; do
