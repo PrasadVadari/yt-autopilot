@@ -1,9 +1,10 @@
 name: New channel
 # "➕ New channel" issue form -> channels/<id>.yaml (switched off). Comment `activate` / `deactivate` on that
 # issue to switch the channel on or off. Only the repository owner can do this.
+# (GitHub adds a form's label only if the label exists; if it was missing, adding the label later also works.)
 on:
   issues:
-    types: [opened]
+    types: [opened, labeled]
   issue_comment:
     types: [created]
 
@@ -20,7 +21,9 @@ jobs:
     if: >-
       contains(github.event.issue.labels.*.name, 'new-channel') &&
       github.event.sender.login == github.repository_owner &&
-      (github.event_name == 'issues' || github.event.comment.user.login == github.repository_owner)
+      ((github.event_name == 'issues' && github.event.action == 'opened') ||
+       (github.event_name == 'issues' && github.event.action == 'labeled' && github.event.label.name == 'new-channel') ||
+       (github.event_name == 'issue_comment' && github.event.comment.user.login == github.repository_owner))
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
