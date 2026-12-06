@@ -1,0 +1,50 @@
+# Channel created from issue #10. Switched off until `activate` is written on that issue.
+active: false
+channel:
+  name: Launch Ledger
+  language: en
+  niche: Space industry economics and engineering explained with real numbers
+  audience: US adults 18-45 curious about space, business and engineering
+  seed_keywords:
+  - space economy explained
+  - rocket launch cost
+  - satellite business
+  - SpaceX cost breakdown
+  past_topics: []
+  banned_topics:
+  - investment advice / which stock to buy
+  - politics and elections
+  - conspiracy theories
+  - religious controversy
+auth:
+  youtube_token_secret: YOUTUBE_TOKEN_JSON_LAUNCH_LEDGER
+production:
+  style: v3
+  days:
+  - Wed
+  target_minutes:
+  - 5
+  - 6
+publishing:
+  timezone: America/New_York
+  long_video_days:
+  - Thu
+  long_video_time: '12:00'
+  shorts_time: '10:00'
+  default_tags: []
+voice:
+  engine: kokoro
+  voice: am_michael
+quality:
+  min_scenes: 14
+  max_scenes: 28
+  min_words: 700
+  max_words: 950
+  banned_phrases:
+  - buy now
+  - guaranteed returns
+  - you should invest
+  - 'financial advice:'
+  - can't lose
+limits:
+  max_long_videos_per_week: 1
