@@ -9,6 +9,14 @@ auth:
 production:
   # nights when a new long video is made (India time); the cron tries 22:00, 00:00 and 02:00
   days: [Tue, Fri]
+  # whiteboard story style, approved by Prasad 6 Dec 15:55 (pilot #9)
+  style: v3
+  target_minutes: [5, 6]
+quality:
+  min_scenes: 14
+  max_scenes: 28
+  min_words: 600
+  max_words: 900
 voice:
   # Hindi voice "A" chosen by Prasad (6 Dec 15:21): Kokoro hm_psi, as it is. (Chatterbox "B" was too slow on
   # GitHub's free 2-CPU machine: ~80 min of voice per video. The code stays for later.)
