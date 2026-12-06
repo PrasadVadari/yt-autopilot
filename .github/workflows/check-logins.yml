@@ -1,0 +1,20 @@
+name: Check YouTube logins
+# Shows which channel each YOUTUBE_TOKEN_JSON* secret belongs to. Read-only, no Claude, no uploads.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      ALL_SECRETS: ${{ toJSON(secrets) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+        with:
+          full: "false"
+      - run: python scripts/check_logins.py
