@@ -471,13 +471,18 @@ def status_markdown(cfg, db) -> str:
            f"| Long-form watch hours (365 days) | **{hours}** / 8,000 ({min(100, hours / 80):.1f}%) |",
            f"| Views, last 28 days | **{s['views_28d']}** |",
            f"| {rev_label}, 28 days | **₹{rev:,.0f}** |", "",
-           "### Videos", "| # | Type | Title | Status | Public (IST) | Views |", "|---|---|---|---|---|---|"]
+           "### Videos", "| # | Type | Title | Status | Public (IST) | Views | Avg watched | Still watching at 30 s |",
+           "|---|---|---|---|---|---|---|---|"]
     for v in db.list_videos(limit=20):
         m = metrics.get(v.get("youtube_id") or "", {})
         title = (v.get("title") or v.get("topic") or "-").replace("|", "/")[:70]
         issue = v["meta"].get("issue")
         st = v["status"] + (f" ([#{issue}](../issues/{issue}))" if issue and v["status"] == "awaiting_review" else "")
-        out.append(f"| {v['id']} | {v['kind']} | {title} | {st} | {ist(cfg, v.get('publish_at')) if v.get('publish_at') else ''} | {m.get('views', '') if m else ''} |")
+        ret = db.kv_get(f"retention:{v.get('youtube_id')}", {}) or {} if v.get("youtube_id") else {}
+        pct = f"{round(m['avg_view_pct'])}%" if m and m.get("avg_view_pct") is not None else ""
+        r30 = f"{round(ret['r30'] * 100)}%" if ret.get("r30") is not None else ""
+        out.append(f"| {v['id']} | {v['kind']} | {title} | {st} | {ist(cfg, v.get('publish_at')) if v.get('publish_at') else ''} "
+                   f"| {m.get('views', '') if m else ''} | {pct} | {r30} |")
     errs = [e for e in db.events(limit=200) if e["level"] in ("ERROR", "WARNING")][:6]
     out += ["", "### Recent errors / warnings"]
     out += [f"- {ist(cfg, e['ts'])} · {e.get('step') or ''}: {e['message'][:200]}" for e in errs] or ["- none ✅"]

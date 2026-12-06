@@ -204,3 +204,9 @@ def test_auto_publish_when_review_off(tmp_path, monkeypatch):
     vid2 = db.create_video(status="awaiting_review", workdir="work/video_0001", topic="t", title="T2")
     write_json(tmp_path / "work" / "video_0001" / "inspection.json", {"ok": False, "problems": ["x"], "warnings": []})
     assert cloud.upload_for_review(cfg, db, vid2) == 7
+
+
+def test_retention_at():
+    from ytauto.agents.analytics import retention_at
+    curve = [(0.01, 1.0), (0.1, 0.62), (0.5, 0.40), (1.0, 0.2)]
+    assert retention_at(curve, 0.09) == 0.62 and retention_at([], 0.1) is None
