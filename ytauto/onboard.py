@@ -28,6 +28,13 @@ BANNED_PHRASES = {
     "hi": ["खरीद लीजिए", "ज़रूर खरीदें", "गारंटीड रिटर्न", "पक्का मुनाफ़ा", "buy now", "guaranteed returns"],
 }
 DEFAULT_VOICE = {"en": "am_michael", "hi": "hm_psi"}
+# each new channel gets a look and an English voice no other channel uses yet (no shared template)
+THEME_ORDER = ["blueprint", "ledger", "kraft", "paper"]
+EN_VOICE_ORDER = ["am_michael", "af_heart", "bm_george", "af_bella", "am_fenrir"]
+
+
+def unused(order: list[str], used: set[str]) -> str:
+    return next((x for x in order if x not in used), order[-1])
 
 
 def parse_form(body: str) -> dict:
@@ -71,7 +78,7 @@ def secret_name(cid: str) -> str:
     return "YOUTUBE_TOKEN_JSON_" + cid.upper().replace("-", "_")
 
 
-def channel_yaml(form: dict) -> dict:
+def channel_yaml(form: dict, used_themes: set | None = None, used_voices: set | None = None) -> dict:
     cid = form["id"].strip().lower()
     lang = "en" if form.get("language", "").startswith("en") else "hi"
     return {
@@ -86,7 +93,9 @@ def channel_yaml(form: dict) -> dict:
         "publishing": {"timezone": form["timezone"], "long_video_days": [form["publish_day"]],
                        "long_video_time": form["publish_time"].strip(), "shorts_time": "10:00",
                        "default_tags": []},
-        "voice": {"engine": "kokoro", "voice": DEFAULT_VOICE[lang]},
+        "voice": {"engine": "kokoro", "voice": unused(EN_VOICE_ORDER, used_voices or set()) if lang == "en"
+                  else DEFAULT_VOICE[lang]},
+        "look": {"theme": unused(THEME_ORDER, used_themes or set())},
         "quality": {**V3_QUALITY[lang], "banned_phrases": BANNED_PHRASES[lang]},
         "limits": {"max_long_videos_per_week": 1},
     }

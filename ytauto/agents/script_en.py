@@ -80,6 +80,7 @@ OUR ANGLE: {topic.get('angle')}
 WHY NOW: {topic.get('why_now')}
 STARTING SOURCES: {json.dumps(topic.get('key_sources', []))}
 NARRATIVE STRUCTURE TO USE (mandatory, so videos never feel templated): {structure}
+CHANNEL FORMAT (what makes this channel recognisable; keep it, but vary everything else): {cfg.get('channel.format_notes', '') or 'none'}
 LEARNINGS FROM ANALYTICS: {json.dumps(learnings, ensure_ascii=False) if learnings else '(none yet)'}
 RECENT VIDEO TITLES (do not reuse their hooks or phrasing): {json.dumps(prev_titles[-10:], ensure_ascii=False)}
 

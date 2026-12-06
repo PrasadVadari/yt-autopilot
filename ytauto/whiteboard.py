@@ -25,6 +25,46 @@ PALETTE = {
     "teal": (40, 160, 160), "pink": (226, 120, 150),
 }
 NOTE_GREEN = (88, 170, 104)
+LATIN_FONT = "PatrickHand-Regular.ttf"
+LATIN_SCALE = 1.08
+CARD = (255, 255, 255)  # inside of speech bubbles
+
+# Channel looks (look.theme in channels/<id>.yaml), so channels of one owner do not share one template.
+THEMES = {
+    "paper": {},  # Dhande Ki Baat: cream paper, black marker, Patrick Hand
+    "blueprint": {  # Launch Ledger: engineer's blueprint - navy board, white chalk, technical hand
+        "bg": (20, 42, 78), "ink": (240, 244, 250), "muted": (150, 170, 200), "card": (34, 64, 108),
+        "latin_font": "ArchitectsDaughter-Regular.ttf",
+        "latin_scale": 1.0,
+        "palette": {"blue": (120, 190, 255), "green": (110, 220, 150), "red": (255, 120, 110), "orange": (255, 185, 80),
+                    "yellow": (255, 225, 110), "purple": (190, 160, 255), "grey": (170, 185, 205), "brown": (215, 165, 120),
+                    "teal": (90, 220, 220), "pink": (255, 160, 200)},
+    },
+    "ledger": {  # Receipt Math: green ledger paper, dark green-grey ink, brush pen
+        "bg": (238, 246, 236), "ink": (30, 52, 40), "muted": (110, 135, 120), "latin_font": "CaveatBrush-Regular.ttf",
+        "latin_scale": 1.12,
+        "palette": {"green": (40, 150, 80), "red": (200, 60, 50), "blue": (50, 110, 180)},
+    },
+    "kraft": {  # warm brown kraft paper, dark brown ink
+        "bg": (236, 222, 196), "ink": (52, 36, 24), "muted": (130, 110, 90), "card": (250, 242, 226),
+        "latin_font": "CaveatBrush-Regular.ttf",
+        "latin_scale": 1.12, "palette": {"orange": (210, 120, 30), "brown": (140, 85, 45)},
+    },
+}
+_DEFAULTS = {"bg": BG, "ink": INK, "muted": MUTED, "card": CARD, "latin_font": LATIN_FONT, "latin_scale": LATIN_SCALE,
+             "palette": dict(PALETTE)}
+
+
+def apply_theme(name: str | None) -> str:
+    """Sets the board's colours and Latin handwriting for this run (one channel per process)."""
+    global BG, INK, MUTED, CARD, LATIN_FONT, LATIN_SCALE
+    name = name if name in THEMES else "paper"
+    t = {**_DEFAULTS, **THEMES[name]}
+    BG, INK, MUTED, CARD = tuple(t["bg"]), tuple(t["ink"]), tuple(t["muted"]), tuple(t["card"])
+    LATIN_FONT, LATIN_SCALE = t["latin_font"], float(t["latin_scale"])
+    PALETTE.clear()
+    PALETTE.update({**_DEFAULTS["palette"], **(THEMES[name].get("palette") or {})})
+    return name
 DRAW_SEC = 0.9          # how long the pen takes to draw one element
 WRITE_CPS = 22          # handwriting speed, characters per second (min 0.5 s, max 1.4 s)
 
@@ -114,7 +154,7 @@ class Hand:
 
     def font(self, kind: str, size: int):
         if kind == "latin":
-            return _font(self.dir, "PatrickHand-Regular.ttf", int(size * 1.08))
+            return _font(self.dir, LATIN_FONT, int(size * LATIN_SCALE))
         return _font(self.dir, "Kalam-Bold.ttf", size)
 
     def width(self, text: str, size: int) -> float:
@@ -363,17 +403,18 @@ def doodle(kind: str, color) -> list:
 
 def person_strokes(color, mood: str = "neutral", hat: bool = False) -> list:
     skin = (236, 196, 160)
+    face = (40, 32, 30)  # eyes and mouth stay dark on every board colour
     s = [_poly([(-60, 0), (60, 0), (60, 95), (35, 125), (-35, 125), (-60, 95)], fill=color),
-         _circ(0, 170, 40, fill=skin)]
-    s += [_circ(-14, 178, 3, fill=INK, w=4), _circ(14, 178, 3, fill=INK, w=4)]
+         _circ(0, 170, 40, fill=skin, c=face)]
+    s += [_circ(-14, 178, 3, fill=face, w=4, c=face), _circ(14, 178, 3, fill=face, w=4, c=face)]
     if mood == "happy":
-        s.append(([(x, -y) for x, y in arc_pts(0, 166, 16, math.pi * 1.15, math.pi * 1.85)], None, 4, None))
+        s.append(([(x, -y) for x, y in arc_pts(0, 166, 16, math.pi * 1.15, math.pi * 1.85)], None, 4, face))
     elif mood in ("worried", "sad"):
-        s.append(([(x, -y) for x, y in arc_pts(0, 145, 16, math.pi * 0.2, math.pi * 0.8)], None, 4, None))
+        s.append(([(x, -y) for x, y in arc_pts(0, 145, 16, math.pi * 0.2, math.pi * 0.8)], None, 4, face))
     elif mood in ("shocked", "surprised"):
-        s.append(_circ(0, 155, 8, fill=INK, w=3))
+        s.append(_circ(0, 155, 8, fill=face, w=3, c=face))
     else:
-        s.append(_line([(-12, 156), (12, 156)], w=4))
+        s.append(_line([(-12, 156), (12, 156)], w=4, c=face))
     if hat:
         s.append(_poly([(-48, 192), (-40, 222), (0, 232), (40, 222), (48, 192)], fill=(245, 200, 70)))
     return s
@@ -706,14 +747,14 @@ class Board:
                 pts = wobble([(bx + r * 1.15 * math.cos(2 * math.pi * i / 40), by + r * 0.8 * math.sin(2 * math.pi * i / 40)) for i in range(41)], e.seed)
                 seg = partial(pts, clamp(p / 0.7))
                 if p > 0.7:
-                    d.polygon(pts, fill=(255, 255, 255))
+                    d.polygon(pts, fill=CARD)
                 if len(seg) > 1:
                     d.line(seg, fill=INK, width=4, joint="curve")
                 if c and p > 0.7:
                     for k, rr in enumerate((16, 10)):
                         cx_ = bx + (c[0] - bx) * (0.55 + 0.2 * k)
                         cy_ = by + r * 0.8 + 30 + k * 40
-                        d.ellipse([cx_ - rr, cy_ - rr, cx_ + rr, cy_ + rr], fill=(255, 255, 255), outline=INK, width=3)
+                        d.ellipse([cx_ - rr, cy_ - rr, cx_ + rr, cy_ + rr], fill=CARD, outline=INK, width=3)
                 self._write(img, bx, by, str(e.ev.get("text", "")), 40, INK, clamp((t - e.t0 - 0.5) / self._wtime(e.ev.get("text", ""))), max_w=300, lines=3)
                 d = ImageDraw.Draw(img)
             elif ty == "counter":

@@ -95,6 +95,8 @@ class KeepAwake:
 class Pipeline:
     def __init__(self, cfg, mock_handler=None):
         self.cfg = cfg
+        from . import whiteboard
+        whiteboard.apply_theme(cfg.get("look.theme", "paper"))  # each channel has its own board look
         self.db = DB(cfg.data_dir / "ytauto.db")
         self.claude = Claude(cfg, mock_handler=mock_handler)
 

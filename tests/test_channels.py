@@ -144,3 +144,19 @@ def test_new_channel_config_does_not_leak_first_channel(tmp_path, monkeypatch):
     assert cfg.get("publishing.default_tags") == []
     assert cfg.get("quality.min_words") == 700
     assert all("ी" not in x for x in cfg.get("quality.banned_phrases"))
+
+
+def test_channels_do_not_share_a_template():
+    from ytauto import onboard
+    d, ll = load_config(channel="dhande"), load_config(channel="launch-ledger")
+    assert d.get("look.theme", "paper") != ll.get("look.theme")
+    assert d.get("voice.voice") != ll.get("voice.voice")
+    assert ll.get("channel.structures") and ll.get("channel.format_notes")
+    data = onboard.channel_yaml(onboard.parse_form(FORM), {"paper", "blueprint"}, {"hm_psi", "am_michael"})
+    assert data["look"]["theme"] == "ledger" and data["voice"]["voice"] == "af_heart"
+
+
+def test_theme_switch_restores_defaults():
+    from ytauto import whiteboard as wb
+    wb.apply_theme("blueprint"); assert wb.BG == (20, 42, 78) and wb.LATIN_FONT.startswith("Architects")
+    wb.apply_theme("paper"); assert wb.BG == (250, 249, 244) and wb.PALETTE["blue"] == (84, 140, 210)

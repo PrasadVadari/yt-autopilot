@@ -1,1 +1,5 @@
 Kalam (Indian Type Foundry) and Patrick Hand (Patrick Wagesreiter): SIL Open Font License 1.1, from github.com/google/fonts (ofl/kalam, ofl/patrickhand). Free for commercial use.
+
+ArchitectsDaughter-Regular.ttf - Copyright (c) 2010, Kimberly Geswein (kimberlygeswein.com).
+CaveatBrush-Regular.ttf - Copyright 2015 Google Inc. / The Caveat Brush Project Authors.
+Both licensed under the SIL Open Font License, Version 1.1 (https://openfontlicense.org), from github.com/google/fonts.

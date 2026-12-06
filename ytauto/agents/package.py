@@ -170,7 +170,8 @@ TITLE_RULES_EN = """TITLE RULES:
 
 
 def seo_prompt_en(cfg, script: dict, chapters: list, learnings: dict) -> str:
-    return TITLE_RULES_EN + f"""You are the SEO agent for the English YouTube channel "{cfg.get('channel.name')}" ({cfg.get('channel.niche')}).
+    style = cfg.get("channel.title_style", "")
+    return TITLE_RULES_EN + (f"CHANNEL TITLE STYLE: {style}\n" if style else "") + f"""You are the SEO agent for the English YouTube channel "{cfg.get('channel.name')}" ({cfg.get('channel.niche')}).
 Audience: {cfg.get('channel.audience')}
 Video summary: {script.get('summary')}
 Working title: {script.get('working_title')}

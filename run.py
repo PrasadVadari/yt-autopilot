@@ -246,7 +246,10 @@ def cmd_cloud_onboard(cfg) -> int:
             reply("❌ Channel nahi bana. Issue ko edit karke theek karein, phir naya issue kholein:\n- " + "\n- ".join(problems))
             return 0
         cid = form["id"].strip().lower()
-        onboard.write_channel(cfg.root, onboard.channel_yaml(form), cid, num)
+        from ytauto.config import load_config as _lc
+        others = [_lc(channel=c) for c in channel_files(cfg.root)]
+        onboard.write_channel(cfg.root, onboard.channel_yaml(
+            form, {o.get("look.theme", "paper") for o in others}, {o.get("voice.voice", "") for o in others}), cid, num)
         cloud.gh("POST", f"/issues/{num}/labels", json={"labels": [f"ch:{cid}"]})
         reply(onboard.next_steps(cid, form["name"].strip()))
         print("created channel", cid)

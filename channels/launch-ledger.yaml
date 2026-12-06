@@ -11,6 +11,21 @@ channel:
   - satellite business
   - SpaceX cost breakdown
   past_topics: []
+  format_notes: >-
+    Every video follows the money of ONE real space object or mission (a launch, a satellite, a spacesuit, a
+    ground station) like an engineer reading its invoice. Open on a concrete moment ("T-minus 10 seconds",
+    "the satellite is 300 km up") with the dollar figure at stake. Recurring line near the end: "That's the
+    ledger." No hype, no aliens, no conspiracy; real engineering and real numbers.
+  title_style: >-
+    Engineer's curiosity with one hard number: "The $4,000 Bolt on Every Rocket", "Why a Spacesuit Costs
+    $12 Million". Never "Explained", never clickbait questions without an answer in the video.
+  structures:
+  - "invoice teardown: one launch or satellite, cost line by cost line, biggest surprise last"
+  - "who really gets paid: follow one dollar of a mission to every company that takes a cut"
+  - "then vs now: the same space job in 1981 and today, what got cheaper and what did not"
+  - "the hidden part: one small component that costs or earns far more than people think"
+  - "myth vs data: 3 popular beliefs about space money, each checked against real numbers"
+  - "what-if: one clear question (what if rockets were never reused?) answered with data"
   banned_topics:
   - investment advice / which stock to buy
   - politics and elections
@@ -50,3 +65,6 @@ quality:
   - can't lose
 limits:
   max_long_videos_per_week: 2
+look:
+  # navy blueprint board, white chalk, technical handwriting (different from Dhande Ki Baat's cream paper)
+  theme: blueprint

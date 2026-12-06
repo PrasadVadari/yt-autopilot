@@ -148,13 +148,15 @@ def choose_topic(candidates: list[dict], history: list[str], learnings: dict) ->
     return best
 
 
-def pick_structure(db) -> str:
-    """Rotate narrative structures so videos never share one template."""
+def pick_structure(db, cfg=None) -> str:
+    """Rotate narrative structures so videos never share one template. A channel can have its own list
+    (channel.structures), so two channels of the same owner never tell stories the same way."""
+    structures = list((cfg.get("channel.structures") if cfg is not None else None) or STRUCTURES)
     used = [v["meta"].get("structure") for v in db.list_videos(kind="long", limit=8)]
-    for s in STRUCTURES:
+    for s in structures:
         if s not in used[:4]:
             return s
-    return STRUCTURES[len(used) % len(STRUCTURES)]
+    return structures[len(used) % len(structures)]
 
 
 def run(cfg, db, claude, vid: int) -> dict:
@@ -168,7 +170,7 @@ def run(cfg, db, claude, vid: int) -> dict:
     write_json(cfg.path(v["workdir"]) / "trend_signals.json", signals)
     candidates = propose_topics(cfg, claude, signals, history, learnings)
     chosen = choose_topic(candidates, history, learnings)
-    chosen["structure"] = pick_structure(db)
+    chosen["structure"] = pick_structure(db, cfg)
     write_json(out_path, {"chosen": chosen, "candidates": candidates})
     db.update_video(vid, topic=chosen["topic"])
     db.merge_meta(vid, structure=chosen["structure"])
