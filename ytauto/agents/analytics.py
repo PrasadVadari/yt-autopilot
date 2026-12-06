@@ -79,9 +79,13 @@ def retention_at(curve: list[tuple[float, float]], ratio: float) -> float | None
 def refresh_retention(cfg, db, ya, start: str, end: str, limit: int = 20) -> int:
     """How many viewers are still there after 30 seconds - the number that tells if a hook works."""
     done = 0
+    metrics = db.video_metrics_map()
     for v in db.list_videos(kind="long", status=["scheduled", "published"])[:limit]:
         yid = v.get("youtube_id")
         secs = (read_json(cfg.path(v["workdir"]) / "render.json", {}) or {}).get("seconds") or 0
+        m = metrics.get(yid or "") or {}
+        if not secs and m.get("avg_view_sec") and m.get("avg_view_pct"):
+            secs = float(m["avg_view_sec"]) / (float(m["avg_view_pct"]) / 100)  # length from YouTube's own numbers
         if not yid or not secs:
             continue
         rep = ya.reports().query(ids="channel==MINE", startDate=start, endDate=end, metrics="audienceWatchRatio",
