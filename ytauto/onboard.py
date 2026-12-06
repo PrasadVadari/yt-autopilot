@@ -86,8 +86,7 @@ def channel_yaml(form: dict) -> dict:
         "publishing": {"timezone": form["timezone"], "long_video_days": [form["publish_day"]],
                        "long_video_time": form["publish_time"].strip(), "shorts_time": "10:00",
                        "default_tags": []},
-        "voice": ({"engine": "kokoro", "voice": DEFAULT_VOICE[lang]} if lang == "en"
-                  else {"engine": "chatterbox", "sentence_pause_ms": 380}),
+        "voice": {"engine": "kokoro", "voice": DEFAULT_VOICE[lang]},
         "quality": {**V3_QUALITY[lang], "banned_phrases": BANNED_PHRASES[lang]},
         "limits": {"max_long_videos_per_week": 1},
     }

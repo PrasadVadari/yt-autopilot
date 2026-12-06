@@ -74,7 +74,8 @@ def main() -> int:
     ap.add_argument("command", choices=["check", "voice-test", "demo", "auth", "produce", "resume", "publish",
                                         "analytics", "optimize", "niche-review", "dashboard", "nightly", "daily",
                                         "cloud-produce", "cloud-decide", "cloud-daily", "cloud-demo", "cloud-pilot",
-                                        "cloud-plan", "cloud-onboard", "cloud-precheck"])
+                                        "cloud-plan", "cloud-onboard", "cloud-precheck",
+                                        "cloud-reschedule"])
     ap.add_argument("--count", type=int, default=None)
     ap.add_argument("--no-browser", action="store_true")
     args = ap.parse_args()
@@ -108,6 +109,8 @@ def main() -> int:
         return cmd_cloud_onboard(cfg)
     if args.command == "cloud-precheck":
         return cmd_cloud_precheck(cfg)
+    if args.command == "cloud-reschedule":
+        return cmd_cloud_reschedule(cfg)
     from ytauto.pipeline import Pipeline
     if args.command.startswith("cloud-"):
         return cloud_main(cfg, args.command)
@@ -172,6 +175,35 @@ def cmd_cloud_precheck(cfg) -> int:
         with open(out, "a", encoding="utf-8") as f:
             f.write(f"go={'false' if blocker else 'true'}\n")
             f.write(f"engine={cfg.get('voice.engine', 'kokoro')}\n")
+    return 0
+
+
+def cmd_cloud_reschedule(cfg) -> int:
+    """Moves an already scheduled long video (and nothing else) to a new public time, given in India time.
+    Env: VIDEO_ID (number from the dashboard), PUBLISH_AT_IST ("2026-12-06 18:30")."""
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+    from ytauto import cloud
+    from ytauto import youtube_client as ytc
+    from ytauto.agents.publisher import schedule_existing
+    from ytauto.db import DB
+    _write_cloud_secrets(cfg)
+    db = DB(cfg.data_dir / "ytauto.db")
+    vid = int(os.environ["VIDEO_ID"])
+    when = datetime.strptime(os.environ["PUBLISH_AT_IST"].strip(), "%Y-%m-%d %H:%M").replace(tzinfo=ZoneInfo("Asia/Kolkata"))
+    v = db.get_video(vid)
+    if not v or v["status"] != "scheduled" or not v.get("youtube_id"):
+        raise SystemExit(f"video {vid} is not a scheduled video")
+    if (when - datetime.now(ZoneInfo("Asia/Kolkata"))).total_seconds() < 15 * 60:
+        raise SystemExit("new time must be at least 15 minutes from now")
+    schedule_existing(ytc.youtube(cfg), cfg, v["youtube_id"], when)
+    db.update_video(vid, publish_at=when.astimezone(ZoneInfo("UTC")).replace(microsecond=0).isoformat())
+    db.event("INFO", f"rescheduled to {when.isoformat()} by Prasad", vid, "review")
+    print(f"video {vid} ({v['youtube_id']}) now public at {when.isoformat()}")
+    try:
+        cloud.update_status_issue(cfg, db)
+    except Exception as e:
+        print("dashboard not updated:", e)
     return 0
 
 

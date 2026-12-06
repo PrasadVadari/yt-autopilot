@@ -1,0 +1,44 @@
+name: Change public time
+# Moves one already scheduled long video to a new public time (India time). Its Shorts keep their times.
+on:
+  workflow_dispatch:
+    inputs:
+      channel:
+        description: "Channel id"
+        default: "dhande"
+      video_id:
+        description: "Video number (e.g. 1)"
+        required: true
+      publish_at_ist:
+        description: "New public time, India time: YYYY-MM-DD HH:MM"
+        required: true
+
+permissions:
+  contents: write
+  issues: write
+  actions: read
+
+jobs:
+  reschedule:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    concurrency:
+      group: ytauto-state${{ inputs.channel != 'dhande' && format('-{0}', inputs.channel) || '' }}
+      cancel-in-progress: false
+    env:
+      YT_CHANNEL: ${{ inputs.channel }}
+      ALL_SECRETS: ${{ toJSON(secrets) }}
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      VIDEO_ID: ${{ inputs.video_id }}
+      PUBLISH_AT_IST: ${{ inputs.publish_at_ist }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+        with:
+          full: "false"
+      - name: Restore state
+        run: scripts/state.sh restore "$YT_CHANNEL"
+      - name: Change public time
+        run: python run.py cloud-reschedule
+      - name: Save state
+        run: scripts/state.sh save "$YT_CHANNEL"
