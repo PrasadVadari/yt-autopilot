@@ -11,6 +11,17 @@ channel:
   - how companies make money
   - brand profit breakdown
   past_topics: []
+  format_notes: >-
+    Every video follows the money of ONE well-known company: where each dollar of revenue comes from and where it goes, drawn as a simple money map. Open with a surprising fact about how the company really makes money. Use the company's public annual report numbers and date them. Neutral tone: no fan or hater talk, no stock tips, never draw real logos (company = a building or shop with its name as a label).
+  title_style: >-
+    The surprising money source: 'Costco Barely Profits From Groceries', 'Where Netflix Makes Its Real Money'. Name the company in the title; every number must appear in the video. No 'Explained', no hype.
+  structures:
+  - "the money map: every revenue stream of one company, biggest surprise last"
+  - "the one product that pays for everything: the quiet profit engine behind the famous one"
+  - "follow one dollar: one customer purchase traced to every party that gets a cut"
+  - "then vs now: how the company made money 20 years ago and today"
+  - "the hidden cost: the biggest expense people never think about"
+  - "two rivals, two models: how two competitors make money in completely different ways"
   banned_topics:
   - investment advice / which stock to buy
   - politics and elections
@@ -22,6 +33,7 @@ production:
   style: v3
   days:
   - Sun
+  - Wed
   target_minutes:
   - 5
   - 6
@@ -29,6 +41,7 @@ publishing:
   timezone: America/New_York
   long_video_days:
   - Mon
+  - Thu
   long_video_time: '12:00'
   shorts_time: '10:00'
   default_tags: []
@@ -49,4 +62,4 @@ quality:
   - 'financial advice:'
   - can't lose
 limits:
-  max_long_videos_per_week: 1
+  max_long_videos_per_week: 2

@@ -11,6 +11,17 @@ channel:
   - subscription costs math
   - rent vs buy math
   past_topics: []
+  format_notes: >-
+    Every video takes ONE everyday money decision of an ordinary American (a car, a phone plan, rent, a credit card) and works out the real total line by line like a receipt being added up, with a final 'total' reveal. Calm, practical, no shaming, no product promotion. End with one simple rule of thumb the viewer can use.
+  title_style: >-
+    A concrete total the viewer did not expect: 'Your $30,000 Car Really Costs $51,400', 'The $9.99 Subscription That Costs $1,200'. Every number must appear in the video. No 'Explained', no fear-mongering.
+  structures:
+  - "the full receipt: one purchase, every hidden line item added up to the real total"
+  - "two choices, one calculator: renting vs buying, leasing vs owning, worked out side by side"
+  - "the 10-year bill: what one small monthly habit adds up to over time"
+  - "the fine print in numbers: one fee or interest rule turned into real dollars"
+  - "myth vs math: three money beliefs checked with simple arithmetic"
+  - "the break-even point: when one option starts beating the other"
   banned_topics:
   - investment advice / which stock to buy
   - politics and elections
@@ -22,6 +33,7 @@ production:
   style: v3
   days:
   - Mon
+  - Thu
   target_minutes:
   - 5
   - 6
@@ -29,6 +41,7 @@ publishing:
   timezone: America/New_York
   long_video_days:
   - Tue
+  - Fri
   long_video_time: '12:00'
   shorts_time: '10:00'
   default_tags: []
@@ -49,4 +62,4 @@ quality:
   - 'financial advice:'
   - can't lose
 limits:
-  max_long_videos_per_week: 1
+  max_long_videos_per_week: 2
