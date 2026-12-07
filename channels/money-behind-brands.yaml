@@ -1,5 +1,5 @@
 # Channel created from issue #14. Switched off until `activate` is written on that issue.
-active: false
+active: true
 channel:
   name: Money Behind Brands
   language: en
