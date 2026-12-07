@@ -1,0 +1,52 @@
+# Channel created from issue #13. Switched off until `activate` is written on that issue.
+active: false
+channel:
+  name: Receipt Math
+  language: en
+  niche: The real math behind everyday money decisions and bills
+  audience: US adults 20-45 who want to understand prices, bills and money
+  seed_keywords:
+  - true cost of owning a car
+  - credit card interest explained
+  - subscription costs math
+  - rent vs buy math
+  past_topics: []
+  banned_topics:
+  - investment advice / which stock to buy
+  - politics and elections
+  - conspiracy theories
+  - religious controversy
+auth:
+  youtube_token_secret: YOUTUBE_TOKEN_JSON_RECEIPT_MATH
+production:
+  style: v3
+  days:
+  - Mon
+  target_minutes:
+  - 5
+  - 6
+publishing:
+  timezone: America/New_York
+  long_video_days:
+  - Tue
+  long_video_time: '12:00'
+  shorts_time: '10:00'
+  default_tags: []
+voice:
+  engine: kokoro
+  voice: af_heart
+look:
+  theme: ledger
+quality:
+  min_scenes: 14
+  max_scenes: 28
+  min_words: 700
+  max_words: 950
+  banned_phrases:
+  - buy now
+  - guaranteed returns
+  - you should invest
+  - 'financial advice:'
+  - can't lose
+limits:
+  max_long_videos_per_week: 1
