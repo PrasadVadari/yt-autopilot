@@ -1,0 +1,52 @@
+# Channel created from issue #14. Switched off until `activate` is written on that issue.
+active: false
+channel:
+  name: Money Behind Brands
+  language: en
+  niche: How famous companies really make their money, explained with real numbers
+  audience: US adults 18-45 curious about business and the brands they use every day
+  seed_keywords:
+  - how does costco make money
+  - business model explained
+  - how companies make money
+  - brand profit breakdown
+  past_topics: []
+  banned_topics:
+  - investment advice / which stock to buy
+  - politics and elections
+  - conspiracy theories
+  - religious controversy
+auth:
+  youtube_token_secret: YOUTUBE_TOKEN_JSON_MONEY_BEHIND_BRANDS
+production:
+  style: v3
+  days:
+  - Sun
+  target_minutes:
+  - 5
+  - 6
+publishing:
+  timezone: America/New_York
+  long_video_days:
+  - Mon
+  long_video_time: '12:00'
+  shorts_time: '10:00'
+  default_tags: []
+voice:
+  engine: kokoro
+  voice: bm_george
+look:
+  theme: kraft
+quality:
+  min_scenes: 14
+  max_scenes: 28
+  min_words: 700
+  max_words: 950
+  banned_phrases:
+  - buy now
+  - guaranteed returns
+  - you should invest
+  - 'financial advice:'
+  - can't lose
+limits:
+  max_long_videos_per_week: 1
