@@ -108,6 +108,45 @@ def check_title(seo: dict, script: dict) -> list[str]:
     return out
 
 
+def _words(t: str) -> set[str]:
+    stop = {"the", "a", "an", "of", "to", "in", "and", "is", "how", "why", "what", "your", "you", "for", "on",
+            "it", "this", "that", "really", "का", "की", "के", "है", "में", "से", "को", "और", "क्या", "कैसे", "क्यों"}
+    return {w for w in re.findall(r"[\w₹$%]+", (t or "").lower()) if w not in stop and len(w) > 1}
+
+
+def _similar(a: str, b: str) -> float:
+    x, y = _words(a), _words(b)
+    return len(x & y) / len(x | y) if x and y else 0.0
+
+
+def check_originality(db, vid: int, seo: dict, script: dict) -> tuple[list[str], list[str], str]:
+    """YouTube does not monetize 'generic, repetitive or template-based' channels (policy update July 2026):
+    a new video must not look like a copy of one of our earlier videos (title, opening line)."""
+    problems, warnings = [], []
+    scenes = script.get("scenes") or []
+    first = re.split(r"(?<=[.?!।])\s+", " ".join(((scenes[0].get("narration") if scenes else "") or "").split()))
+    opener = first[0] if first else ""
+    title = seo.get("title") or ""
+    for v in db.list_videos(kind="long", limit=40):
+        if v["id"] == vid or v.get("status") == "failed":
+            continue
+        t = v.get("title") or ""
+        sim = _similar(title, t)
+        if sim >= 0.6:
+            problems.append(f"title is almost the same as video #{v['id']} ({t[:50]!r})")
+        elif sim >= 0.45:
+            warnings.append(f"title is close to video #{v['id']} ({t[:50]!r})")
+        old = (v.get("meta") or {}).get("opener") or ""
+        if opener and old and _similar(opener, old) >= 0.5:
+            warnings.append(f"opening line is like video #{v['id']} (vary how videos start)")
+    words = len((seo.get("thumbnail_text") or "").split())
+    if words > 6:
+        problems.append(f"thumbnail text has {words} words (max 4 are readable on a phone)")
+    elif words > 4:
+        warnings.append(f"thumbnail text has {words} words (aim for 2-4)")
+    return problems, warnings, opener
+
+
 def check_hook(script: dict, voice: dict, english: bool) -> tuple[list[str], list[str]]:
     """The first 30 seconds decide whether YouTube keeps showing a video."""
     problems, warnings = [], []
@@ -274,6 +313,11 @@ def run(cfg, db, vid: int) -> dict:
     p, w = check_package(seo, script, wd, english)
     problems += p
     warnings += w
+    p, w, opener = check_originality(db, vid, seo, script)
+    problems += [f"originality: {x}" for x in p]
+    warnings += [f"originality: {x}" for x in w]
+    if opener:
+        db.merge_meta(vid, opener=opener[:200])
 
     result = {"ok": not problems, "problems": problems, "warnings": warnings[:30], "checks": checks}
     write_json(wd / "inspection.json", result)

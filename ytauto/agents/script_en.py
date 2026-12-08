@@ -46,6 +46,15 @@ V3_RULES_EN = """STORY RULES (whiteboard storytelling; slide-style videos were r
 - Structure: hook (the most surprising number/fact in the first sentence) -> the character's assumption ->
   "but..." twist -> reveal step by step with the real numbers -> the final payoff that answers the open loop
   -> one practical takeaway the viewer can use (no financial advice).
+ORIGINALITY (YouTube does not pay channels whose videos are generic, repetitive or template-based; many
+faceless channels now cover the same topics with AI, so this video must beat them):
+- Find the ONE angle most videos on this topic miss (a hidden number, a counter-intuitive cause, a person who
+  loses or wins money) and make it the spine of the video; say it in the first 30 seconds.
+- A real narrative arc with stakes: someone wants something, something stands in the way, a decision is made,
+  and there is a consequence. No list of facts.
+- Every key number is specific and comes from the research sources; never invent numbers.
+- Do not reuse the opening line, the twist or the title pattern of the channel's previous videos (listed above);
+  vary how the video opens (a number, a scene already in motion, a myth to break, a question to the viewer).
 - Plant the open loop in the first 20 seconds, answer it at the end; a mini-reveal every 45-60 seconds.
 - FIRST 30 SECONDS (this decides whether YouTube keeps showing the video; check it first):
   - Sentence 1: at most 14 words, the single most surprising fact WITH its number, about something the viewer

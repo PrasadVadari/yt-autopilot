@@ -43,3 +43,19 @@ def test_claude_usage_kept_and_summed(tmp_path):
 def test_claude_token_error_explained():
     msg = cloud.explain_error(RuntimeError("claude: OAuth token has expired (401)"))
     assert "setup-token" in msg
+
+
+def test_originality_catches_copied_title_and_long_thumb_text(tmp_path):
+    from ytauto.agents import inspector
+    db = DB(tmp_path / "t.db")
+    old = db.create_video(kind="long", topic="x")
+    db.update_video(old, title="How Costco Really Makes Money", status="published")
+    db.merge_meta(old, opener="Costco makes almost nothing on the things you buy.")
+    new = db.create_video(kind="long", topic="y")
+    script = {"scenes": [{"narration": "Costco makes almost nothing on the things you buy. Here is why."}]}
+    p, w, opener = inspector.check_originality(db, new, {"title": "How Costco Really Makes Its Money",
+                                                         "thumbnail_text": "THE SECRET COSTCO MONEY MACHINE EXPLAINED NOW"}, script)
+    assert any("almost the same" in x for x in p)
+    assert any("thumbnail text" in x for x in p)
+    assert any("opening line" in x for x in w)
+    assert opener.startswith("Costco")
