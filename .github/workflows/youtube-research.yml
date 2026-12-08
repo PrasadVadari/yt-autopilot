@@ -1,0 +1,42 @@
+name: YouTube research
+# Read-only: checks channel names / studies top videos of a niche. No uploads, no Claude.
+on:
+  workflow_dispatch:
+    inputs:
+      mode: {description: "names or niche", required: true, default: names}
+      items: {description: "names or search queries, separated by ;", required: true}
+      search: {description: "names: also search similar channel names (100 units each)", default: "false"}
+      lang: {default: en}
+      region: {default: US}
+      per_query: {default: "25"}
+
+permissions:
+  contents: read
+
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      ALL_SECRETS: ${{ toJSON(secrets) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+        with:
+          full: "false"
+      - env:
+          MODE: ${{ inputs.mode }}
+          ITEMS: ${{ inputs.items }}
+          LANG_: ${{ inputs.lang }}
+          REGION: ${{ inputs.region }}
+          PERQ: ${{ inputs.per_query }}
+          SEARCH: ${{ inputs.search }}
+        run: |
+          extra=""; [ "$SEARCH" = "true" ] && extra="--search"
+          python scripts/youtube_research.py "$MODE" --items "$ITEMS" --lang "$LANG_" --region "$REGION" --per-query "$PERQ" $extra
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: research
+          path: research/
+          retention-days: 30
