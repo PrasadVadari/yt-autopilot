@@ -89,6 +89,23 @@ def channel_from_labels(labels) -> str | None:
 DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
 
 
+NIGHT_START, NIGHT_END = (21, 30), (6, 0)  # India time: videos are made only at night (office rule)
+MAX_CHANNELS_PER_NIGHT = 2  # YouTube API: 1 long + 1 Short ~4,050 of 10,000 units a day
+
+
+def in_night_window(now: datetime | None = None) -> bool:
+    t = (now or datetime.now(timezone.utc)).astimezone(ZoneInfo("Asia/Kolkata"))
+    hm = (t.hour, t.minute)
+    return hm >= NIGHT_START or hm < NIGHT_END
+
+
+def week_start(now: datetime | None = None) -> datetime:
+    """Monday 06:00 India time of the current production week (the weekly cap counts from here)."""
+    t = (now or datetime.now(timezone.utc)).astimezone(ZoneInfo("Asia/Kolkata")) - timedelta(hours=6)
+    monday = (t - timedelta(days=t.weekday())).replace(hour=0, minute=0, second=0, microsecond=0)
+    return monday + timedelta(hours=6)
+
+
 def production_day(now: datetime | None = None) -> str:
     """The production night a run belongs to. Tries run 22:00-02:00 India time, so 6 hours are taken off:
     a 01:00 Wednesday try still counts as Tuesday night."""
@@ -108,8 +125,17 @@ def plan_channels(channels: list[dict], requested: str = "", now: datetime | Non
     ids = {c["id"] for c in channels}
     if requested:
         return [requested] if requested in ids else []
+    now = now or datetime.now(timezone.utc)
+    if not in_night_window(now):
+        return []  # GitHub can start a 22:00 run 10+ hours late; never make videos in office hours
     day = production_day(now)
-    return [c["id"] for c in channels if c.get("active") and day in (c.get("days") or ["Tue", "Fri"])]
+    yesterday = production_day(now - timedelta(days=1))
+    active = [c for c in channels if c.get("active")]
+    tonight = [c["id"] for c in active if day in (c.get("days") or ["Tue", "Fri"])]
+    # a night GitHub skipped (its run came after 06:00) is made up tonight; the 30-hour guard in the precheck
+    # stops a second video for a night that did run
+    missed = [c["id"] for c in active if yesterday in (c.get("days") or ["Tue", "Fri"]) and c["id"] not in tonight]
+    return (tonight + missed)[:MAX_CHANNELS_PER_NIGHT]
 
 
 def upload_for_review(cfg, db, vid: int) -> int | None:
@@ -280,8 +306,10 @@ def apply_control(cfg, db, issue_number: int, comment: str) -> str:
     return cmd
 
 
-def videos_this_week(db) -> int:
-    cutoff = datetime.now(timezone.utc) - timedelta(days=7)
+def videos_this_week(db, now: datetime | None = None) -> int:
+    """Long videos made in this production week (Mon-Sun). A rolling 7 days blocked a whole week after the
+    5 Dec double video, so the cap now resets every Monday."""
+    cutoff = week_start(now)
     n = 0
     for v in db.list_videos(kind="long"):
         try:

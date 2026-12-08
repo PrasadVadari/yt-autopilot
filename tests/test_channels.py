@@ -40,10 +40,12 @@ def test_plan_channels_by_night():
     tue_22 = datetime(2026, 12, 8, 16, 30, tzinfo=timezone.utc)   # Tue 22:00 IST
     wed_02 = datetime(2026, 12, 8, 20, 30, tzinfo=timezone.utc)   # Wed 02:00 IST = still Tuesday night
     wed_22 = datetime(2026, 12, 9, 16, 30, tzinfo=timezone.utc)
+    wed_11 = datetime(2026, 12, 9, 5, 30, tzinfo=timezone.utc)    # Wed 11:00 IST: a 10-hour-late GitHub run
     assert production_day(tue_22) == "Tue" and production_day(wed_02) == "Tue"
     assert plan_channels(chans, now=tue_22) == ["dhande"]
     assert plan_channels(chans, now=wed_02) == ["dhande"]
-    assert plan_channels(chans, now=wed_22) == ["space"]
+    assert plan_channels(chans, now=wed_22) == ["space", "dhande"]  # tonight first, then a possibly missed night
+    assert plan_channels(chans, now=wed_11) == []                   # never in office hours
     assert plan_channels(chans, requested="off") == ["off"]        # manual run may test an inactive channel
     assert plan_channels(chans, requested="nope") == []
     assert plan_channels(chans, now=tue_22, paused_all=True) == []
@@ -160,3 +162,11 @@ def test_theme_switch_restores_defaults():
     from ytauto import whiteboard as wb
     wb.apply_theme("blueprint"); assert wb.BG == (20, 42, 78) and wb.LATIN_FONT.startswith("Architects")
     wb.apply_theme("paper"); assert wb.BG == (250, 249, 244) and wb.PALETTE["blue"] == (84, 140, 210)
+
+
+def test_weekly_cap_resets_on_monday():
+    from datetime import datetime, timezone
+    from ytauto.cloud import week_start
+    assert week_start(datetime(2026, 12, 8, 16, 30, tzinfo=timezone.utc)).isoformat().startswith("2026-12-07T06:00")
+    # Monday 03:00 IST still belongs to the week before (Sunday night)
+    assert week_start(datetime(2026, 12, 6, 21, 30, tzinfo=timezone.utc)).isoformat().startswith("2026-11-30T06:00")

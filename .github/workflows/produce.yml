@@ -5,7 +5,12 @@ name: Make video
 # only the first successful try makes a video; later tries just exit. All tries are at night (office rule).
 # Channels run one after another (max-parallel 1), so Claude is never used by two videos at once.
 on:
+  # GitHub often starts these 6-12 hours late (7-8 Dec: the 22:00 run came at 10:48). The plan job only makes
+  # videos between 21:30 and 06:00 India time and makes up a missed night the next night, so extra earlier
+  # tries cost ~1 minute each and can only help. A reliable outside trigger (workflow_dispatch) is preferred.
   schedule:
+    - cron: "37 10 * * *"
+    - cron: "37 12 * * *"
     - cron: "30 16 * * *"
     - cron: "30 18 * * *"
     - cron: "30 20 * * *"
