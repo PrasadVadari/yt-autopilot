@@ -597,6 +597,9 @@ def check_missed_nights(cfg, db, channel: dict | None = None, now: datetime | No
         night = (now.astimezone(ist) - timedelta(hours=6) - timedelta(days=back)).date()
         if DAYS[night.weekday()] not in days:
             continue
+        since = str((channel or {}).get("active_since") or cfg.get("active_since", "") or "")
+        if since and night.isoformat() < since:
+            continue  # the channel was not switched on yet
         start = datetime(night.year, night.month, night.day, 21, 30, tzinfo=ist)
         end = start + timedelta(hours=8, minutes=30)
         if now < end:

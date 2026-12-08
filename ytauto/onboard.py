@@ -115,6 +115,13 @@ def set_active(root: Path, cid: str, active: bool) -> Path:
     new, n = re.subn(r"^active:\s*\w+", f"active: {'true' if active else 'false'}", text, count=1, flags=re.M)
     if not n:
         new = f"active: {'true' if active else 'false'}\n" + text
+    if active:
+        from datetime import datetime, timedelta, timezone
+        today = (datetime.now(timezone.utc) + timedelta(hours=5, minutes=30)).date().isoformat()
+        if re.search(r"^active_since:", new, flags=re.M):
+            new = re.sub(r"^active_since:.*$", f"active_since: '{today}'", new, count=1, flags=re.M)
+        else:
+            new = re.sub(r"^(active:\s*\w+)", r"\1\nactive_since: '" + today + "'", new, count=1, flags=re.M)
     path.write_text(new, encoding="utf-8")
     return path
 

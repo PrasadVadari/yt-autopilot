@@ -48,7 +48,7 @@ def list_channels(root: Path = ROOT) -> list[dict]:
         with open(path, encoding="utf-8") as f:
             data = yaml.safe_load(f) or {}
         out.append({"id": cid, "name": (data.get("channel") or {}).get("name", cid),
-                    "active": bool(data.get("active", True)),
+                    "active": bool(data.get("active", True)), "active_since": str(data.get("active_since") or ""),
                     "state_branch": "state" if cid == DEFAULT_CHANNEL else f"state-{cid}",
                     "days": (data.get("production") or {}).get("days")})
     return out

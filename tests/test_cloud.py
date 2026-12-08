@@ -248,3 +248,13 @@ def test_alarm_and_missed_night(tmp_path, monkeypatch):
     msgs = cloud.check_missed_nights(cfg, db, {"days": ["Mon"]}, now=now)
     assert msgs and "2026-12-14" in msgs[0]
     assert cloud.check_missed_nights(cfg, db, {"days": ["Mon"]}, now=now) == []  # only once per night
+
+
+def test_no_missed_alarm_before_channel_started(tmp_path, monkeypatch):
+    from datetime import datetime, timezone
+    from ytauto import cloud
+    cfg, db, vid, fake, calls = _setup(tmp_path, monkeypatch)
+    monkeypatch.setattr(cloud, "gh", lambda m, p, **k: [] if m == "GET" else {"number": 1})
+    monkeypatch.setattr(cloud, "owner", lambda: "owner")
+    now = datetime(2026, 12, 16, 2, 30, tzinfo=timezone.utc)
+    assert cloud.check_missed_nights(cfg, db, {"days": ["Mon"], "active_since": "2026-12-15"}, now=now) == []

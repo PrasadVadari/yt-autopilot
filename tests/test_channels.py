@@ -126,10 +126,10 @@ def test_onboard_form_to_channel(tmp_path, monkeypatch):
     onboard.write_channel(tmp_path, data, "launch-ledger", 12)
     from ytauto.config import list_channels
     chans = list_channels(tmp_path)
-    assert chans == [{"id": "launch-ledger", "name": "Launch Ledger", "active": False,
+    assert chans == [{"id": "launch-ledger", "name": "Launch Ledger", "active": False, "active_since": "",
                       "state_branch": "state-launch-ledger", "days": ["Wed"]}]
     onboard.set_active(tmp_path, "launch-ledger", True)
-    assert list_channels(tmp_path)[0]["active"] is True
+    assert list_channels(tmp_path)[0]["active"] is True and list_channels(tmp_path)[0]["active_since"]
 
 
 def test_new_channel_config_does_not_leak_first_channel(tmp_path, monkeypatch):

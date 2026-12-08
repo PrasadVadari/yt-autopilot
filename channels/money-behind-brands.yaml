@@ -1,5 +1,6 @@
 # Channel created from issue #14. Switched off until `activate` is written on that issue.
 active: true
+active_since: '2026-12-07'  # nights before this date are not checked for missed videos
 channel:
   name: Money Behind Brands
   language: en
