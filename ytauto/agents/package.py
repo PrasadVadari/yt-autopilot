@@ -103,12 +103,19 @@ TITLE_RULES_V3 = """TITLE RULES (the owner found earlier titles boring, e.g. "�
   Par Builder Se Zyada Bank Kamata Hai"), personal stake ("₹1.8 Crore Ki EMI: Yeh Hisaab Koi Nahi Batata").
 - No generic labels ("Paisa Kahan Jata Hai", "Explained", "Ka Sach", "Ka Khel"), no ALL CAPS sentences, no
   emoji, no false promises. Every number in the title must appear in the video.
-- Write 5 candidates, then pick the best. Thumbnail text: max 4 words that ADD to the title, not repeat it.
+- Write 5 candidates, then pick the best. Thumbnail text: 2-4 words that ADD to the title, not repeat it;
+  if the story has one shocking number, put it in (e.g. "$1,200 HIDDEN FEE") - it is drawn as a red sticker.
+  thumbnail_highlight = the one emotional word (it gets a highlighter stripe).
 """
 
 
 def make_wb_thumbnail(cfg, wd, text: str, highlight: str, script: dict, scene_id=None):
-    """Whiteboard-style thumbnail: big handwritten words, one highlighted, and a doodle."""
+    """Whiteboard thumbnail, built for a phone screen (seen at ~170 px wide):
+    - 2-4 huge words on the left, the key word on a highlighter stripe;
+    - a number from the text in a red sticker (numbers get clicks when they surprise);
+    - the story's character with a shocked face + the key object on the right, a marker arrow between;
+    - the channel's own board colours (look.theme), so channels never share one template."""
+    import re as _re
     from PIL import Image, ImageDraw
     from .. import whiteboard as wb
 
@@ -119,37 +126,80 @@ def make_wb_thumbnail(cfg, wd, text: str, highlight: str, script: dict, scene_id
     tidea = script.get("thumbnail_idea") or {}
     kind = str(tidea.get("doodle") or "notes")
     cast = (script.get("cast") or [{}])[0]
-    el = wb.El({"type": "object"}, 0)
-    if kind in ("person", "") and cast:
-        strokes = wb.person_strokes(wb.PALETTE.get(str(cast.get("color", "blue")), wb.PALETTE["blue"]), "shocked")
-    else:
-        strokes = wb.doodle(kind, wb.PALETTE["blue"])
-    el.place(strokes, 1010, 640, 1.7)
-    for pts, fill, w, c in el.strokes:
-        if fill is not None and len(pts) > 2:
-            d.polygon(pts, fill=fill)
-        d.line(pts, fill=c or wb.INK, width=w + 2, joint="curve")
-    words = str(text).upper().split()[:5] if all(ord(ch) < 128 for ch in str(text)) else str(text).split()[:5]
-    rows, cur = [], []
-    for w in words:
-        cur.append(w)
-        if len(cur) == 2:
-            rows.append(cur)
-            cur = []
-    if cur:
-        rows.append(cur)
-    size = 150 if len(rows) <= 2 else 118
-    y = 110 + size * 0.5
+
+    def draw_el(strokes, x, y, scale, seed):
+        el = wb.El({"type": "object"}, seed)
+        el.place(strokes, x, y, scale)
+        for pts, fill, w, c in el.strokes:
+            if fill is not None and len(pts) > 2:
+                d.polygon(pts, fill=fill)
+            d.line(pts, fill=c or wb.INK, width=w + 3, joint="curve")
+        return el.bbox
+
+    # right: character + object
+    obj_kind = kind if kind not in ("person", "") else "notes"
+    obox = draw_el(wb.doodle(obj_kind, wb.PALETTE["blue"]), 900, 650, 1.45, 3)
+    if cast:
+        draw_el(wb.person_strokes(wb.PALETTE.get(str(cast.get("color", "blue")), wb.PALETTE["blue"]), "shocked"),
+                1150, 690, 1.9, 7)
+
+    # left: words, highlight stripe on the key word
+    ascii_text = all(ord(ch) < 128 for ch in str(text))
+    words = (str(text).upper() if ascii_text else str(text)).split()[:4]
+    units = {"करोड़", "करोड", "लाख", "हज़ार", "हजार", "साल", "दिन", "CRORE", "LAKH", "MILLION", "BILLION", "TRILLION",
+             "YEARS", "YEAR", "SAAL", "DAYS", "MINUTES", "HOURS", "PERCENT"}
+    number, words_wo_num = None, words
+    for i, w in enumerate(words):
+        if _re.search(r"\d", w):
+            nxt = words[i + 1].strip(",.") if i + 1 < len(words) else ""
+            joins = nxt in units or (nxt.isascii() and nxt.isalpha() and len(nxt) <= 3 and nxt not in {"KA", "KI", "KE", "IS", "OF", "THE", "AND"})
+            take = [w] + ([words[i + 1]] if joins else [])
+            if len(words) - len(take) >= 2:  # keep at least two words for the headline
+                number = " ".join(take)
+                words_wo_num = words[:i] + words[i + len(take):]
+            break
+    rows = [words_wo_num[:2], words_wo_num[2:4]] if len(words_wo_num) > 2 else [words_wo_num]
+    rows = [r for r in rows if r]
     hl = str(highlight).strip().lower()
+    size = 180 if len(rows) == 1 else 150
+    while size > 90 and max(sum(hand.width(w, size) for w in r) + size * 0.25 * (len(r) - 1) for r in rows) > 640:
+        size -= 6
+    y = (H - size * 1.1 * len(rows)) / 2 + size * 0.55 + (55 if number else 0)
+    stripe = wb.PALETTE.get("yellow", (255, 220, 90))
+    end_x = 60
     for row in rows:
-        x = 70
+        x = 60
         for w in row:
-            col = wb.PALETTE["red"] if w.strip("!?,.").lower() == hl else wb.INK
             ww = hand.width(w, size)
-            hand.draw(d, x + ww / 2, y, w, size, col, stroke=6)
-            x += ww + size * 0.28
-        y += size * 1.12
-    d.line(wb.wobble([(60, y - size * 0.35), (min(820, 60 + 760), y - size * 0.4)], 3, 2.0), fill=wb.PALETTE["orange"], width=12)
+            if w.strip("!?,.").lower() == hl:
+                d.polygon(wb.wobble([(x - 14, y - size * 0.42), (x + ww + 14, y - size * 0.5),
+                                     (x + ww + 18, y + size * 0.42), (x - 10, y + size * 0.48)], 11, 3.0), fill=stripe)
+                hand.draw(d, x + ww / 2, y, w, size, (25, 25, 30), stroke=0)
+            else:
+                hand.draw(d, x + ww / 2, y, w, size, wb.INK, stroke=5)
+            x += ww + size * 0.25
+        end_x = max(end_x, x)
+        y += size * 1.1
+    if number:  # red sticker, top left, slightly tilted
+        sz = 120
+        tw = hand.width(number, sz)
+        sticker = Image.new("RGBA", (int(tw + 90), sz + 70), (0, 0, 0, 0))
+        sd = ImageDraw.Draw(sticker)
+        sd.rounded_rectangle([0, 0, sticker.width - 1, sticker.height - 1], radius=28, fill=wb.PALETTE["red"] + (255,))
+        hand.draw(sd, sticker.width / 2, sticker.height / 2, number, sz, (255, 255, 255))
+        sticker = sticker.rotate(4, expand=True, resample=Image.BICUBIC)
+        img.paste(sticker, (50, 30), sticker)
+    # marker arrow from the words to the object
+    ax1, ay1 = obox[0] - 15, (obox[1] + obox[3]) / 2
+    ax0, ay0 = min(end_x - size * 0.6, ax1 - 120), y - size * 0.35
+    if ax1 - ax0 > 80:
+        mx, my = (ax0 + ax1) / 2, max(ay0, ay1) + 50
+        d.line(wb.wobble([(ax0, ay0), (mx, my), (ax1, ay1)], 5, 2.0), fill=wb.PALETTE["orange"], width=14, joint="curve")
+        import math as _m
+        ang = _m.atan2(ay1 - my, ax1 - mx)
+        tip = [(ax1, ay1), (ax1 - 42 * _m.cos(ang - 0.45), ay1 - 42 * _m.sin(ang - 0.45)),
+               (ax1 - 42 * _m.cos(ang + 0.45), ay1 - 42 * _m.sin(ang + 0.45))]
+        d.polygon(tip, fill=wb.PALETTE["orange"])
     out = wd / "thumbnail.jpg"
     img.save(out, quality=92)
     return out
@@ -165,7 +215,9 @@ TITLE_RULES_EN = """TITLE RULES:
   Satellite Launch Isn't SpaceX"), personal stake ("Your Phone Uses 31 Satellites Every Day").
 - No generic labels ("Explained", "The Truth About", "Everything You Need to Know"), no ALL CAPS sentences, no
   emoji, no false promises. Every number in the title must appear in the video.
-- Write 5 candidates, then pick the best. Thumbnail text: max 4 words that ADD to the title, not repeat it.
+- Write 5 candidates, then pick the best. Thumbnail text: 2-4 words that ADD to the title, not repeat it;
+  if the story has one shocking number, put it in (e.g. "$1,200 HIDDEN FEE") - it is drawn as a red sticker.
+  thumbnail_highlight = the one emotional word (it gets a highlighter stripe).
 """
 
 

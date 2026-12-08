@@ -47,6 +47,15 @@ V3_RULES_EN = """STORY RULES (whiteboard storytelling; slide-style videos were r
   "but..." twist -> reveal step by step with the real numbers -> the final payoff that answers the open loop
   -> one practical takeaway the viewer can use (no financial advice).
 - Plant the open loop in the first 20 seconds, answer it at the end; a mini-reveal every 45-60 seconds.
+- FIRST 30 SECONDS (this decides whether YouTube keeps showing the video; check it first):
+  - Sentence 1: at most 14 words, the single most surprising fact WITH its number, about something the viewer
+    knows. Never a greeting, the channel name, "in this video" or "today we will".
+  - By 10 seconds: the viewer knows the one question the video answers and why it touches their own money/life.
+  - By 30 seconds: promise the payoff ("by the end you'll see who really gets the money") and give one small
+    surprise already, so the promise feels real.
+  - Scene 1 board: something big appears at "at": 0 (the number as a counter/stack/text, or the character with
+    a reaction); no empty first second.
+  - Scenes 1-3 together: at most ~75 words, short sentences, no background history yet.
 - Talk like a smart friend: short sentences, questions to the viewer ("Guess how much...", "Think about it."),
   light humour is fine. American English, plain words, no jargon without a one-line explanation.
 - 16-26 scenes, 750-900 narration words total (about 5-6 minutes). Cut anything that does not move the story.
@@ -101,6 +110,15 @@ Reply with ONLY valid JSON in exactly this schema:
 def retention_prompt_v3_en(script: dict) -> str:
     return f"""You are the Retention Editor of a top YouTube storytelling channel. A viewer can leave at any second.
 Read this whiteboard story script JSON as a viewer would and FIX it directly:
+0. FIRST 30 SECONDS (this decides whether YouTube keeps showing the video; check it first):
+   - Sentence 1: at most 14 words, the single most surprising fact WITH its number, about something the viewer
+     knows. Never a greeting, the channel name, "in this video" or "today we will".
+   - By 10 seconds: the viewer knows the one question the video answers and why it touches their own money/life.
+   - By 30 seconds: promise the payoff ("by the end you'll see who really gets the money") and give one small
+     surprise already, so the promise feels real.
+   - Scene 1 board: something big appears at "at": 0 (the number as a counter/stack/text, or the character with
+     a reaction); no empty first second.
+   - Scenes 1-3 together: at most ~75 words, short sentences, no background history yet.
 1. First sentence must hook with a concrete surprising fact. Cut any warm-up.
 2. Make it feel like a story about the character, not a lecture: add the character's reaction where it helps,
    questions to the viewer, a twist ("But here's the catch..."). Remove repetition and abstract talk; keep

@@ -108,6 +108,106 @@ def check_title(seo: dict, script: dict) -> list[str]:
     return out
 
 
+def check_hook(script: dict, voice: dict, english: bool) -> tuple[list[str], list[str]]:
+    """The first 30 seconds decide whether YouTube keeps showing a video."""
+    problems, warnings = [], []
+    scenes = script.get("scenes") or []
+    if not scenes:
+        return ["no scenes"], []
+    # whole sentences (the voice step also cuts long ones at commas; here the full sentence counts)
+    first = [x for x in re.split(r"(?<=[.?!।])\s+", " ".join((scenes[0].get("narration") or "").split())) if x]
+    first_sentence = first[0] if first else ""
+    n = len(first_sentence.split())
+    if n > 24:
+        problems.append(f"hook: first sentence has {n} words (should be at most ~14)")
+    elif n > 16:
+        warnings.append(f"hook: first sentence has {n} words (aim for at most 14)")
+    opening = " ".join(sc.get("narration", "") for sc in scenes[:3]) + " " + str(scenes[0].get("board", ""))
+    if not re.search(r"\d", str(scenes[0].get("board", ""))) and not re.search(r"\d", opening):
+        warnings.append("hook: no number in the first scenes")
+    bad = ["welcome back", "in this video", "today we", "hey guys", "नमस्ते", "दोस्तों", "आज हम"]
+    if any(b in first_sentence.lower() for b in bad):
+        problems.append(f"hook: video opens with a greeting/intro: {first_sentence[:60]!r}")
+    if "board" in scenes[0] and not any(int(e.get("at", 0) or 0) == 0 for e in scenes[0].get("board") or []):
+        warnings.append("hook: nothing is drawn in the first second")
+    vs = {s["id"]: s for s in voice.get("scenes", [])}
+    t, secs = 0.0, 0.0
+    for sc in scenes:
+        d = float((vs.get(sc["id"]) or {}).get("duration") or 0)
+        if t + d > 30:
+            break
+        t += d
+    if vs and float((vs.get(scenes[0]["id"]) or {}).get("duration") or 0) > 16:
+        warnings.append("hook: the first scene is longer than 16 seconds")
+    return problems, warnings
+
+
+def check_frames(final: Path, n: int = 12) -> list[str]:
+    """Looks at frames spread over the video: a blank or frozen picture means the render broke."""
+    from PIL import Image, ImageStat
+    secs = _media_seconds(final)
+    if secs < 10:
+        return []
+    out, prev, frozen = [], None, 0
+    tmp = final.with_name("_inspect_frame.png")
+    for i in range(n):
+        t = secs * (i + 0.5) / n
+        try:
+            subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", f"{t:.2f}", "-i", str(final), "-frames:v", "1",
+                            "-vf", "scale=320:-1", str(tmp)], check=True, timeout=60)
+            with Image.open(tmp) as im:
+                g = im.convert("L")
+                st = ImageStat.Stat(g)
+                small = list(g.resize((32, 18)).getdata())
+        except Exception:
+            continue
+        if st.stddev[0] < 3:
+            out.append(f"frame at {t:.0f}s is blank")
+        if prev is not None and sum(abs(a - b) for a, b in zip(prev, small)) < 50:
+            frozen += 1
+        prev = small
+    tmp.unlink(missing_ok=True)
+    if frozen >= n - 2:
+        out.append("the picture hardly changes through the video (frozen render?)")
+    return out
+
+
+def check_loudness(final: Path) -> list[str]:
+    try:
+        r = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(final), "-af", "volumedetect", "-f", "null", "-"],
+                           capture_output=True, text=True, timeout=300)
+        m = re.search(r"mean_volume:\s*(-?[\d.]+) dB", r.stderr)
+        if m and not (-32 <= float(m.group(1)) <= -10):
+            return [f"sound level {float(m.group(1)):.0f} dB is outside the normal range (-32 to -10)"]
+    except Exception:
+        pass
+    return []
+
+
+def check_package(seo: dict, script: dict, wd: Path, english: bool) -> tuple[list[str], list[str]]:
+    from PIL import Image
+    problems, warnings = [], []
+    title = seo.get("title", "")
+    if len(title) < 20:
+        warnings.append(f"title is very short ({len(title)} characters)")
+    letters = [c for c in title if c.isalpha() and c.isascii()]
+    if letters and sum(c.isupper() for c in letters) / len(letters) > 0.8:
+        warnings.append("title is almost all CAPITALS")
+    if english and re.search(r"[\u0900-\u097F]", title + seo.get("description", "")):
+        problems.append("English channel: Hindi letters in the title or description")
+    th = wd / seo.get("thumbnail", "thumbnail.jpg")
+    if th.exists():
+        if th.stat().st_size > 2_000_000:
+            problems.append("thumbnail is larger than YouTube's 2 MB limit")
+        with Image.open(th) as im:
+            if im.size != (1280, 720):
+                warnings.append(f"thumbnail size {im.size} (should be 1280x720)")
+    urls = [s.get("url", "") for s in script.get("sources") or [] if str(s.get("url", "")).startswith("http")]
+    if len(urls) < 3:
+        warnings.append(f"only {len(urls)} source link(s) in the script (facts should come from 3+ sources)")
+    return problems, warnings
+
+
 def run(cfg, db, vid: int) -> dict:
     v = db.get_video(vid)
     wd = cfg.path(v["workdir"])
@@ -161,6 +261,19 @@ def run(cfg, db, vid: int) -> dict:
     if not (wd / seo.get("thumbnail", "thumbnail.jpg")).exists():
         problems.append("thumbnail missing")
     problems += [f"title: {x}" for x in check_title(seo, script)]
+
+    # 6. hook, picture, sound level, packaging details
+    from ..lang import is_en
+    english = is_en(cfg)
+    p, w = check_hook(script, voice, english)
+    problems += p
+    warnings += w
+    if final.exists():
+        problems += [f"picture: {x}" for x in check_frames(final)]
+        problems += [f"sound: {x}" for x in check_loudness(final)]
+    p, w = check_package(seo, script, wd, english)
+    problems += p
+    warnings += w
 
     result = {"ok": not problems, "problems": problems, "warnings": warnings[:30], "checks": checks}
     write_json(wd / "inspection.json", result)

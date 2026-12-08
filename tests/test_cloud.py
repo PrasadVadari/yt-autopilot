@@ -210,3 +210,20 @@ def test_retention_at():
     from ytauto.agents.analytics import retention_at
     curve = [(0.01, 1.0), (0.1, 0.62), (0.5, 0.40), (1.0, 0.2)]
     assert retention_at(curve, 0.09) == 0.62 and retention_at([], 0.1) is None
+
+
+def test_inspector_hook_and_package(tmp_path):
+    from ytauto.agents import inspector
+    good = {"scenes": [{"id": 1, "narration": "A rocket launch costs $67 million. Fuel is under 1%.",
+                        "board": [{"at": 0, "type": "text", "text": "$67M"}]}]}
+    p, w = inspector.check_hook(good, {}, True)
+    assert p == [] and w == []
+    bad = {"scenes": [{"id": 1, "narration": "Hey guys, welcome back to the channel, in this video we are going to talk "
+                                              "about rockets and money and many other things today.", "board": []}]}
+    p, w = inspector.check_hook(bad, {}, True)
+    assert any("greeting" in x for x in p) and any("words" in x for x in p + w)
+    from PIL import Image
+    Image.new("RGB", (1280, 720)).save(tmp_path / "thumbnail.jpg")
+    p, w = inspector.check_package({"title": "DEMO", "description": "x", "thumbnail": "thumbnail.jpg"},
+                                   {"sources": []}, tmp_path, True)
+    assert p == [] and any("source" in x for x in w) and any("short" in x for x in w)
