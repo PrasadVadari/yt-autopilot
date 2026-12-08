@@ -342,9 +342,17 @@ def cloud_main(cfg, command: str) -> int:
                 return 0
             try:
                 p.optimize()
+                # a video stopped by the Claude limit (research/script) is finished first; then no second video
+                # is started in the same run (one long video per channel per night)
+                resumable = [v["id"] for v in p.db.list_videos(kind="long", status="failed")
+                             if v.get("step") in ("research", "script") and v.get("attempts", 0) < 3]
                 p.resume_failed()
                 before = {v["id"] for v in p.db.list_videos(kind="long")}
-                made = p.produce()
+                if resumable and any(p.db.get_video(i)["status"] not in ("failed",) for i in resumable):
+                    made = [i for i in resumable if p.db.get_video(i)["status"] == "awaiting_review"]
+                    print("resumed:", made)
+                else:
+                    made = p.produce()
                 print("made:", made)
                 new = [v for v in p.db.list_videos(kind="long") if v["id"] not in before]
                 waiting = len(p.db.list_videos(kind="long", status="awaiting_review"))
@@ -362,6 +370,8 @@ def cloud_main(cfg, command: str) -> int:
             except UsageLimitError as e:
                 cloud.report_failure(cfg, p.db, "produce", e)
                 rc = 1
+            finally:
+                cloud.record_claude_usage(p.db, getattr(p.claude, "usage", []))
             for vid in cloud.pending_review_uploads(p.db):
                 try:
                     print("review issue:", cloud.upload_for_review(cfg, p.db, vid))
@@ -381,6 +391,9 @@ def cloud_main(cfg, command: str) -> int:
             me = next((c for c in list_channels(cfg.root) if c["id"] == cfg.channel_id), None)
             for m in cloud.check_missed_nights(cfg, p.db, me):
                 print("missed night:", m)
+            if cfg.channel_id == "dhande":  # logins are shared; remind from one channel only
+                for m in cloud.check_reminders(cfg, p.db):
+                    print("reminder:", m)
     except Exception as e:
         cloud.report_failure(cfg, p.db, command, e)
         rc = 1

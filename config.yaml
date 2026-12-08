@@ -124,3 +124,13 @@ dashboard:
 limits:
   # Protects Claude Pro usage for office work (Prasad, 4 Dec): no more long videos than this per 7 days.
   max_long_videos_per_week: 2
+
+# Logins that run out one day. 30 days before, a ⚠️ alarm comes on the phone (once a week until renewed;
+# then change the date here).
+reminders:
+  - name: "cron-job.org GitHub token (cron-job yt-autopilot)"
+    expires: "2027-12-08"
+    how: "GitHub > Settings > Developer settings > Fine-grained tokens > cron-job yt-autopilot > Regenerate; new token cron-job.org job ke Authorization header me daalo."
+  - name: "Claude token (CLAUDE_CODE_OAUTH_TOKEN)"
+    expires: "2027-12-04"
+    how: "Laptop par `claude setup-token` chalao, naya token GitHub > repo Settings > Secrets > CLAUDE_CODE_OAUTH_TOKEN me update karo."

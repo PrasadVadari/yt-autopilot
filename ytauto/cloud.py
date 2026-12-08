@@ -498,7 +498,9 @@ def status_markdown(cfg, db) -> str:
            f"| Subscribers | **{subs}** / 1,000 ({min(100, subs / 10):.0f}%) |",
            f"| Long-form watch hours (365 days) | **{hours}** / 8,000 ({min(100, hours / 80):.1f}%) |",
            f"| Views, last 28 days | **{s['views_28d']}** |",
-           f"| {rev_label}, 28 days | **₹{rev:,.0f}** |", "",
+           f"| {rev_label}, 28 days | **₹{rev:,.0f}** |",
+           "| Claude use, last 7 days (this channel) | {calls} calls · {minutes} min · {output_tokens:,} output tokens |"
+           .format(**claude_usage_week(db)), "",
            "### Videos", "| # | Type | Title | Status | Public (IST) | Views | Avg watched | Still watching at 30 s |",
            "|---|---|---|---|---|---|---|---|"]
     for v in db.list_videos(limit=20):
@@ -532,9 +534,63 @@ def update_status_issue(cfg, db) -> None:
         gh("POST", "/issues", json={"title": title, "body": body, "labels": issue_labels(cfg, "status")})
 
 
+def record_claude_usage(db, entries: list[dict]) -> None:
+    """Keeps every Claude call of this channel (task, seconds, tokens) in the database, last 400 calls."""
+    if not entries:
+        return
+    log_ = db.kv_get("claude_usage_log", []) or []
+    now = datetime.now(timezone.utc).replace(microsecond=0).isoformat()
+    log_ += [{"ts": now, "task": e.get("task"), "seconds": e.get("seconds"), "out": e.get("output_tokens"),
+              "in": e.get("input_tokens"), "cache": e.get("cache_read_tokens")} for e in entries]
+    db.kv_set("claude_usage_log", log_[-400:])
+
+
+def claude_usage_week(db, now: datetime | None = None) -> dict:
+    now = now or datetime.now(timezone.utc)
+    cut = now - timedelta(days=7)
+    rows = []
+    for e in db.kv_get("claude_usage_log", []) or []:
+        try:
+            if datetime.fromisoformat(e["ts"]) >= cut:
+                rows.append(e)
+        except (KeyError, ValueError):
+            continue
+    return {"calls": len(rows), "minutes": round(sum(float(e.get("seconds") or 0) for e in rows) / 60, 1),
+            "output_tokens": int(sum(int(e.get("out") or 0) for e in rows))}
+
+
+def check_reminders(cfg, db, now: datetime | None = None) -> list[str]:
+    """Alarm 30 days before a login (token) expires; at most once a week per reminder."""
+    from datetime import date
+    now = now or datetime.now(timezone.utc)
+    out = []
+    for r in cfg.get("reminders", []) or []:
+        try:
+            exp = date.fromisoformat(str(r["expires"]))
+        except (KeyError, ValueError):
+            continue
+        left = (exp - now.date()).days
+        if left > 30:
+            continue
+        key = f"reminder_sent:{r['name']}:{r['expires']}"
+        last = db.kv_get(key)
+        if last and (now - datetime.fromisoformat(last)).days < 7:
+            continue
+        when = f"{left} din me khatam hoga ({exp.isoformat()})" if left >= 0 else f"{-left} din pehle khatam ho chuka ({exp.isoformat()})"
+        raise_alarm(cfg, f"Login renew karna hai: {r['name']}",
+                    f"**{r['name']}** {when}.\n\nKya karna hai: {r.get('how', '')}\n\n"
+                    "Renew karne ke baad `config.yaml` me `reminders` ki date badal do (ya Claude ko bolo).")
+        db.kv_set(key, now.replace(microsecond=0).isoformat())
+        out.append(r["name"])
+    return out
+
+
 def explain_error(err) -> str:
     """What went wrong and what to do, in plain words for the phone."""
     t = f"{type(err).__name__}: {err}".lower()
+    if ("oauth" in t or "401" in t or "authentication" in t or "invalid api key" in t) and "claude" in t:
+        return ("Claude ka login (CLAUDE_CODE_OAUTH_TOKEN) kaam nahi kar raha. Laptop par `claude setup-token` "
+                "chalakar naya token GitHub secret me update karna hoga.")
     if "invalid_grant" in t or "refresherror" in t or "token has been expired or revoked" in t:
         return ("YouTube login toot gaya (token expire ya permission hata di gayi). Laptop par is channel ka "
                 "`run.py auth` dobara karke GitHub secret update karna hoga.")
