@@ -343,10 +343,25 @@ def cloud_main(cfg, command: str) -> int:
             try:
                 p.optimize()
                 p.resume_failed()
+                before = {v["id"] for v in p.db.list_videos(kind="long")}
                 made = p.produce()
                 print("made:", made)
+                new = [v for v in p.db.list_videos(kind="long") if v["id"] not in before]
+                waiting = len(p.db.list_videos(kind="long", status="awaiting_review"))
+                if not new and waiting >= 4:
+                    cloud.raise_alarm(cfg, "review ruka hua hai, naya video nahi bana",
+                                      f"{waiting} video aapke review (approve/reject) ka intezaar kar rahe hain. "
+                                      "Jab tak review nahi hote, naya video nahi banega.")
+                for v in new:
+                    if v["id"] not in made:
+                        cloud.raise_alarm(cfg, f"video #{v['id']} nahi ban paaya",
+                                          f"**Step:** {v.get('step') or v.get('status')}\n\n**Kya hua:** "
+                                          f"{cloud.explain_error(v.get('error') or '')}\n\n**Technical:** "
+                                          f"`{str(v.get('error') or '')[:400]}`")
+                        rc = 1
             except UsageLimitError as e:
                 cloud.report_failure(cfg, p.db, "produce", e)
+                rc = 1
             for vid in cloud.pending_review_uploads(p.db):
                 try:
                     print("review issue:", cloud.upload_for_review(cfg, p.db, vid))
@@ -362,6 +377,10 @@ def cloud_main(cfg, command: str) -> int:
                 cloud.report_failure(cfg, p.db, "slot-check", e)
         if command == "cloud-daily":
             publisher.post_pinned_comments(cfg, p.db)
+            from ytauto.config import list_channels
+            me = next((c for c in list_channels(cfg.root) if c["id"] == cfg.channel_id), None)
+            for m in cloud.check_missed_nights(cfg, p.db, me):
+                print("missed night:", m)
     except Exception as e:
         cloud.report_failure(cfg, p.db, command, e)
         rc = 1

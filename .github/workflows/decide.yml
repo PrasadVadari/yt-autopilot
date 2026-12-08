@@ -58,3 +58,9 @@ jobs:
       - name: Save state
         if: always()
         run: scripts/state.sh save "$YT_CHANNEL"
+      - name: Alarm on the phone if this broke
+        if: failure()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          WORKFLOW_NAME: ${{ github.workflow }}
+        run: scripts/alarm_on_failure.sh

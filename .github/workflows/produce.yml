@@ -73,6 +73,12 @@ jobs:
           full: "false"
       - id: plan
         run: python run.py cloud-plan
+      - name: Alarm on the phone if this broke
+        if: failure()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          WORKFLOW_NAME: ${{ github.workflow }}
+        run: scripts/alarm_on_failure.sh
 
   produce:
     needs: plan
@@ -127,3 +133,9 @@ jobs:
           path: logs/ytauto.log
           retention-days: 7
           if-no-files-found: ignore
+      - name: Alarm on the phone if this broke
+        if: failure()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          WORKFLOW_NAME: ${{ github.workflow }}
+        run: scripts/alarm_on_failure.sh

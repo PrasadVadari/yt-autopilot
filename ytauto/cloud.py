@@ -532,13 +532,95 @@ def update_status_issue(cfg, db) -> None:
         gh("POST", "/issues", json={"title": title, "body": body, "labels": issue_labels(cfg, "status")})
 
 
+def explain_error(err) -> str:
+    """What went wrong and what to do, in plain words for the phone."""
+    t = f"{type(err).__name__}: {err}".lower()
+    if "invalid_grant" in t or "refresherror" in t or "token has been expired or revoked" in t:
+        return ("YouTube login toot gaya (token expire ya permission hata di gayi). Laptop par is channel ka "
+                "`run.py auth` dobara karke GitHub secret update karna hoga.")
+    if "quotaexceeded" in t or "quota" in t and "youtube" in t:
+        return "YouTube ki roz ki API limit khatam. Kal apne aap dobara koshish hogi, kuch karne ki zaroorat nahi."
+    if "usagelimit" in t or "usage limit" in t or "rate limit" in t:
+        return "Claude ki usage limit khatam. Agli koshish ya agli raat video apne aap banega."
+    if "uploadlimitexceeded" in t:
+        return "YouTube ne aaj ke uploads rok diye (daily upload limit). Kal apne aap dobara koshish hogi."
+    return "Anjaan galti. Claude se ye issue dikhakar theek karwa lein."
+
+
+def raise_alarm(cfg, title: str, body: str) -> int | None:
+    """⚠️ issue on the phone (with @mention) when something breaks. Same problem again = a comment on the open
+    issue, so the phone is not flooded. Never raises."""
+    try:
+        lab = channel_label(cfg)
+        name = cfg.get("channel.name", cfg.channel_id)
+        full_title = f"⚠️ {name}: {title}"[:250]
+        found = gh("GET", f"/issues?labels=problem{',' + lab if lab else ''}&state=open&per_page=30") or []
+        same = [i for i in found if i.get("title") == full_title]
+        run = os.environ.get("GITHUB_SERVER_URL", "https://github.com") + "/" + os.environ.get("GITHUB_REPOSITORY", "") \
+            + "/actions/runs/" + os.environ.get("GITHUB_RUN_ID", "") if os.environ.get("GITHUB_RUN_ID") else ""
+        text = body + (f"\n\nRun: {run}" if run else "")
+        try:  # tells the workflow's own failure step that the phone already got a clear message
+            open("/tmp/ytauto_alarm_sent", "w").close()
+        except OSError:
+            pass
+        if same:
+            gh("POST", f"/issues/{same[0]['number']}/comments", json={"body": "Phir hua:\n\n" + text})
+            return same[0]["number"]
+        issue = gh("POST", "/issues", json={"title": full_title, "labels": issue_labels(cfg, "problem"),
+                                            "body": f"@{owner()} {text}\n\nTheek hone ke baad ye issue band kar dein."})
+        return issue.get("number")
+    except Exception as e:
+        log.error("could not raise alarm: %s", e)
+        return None
+
+
 def report_failure(cfg, db, where: str, err: Exception) -> None:
-    """Puts a clear error on the status issue so it is visible on the phone."""
+    """Puts a clear error on the status issue and raises a ⚠️ issue on the phone."""
     db.event("ERROR", f"{where}: {err}", None, where)
+    raise_alarm(cfg, f"{where} fail hua", f"**Kya hua:** {explain_error(err)}\n\n**Technical:** `{str(err)[:400]}`")
     try:
         update_status_issue(cfg, db)
     except Exception as e:  # never hide the original error
         log.error("could not update status issue: %s", e)
+
+
+def check_missed_nights(cfg, db, channel: dict | None = None, now: datetime | None = None) -> list[str]:
+    """After a production night has ended (06:00 IST), alarm if that night made no long video for this channel
+    (not paused, weekly cap not reached). The next night tries to make it up; this only tells Prasad."""
+    now = now or datetime.now(timezone.utc)
+    days = (channel or {}).get("days") or cfg.get("production.days") or ["Tue", "Fri"]
+    if not cfg.get("active", True) or is_paused(db, check_global=True, fail_safe=True):
+        return []
+    ist = ZoneInfo("Asia/Kolkata")
+    out = []
+    for back in (1, 2):
+        night = (now.astimezone(ist) - timedelta(hours=6) - timedelta(days=back)).date()
+        if DAYS[night.weekday()] not in days:
+            continue
+        start = datetime(night.year, night.month, night.day, 21, 30, tzinfo=ist)
+        end = start + timedelta(hours=8, minutes=30)
+        if now < end:
+            continue
+        key = f"missed_alarm:{night.isoformat()}"
+        if db.kv_get(key):
+            continue
+        made = False
+        for v in db.list_videos(kind="long"):
+            try:
+                t = datetime.fromisoformat(str(v.get("created_at")).replace("Z", "+00:00"))
+            except ValueError:
+                continue
+            if t.tzinfo is None:
+                t = t.replace(tzinfo=timezone.utc)
+            if start <= t <= end + timedelta(days=1) and v.get("status") not in NOT_MADE:
+                made = True
+        db.kv_set(key, True)
+        if not made and videos_this_week(db, now) < int(cfg.get("limits.max_long_videos_per_week", 2)):
+            msg = (f"{DAYS[night.weekday()]} {night.isoformat()} ki raat video nahi bana. Agli raat bharpai ki koshish "
+                   "hogi. Do raat lagatar aisa ho to GitHub par 'Make video' ke runs dekhein ya Claude se check karwayein.")
+            raise_alarm(cfg, f"{night.isoformat()} ki raat video nahi bana", msg)
+            out.append(msg)
+    return out
 
 
 def pending_review_uploads(db) -> list[int]:

@@ -227,3 +227,24 @@ def test_inspector_hook_and_package(tmp_path):
     p, w = inspector.check_package({"title": "DEMO", "description": "x", "thumbnail": "thumbnail.jpg"},
                                    {"sources": []}, tmp_path, True)
     assert p == [] and any("source" in x for x in w) and any("short" in x for x in w)
+
+
+def test_alarm_and_missed_night(tmp_path, monkeypatch):
+    from datetime import datetime, timezone
+    from ytauto import cloud
+    cfg, db, vid, fake, calls = _setup(tmp_path, monkeypatch)
+    sent = []
+
+    def gh(method, path, **kw):
+        sent.append((method, path, kw.get("json")))
+        if method == "GET":
+            return []
+        return {"number": 42}
+    monkeypatch.setattr(cloud, "gh", gh)
+    monkeypatch.setattr(cloud, "owner", lambda: "owner")
+    assert "login" in cloud.explain_error(Exception("invalid_grant: Token has been expired or revoked."))
+    assert cloud.raise_alarm(cfg, "test", "body") == 42
+    now = datetime(2026, 12, 16, 2, 30, tzinfo=timezone.utc)  # Wed 08:00 IST
+    msgs = cloud.check_missed_nights(cfg, db, {"days": ["Mon"]}, now=now)
+    assert msgs and "2026-12-14" in msgs[0]
+    assert cloud.check_missed_nights(cfg, db, {"days": ["Mon"]}, now=now) == []  # only once per night
