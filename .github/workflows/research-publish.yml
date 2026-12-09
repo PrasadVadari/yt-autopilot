@@ -1,0 +1,34 @@
+name: Research publish
+# Copies the files of earlier "YouTube research" runs into the `research` branch (no YouTube quota used).
+on:
+  workflow_dispatch:
+    inputs:
+      run_ids: {description: "YouTube research run ids, separated by spaces", required: true}
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_IDS: ${{ inputs.run_ids }}
+        run: |
+          set -e
+          git config user.name "yt-autopilot-bot"; git config user.email "bot@users.noreply.github.com"
+          git fetch origin research 2>/dev/null && git checkout research || git checkout --orphan research
+          git rm -rq --cached . 2>/dev/null || true
+          find . -mindepth 1 -maxdepth 1 ! -name .git ! -name runs -exec rm -rf {} +
+          for id in $RUN_IDS; do
+            case "$id" in (*[!0-9]*) echo "bad id $id"; exit 1;; esac
+            mkdir -p "runs/$id"
+            gh run download "$id" -R "$GITHUB_REPOSITORY" -n research -D "runs/$id"
+          done
+          git add runs
+          git commit -qm "research files: $RUN_IDS" || echo "nothing new"
+          git push -q origin HEAD:research
