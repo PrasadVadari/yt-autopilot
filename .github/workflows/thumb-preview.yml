@@ -1,0 +1,28 @@
+name: Thumbnail preview
+# Sample photo thumbnails for all channels (Pexels), saved to the `research` branch for review. No YouTube quota.
+on: workflow_dispatch
+
+permissions:
+  contents: write
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+        with:
+          full: "false"
+      - run: |
+          mkdir -p models
+          curl -sSfL -o models/u2net_human_seg.onnx https://github.com/danielgatis/rembg/releases/download/v0.0.0/u2net_human_seg.onnx
+          python scripts/thumb_preview.py
+      - run: |
+          git config user.name "yt-autopilot-bot"; git config user.email "bot@users.noreply.github.com"
+          mv research /tmp/research_new
+          git fetch origin research && git checkout research
+          mkdir -p previews && rm -rf previews/latest && mv /tmp/research_new/thumbs previews/latest
+          git add previews && git commit -qm "thumbnail preview" && git push -q origin HEAD:research

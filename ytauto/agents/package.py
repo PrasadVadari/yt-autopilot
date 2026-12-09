@@ -221,6 +221,60 @@ def _bold_font(fonts_dir, text: str, size: int):
     return ImageFont.truetype(str(Path(fonts_dir) / name), size)
 
 
+def _draw_bold_words(cfg, img, d, text: str, highlight: str, banner, maxw: int = 570) -> None:
+    """2-4 heavy words on the left (last row on a red banner, key word in yellow), number on a yellow sticker."""
+    import re as _re
+    from PIL import Image, ImageDraw
+    # words: number to a sticker, the rest in 1-2 heavy rows
+    ascii_text = all(ord(ch) < 128 for ch in str(text))
+    words = (str(text).upper() if ascii_text else str(text)).split()[:6]
+    number, rest = None, words
+    for i, w in enumerate(words):
+        if _re.search(r"\d", w):
+            nxt = words[i + 1] if i + 1 < len(words) else ""
+            unit = nxt.strip(",.").upper() in {"करोड़", "करोड", "लाख", "CRORE", "LAKH", "MILLION", "BILLION", "YEARS", "%"}
+            take = [w] + ([nxt] if unit else [])
+            if len(words) - len(take) >= 1:
+                number, rest = " ".join(take), words[:i] + words[i + len(take):]
+            break
+    rest = rest[:4]
+    rows = [rest[:2], rest[2:]] if len(rest) > 2 else ([rest[:1], rest[1:]] if len(rest) == 2 else [rest])
+    rows = [r for r in rows if r]
+    size = 150
+    while size > 60 and max(d.textlength(" ".join(r), font=_bold_font(cfg.fonts_dir, " ".join(r), size)) for r in rows) > maxw:
+        size -= 6
+    hl = str(highlight).strip().lower()
+    y = 250 if number else 170
+    if len(rows) == 1:
+        y += 60
+    for n, row in enumerate(rows):
+        line = " ".join(row)
+        f = _bold_font(cfg.fonts_dir, line, size)
+        bb = d.textbbox((0, 0), line, font=f, stroke_width=8)
+        h = bb[3] - bb[1]
+        if n == len(rows) - 1 and len(rows) > 1:  # last row on the red banner
+            d.rectangle([40, y - 18, 40 + (bb[2] - bb[0]) + 50, y + h + 22], fill=banner)
+            d.text((65 - bb[0], y - bb[1]), line, font=f, fill=(255, 255, 255), stroke_width=4, stroke_fill=(30, 0, 0))
+        else:
+            x = 60
+            for w in row:
+                fw = _bold_font(cfg.fonts_dir, w, size)
+                col = (255, 214, 0) if w.strip("!?,.").lower() == hl else (255, 255, 255)
+                d.text((x, y - bb[1]), w, font=fw, fill=col, stroke_width=8, stroke_fill=(0, 0, 0))
+                x += d.textlength(w + " ", font=fw)
+        y += h + 48
+    if number:  # yellow sticker, top left, tilted
+        f = _bold_font(cfg.fonts_dir, number, 120)
+        bb = d.textbbox((0, 0), number, font=f)
+        st = Image.new("RGBA", (bb[2] - bb[0] + 80, bb[3] - bb[1] + 60), (0, 0, 0, 0))
+        sd = ImageDraw.Draw(st)
+        sd.rounded_rectangle([0, 0, st.width - 1, st.height - 1], radius=26, fill=(255, 214, 0, 255),
+                             outline=(0, 0, 0, 255), width=8)
+        sd.text((40 - bb[0], 30 - bb[1]), number, font=f, fill=(10, 10, 10))
+        st = st.rotate(-4, expand=True, resample=Image.BICUBIC)
+        img.paste(st, (48, 36), st)
+
+
 def make_bold_thumbnail(cfg, wd, text: str, highlight: str, script: dict, scene_id=None):
     """Thumbnail in the style that wins in our niches (YouTube data, 9 Dec 2026): dark high-contrast
     background, one big emotional face, 2-4 heavy words (second line on a red banner), the number on a yellow
@@ -278,55 +332,7 @@ def make_bold_thumbnail(cfg, wd, text: str, highlight: str, script: dict, scene_
     d.polygon([(cx + r - 18, cy - 70), (cx + r + 8, cy - 22), (cx + r - 6, cy + 4), (cx + r - 34, cy - 18)],
               fill=(120, 200, 255), outline=(15, 15, 18))  # sweat drop
 
-    # words: number to a sticker, the rest in 1-2 heavy rows
-    ascii_text = all(ord(ch) < 128 for ch in str(text))
-    words = (str(text).upper() if ascii_text else str(text)).split()[:6]
-    number, rest = None, words
-    for i, w in enumerate(words):
-        if _re.search(r"\d", w):
-            nxt = words[i + 1] if i + 1 < len(words) else ""
-            unit = nxt.strip(",.").upper() in {"करोड़", "करोड", "लाख", "CRORE", "LAKH", "MILLION", "BILLION", "YEARS", "%"}
-            take = [w] + ([nxt] if unit else [])
-            if len(words) - len(take) >= 1:
-                number, rest = " ".join(take), words[:i] + words[i + len(take):]
-            break
-    rest = rest[:4]
-    rows = [rest[:2], rest[2:]] if len(rest) > 2 else ([rest[:1], rest[1:]] if len(rest) == 2 else [rest])
-    rows = [r for r in rows if r]
-    maxw = 570
-    size = 150
-    while size > 60 and max(d.textlength(" ".join(r), font=_bold_font(cfg.fonts_dir, " ".join(r), size)) for r in rows) > maxw:
-        size -= 6
-    hl = str(highlight).strip().lower()
-    y = 250 if number else 170
-    if len(rows) == 1:
-        y += 60
-    for n, row in enumerate(rows):
-        line = " ".join(row)
-        f = _bold_font(cfg.fonts_dir, line, size)
-        bb = d.textbbox((0, 0), line, font=f, stroke_width=8)
-        h = bb[3] - bb[1]
-        if n == len(rows) - 1 and len(rows) > 1:  # last row on the red banner
-            d.rectangle([40, y - 18, 40 + (bb[2] - bb[0]) + 50, y + h + 22], fill=banner)
-            d.text((65 - bb[0], y - bb[1]), line, font=f, fill=(255, 255, 255), stroke_width=4, stroke_fill=(30, 0, 0))
-        else:
-            x = 60
-            for w in row:
-                fw = _bold_font(cfg.fonts_dir, w, size)
-                col = (255, 214, 0) if w.strip("!?,.").lower() == hl else (255, 255, 255)
-                d.text((x, y - bb[1]), w, font=fw, fill=col, stroke_width=8, stroke_fill=(0, 0, 0))
-                x += d.textlength(w + " ", font=fw)
-        y += h + 48
-    if number:  # yellow sticker, top left, tilted
-        f = _bold_font(cfg.fonts_dir, number, 120)
-        bb = d.textbbox((0, 0), number, font=f)
-        st = Image.new("RGBA", (bb[2] - bb[0] + 80, bb[3] - bb[1] + 60), (0, 0, 0, 0))
-        sd = ImageDraw.Draw(st)
-        sd.rounded_rectangle([0, 0, st.width - 1, st.height - 1], radius=26, fill=(255, 214, 0, 255),
-                             outline=(0, 0, 0, 255), width=8)
-        sd.text((40 - bb[0], 30 - bb[1]), number, font=f, fill=(10, 10, 10))
-        st = st.rotate(-4, expand=True, resample=Image.BICUBIC)
-        img.paste(st, (48, 36), st)
+    _draw_bold_words(cfg, img, d, text, highlight, banner)
     out = wd / "thumbnail.jpg"
     img.save(out, quality=92)
     return out
@@ -368,6 +374,7 @@ main search phrase people would type. Description intro: 2-3 plain sentences, fi
 Reply ONLY JSON: {{"titles": ["t1","t2","t3","t4","t5"], "best": 0, "description_intro": "...",
 "tags": ["10-18 search phrases"], "hashtags": ["#a","#b","#c"],
 "pinned_comment": "a genuine question to viewers", "thumbnail_text": "2-4 WORDS",
+"thumbnail_photo": "2-5 word English stock-photo search for ONE real, concrete scene that shows the story (e.g. buffet restaurant food, rocket launch pad, car dealership lot, luxury hotel lobby); no brand names, no people", "thumbnail_face": "surprised|shocked|thinking|curious|happy|none (expression of the person next to the words)",
 "thumbnail_highlight": "one word", "short_titles": ["title for short 1 under 60 chars", "title for short 2"]}}"""
 
 
@@ -396,6 +403,7 @@ the main search phrase people in India would type. Description intro in simple H
 Reply ONLY JSON: {{"titles": ["t1","t2","t3","t4","t5"], "best": 0, "description_intro": "...",
 "tags": ["10-18 tags, mix of Hindi-search and English phrases"], "hashtags": ["#a","#b","#c"],
 "pinned_comment": "a genuine question to viewers in Hinglish", "thumbnail_text": "2-4 WORDS",
+"thumbnail_photo": "2-5 word English stock-photo search for ONE real, concrete scene that shows the story (e.g. buffet restaurant food, rocket launch pad, car dealership lot, luxury hotel lobby); no brand names, no people", "thumbnail_face": "surprised|shocked|thinking|curious|happy|none (expression of the person next to the words)",
 "thumbnail_highlight": "one word", "short_titles": ["title for short 1 under 60 chars", "title for short 2"]}}"""
 
 
@@ -446,16 +454,28 @@ def run(cfg, db, claude, vid: int) -> dict:
                              visuals.get("credits", []), meta.get("hashtags", []), extra,
                              DISCLOSURE_EN if is_en(cfg) else DISCLOSURE)
     tidea = script.get("thumbnail_idea", {}) or {}
-    if str(cfg.get("production.style", "v1")) == "v3":
-        maker = make_bold_thumbnail if str(cfg.get("look.thumbnail", "bold")) == "bold" else make_wb_thumbnail
-    else:
-        maker = make_thumbnail
-    thumb = maker(cfg, wd, meta.get("thumbnail_text") or tidea.get("text") or best,
-                           meta.get("thumbnail_highlight") or tidea.get("highlight", ""), script,
-                           tidea.get("visual_scene_id"))
+    ttext = meta.get("thumbnail_text") or tidea.get("text") or best
+    thl = meta.get("thumbnail_highlight") or tidea.get("highlight", "")
+    thumb, photo_credits = None, None
+    style = str(cfg.get("look.thumbnail", "photo"))
+    if str(cfg.get("production.style", "v1")) == "v3" and style == "photo":
+        from ..thumb_photo import make_photo_thumbnail
+        used = set(db.kv_get("thumb_photos_used", []) or [])
+        res = make_photo_thumbnail(cfg, wd, ttext, thl, script, str(meta.get("thumbnail_photo") or ""),
+                                   str(meta.get("thumbnail_face") or "surprised"), used, seed=vid)
+        if res:
+            thumb, photo_credits = res
+            db.kv_set("thumb_photos_used", sorted(used)[-500:])
+    if thumb is None:
+        if str(cfg.get("production.style", "v1")) == "v3":
+            maker = make_bold_thumbnail if style in ("photo", "bold") else make_wb_thumbnail
+        else:
+            maker = make_thumbnail
+        thumb = maker(cfg, wd, ttext, thl, script, tidea.get("visual_scene_id"))
     data = {"title": best, "title_options": titles, "description": desc, "tags": tags,
             "pinned_comment": meta.get("pinned_comment", ""), "thumbnail": thumb.name,
-            "short_titles": meta.get("short_titles", []), "hashtags": meta.get("hashtags", [])}
+            "short_titles": meta.get("short_titles", []), "hashtags": meta.get("hashtags", []),
+            "thumbnail_photos": photo_credits}
     write_json(out, data)
     db.update_video(vid, title=best)
     return data

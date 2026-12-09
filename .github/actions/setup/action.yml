@@ -26,7 +26,7 @@ runs:
       uses: actions/cache@v4
       with:
         path: models
-        key: kokoro-onnx-v1.0
+        key: models-kokoro-v1.0-u2net-v1
     - name: Voice model
       if: inputs.full == 'true'
       shell: bash
@@ -35,6 +35,9 @@ runs:
         for f in kokoro-v1.0.onnx voices-v1.0.bin; do
           [ -s "models/$f" ] || curl -sSfL -o "models/$f" "$base/$f"
         done
+        # person cut-out for photo thumbnails (u2net_human_seg, MIT licence)
+        [ -s models/u2net_human_seg.onnx ] || curl -sSfL -o models/u2net_human_seg.onnx \
+          https://github.com/danielgatis/rembg/releases/download/v0.0.0/u2net_human_seg.onnx || true
         ls -la models
     - name: Claude Code CLI
       if: inputs.full == 'true'

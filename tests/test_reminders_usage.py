@@ -72,3 +72,24 @@ def test_bold_thumbnail_all_channels(tmp_path):
         p = package.make_bold_thumbnail(cfg, tmp_path, text, "RICH", {"thumbnail_idea": {"doodle": "shop"}})
         im = Image.open(p)
         assert im.size == (1280, 720) and p.stat().st_size < 2_000_000
+
+
+def test_photo_thumbnail_offline(tmp_path, monkeypatch):
+    from PIL import Image
+    from ytauto import thumb_photo as tp
+    from ytauto import whiteboard as wb
+    monkeypatch.setenv("PEXELS_API_KEY", "x")
+    scene = Image.new("RGB", (1600, 1000), (200, 120, 60))
+    monkeypatch.setattr(tp, "_search", lambda q, o, per_page=30: [
+        {"id": 5, "alt": "food", "src": {"large2x": "S", "large": "S", "original": "S"}}])
+    monkeypatch.setattr(tp, "_get", lambda u: scene)
+    monkeypatch.setattr(tp, "_model_path", lambda cfg: tmp_path / "missing.onnx")  # no person cut-out
+    cfg = load_config(channel="money-behind-brands")
+    wb.apply_theme(cfg.get("look.theme"))
+    used = set()
+    p, credits = tp.make_photo_thumbnail(cfg, tmp_path, "$2 BUFFET STILL RICH", "RICH", {}, "buffet", "surprised", used)
+    assert Image.open(p).size == (1280, 720) and credits["background"]["id"] == 5 and "5" in used
+    # a photo is never used twice on one channel
+    assert tp.make_photo_thumbnail(cfg, tmp_path, "X Y", "", {}, "buffet", "none", used) is None
+    monkeypatch.delenv("PEXELS_API_KEY")
+    assert tp.make_photo_thumbnail(cfg, tmp_path, "X Y", "", {}, "buffet", "none", set()) is None
