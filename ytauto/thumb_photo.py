@@ -164,10 +164,15 @@ def make_photo_thumbnail(cfg, wd, text: str, highlight: str, script: dict, photo
     bg = ImageEnhance.Contrast(bg).enhance(1.25)
     bg = ImageEnhance.Color(bg).enhance(1.3)
     bg = bg.filter(ImageFilter.UnsharpMask(radius=2, percent=80))
+    # how bright is the area behind the words? bright photos get a stronger dark band, so words stay readable
+    left = bg.crop((0, 0, int(W * 0.55), H)).convert("L").resize((64, 64))
+    bright = sum(left.getdata()) / (64 * 64)
+    reach = 0.62 if bright < 90 else (0.75 if bright < 140 else 0.9)
+    peak = 235 if bright < 140 else 248
     shade = Image.new("L", (W, H), 0)
     sd = ImageDraw.Draw(shade)
     for x in range(W):
-        sd.line([(x, 0), (x, H)], fill=int(235 * min(1.0, max(0.0, 1.15 - x / (W * 0.62))) ** 0.9))
+        sd.line([(x, 0), (x, H)], fill=int(peak * min(1.0, max(0.0, 1.15 - x / (W * reach))) ** 0.9))
     tint = Image.new("RGB", (W, H), bottom)
     bg = Image.composite(tint, bg, shade)
     vign = Image.new("L", (W, H), 0)
