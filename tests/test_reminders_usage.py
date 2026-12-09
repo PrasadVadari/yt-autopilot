@@ -92,3 +92,27 @@ def test_photo_thumbnail_offline(tmp_path, monkeypatch):
     # a photo is never used twice on one channel
     assert tp.make_photo_thumbnail(cfg, tmp_path, "X Y", "", {}, "buffet", "none", used) is None
     assert tp.make_photo_thumbnail(cfg, tmp_path, "X Y", "", {}, "", "none", set()) is None  # no photo idea
+
+
+def test_word_timing_and_sfx_track(tmp_path):
+    import json as _json
+    import numpy as np
+    import soundfile as sf
+    from ytauto import sfx, whiteboard as wb
+    cfg = load_config(channel="receipt-math")
+    wb.apply_theme(cfg.get("look.theme"))
+    st = [(0.0, 4.0)]
+    texts = ["Mike paid thirty thousand dollars for a car."]
+    b = wb.Board(cfg.fonts_dir, {}, [{"at": 0, "type": "object", "kind": "car", "word": "car"},
+                                     {"at": 0, "type": "object", "kind": "house"}], st, 4.0, "$", texts)
+    t_car = [e.t0 for e in b.els if e.ev.get("kind") == "car"][0]
+    assert 3.0 < t_car < 4.0  # "car" is the last word of the sentence
+    assert min(e.t0 for e in b.els) == 0.0  # no word: starts with the sentence
+    keys = wb.camera_path(b, 4.0)
+    assert keys[0][3] == 1.0 and keys[-1][3] == 1.0  # starts and ends on the whole board
+    clip = tmp_path / "s.mp4"
+    (tmp_path / "s.mp4.sfx.json").write_text(_json.dumps([{"t": 0.5, "kind": "pop"}, {"t": 0.6, "kind": "ding"}]))
+    out = sfx.build_track([(clip, 3.0), (clip, 3.0)], 6.0, tmp_path / "fx.wav")
+    a, sr = sf.read(out)
+    assert abs(len(a) / sr - 7.0) < 0.01 and np.abs(a).max() > 0.1
+    assert np.abs(a[int(0.62 * sr):int(0.7 * sr)]).max() < 0.2  # the ding 0.1 s after the pop is skipped

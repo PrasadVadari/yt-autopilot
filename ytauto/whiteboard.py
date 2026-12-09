@@ -8,6 +8,7 @@ no stock images, no copyright questions.
 """
 from __future__ import annotations
 
+import json
 import math
 import re
 import subprocess
@@ -472,7 +473,7 @@ class Board:
     ORDER = ["left", "right", "center", "left2", "right2"]
 
     def __init__(self, fonts_dir: Path, cast: dict, events: list[dict], sent_times: list[tuple], duration: float,
-                 currency: str = "₹"):
+                 currency: str = "₹", sent_texts: list[str] | None = None):
         self.currency = currency
         self.hand = Hand(fonts_dir)
         self.cast = cast
@@ -483,6 +484,17 @@ class Board:
         for ev in events:
             at = int(clamp(_parse_num(ev.get("at", 0)), 0, n - 1))
             t0 = sent_times[at][0] + float(ev.get("delay", 0) or 0)
+            word = str(ev.get("word") or "").strip().lower()
+            if word and sent_texts and at < len(sent_texts) and not ev.get("delay"):
+                # appear when the word is spoken: position of the word in the sentence, at the speaking rate
+                txt = str(sent_texts[at] or "").lower()
+                pos = txt.find(word)
+                if pos < 0:
+                    pos = txt.find(word.split()[0]) if word.split() else -1
+                if pos > 0 and len(txt) > 0:
+                    s0, s1 = sent_times[at]
+                    t0 = max(s0, s0 + (s1 - s0) * pos / len(txt) - 0.15)
+
             self.els.append(El(ev, t0))
         self.els.sort(key=lambda e: e.t0)
         self.sent_times = sent_times
@@ -822,22 +834,62 @@ class Board:
 
 
 # ------------------------------------------------------------------ scene clip
+SFX_KIND = {"person": "pop", "object": "pop", "text": "tick", "bubble": "tick", "counter": "ding", "stack": "ding",
+            "compare": "ding", "cross": "buzz", "arrow": "swish", "circle": "swish"}
+
+
+def camera_path(board, duration: float):
+    """A gentle camera that drifts toward what is being drawn: (time, centre x, centre y, zoom) keyframes.
+    Numbers get a small punch-in. The last second pulls back so the whole board is seen before the wipe."""
+    keys = [(0.0, W / 2, H / 2, 1.0)]
+    for e in board.els:
+        if e.type in ("arrow", "circle", "cross"):
+            continue
+        x0, y0, x1, y1 = e.bbox
+        cx, cy = ((x0 + x1) / 2, (y0 + y1) / 2) if x1 > x0 else (e.x, e.y)
+        if not (cx or cy):
+            continue
+        z = 1.15 if e.type in ("counter", "stack", "compare") else 1.08
+        # move only part of the way, so the rest of the board stays in view
+        tx, ty = W / 2 + (cx - W / 2) * 0.45, H / 2 + (cy - H / 2) * 0.45
+        if len(keys) > 1 and e.t0 - keys[-1][0] < 0.5:  # elements close together: one move
+            keys[-1] = (keys[-1][0], tx, ty, max(keys[-1][3], z))
+        else:
+            keys.append((e.t0, tx, ty, z))
+    if duration > 3:
+        keys.append((max(keys[-1][0] + 0.8, duration - 1.3), W / 2, H / 2, 1.0))
+    return keys
+
+
+def camera_at(keys, t: float, move: float = 0.8):
+    cx, cy, z = keys[0][1], keys[0][2], keys[0][3]
+    for k in keys[1:]:
+        if t < k[0]:
+            break
+        q = ease(clamp((t - k[0]) / move))
+        cx, cy, z = cx + (k[1] - cx) * q, cy + (k[2] - cy) * q, z + (k[3] - z) * q
+    return cx, cy, z
+
+
 def render_scene_clip(fonts_dir: Path, cast: dict, events: list[dict], sent_times: list[tuple], duration: float,
                       out: Path, fps: int = 30, encode_args: list[str] | None = None, wipe: bool = True,
-                      currency: str = "₹") -> Path:
-    board = Board(fonts_dir, cast, events, sent_times, duration, currency)
+                      currency: str = "₹", sent_texts: list[str] | None = None, camera: bool = True) -> Path:
+    board = Board(fonts_dir, cast, events, sent_times, duration, currency, sent_texts)
     n = max(1, int(round(duration * fps)))
     enc = encode_args or ["-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p"]
     proc = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
                              "-r", str(fps), "-i", "-", *enc, "-r", str(fps), str(out)], stdin=subprocess.PIPE)
-    last_key, last_img = None, None
+    keys = camera_path(board, duration) if camera else [(0.0, W / 2, H / 2, 1.0)]
     for i in range(n):
         t = i / fps
         img = board.render(t)
-        z = 1 + 0.035 * (t / max(duration, 0.1))  # slow push-in keeps the board alive
+        cx, cy, z = camera_at(keys, t)
+        z *= 1 + 0.02 * (t / max(duration, 0.1))  # slow push-in keeps the board alive
         if z > 1.001:
-            cw, ch = int(W / z), int(H / z)
-            img = img.crop(((W - cw) // 2, (H - ch) // 2, (W - cw) // 2 + cw, (H - ch) // 2 + ch)).resize((W, H), Image.BILINEAR)
+            cw, ch = W / z, H / z
+            x0 = clamp(cx - cw / 2, 0, W - cw)
+            y0 = clamp(cy - ch / 2, 0, H - ch)
+            img = img.resize((W, H), Image.BILINEAR, box=(x0, y0, x0 + cw, y0 + ch))
         if wipe and t > duration - 0.3:  # eraser wipe into the next board
             q = (t - (duration - 0.3)) / 0.3
             ImageDraw.Draw(img).rectangle([0, 0, int(W * q), H], fill=BG)
@@ -845,7 +897,14 @@ def render_scene_clip(fonts_dir: Path, cast: dict, events: list[dict], sent_time
     proc.stdin.close()
     if proc.wait() != 0:
         raise RuntimeError(f"ffmpeg failed writing {out}")
+    # when each element appears, for the sound effects track (editor)
+    sfx = [{"t": round(e.t0, 3), "kind": SFX_KIND[e.type]} for e in board.els if e.type in SFX_KIND and e.t0 < duration - 0.2]
+    Path(str(out) + ".sfx.json").write_text(json.dumps(sfx), encoding="utf-8")
     return out
+
+
+def sentence_texts(scene_voice: dict) -> list[str]:
+    return [str(s.get("text", "")) for s in scene_voice.get("sentences") or []]
 
 
 def sentence_times(scene_voice: dict, n_events_max: int = 0) -> list[tuple]:

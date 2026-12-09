@@ -641,7 +641,8 @@ def run_whiteboard(cfg, script: dict, voice: dict, wd: Path, out: Path) -> dict:
         if not clip.exists():
             whiteboard.render_scene_clip(cfg.fonts_dir, cast, sc.get("board") or [], whiteboard.sentence_times(sv),
                                          float(sv["duration"]), clip, fps=fps, encode_args=video_encode_args(cfg),
-                                         currency=currency)
+                                         currency=currency, sent_texts=whiteboard.sentence_texts(sv),
+                                         camera=bool(cfg.get("video.camera_motion", True)))
         result.append({"id": sid, "type": "board", "mode": "clip", "clip": str(clip.relative_to(wd)),
                        "duration": sv["duration"], "dir": str(sdir.relative_to(wd))})
         log.info("whiteboard scene %d: %d elements, %.1fs", sid, len(sc.get("board") or []), sv["duration"])

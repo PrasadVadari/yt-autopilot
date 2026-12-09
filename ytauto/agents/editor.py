@@ -112,20 +112,35 @@ def pick_music(cfg, seed: int) -> Path | None:
     return random.Random(seed).choice(files)
 
 
-def mix_audio(cfg, narration: Path, out: Path, total: float, seed: int) -> None:
+def mix_audio(cfg, narration: Path, out: Path, total: float, seed: int, sfx: Path | None = None) -> None:
     voice_chain = "highpass=f=70,lowpass=f=12000,acompressor=threshold=-20dB:ratio=3:attack=5:release=120:makeup=2"
     music = pick_music(cfg, seed)
+    fx_vol = float(cfg.get("video.sfx_volume", 0.45))
+    inputs = ["-i", str(narration)]
+    if music:
+        inputs += ["-stream_loop", "-1", "-i", str(music)]
+    if sfx:
+        inputs += ["-i", str(sfx)]
+    fx_idx = 2 if music else 1
     if music:
         vol = float(cfg.get("video.music_volume", 0.07))
         fc = (f"[0:a]{voice_chain},asplit=2[vo][sc];"
               f"[1:a]volume={vol},afade=t=in:d=2,afade=t=out:st={max(0, total - 3):.2f}:d=3[mu];"
-              f"[mu][sc]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=400[duck];"
-              f"[vo][duck]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[a]")
-        run_ffmpeg(["-i", str(narration), "-stream_loop", "-1", "-i", str(music), "-filter_complex", fc,
-                    "-map", "[a]", "-t", f"{total:.3f}", "-ar", "48000", "-c:a", "aac", "-b:a", "192k", str(out)])
+              f"[mu][sc]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=400[duck];")
+        if sfx:
+            fc += (f"[{fx_idx}:a]aresample=48000,volume={fx_vol}[fx];"
+                   f"[vo][duck][fx]amix=inputs=3:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[a]")
+        else:
+            fc += "[vo][duck]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[a]"
+    elif sfx:
+        fc = (f"[0:a]{voice_chain}[vo];[{fx_idx}:a]aresample=48000,volume={fx_vol}[fx];"
+              f"[vo][fx]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[a]")
     else:
         run_ffmpeg(["-i", str(narration), "-af", f"{voice_chain},loudnorm=I=-14:TP=-1.5:LRA=11",
                     "-ar", "48000", "-c:a", "aac", "-b:a", "192k", str(out)])
+        return
+    run_ffmpeg([*inputs, "-filter_complex", fc, "-map", "[a]", "-t", f"{total:.3f}", "-ar", "48000",
+                "-c:a", "aac", "-b:a", "192k", str(out)])
 
 
 def subtitle_chunks(text: str, start: float, end: float, max_words: int) -> list[tuple[float, float, str]]:
@@ -276,7 +291,16 @@ def run(cfg, db, vid: int) -> dict:
     _concat([wd / "audio" / s["wav"] for s in voice["scenes"]], narration, copy=False)
     total = duration(narration)
     audio = wd / "mix.m4a"
-    mix_audio(cfg, narration, audio, total, seed=vid)
+    sfx = None
+    if cfg.get("video.sfx", True) and all(e.get("mode") == "clip" for e in visuals["scenes"]):
+        from .. import sfx as sfxmod
+        try:
+            sfx = sfxmod.build_track([(wd / e["clip"], float(e["duration"])) for e in visuals["scenes"]], total,
+                                     wd / "sfx.wav")
+        except Exception as e:  # sound effects are a bonus; never lose a video over them
+            log.warning("sound effects skipped: %s", e)
+            sfx = None
+    mix_audio(cfg, narration, audio, total, seed=vid, sfx=sfx)
     final = wd / "final.mp4"
     style = str(cfg.get("production.style", "v1"))
     if style in ("v2", "v3") and cfg.get("video.burn_captions", True):

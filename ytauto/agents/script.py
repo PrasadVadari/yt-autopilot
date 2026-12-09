@@ -184,6 +184,8 @@ SCHEMA_DOC_V3 = """{
 }
 BOARD = what the pen draws on the whiteboard while the narrator speaks. Each scene is a fresh board.
 "at" = index of the narration sentence (0 = first sentence of the scene) when the element starts to be drawn.
+"word" = the exact word or number from that sentence at which the element pops in (e.g. "$51,400", "bank",
+  "करोड़"); give it for every element, so each drawing appears at the moment it is spoken.
 Every sentence should bring something new onto the board (2-6 elements per scene). Element types:
 - person:  {"type":"person","id":"r","who":"<cast id>","mood":"neutral|happy|worried|shocked","pos":"left|center|right"}
 - object:  {"type":"object","id":"b","kind":"<one of: OBJECT_KINDS>","label":"short Hindi/English label","value":"₹1 Cr (optional)","color":"blue|green|red|orange|...","pos":"left|center|right"}
