@@ -36,12 +36,42 @@ RISKY = ("logo", "brand", "trademark", "poster", "screen", "celebrity", "child",
 
 
 def _key() -> str:
-    """Any photo key we have: Pixabay (free key) or Pexels."""
-    return os.environ.get("PIXABAY_API_KEY", "") or os.environ.get("PEXELS_API_KEY", "")
+    """Which photo source we use: Pixabay / Pexels when a key exists, else Openverse (no key needed)."""
+    return os.environ.get("PIXABAY_API_KEY", "") or os.environ.get("PEXELS_API_KEY", "") or "openverse"
+
+
+def _stock() -> bool:
+    """Stock sites (Pixabay, Pexels) licence people photos for this use; Openverse photos of people are not used."""
+    return bool(os.environ.get("PIXABAY_API_KEY", "") or os.environ.get("PEXELS_API_KEY", ""))
+
+
+OV_LICENSES = {"cc0": "CC0", "pdm": "Public Domain", "by": "CC BY 4.0"}
+PEOPLE = ("person", "people", "man", "woman", "men", "women", "portrait", "face", "selfie", "crowd", "girl", "boy")
+
+
+def _openverse(query: str, orientation: str, per_page: int) -> list[dict]:
+    from .images import UA
+    r = requests.get("https://api.openverse.org/v1/images/", headers=UA, timeout=30, params={
+        "q": query, "license": ",".join(OV_LICENSES), "page_size": min(per_page, 20), "mature": "false",
+        "aspect_ratio": "wide" if orientation == "landscape" else "tall", "size": "large"})
+    r.raise_for_status()
+    out = []
+    for h in r.json().get("results", []):
+        tags = " ".join(str(t.get("name", "")) for t in h.get("tags") or [])
+        text = f"{h.get('title', '')} {tags}".lower()
+        if any(w in text.split() for w in PEOPLE):  # no identifiable people from Openverse
+            continue
+        lic = str(h.get("license", "")).lower()
+        out.append({"id": f"ov{h['id']}", "alt": text, "big": h.get("url"), "large": h.get("url"),
+                    "author": h.get("creator"), "url": h.get("foreign_landing_url") or h.get("url"),
+                    "license": OV_LICENSES.get(lic, lic), "title": h.get("title")})
+    return out
 
 
 def _search(query: str, orientation: str, per_page: int = 30) -> list[dict]:
     """Normalised hits: {id, alt, big, large, author, url}. Pixabay first, Pexels if Pixabay has no key."""
+    if not _stock():
+        return _openverse(query, orientation, per_page)
     pxb = os.environ.get("PIXABAY_API_KEY", "")
     if pxb:
         r = requests.get("https://pixabay.com/api/", timeout=30, params={
@@ -60,7 +90,8 @@ def _search(query: str, orientation: str, per_page: int = 30) -> list[dict]:
 
 
 def _get(url: str) -> Image.Image:
-    r = requests.get(url, timeout=60)
+    from .images import UA
+    r = requests.get(url, timeout=60, headers=UA)
     r.raise_for_status()
     return Image.open(BytesIO(r.content)).convert("RGB")
 
@@ -112,7 +143,7 @@ def cut_person(img: Image.Image, model: Path) -> Image.Image | None:
 def make_photo_thumbnail(cfg, wd, text: str, highlight: str, script: dict, photo_query: str,
                          face: str = "surprised", used: set[str] | None = None, seed: int = 0) -> tuple[Path, dict] | None:
     """Returns (thumbnail path, credits) or None when there is no Pexels key / no usable photo."""
-    if not _key() or not photo_query:
+    if not photo_query:
         return None
     from .agents.package import BOLD_STYLE, _draw_bold_words
     rng = random.Random(seed)
@@ -143,12 +174,13 @@ def make_photo_thumbnail(cfg, wd, text: str, highlight: str, script: dict, photo
     ImageDraw.Draw(vign).ellipse([-260, -300, W + 260, H + 300], fill=255)
     bg = Image.composite(bg, Image.new("RGB", (W, H), (0, 0, 0)), vign.filter(ImageFilter.GaussianBlur(110)))
 
-    credits = {"background": {"id": bg_hit["id"], "author": bg_hit.get("author"), "url": bg_hit.get("url")}}
+    credits = {"background": {"id": bg_hit["id"], "author": bg_hit.get("author"), "url": bg_hit.get("url"),
+                              "license": bg_hit.get("license"), "title": bg_hit.get("title")}}
     used.add(str(bg_hit["id"]))
 
     # person on the right (optional)
     face = face if face in FACES else "surprised"
-    if face and face != "none":
+    if face and face != "none" and _stock():
         q = FACES[face]
         if str(cfg.get("channel.language", "hi")) != "en":
             q = "indian " + q

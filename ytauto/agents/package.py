@@ -466,6 +466,10 @@ def run(cfg, db, claude, vid: int) -> dict:
         if res:
             thumb, photo_credits = res
             db.kv_set("thumb_photos_used", sorted(used)[-500:])
+            bgc = (photo_credits or {}).get("background") or {}
+            if str(bgc.get("license", "")).startswith("CC BY"):  # CC BY needs a credit line
+                desc += (f"\n\nThumbnail photo: \"{bgc.get('title') or 'photo'}\" by {bgc.get('author') or 'unknown'}, "
+                         f"{bgc['license']} ({bgc.get('url')}), cropped and edited.").replace("<", "").replace(">", "")
     if thumb is None:
         if str(cfg.get("production.style", "v1")) == "v3":
             maker = make_bold_thumbnail if style in ("photo", "bold") else make_wb_thumbnail

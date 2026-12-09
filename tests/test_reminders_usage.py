@@ -91,6 +91,4 @@ def test_photo_thumbnail_offline(tmp_path, monkeypatch):
     assert Image.open(p).size == (1280, 720) and credits["background"]["id"] == "5" and "5" in used
     # a photo is never used twice on one channel
     assert tp.make_photo_thumbnail(cfg, tmp_path, "X Y", "", {}, "buffet", "none", used) is None
-    monkeypatch.delenv("PEXELS_API_KEY")
-    monkeypatch.delenv("PIXABAY_API_KEY", raising=False)
-    assert tp.make_photo_thumbnail(cfg, tmp_path, "X Y", "", {}, "buffet", "none", set()) is None
+    assert tp.make_photo_thumbnail(cfg, tmp_path, "X Y", "", {}, "", "none", set()) is None  # no photo idea
