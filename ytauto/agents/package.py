@@ -104,8 +104,8 @@ TITLE_RULES_V3 = """TITLE RULES (the owner found earlier titles boring, e.g. "�
 - No generic labels ("Paisa Kahan Jata Hai", "Explained", "Ka Sach", "Ka Khel"), no ALL CAPS sentences, no
   emoji, no false promises. Every number in the title must appear in the video.
 - Write 5 candidates, then pick the best. Thumbnail text: 2-4 words that ADD to the title, not repeat it;
-  if the story has one shocking number, put it in (e.g. "$1,200 HIDDEN FEE") - it is drawn as a red sticker.
-  thumbnail_highlight = the one emotional word (it gets a highlighter stripe).
+  if the story has one shocking number, put it in (e.g. "$1,200 HIDDEN FEE") - it is drawn on a big yellow sticker.
+  thumbnail_highlight = the one emotional word (it is drawn in yellow).
 """
 
 
@@ -205,6 +205,133 @@ def make_wb_thumbnail(cfg, wd, text: str, highlight: str, script: dict, scene_id
     return out
 
 
+BOLD_STYLE = {  # per board theme: dark background (top, bottom), banner colour, glow colour
+    "paper": ((92, 14, 18), (18, 4, 6), (214, 34, 40), (255, 170, 90)),       # Dhande: deep red
+    "blueprint": ((14, 40, 92), (3, 9, 26), (240, 110, 20), (90, 170, 255)),  # Launch Ledger: navy + orange
+    "ledger": ((10, 70, 40), (2, 16, 10), (205, 30, 45), (120, 240, 150)),     # Receipt Math: money green
+    "kraft": ((96, 52, 18), (20, 10, 4), (215, 40, 30), (255, 190, 90)),       # Money Behind Brands: brown
+}
+
+
+def _bold_font(fonts_dir, text: str, size: int):
+    from PIL import ImageFont
+    name = "Poppins-ExtraBold.ttf"
+    if any("ऀ" <= ch <= "ॿ" for ch in text):
+        name = "NotoSansDevanagari-Bold.ttf"
+    return ImageFont.truetype(str(Path(fonts_dir) / name), size)
+
+
+def make_bold_thumbnail(cfg, wd, text: str, highlight: str, script: dict, scene_id=None):
+    """Thumbnail in the style that wins in our niches (YouTube data, 9 Dec 2026): dark high-contrast
+    background, one big emotional face, 2-4 heavy words (second line on a red banner), the number on a yellow
+    sticker, the story's object glowing behind. Colours differ per channel (look.theme)."""
+    import re as _re
+    from PIL import Image, ImageDraw, ImageFilter
+    from .. import whiteboard as wb
+
+    W, H = 1280, 720
+    theme = str(cfg.get("look.theme", "paper"))
+    top, bottom, banner, glow = BOLD_STYLE.get(theme, BOLD_STYLE["paper"])
+    img = Image.new("RGB", (W, H))
+    px = img.load()
+    for yy in range(H):  # vertical gradient + darker edges
+        t = yy / (H - 1)
+        row = tuple(int(top[i] * (1 - t) + bottom[i] * t) for i in range(3))
+        for xx in range(W):
+            px[xx, yy] = row
+    vign = Image.new("L", (W, H), 0)
+    ImageDraw.Draw(vign).ellipse([-200, -250, W + 200, H + 250], fill=255)
+    vign = vign.filter(ImageFilter.GaussianBlur(120))
+    img = Image.composite(img, Image.new("RGB", (W, H), (0, 0, 0)), vign)
+
+    # glow behind the object + face (right side)
+    gl = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    ImageDraw.Draw(gl).ellipse([700, 90, 1300, 690], fill=glow + (150,))
+    gl = gl.filter(ImageFilter.GaussianBlur(90))
+    img.paste(gl, (0, 0), gl)
+    d = ImageDraw.Draw(img)
+
+    tidea = script.get("thumbnail_idea") or {}
+    kind = str(tidea.get("doodle") or "notes")
+    obj_kind = kind if kind not in ("person", "") else "notes"
+    el = wb.El({"type": "object"}, 3)
+    el.place(wb.doodle(obj_kind, wb.PALETTE.get("blue", (70, 130, 200))), 835, 610, 1.4)
+    for pts, fill, w, c in el.strokes:  # white halo first, so the object stands out on the dark board
+        d.line(pts, fill=(255, 255, 255), width=w + 16, joint="curve")
+    for pts, fill, w, c in el.strokes:
+        if fill is not None and len(pts) > 2:
+            d.polygon(pts, fill=fill)
+        d.line(pts, fill=(20, 20, 24), width=w + 5, joint="curve")
+
+    # big shocked face (bottom right), our own cartoon
+    cast = (script.get("cast") or [{}])[0]
+    shirt = wb.PALETTE.get(str(cast.get("color", "blue")), (60, 120, 210))
+    cx, cy, r = 1105, 410, 150
+    d.rounded_rectangle([cx - 210, cy + r - 30, cx + 210, H + 60], radius=90, fill=shirt, outline=(15, 15, 18), width=9)
+    d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=(242, 196, 150), outline=(15, 15, 18), width=9)
+    for ex in (cx - 62, cx + 62):  # eyes wide open
+        d.ellipse([ex - 40, cy - 75, ex + 40, cy + 15], fill=(255, 255, 255), outline=(15, 15, 18), width=6)
+        d.ellipse([ex - 13, cy - 38, ex + 13, cy - 12], fill=(15, 15, 18))
+        d.line([(ex - 42, cy - 112), (ex, cy - 128), (ex + 42, cy - 112)], fill=(15, 15, 18), width=10, joint="curve")
+    d.ellipse([cx - 42, cy + 45, cx + 42, cy + 135], fill=(60, 10, 14), outline=(15, 15, 18), width=6)  # open mouth
+    d.ellipse([cx - 22, cy + 95, cx + 22, cy + 128], fill=(220, 80, 90))
+    d.polygon([(cx + r - 18, cy - 70), (cx + r + 8, cy - 22), (cx + r - 6, cy + 4), (cx + r - 34, cy - 18)],
+              fill=(120, 200, 255), outline=(15, 15, 18))  # sweat drop
+
+    # words: number to a sticker, the rest in 1-2 heavy rows
+    ascii_text = all(ord(ch) < 128 for ch in str(text))
+    words = (str(text).upper() if ascii_text else str(text)).split()[:6]
+    number, rest = None, words
+    for i, w in enumerate(words):
+        if _re.search(r"\d", w):
+            nxt = words[i + 1] if i + 1 < len(words) else ""
+            unit = nxt.strip(",.").upper() in {"करोड़", "करोड", "लाख", "CRORE", "LAKH", "MILLION", "BILLION", "YEARS", "%"}
+            take = [w] + ([nxt] if unit else [])
+            if len(words) - len(take) >= 1:
+                number, rest = " ".join(take), words[:i] + words[i + len(take):]
+            break
+    rest = rest[:4]
+    rows = [rest[:2], rest[2:]] if len(rest) > 2 else ([rest[:1], rest[1:]] if len(rest) == 2 else [rest])
+    rows = [r for r in rows if r]
+    maxw = 570
+    size = 150
+    while size > 60 and max(d.textlength(" ".join(r), font=_bold_font(cfg.fonts_dir, " ".join(r), size)) for r in rows) > maxw:
+        size -= 6
+    hl = str(highlight).strip().lower()
+    y = 250 if number else 170
+    if len(rows) == 1:
+        y += 60
+    for n, row in enumerate(rows):
+        line = " ".join(row)
+        f = _bold_font(cfg.fonts_dir, line, size)
+        bb = d.textbbox((0, 0), line, font=f, stroke_width=8)
+        h = bb[3] - bb[1]
+        if n == len(rows) - 1 and len(rows) > 1:  # last row on the red banner
+            d.rectangle([40, y - 18, 40 + (bb[2] - bb[0]) + 50, y + h + 22], fill=banner)
+            d.text((65 - bb[0], y - bb[1]), line, font=f, fill=(255, 255, 255), stroke_width=4, stroke_fill=(30, 0, 0))
+        else:
+            x = 60
+            for w in row:
+                fw = _bold_font(cfg.fonts_dir, w, size)
+                col = (255, 214, 0) if w.strip("!?,.").lower() == hl else (255, 255, 255)
+                d.text((x, y - bb[1]), w, font=fw, fill=col, stroke_width=8, stroke_fill=(0, 0, 0))
+                x += d.textlength(w + " ", font=fw)
+        y += h + 48
+    if number:  # yellow sticker, top left, tilted
+        f = _bold_font(cfg.fonts_dir, number, 120)
+        bb = d.textbbox((0, 0), number, font=f)
+        st = Image.new("RGBA", (bb[2] - bb[0] + 80, bb[3] - bb[1] + 60), (0, 0, 0, 0))
+        sd = ImageDraw.Draw(st)
+        sd.rounded_rectangle([0, 0, st.width - 1, st.height - 1], radius=26, fill=(255, 214, 0, 255),
+                             outline=(0, 0, 0, 255), width=8)
+        sd.text((40 - bb[0], 30 - bb[1]), number, font=f, fill=(10, 10, 10))
+        st = st.rotate(-4, expand=True, resample=Image.BICUBIC)
+        img.paste(st, (48, 36), st)
+    out = wd / "thumbnail.jpg"
+    img.save(out, quality=92)
+    return out
+
+
 DISCLOSURE_EN = ("The narration in this video uses an AI voice; research, script and fact-checking were reviewed by a "
                  "human. For education only, not financial advice.")
 
@@ -216,8 +343,8 @@ TITLE_RULES_EN = """TITLE RULES:
 - No generic labels ("Explained", "The Truth About", "Everything You Need to Know"), no ALL CAPS sentences, no
   emoji, no false promises. Every number in the title must appear in the video.
 - Write 5 candidates, then pick the best. Thumbnail text: 2-4 words that ADD to the title, not repeat it;
-  if the story has one shocking number, put it in (e.g. "$1,200 HIDDEN FEE") - it is drawn as a red sticker.
-  thumbnail_highlight = the one emotional word (it gets a highlighter stripe).
+  if the story has one shocking number, put it in (e.g. "$1,200 HIDDEN FEE") - it is drawn on a big yellow sticker.
+  thumbnail_highlight = the one emotional word (it is drawn in yellow).
 """
 
 
@@ -230,6 +357,7 @@ Working title: {script.get('working_title')}
 Chapters: {json.dumps([c[1] for c in chapters])}
 Thumbnail idea: {json.dumps(script.get('thumbnail_idea', {}))}
 Learnings from our analytics: {json.dumps(learnings.get('title_patterns', []) if learnings else [], ensure_ascii=False)}
+Winning patterns in this niche (real data): {json.dumps(cfg.get('channel.winning_angles', []) or [], ensure_ascii=False)}
 
 TODAY'S DATE: {date.today().isoformat()}
 Write metadata that is accurate (no clickbait that the video does not deliver; misleading metadata violates
@@ -255,6 +383,7 @@ Working title: {script.get('working_title')}
 Chapters: {json.dumps([c[1] for c in chapters])}
 Thumbnail idea: {json.dumps(script.get('thumbnail_idea', {}))}
 Learnings from our analytics: {json.dumps(learnings.get('title_patterns', []) if learnings else [], ensure_ascii=False)}
+Winning patterns in this niche (real data): {json.dumps(cfg.get('channel.winning_angles', []) or [], ensure_ascii=False)}
 
 TODAY'S DATE: {date.today().isoformat()}
 Write metadata that is accurate (no clickbait that the video does not deliver; misleading metadata violates
@@ -317,7 +446,10 @@ def run(cfg, db, claude, vid: int) -> dict:
                              visuals.get("credits", []), meta.get("hashtags", []), extra,
                              DISCLOSURE_EN if is_en(cfg) else DISCLOSURE)
     tidea = script.get("thumbnail_idea", {}) or {}
-    maker = make_wb_thumbnail if str(cfg.get("production.style", "v1")) == "v3" else make_thumbnail
+    if str(cfg.get("production.style", "v1")) == "v3":
+        maker = make_bold_thumbnail if str(cfg.get("look.thumbnail", "bold")) == "bold" else make_wb_thumbnail
+    else:
+        maker = make_thumbnail
     thumb = maker(cfg, wd, meta.get("thumbnail_text") or tidea.get("text") or best,
                            meta.get("thumbnail_highlight") or tidea.get("highlight", ""), script,
                            tidea.get("visual_scene_id"))

@@ -8,6 +8,8 @@ channel:
   audience: US adults 20-45 who want to understand prices, bills and money
   seed_keywords:
   - true cost of owning a car
+  - real cost of owning
+  - I did the math money
   - credit card interest explained
   - subscription costs math
   - rent vs buy math
@@ -23,6 +25,12 @@ channel:
   - "the fine print in numbers: one fee or interest rule turned into real dollars"
   - "myth vs math: three money beliefs checked with simple arithmetic"
   - "the break-even point: when one option starts beating the other"
+  # From YouTube data, 9 Dec 2026 (top videos of the last 12 months, US search). Used by topic, script and title agents.
+  winning_angles:
+  - "'The Real Cost of Owning X' wins (median 31K views; top: a Porsche 214K views from a 7.2K-sub channel, a house in Italy 256K, an EV, a motorcycle '(The $4,400 Trap)'). Pick one specific big-ticket thing people want or own: a named car model, an EV, a house, a pet, a baby, a boat, a wedding, a Disney trip."
+  - "'I did the math' on a famous money question: 'How Much Money Did Tony Actually Make? (I did the math)' got 244K views from 11.5K subs. Pop-culture, sports or news money questions, worked out line by line."
+  - "Vague 'is it actually worth it' videos fail (median 124 views): always one named item and one final total."
+  - "Title pattern: 'The Real Cost of Owning a [specific item] (I Did the Math)' or '[Item] Really Costs $[total]'."
   banned_topics:
   - investment advice / which stock to buy
   - politics and elections

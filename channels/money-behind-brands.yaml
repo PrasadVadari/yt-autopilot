@@ -9,6 +9,8 @@ channel:
   seed_keywords:
   - how does costco make money
   - business model explained
+  - how hotels make money
+  - economics of owning a business
   - how companies make money
   - brand profit breakdown
   past_topics: []
@@ -23,6 +25,12 @@ channel:
   - "then vs now: how the company made money 20 years ago and today"
   - "the hidden cost: the biggest expense people never think about"
   - "two rivals, two models: how two competitors make money in completely different ways"
+  # From YouTube data, 9 Dec 2026 (top videos of the last 12 months, US search). Used by topic, script and title agents.
+  winning_angles:
+  - "Everyday-business paradox wins most: 'How Five-Star Hotels Make Money' (653K views, channel 10.5K subs), 'The Economics of Owning a Bus Business' (2.2M), a $2 unlimited buffet that still makes the owner rich (2.4M from 12.4K subs). Pick businesses people use but never think about, with a clear paradox: cheap yet rich, empty yet profitable, free yet worth billions."
+  - "The hidden mechanism behind something cheap or free: 'The Dirty Secret Behind Meesho's Cheap Products' got 448K views from a 5.4K-sub channel. Reveal HOW the money works, with sourced numbers; never accuse anyone of fraud."
+  - "Titles that win are a paradox or a hidden truth with a number, not a definition: 'How X Makes Money Even Though Y', 'Why X Loses $N on Every Z and Still Wins'."
+  - "Median top video is 13-15 minutes; ours are shorter, so every minute must be dense: no recap, no filler."
   banned_topics:
   - investment advice / which stock to buy
   - politics and elections

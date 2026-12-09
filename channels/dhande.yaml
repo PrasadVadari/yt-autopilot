@@ -4,6 +4,12 @@ active: true
 active_since: '2026-12-06'  # nights before this date are not checked for missed videos
 channel:
   name: "Dhande Ki Baat"
+  # From YouTube data, 9 Dec 2026 (top Hindi videos of the last 12 months, India). Used by topic, script and title agents.
+  winning_angles:
+  - "Hidden truth of a famous Indian company wins: 'Meesho ka kaala sach' 2.8M views from a 5.4K-sub channel; a Blinkit 2D-animation video 3.1M from 15K subs. Show HOW the money works with sourced numbers; never call anyone a fraud."
+  - "Paradox of a familiar business: '₹180 me unlimited chicken thali, phir bhi malik ki kamai lakhon me kaise?' 2.4M from 12.4K subs; 'Aadhi khaali bus se bhi lakhon kaise kamati hain bus companies?' 31K from 207 subs."
+  - "Downfall, conflict and decisions: 'Who destroyed Snapdeal?', 'Why Toyota killed Qualis jab bikri record tod rahi thi' (5M), 'TVS ka batwara: baap vs beti' (3.9M). A story with a decision and a consequence."
+  - "Top Hindi business videos are 12-18 minutes; titles mix Hindi and English, with ₹ numbers and a question or a twist."
 auth:
   # GitHub secret that holds this channel's YouTube token (token.json content)
   youtube_token_secret: YOUTUBE_TOKEN_JSON

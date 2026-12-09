@@ -107,6 +107,9 @@ NARRATIVE STRUCTURE TO USE (mandatory, so videos never feel templated): {structu
 LEARNINGS FROM ANALYTICS: {json.dumps(learnings, ensure_ascii=False) if learnings else '(none yet)'}
 RECENT VIDEO TITLES (do not reuse their hooks or phrasing): {json.dumps(prev_titles[-10:], ensure_ascii=False)}
 
+WHAT WINS IN THIS NICHE (real YouTube data from our research; follow these patterns, beat them with a better angle and better facts, never copy a video):
+{chr(10).join('- ' + x for x in cfg.get('channel.winning_angles', []) or []) or '(not measured yet)'}
+
 STEP 1 — RESEARCH: Use web search and fetch to collect real, current, verifiable facts and numbers (company
 filings, annual reports, RBI/MoSPI/government data, reputable news). Every number in the script must come from
 a source you actually opened. If a number cannot be verified, do not use it. Prefer the latest available year.

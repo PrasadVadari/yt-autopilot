@@ -108,6 +108,9 @@ TOPICS ALREADY MADE (do not repeat or closely overlap):
 LEARNINGS FROM OUR OWN ANALYTICS:
 {json.dumps(learnings, ensure_ascii=False) if learnings else '(no data yet)'}
 
+WHAT WINS IN THIS NICHE (real YouTube data from our research; follow these patterns, beat them with a better angle and better facts, never copy a video):
+{chr(10).join('- ' + x for x in cfg.get('channel.winning_angles', []) or []) or '(not measured yet)'}
+
 TASK:
 {task1}
 2. Propose 8 specific video topics. Each must be answerable with real, citable public data (annual reports,

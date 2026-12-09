@@ -59,3 +59,16 @@ def test_originality_catches_copied_title_and_long_thumb_text(tmp_path):
     assert any("thumbnail text" in x for x in p)
     assert any("opening line" in x for x in w)
     assert opener.startswith("Costco")
+
+
+def test_bold_thumbnail_all_channels(tmp_path):
+    from PIL import Image
+    from ytauto import whiteboard as wb
+    from ytauto.agents import package
+    for ch, text in [("dhande", "₹180 थाली फिर भी अमीर"), ("launch-ledger", "$4,000 BOLT ON EVERY ROCKET"),
+                     ("receipt-math", "REAL COST"), ("money-behind-brands", "$2 BUFFET STILL RICH")]:
+        cfg = load_config(channel=ch)
+        wb.apply_theme(cfg.get("look.theme"))
+        p = package.make_bold_thumbnail(cfg, tmp_path, text, "RICH", {"thumbnail_idea": {"doodle": "shop"}})
+        im = Image.open(p)
+        assert im.size == (1280, 720) and p.stat().st_size < 2_000_000
