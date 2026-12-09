@@ -23,7 +23,7 @@ jobs:
           PYTHONPATH=. python scripts/thumb_preview.py
       - run: |
           git config user.name "yt-autopilot-bot"; git config user.email "bot@users.noreply.github.com"
-          mv research /tmp/research_new
-          git fetch origin research && git checkout research
-          mkdir -p previews && rm -rf previews/latest && mv /tmp/research_new/thumbs previews/latest
-          git add previews && git commit -qm "thumbnail preview" && git push -q origin HEAD:research
+          git fetch origin research
+          git worktree add /tmp/rb research
+          mkdir -p /tmp/rb/previews && rm -rf /tmp/rb/previews/latest && cp -r research/thumbs /tmp/rb/previews/latest
+          cd /tmp/rb && git add previews && git commit -qm "thumbnail preview" && git push -q origin HEAD:research
