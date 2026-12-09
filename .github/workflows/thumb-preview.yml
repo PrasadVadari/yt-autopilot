@@ -19,7 +19,7 @@ jobs:
       - run: |
           mkdir -p models
           curl -sSfL -o models/u2net_human_seg.onnx https://github.com/danielgatis/rembg/releases/download/v0.0.0/u2net_human_seg.onnx
-          python scripts/thumb_preview.py
+          PYTHONPATH=. python scripts/thumb_preview.py
       - run: |
           git config user.name "yt-autopilot-bot"; git config user.email "bot@users.noreply.github.com"
           mv research /tmp/research_new
