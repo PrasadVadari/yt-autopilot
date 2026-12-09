@@ -1,9 +1,9 @@
 """Photo thumbnails, the style that wins in our niches (YouTube data, 9 Dec 2026):
-a real photo of the story's scene (Pexels, free for commercial use, may be modified, no attribution needed),
+a real photo of the story's scene (Pixabay or Pexels: free for commercial use, may be modified, no attribution needed),
 graded dark and contrasty, a real person cut out on the right with a strong but positive expression, and
 2-4 heavy words with a red banner and a yellow number sticker.
 
-Pexels licence rules we follow: people are never shown in a bad or offensive light (only surprised / thinking /
+Licence rules we follow: people are never shown in a bad or offensive light (only surprised / thinking /
 happy / curious faces, never as a "victim", "scammer" or similar), and nothing suggests a person or brand
 endorses us. Every photo is used once per channel, so no two thumbnails look the same.
 """
@@ -36,14 +36,27 @@ RISKY = ("logo", "brand", "trademark", "poster", "screen", "celebrity", "child",
 
 
 def _key() -> str:
-    return os.environ.get("PEXELS_API_KEY", "")
+    """Any photo key we have: Pixabay (free key) or Pexels."""
+    return os.environ.get("PIXABAY_API_KEY", "") or os.environ.get("PEXELS_API_KEY", "")
 
 
 def _search(query: str, orientation: str, per_page: int = 30) -> list[dict]:
-    r = requests.get("https://api.pexels.com/v1/search", headers={"Authorization": _key()}, timeout=30,
-                     params={"query": query, "orientation": orientation, "per_page": per_page, "size": "large"})
+    """Normalised hits: {id, alt, big, large, author, url}. Pixabay first, Pexels if Pixabay has no key."""
+    pxb = os.environ.get("PIXABAY_API_KEY", "")
+    if pxb:
+        r = requests.get("https://pixabay.com/api/", timeout=30, params={
+            "key": pxb, "q": query[:100], "image_type": "photo", "safesearch": "true", "per_page": per_page,
+            "orientation": "horizontal" if orientation == "landscape" else "vertical", "min_width": 1000})
+        r.raise_for_status()
+        return [{"id": f"pxb{h['id']}", "alt": h.get("tags", ""), "big": h.get("largeImageURL"),
+                 "large": h.get("largeImageURL") or h.get("webformatURL"), "author": h.get("user"),
+                 "url": h.get("pageURL")} for h in r.json().get("hits", [])]
+    r = requests.get("https://api.pexels.com/v1/search", headers={"Authorization": os.environ.get("PEXELS_API_KEY", "")},
+                     timeout=30, params={"query": query, "orientation": orientation, "per_page": per_page, "size": "large"})
     r.raise_for_status()
-    return r.json().get("photos", [])
+    return [{"id": f"pxl{h['id']}", "alt": h.get("alt", ""), "big": h["src"].get("large2x") or h["src"].get("original"),
+             "large": h["src"].get("large"), "author": h.get("photographer"), "url": h.get("url")}
+            for h in r.json().get("photos", [])]
 
 
 def _get(url: str) -> Image.Image:
@@ -111,7 +124,7 @@ def make_photo_thumbnail(cfg, wd, text: str, highlight: str, script: dict, photo
         if not bg_hit:
             log.info("no background photo for %r", photo_query)
             return None
-        bg = _cover(_get(bg_hit["src"].get("large2x") or bg_hit["src"]["original"]), W, H)
+        bg = _cover(_get(bg_hit["big"]), W, H)
     except Exception as e:
         log.warning("pexels background failed for %r: %s", photo_query, e)
         return None
@@ -130,7 +143,7 @@ def make_photo_thumbnail(cfg, wd, text: str, highlight: str, script: dict, photo
     ImageDraw.Draw(vign).ellipse([-260, -300, W + 260, H + 300], fill=255)
     bg = Image.composite(bg, Image.new("RGB", (W, H), (0, 0, 0)), vign.filter(ImageFilter.GaussianBlur(110)))
 
-    credits = {"background": {"id": bg_hit["id"], "author": bg_hit.get("photographer"), "url": bg_hit.get("url")}}
+    credits = {"background": {"id": bg_hit["id"], "author": bg_hit.get("author"), "url": bg_hit.get("url")}}
     used.add(str(bg_hit["id"]))
 
     # person on the right (optional)
@@ -141,7 +154,7 @@ def make_photo_thumbnail(cfg, wd, text: str, highlight: str, script: dict, photo
             q = "indian " + q
         try:
             hit = _pick(_search(q, "portrait", 40), used, rng)
-            person = cut_person(_get(hit["src"]["large"]), _model_path(cfg)) if hit else None
+            person = cut_person(_get(hit["large"]), _model_path(cfg)) if hit else None
         except Exception as e:
             log.warning("pexels person failed: %s", e)
             hit, person = None, None
@@ -161,7 +174,7 @@ def make_photo_thumbnail(cfg, wd, text: str, highlight: str, script: dict, photo
             bg.paste(glow_img, (px, py), halo.filter(ImageFilter.GaussianBlur(10)))
             bg.paste(Image.new("RGB", person.size, (255, 255, 255)), (px, py), halo)
             bg.paste(person, (px, py), person)
-            credits["person"] = {"id": hit["id"], "author": hit.get("photographer"), "url": hit.get("url")}
+            credits["person"] = {"id": hit["id"], "author": hit.get("author"), "url": hit.get("url")}
             used.add(str(hit["id"]))
 
     d = ImageDraw.Draw(bg)

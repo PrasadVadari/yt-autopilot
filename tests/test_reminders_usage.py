@@ -81,15 +81,16 @@ def test_photo_thumbnail_offline(tmp_path, monkeypatch):
     monkeypatch.setenv("PEXELS_API_KEY", "x")
     scene = Image.new("RGB", (1600, 1000), (200, 120, 60))
     monkeypatch.setattr(tp, "_search", lambda q, o, per_page=30: [
-        {"id": 5, "alt": "food", "src": {"large2x": "S", "large": "S", "original": "S"}}])
+        {"id": "5", "alt": "food", "big": "S", "large": "S"}])
     monkeypatch.setattr(tp, "_get", lambda u: scene)
     monkeypatch.setattr(tp, "_model_path", lambda cfg: tmp_path / "missing.onnx")  # no person cut-out
     cfg = load_config(channel="money-behind-brands")
     wb.apply_theme(cfg.get("look.theme"))
     used = set()
     p, credits = tp.make_photo_thumbnail(cfg, tmp_path, "$2 BUFFET STILL RICH", "RICH", {}, "buffet", "surprised", used)
-    assert Image.open(p).size == (1280, 720) and credits["background"]["id"] == 5 and "5" in used
+    assert Image.open(p).size == (1280, 720) and credits["background"]["id"] == "5" and "5" in used
     # a photo is never used twice on one channel
     assert tp.make_photo_thumbnail(cfg, tmp_path, "X Y", "", {}, "buffet", "none", used) is None
     monkeypatch.delenv("PEXELS_API_KEY")
+    monkeypatch.delenv("PIXABAY_API_KEY", raising=False)
     assert tp.make_photo_thumbnail(cfg, tmp_path, "X Y", "", {}, "buffet", "none", set()) is None
