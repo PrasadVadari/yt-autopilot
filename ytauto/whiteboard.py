@@ -506,9 +506,22 @@ class Board:
         has_top = any(e.type in ("counter", "text", "bubble") for e in self.els)
         # no chart and nothing above: bring the row up and draw bigger, so the board never looks empty
         row_y = 560 if has_chart else (880 if has_top else 840)
-        row_scale = 0.62 if has_chart else (1.3 if has_top else 1.5)
+        row_scale = 0.75 if has_chart else (1.3 if has_top else 1.5)
         used: set[str] = set()
         stacks = [e for e in self.els if e.type == "stack"]
+        # slots above the bar chart / comparison stay free, so drawings and their labels never sit on the bars
+        if stacks:
+            n_st = len(stacks)
+            gap_st = min(360, 1400 / n_st)
+            span = (960 - gap_st * (n_st - 1) / 2 - 180, 960 + gap_st * (n_st - 1) / 2 + 180)
+        elif any(e.type == "compare" for e in self.els):
+            span = (520, 1460)
+        else:
+            span = None
+        if span:
+            blocked = {k for k, x in self.SLOTS.items() if span[0] <= x <= span[1]}
+            if len(blocked) < len(self.SLOTS):
+                used |= blocked
         for e in self.els:
             t = e.type
             if t in ("person", "object"):
@@ -565,7 +578,7 @@ class Board:
                 L, R = e.ev.get("left") or {}, e.ev.get("right") or {}
                 lv, rv = _parse_num(L.get("value")), _parse_num(R.get("value"))
                 mx = max(lv, rv, 1e-9)
-                e.bars = [(760, lv, L.get("label", ""), PALETTE["grey"]), (1160, rv, R.get("label", ""), PALETTE["red"])]
+                e.bars = [(700, lv, L.get("label", ""), PALETTE["grey"]), (1220, rv, R.get("label", ""), PALETTE["red"])]
                 e.mx = mx
 
     # ---------------------------------------------------------------- drawing
@@ -709,7 +722,7 @@ class Board:
                         d.polygon(pts, fill=mix(BG, col, 0.75))
                         d.line(pts, fill=INK, width=5, joint="curve")
                     self._write(img, x, 900 - h - 45, fmt_value(v * grow, unit, "" if unit == "%" else str(cmp_prefix)), 56, INK, clamp((t - e.t0) / 0.4))
-                    self._write(img, x, 960, str(lab), 42, INK, clamp((t - e.t0 - 0.3) / self._wtime(lab)), max_w=420)
+                    self._write(img, x, 960, str(lab), 42, INK, clamp((t - e.t0 - 0.3) / self._wtime(lab)), max_w=440)
                     d = ImageDraw.Draw(img)
             elif ty == "flow":
                 a, b = self._center_of(e.ev.get("from")), self._center_of(e.ev.get("to"))
@@ -717,6 +730,12 @@ class Board:
                     ap = clamp((t - e.t0) / 0.4)
                     n = 7
                     below = any(x.type == "arrow" for x in self.els)  # keep clear of an arrow drawn above
+                    mx_, my_ = (a[0] + b[0]) / 2, min(a[1], b[1]) - 230
+                    band = [getattr(x, "ty", 0) + (70 if x.type == "counter" else 55)
+                            for x in self.els if x.type in ("counter", "text") and getattr(x, "ty", 0)]
+                    if band and my_ < max(band) + 45:  # label must not sit on the numbers in the top band:
+                        my_ = max(band) + 45           # move it down and send the notes under the label
+                        below = True
                     for k in range(n):
                         q = ((t - e.t0) * 0.55 + k / n) % 1 * 0.9
                         x = a[0] + (b[0] - a[0]) * q
@@ -724,7 +743,6 @@ class Board:
                         fade = 1 if q < 0.7 else max(0.0, (0.9 - q) / 0.2)
                         self._note(d, x, y, 0.9, a=ap * fade, rot=q * 2.5)
                     if e.ev.get("label"):
-                        mx_, my_ = (a[0] + b[0]) / 2, min(a[1], b[1]) - 230
                         self._write(img, mx_, my_, str(e.ev["label"]), 46, PALETTE["green"], clamp((t - e.t0) / self._wtime(e.ev["label"])))
                         d = ImageDraw.Draw(img)
             elif ty == "arrow":
