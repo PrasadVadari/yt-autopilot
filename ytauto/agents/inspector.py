@@ -97,14 +97,72 @@ def check_title(seo: dict, script: dict) -> list[str]:
     """Every number in the title / thumbnail text must appear somewhere in the video (board or narration)."""
     import json
     body = json.dumps(script.get("scenes", []), ensure_ascii=False)
-    have = _numbers(body)
+    have = _numbers(body) | _numbers(" ".join(str(n) for n in _spoken_numbers(body)))
+    # values said or shown in the video, with K/M/B written out, for rounded matches ("41.6K", "forty-one thousand")
+    vals = [float(n) for n in _spoken_numbers(body)]
+    mult = {"k": 1e3, "thousand": 1e3, "m": 1e6, "million": 1e6, "b": 1e9, "billion": 1e9}
+    for m in re.finditer(r"(\d[\d,]*\.?\d*)\s*(k|m|b|thousand|million|billion)?\b", body.lower()):
+        try:
+            vals.append(float(m.group(1).replace(",", "")) * mult.get(m.group(2) or "", 1))
+        except ValueError:
+            pass
+    for sc in script.get("scenes", []):  # board numbers keep their unit in a separate field
+        for el in sc.get("board") or []:
+            if not isinstance(el, dict):
+                continue
+            k = mult.get(str(el.get("unit", "")).strip().lower(), 1)
+            for key in ("to", "from", "value"):
+                try:
+                    vals.append(float(str(el.get(key, "")).replace(",", "")) * k)
+                except ValueError:
+                    pass
+            for side in ("left", "right"):
+                if isinstance(el.get(side), dict):
+                    try:
+                        vals.append(float(str(el[side].get("value", "")).replace(",", "")) * k)
+                    except ValueError:
+                        pass
     out = []
     for field in ("title", "thumbnail_text"):
         for num in _numbers(seo.get(field, "")):
-            if num not in have and num.rstrip("0").rstrip(".") not in have:
-                out.append(f"{field} has the number {num}, which is not in the video")
+            if num in have or num.rstrip("0").rstrip(".") in have:
+                continue
+            try:
+                x = float(num)
+            except ValueError:
+                x = 0.0
+            if x and any(abs(v - x) / x <= 0.02 for v in vals):  # same number, rounded in the video
+                continue
+            out.append(f"{field} has the number {num}, which is not in the video")
     if len(seo.get("title", "")) > 100:
         out.append("title longer than 100 characters")
+    return out
+
+
+_UNITS = {w: i for i, w in enumerate("zero one two three four five six seven eight nine ten eleven twelve thirteen "
+                                     "fourteen fifteen sixteen seventeen eighteen nineteen".split())}
+_TENS = {w: 10 * i for i, w in enumerate("_ _ twenty thirty forty fifty sixty seventy eighty ninety".split()) if w != "_"}
+_SCALES = {"hundred": 100, "thousand": 1_000, "million": 1_000_000, "billion": 1_000_000_000}
+
+
+def _spoken_numbers(text: str) -> list[int]:
+    """English numbers written out for the voice ("forty-one thousand six hundred thirty" -> 41630)."""
+    out, total, cur, seen = [], 0, 0, False
+    for w in re.findall(r"[a-z]+", (text or "").lower().replace("-", " ")) + ["."]:
+        if w in _UNITS:
+            cur += _UNITS[w]; seen = True
+        elif w in _TENS:
+            cur += _TENS[w]; seen = True
+        elif w == "hundred" and seen:
+            cur *= 100
+        elif w in _SCALES and seen:
+            total += cur * _SCALES[w]; cur = 0
+        elif w == "and" and seen:
+            continue
+        else:
+            if seen:
+                out.append(total + cur)
+            total, cur, seen = 0, 0, False
     return out
 
 

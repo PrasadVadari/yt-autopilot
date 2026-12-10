@@ -116,3 +116,10 @@ def test_word_timing_and_sfx_track(tmp_path):
     a, sr = sf.read(out)
     assert abs(len(a) / sr - 7.0) < 0.01 and np.abs(a).max() > 0.1
     assert np.abs(a[int(0.62 * sr):int(0.7 * sr)]).max() < 0.2  # the ding 0.1 s after the pop is skipped
+
+
+def test_title_numbers_spoken_or_rounded():
+    from ytauto.agents import inspector as i
+    script = {"scenes": [{"narration": "The sticker says forty-one thousand dollars.", "board": [{"to": 65.9, "unit": "K"}]}]}
+    assert i.check_title({"title": "A $41,630 Car Really Costs $65,854"}, script) == []
+    assert i.check_title({"title": "A $90,000 Car"}, script) != []
