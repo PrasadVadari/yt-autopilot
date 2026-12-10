@@ -7,10 +7,10 @@ channel:
   niche: Space industry economics and engineering explained with real numbers
   audience: US adults 18-45 curious about space, business and engineering
   seed_keywords:
-  - space economy explained
-  - rocket launch cost
-  - satellite business
+  - how spacex makes money
+  - starlink business model
   - SpaceX cost breakdown
+  - rocket launch cost
   past_topics: []
   format_notes: >-
     Every video follows the money of ONE real space object or mission (a launch, a satellite, a spacesuit, a
@@ -27,6 +27,13 @@ channel:
   - "the hidden part: one small component that costs or earns far more than people think"
   - "myth vs data: 3 popular beliefs about space money, each checked against real numbers"
   - "what-if: one clear question (what if rockets were never reused?) answered with data"
+  # From YouTube data, 10 Dec 2026 (top videos of the last 12 months, US search). Used by topic, script and title agents.
+  winning_angles:
+  - "A famous company or person + money wins; generic space economics does not. 'How SpaceX makes money' median 123K views; 'The Real Reason SpaceX Makes Billions (It's Not Rockets)' got 1.37M views from a 3.4K-sub channel. 'Space economy explained' median only 3K, 'why NASA costs so much' median 40."
+  - "Lead with a name people know: SpaceX, Starlink, Blue Origin, Rocket Lab, NASA's SLS vs Starship, ISRO, Elon Musk, Jeff Bezos. Then follow the money of one concrete thing they do."
+  - "The hidden-twist title wins: 'It's Not Rockets', 'Does SpaceX Actually Make Money?', 'It's Worse Than You Think', 'Why SLS Costs 10x Starship'. A surprising claim the video proves with sourced numbers."
+  - "Never give stock advice or price targets (no 'buy RKLB'): explain how the business makes or loses money, nothing more."
+  - "Top videos run 12-19 minutes; ours are shorter, so every minute must be dense."
   banned_topics:
   - investment advice / which stock to buy
   - politics and elections
