@@ -225,7 +225,7 @@ def cmd_cloud_ai_label_off(cfg) -> int:
     for i in range(0, len(ids), 50):
         for item in yt.videos().list(part="status", id=",".join(ids[i:i + 50])).execute().get("items", []):
             st = item["status"]
-            if not st.get("containsSyntheticMedia"):
+            if st.get("containsSyntheticMedia") is False:  # the API often leaves this field out: then set it
                 continue
             body = {k: st[k] for k in keep if k in st}
             body["containsSyntheticMedia"] = False
