@@ -13,7 +13,7 @@ def test_lang_helpers(monkeypatch):
     from ytauto import lang
     cfg = _en(monkeypatch)
     assert lang.is_en(cfg) and lang.region(cfg) == "US" and lang.caption_language(cfg) == "en"
-    assert "AI voice" in lang.ai_disclosure(cfg)
+    assert "financial advice" in lang.ai_disclosure(cfg) and "AI" not in lang.ai_disclosure(cfg)
     hi = load_config()
     assert not lang.is_en(hi) and lang.region(hi) == "IN" and lang.caption_language(hi) == "hi"
 
