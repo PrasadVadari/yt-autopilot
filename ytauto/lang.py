@@ -28,8 +28,8 @@ def caption_language(cfg) -> str:
 
 def ai_disclosure(cfg) -> str:
     if is_en(cfg):
-        return "The narration in this video uses an AI voice. For education only, not financial advice."
-    return "इस वीडियो की आवाज़ AI वॉइस से बनी है। केवल शिक्षा के लिए, निवेश सलाह नहीं।"
+        return "For education only, not financial advice."
+    return "केवल शिक्षा के लिए, निवेश सलाह नहीं।"
 
 
 def full_video_line(cfg, yid: str) -> str:

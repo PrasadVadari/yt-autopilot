@@ -92,8 +92,11 @@ def make_thumbnail(cfg, wd: Path, text: str, highlight: str, script: dict, scene
 
 
 # ------------------------------------------------------------------ SEO
-DISCLOSURE = ("इस वीडियो की आवाज़ AI वॉइस से बनी है; रिसर्च, स्क्रिप्ट और तथ्यों की जाँच एक इंसान ने की है। "
-              "यह जानकारी केवल शिक्षा के लिए है, निवेश सलाह नहीं।")
+DISCLOSURE = "यह जानकारी केवल शिक्षा के लिए है, निवेश सलाह नहीं।"
+# Older uploads had an "AI voice" sentence here; YouTube may turn such a sentence into the AI label by itself.
+OLD_DISCLOSURES = ("इस वीडियो की आवाज़ AI वॉइस से बनी है; रिसर्च, स्क्रिप्ट और तथ्यों की जाँच एक इंसान ने की है। ",
+                   "The narration in this video uses an AI voice; research, script and fact-checking were reviewed by a "
+                   "human. ", "The narration in this video uses an AI voice. ", "इस वीडियो की आवाज़ AI वॉइस से बनी है। ")
 
 
 TITLE_RULES_V3 = """TITLE RULES (the owner found earlier titles boring, e.g. "₹1 Crore Ka Flat: Paisa Kahan Jata Hai? Zameen Ka Khel"):
@@ -338,8 +341,7 @@ def make_bold_thumbnail(cfg, wd, text: str, highlight: str, script: dict, scene_
     return out
 
 
-DISCLOSURE_EN = ("The narration in this video uses an AI voice; research, script and fact-checking were reviewed by a "
-                 "human. For education only, not financial advice.")
+DISCLOSURE_EN = "For education only, not financial advice."
 
 TITLE_RULES_EN = """TITLE RULES:
 - A title must make the viewer think "wait, really?": a surprising specific number, a contrast or a hidden truth,

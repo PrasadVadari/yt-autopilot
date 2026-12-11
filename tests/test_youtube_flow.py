@@ -100,7 +100,7 @@ def test_publish_and_analytics(tmp_path, monkeypatch):
     assert v["status"] == "scheduled" and v["youtube_id"] == "yt1"
     sh = db.list_videos(kind="short")[0]
     assert sh["status"] == "scheduled" and sh["youtube_id"] == "yt2" and "#Shorts" in sh["title"]
-    assert fake.bodies[0]["status"]["containsSyntheticMedia"] is True
+    assert fake.bodies[0]["status"]["containsSyntheticMedia"] is False
     assert fake.bodies[0]["status"]["privacyStatus"] == "private" and fake.bodies[0]["status"]["publishAt"].endswith("Z")
     assert "youtu.be/yt1" in fake.bodies[1]["snippet"]["description"]
     assert "thumbnails.set" in fake.log and "captions.insert" in fake.log

@@ -1,0 +1,31 @@
+name: Remove AI label
+# Turns off the "altered or synthetic content" disclosure on one channel's uploaded videos (status kept as is).
+on:
+  workflow_dispatch:
+    inputs:
+      channel:
+        description: "Channel id"
+        default: "dhande"
+
+permissions:
+  contents: read
+
+jobs:
+  label:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency:
+      group: ytauto-state${{ inputs.channel != 'dhande' && format('-{0}', inputs.channel) || '' }}
+      cancel-in-progress: false
+    env:
+      YT_CHANNEL: ${{ inputs.channel }}
+      ALL_SECRETS: ${{ toJSON(secrets) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+        with:
+          full: "false"
+      - name: Restore state
+        run: scripts/state.sh restore "$YT_CHANNEL"
+      - name: Remove AI label
+        run: python run.py cloud-ai-label-off

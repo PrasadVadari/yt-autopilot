@@ -38,7 +38,8 @@ publishing:
   long_video_time: "18:30"
   shorts_time: "13:00"              # time Shorts go public (one per day, on the days after the long video)
   require_review: true              # true = nothing uploads until you click Approve in the dashboard
-  contains_synthetic_media: true    # AI voice disclosure (recommended: true)
+  contains_synthetic_media: false   # YouTube label 'altered or synthetic': only for realistic AI content;
+                                    # drawn animation + a narrator who is not a real person need no label
   category_id: "27"                 # 27 = Education
   made_for_kids: false
   default_tags: ["business hindi", "case study", "indian economy"]

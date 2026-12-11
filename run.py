@@ -75,7 +75,7 @@ def main() -> int:
                                         "analytics", "optimize", "niche-review", "dashboard", "nightly", "daily",
                                         "cloud-produce", "cloud-decide", "cloud-daily", "cloud-demo", "cloud-pilot",
                                         "cloud-plan", "cloud-onboard", "cloud-precheck",
-                                        "cloud-reschedule"])
+                                        "cloud-reschedule", "cloud-ai-label-off"])
     ap.add_argument("--count", type=int, default=None)
     ap.add_argument("--no-browser", action="store_true")
     args = ap.parse_args()
@@ -111,6 +111,8 @@ def main() -> int:
         return cmd_cloud_precheck(cfg)
     if args.command == "cloud-reschedule":
         return cmd_cloud_reschedule(cfg)
+    if args.command == "cloud-ai-label-off":
+        return cmd_cloud_ai_label_off(cfg)
     from ytauto.pipeline import Pipeline
     if args.command.startswith("cloud-"):
         return cloud_main(cfg, args.command)
@@ -204,6 +206,46 @@ def cmd_cloud_reschedule(cfg) -> int:
         cloud.update_status_issue(cfg, db)
     except Exception as e:
         print("dashboard not updated:", e)
+    return 0
+
+
+def cmd_cloud_ai_label_off(cfg) -> int:
+    """Turns the 'altered or synthetic content' disclosure off on this channel's uploaded videos. Our videos are
+    drawn animation with a narrator who is not a real person, which YouTube does not require to be disclosed.
+    Keeps every other status field (private / scheduled time / public) exactly as it is."""
+    from ytauto import youtube_client as ytc
+    from ytauto.agents.package import OLD_DISCLOSURES
+    from ytauto.db import DB
+    _write_cloud_secrets(cfg)
+    db = DB(cfg.data_dir / "ytauto.db")
+    yt = ytc.youtube(cfg)
+    ids = [v["youtube_id"] for v in db.list_videos() if v.get("youtube_id")]
+    keep = ("privacyStatus", "publishAt", "selfDeclaredMadeForKids", "embeddable", "license", "publicStatsViewable")
+    changed = 0
+    for i in range(0, len(ids), 50):
+        for item in yt.videos().list(part="status", id=",".join(ids[i:i + 50])).execute().get("items", []):
+            st = item["status"]
+            if not st.get("containsSyntheticMedia"):
+                continue
+            body = {k: st[k] for k in keep if k in st}
+            body["containsSyntheticMedia"] = False
+            yt.videos().update(part="status", body={"id": item["id"], "status": body}).execute()
+            changed += 1
+            print("AI label off:", item["id"], st.get("privacyStatus"), st.get("publishAt", ""))
+        # drop the old "AI voice" sentence from descriptions (YouTube may add the label because of it)
+        for item in yt.videos().list(part="snippet", id=",".join(ids[i:i + 50])).execute().get("items", []):
+            sn = item["snippet"]
+            desc = sn.get("description", "")
+            new = desc
+            for old in OLD_DISCLOSURES:
+                new = new.replace(old, "")
+            if new == desc:
+                continue
+            body = {k: sn[k] for k in ("title", "categoryId", "tags", "defaultLanguage", "defaultAudioLanguage") if k in sn}
+            body["description"] = new
+            yt.videos().update(part="snippet", body={"id": item["id"], "snippet": body}).execute()
+            print("description cleaned:", item["id"])
+    print(f"{changed} videos changed")
     return 0
 
 
