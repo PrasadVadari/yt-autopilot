@@ -20,6 +20,12 @@ on:
       reuse_run:
         description: "Earlier pilot run id whose script to reuse (no Claude use). Empty = write new script"
         default: ""
+      visual:
+        description: "Visual engine: motion (new) or board (whiteboard)"
+        default: "motion"
+      upload:
+        description: "Upload to YouTube as Private (false = only a preview mp4 on the pilot-previews branch)"
+        default: "true"
 
 permissions:
   contents: write
@@ -42,6 +48,8 @@ jobs:
       PILOT_LABEL: ${{ inputs.label }}
       PILOT_SOURCE: ${{ inputs.source }}
       PILOT_VOICE: ${{ inputs.voice }}
+      PILOT_VISUAL: ${{ inputs.visual }}
+      PILOT_UPLOAD: ${{ inputs.upload }}
       PILOT_REUSE_DIR: ${{ inputs.reuse_run != '' && '/tmp/reuse' || '' }}
     steps:
       - uses: actions/checkout@v4

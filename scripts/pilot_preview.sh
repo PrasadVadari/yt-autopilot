@@ -11,6 +11,10 @@ for pct in 2 8 15 25 35 45 55 65 75 85 95; do
   ffmpeg -loglevel error -y -ss "$t" -i "$wd/final.mp4" -frames:v 1 -vf scale=960:-2 "$out/frame_$(printf %02d $pct).jpg"
 done
 cp "$wd/thumbnail.jpg" "$wd/script.json" "$wd/seo.json" "$wd/pilot_report.json" "$out/" 2>/dev/null || true
+cp "$wd/voice.json" "$wd/inspection.json" "$out/" 2>/dev/null || true
+# a small copy of the whole video to watch (720p)
+ffmpeg -loglevel error -y -i "$wd/final.mp4" -vf scale=1280:-2 -c:v libx264 -preset veryfast -crf 30 \
+  -c:a aac -b:a 96k -movflags +faststart "$out/preview.mp4" || true
 cp data/claude_usage.jsonl "$out/" 2>/dev/null || true
 cd "$out"
 git init -q
