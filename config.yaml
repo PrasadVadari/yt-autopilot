@@ -31,6 +31,7 @@ production:
   shorts_per_video: 1               # Shorts cut from each long video (Prasad 6 Dec: 2 long + 2 Shorts a week;
                                     # 1 Short keeps one video at ~4,000 YouTube API units, so 2 channels fit in one night)
   target_minutes: [8, 12]           # target length of a long video, in minutes
+  visual: motion                    # 12 Dec: new motion-infographic engine (ytauto/motion.py); "board" = old whiteboard
 
 publishing:
   timezone: "Asia/Kolkata"
