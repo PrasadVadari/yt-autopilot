@@ -11,3 +11,4 @@ google-auth-oauthlib>=1.2
 google-auth-httplib2>=0.2
 pytest>=8.0
 tzdata>=2024.1
+cairosvg>=2.7

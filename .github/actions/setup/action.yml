@@ -35,6 +35,11 @@ runs:
         for f in kokoro-v1.0.onnx voices-v1.0.bin; do
           [ -s "models/$f" ] || curl -sSfL -o "models/$f" "$base/$f"
         done
+        # icons for the motion engine (Tabler Icons, MIT licence)
+        if [ ! -d assets/icons/tabler/outline ]; then
+          (cd /tmp && npm pack @tabler/icons@3.57.0 --silent >/dev/null && tar xzf tabler-icons-3.57.0.tgz) \
+            && mkdir -p assets/icons/tabler && cp -r /tmp/package/icons/outline assets/icons/tabler/ || true
+        fi
         # person cut-out for photo thumbnails (u2net_human_seg, MIT licence)
         [ -s models/u2net_human_seg.onnx ] || curl -sSfL -o models/u2net_human_seg.onnx \
           https://github.com/danielgatis/rembg/releases/download/v0.0.0/u2net_human_seg.onnx || true
