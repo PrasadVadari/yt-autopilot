@@ -1,0 +1,174 @@
+"""AI illustrations on Cloudflare Workers AI's free plan (10,000 neurons a day, no card, hard stop above it).
+
+Models (both Apache-2.0 weights, outputs usable commercially):
+  - FLUX.2 [klein] 4B: prompt + up to 4 reference images (each < 512x512). Used for every scene with the channel's
+    character, so the character looks the same in all pictures (~110 neurons for 1024x576).
+  - FLUX.1 [schnell]: prompt only, square 1024 output that we crop (~58 neurons).
+We keep our own count of neurons used today (UTC day, like Cloudflare) and stop before the free allowance runs
+out, so a night run never fails half way: the caller falls back to the motion-infographic beat instead.
+
+Secrets: CLOUDFLARE_ACCOUNT_ID, CLOUDFLARE_API_TOKEN (GitHub Actions secrets; never in the repo or the chat)."""
+from __future__ import annotations
+
+import base64
+import datetime as dt
+import hashlib
+import io
+import json
+import math
+import os
+import time
+from pathlib import Path
+
+import requests
+from PIL import Image
+
+API = "https://api.cloudflare.com/client/v4/accounts/{acc}/ai/run/{model}"
+KLEIN = "@cf/black-forest-labs/flux-2-klein-4b"
+SCHNELL = "@cf/black-forest-labs/flux-1-schnell"
+DAILY_FREE = 10_000
+SAFETY = 9_000            # stop here; leave room for retries and our estimate being a little low
+
+# One look for every channel's pictures: clean editorial cartoon. No words in the picture (models write text
+# badly); our engine puts numbers, labels and captions on top.
+STYLE = ("clean modern cartoon editorial illustration, bold dark outlines, flat colors with soft shading, "
+         "warm lighting, detailed background, 16:9 composition, no text, no letters, no words, no logos, "
+         "no watermark")
+
+
+class ArtUnavailable(Exception):
+    """No keys, daily budget used up, or the service failed: use a motion beat instead."""
+
+
+def enabled() -> bool:
+    return bool(os.environ.get("CLOUDFLARE_ACCOUNT_ID") and os.environ.get("CLOUDFLARE_API_TOKEN"))
+
+
+def tiles(w: int, h: int) -> int:
+    return math.ceil(w / 512) * math.ceil(h / 512)
+
+
+def cost(model: str, w: int, h: int, n_refs: int = 0, steps: int = 4) -> float:
+    if model == SCHNELL:
+        return tiles(1024, 1024) * 4.80 + steps * 9.60
+    return tiles(w, h) * 26.05 + n_refs * 5.37
+
+
+class Budget:
+    """Neurons used today (UTC), kept in a small json file next to the image cache."""
+
+    def __init__(self, path: Path, limit: float = SAFETY):
+        self.path, self.limit = Path(path), limit
+
+    def _load(self) -> dict:
+        today = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d")
+        try:
+            d = json.loads(self.path.read_text())
+        except (OSError, ValueError):
+            d = {}
+        if d.get("day") != today:
+            d = {"day": today, "used": 0.0, "images": 0}
+        return d
+
+    def left(self) -> float:
+        return self.limit - self._load()["used"]
+
+    def spend(self, n: float):
+        d = self._load()
+        d["used"] = round(d["used"] + n, 2)
+        d["images"] += 1
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        self.path.write_text(json.dumps(d))
+
+
+def _small_ref(p: Path) -> bytes:
+    """Reference images must be smaller than 512x512."""
+    im = Image.open(p).convert("RGB")
+    im.thumbnail((500, 500))
+    buf = io.BytesIO()
+    im.save(buf, "PNG")
+    return buf.getvalue()
+
+
+def _decode(resp: requests.Response) -> Image.Image:
+    if resp.status_code == 429:
+        raise ArtUnavailable("Cloudflare daily free allowance used up (429)")
+    if resp.headers.get("content-type", "").startswith("image/"):
+        return Image.open(io.BytesIO(resp.content)).convert("RGB")
+    try:
+        js = resp.json()
+    except ValueError:
+        raise ArtUnavailable(f"HTTP {resp.status_code}: not json")
+    if not js.get("success", resp.ok) or not (js.get("result") or {}).get("image"):
+        raise ArtUnavailable(f"HTTP {resp.status_code}: {str(js.get('errors') or js)[:300]}")
+    return Image.open(io.BytesIO(base64.b64decode(js["result"]["image"]))).convert("RGB")
+
+
+def _cover(im: Image.Image, w: int, h: int) -> Image.Image:
+    s = max(w / im.width, h / im.height)
+    im = im.resize((max(w, round(im.width * s)), max(h, round(im.height * s))), Image.LANCZOS)
+    x, y = (im.width - w) // 2, (im.height - h) // 2
+    return im.crop((x, y, x + w, y + h))
+
+
+def generate(prompt: str, out: Path, *, w: int = 1024, h: int = 576, seed: int = 1, refs=(), model: str = KLEIN,
+             style: str = STYLE, cache_dir: Path | None = None, budget: Budget | None = None,
+             session=None, tries: int = 3) -> Path:
+    """Make one picture and save it as `out` (jpg). Same inputs → same cached file, no second call."""
+    if not enabled():
+        raise ArtUnavailable("CLOUDFLARE_ACCOUNT_ID / CLOUDFLARE_API_TOKEN not set")
+    refs = [Path(r) for r in refs][:4]
+    full = f"{prompt.strip().rstrip('.')}. {style}" if style else prompt
+    key = hashlib.sha1(json.dumps([model, full, w, h, seed, [hashlib.sha1(r.read_bytes()).hexdigest() for r in refs]])
+                       .encode()).hexdigest()[:16]
+    out = Path(out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    cached = Path(cache_dir) / f"{key}.jpg" if cache_dir else None
+    if cached and cached.exists():
+        out.write_bytes(cached.read_bytes())
+        return out
+    need = cost(model, w, h, len(refs))
+    if budget and budget.left() < need:
+        raise ArtUnavailable(f"daily budget: {budget.left():.0f} neurons left, need {need:.0f}")
+    url = API.format(acc=os.environ["CLOUDFLARE_ACCOUNT_ID"], model=model)
+    hdr = {"Authorization": f"Bearer {os.environ['CLOUDFLARE_API_TOKEN']}"}
+    http = session or requests
+    err = None
+    for i in range(tries):
+        try:
+            if model == SCHNELL:
+                r = http.post(url, headers=hdr, json={"prompt": full[:2048], "steps": 4, "seed": seed}, timeout=120)
+            else:
+                files = {"prompt": (None, full[:2048]), "width": (None, str(w)), "height": (None, str(h)),
+                         "seed": (None, str(seed))}
+                for j, rp in enumerate(refs):
+                    files[f"input_image_{j}"] = (f"ref{j}.png", _small_ref(rp), "image/png")
+                r = http.post(url, headers=hdr, files=files, timeout=120)
+            im = _decode(r)
+            break
+        except ArtUnavailable as e:
+            err = e
+            if "429" in str(e) or "HTTP 4" in str(e):
+                raise
+        except requests.RequestException as e:
+            err = ArtUnavailable(f"network: {e}")
+        time.sleep(4 * (i + 1))
+    else:
+        raise err or ArtUnavailable("failed")
+    if budget:
+        budget.spend(need)
+    im = _cover(im, w, h)
+    im.save(out, quality=92)
+    if cached:
+        cached.parent.mkdir(parents=True, exist_ok=True)
+        cached.write_bytes(out.read_bytes())
+    return out
+
+
+def character_prompt(desc: str, pose: str = "standing, arms crossed, confident friendly smile") -> str:
+    return (f"full body character portrait of {desc}, {pose}, centered, plain pure white background, "
+            "no shadow on background")
+
+
+def scene_with_character(scene: str, desc: str) -> str:
+    return f"the same man/woman from image 0 ({desc}), {scene}. keep the face, hair and outfit exactly as in image 0"

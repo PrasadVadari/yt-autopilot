@@ -1,0 +1,26 @@
+name: Art samples
+# AI illustration samples (Cloudflare Workers AI free plan) saved to the `research` branch, art/latest.
+on: workflow_dispatch
+
+permissions:
+  contents: write
+
+jobs:
+  art:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q requests pillow
+      - run: PYTHONPATH=. python scripts/art_samples.py
+      - if: always()
+        run: |
+          [ -d research/art ] || exit 0
+          git config user.name "yt-autopilot-bot"; git config user.email "bot@users.noreply.github.com"
+          git fetch origin research
+          git worktree add /tmp/rb research
+          mkdir -p /tmp/rb/art && rm -rf /tmp/rb/art/latest && cp -r research/art /tmp/rb/art/latest
+          cd /tmp/rb && git add art && git commit -qm "art samples" && git push -q origin HEAD:research
