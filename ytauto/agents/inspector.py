@@ -42,6 +42,25 @@ def check_board(cfg, script: dict, voice: dict) -> list[str]:
     vmap = {s["id"]: s for s in voice.get("scenes", [])}
     out = []
     for sc in script.get("scenes", []):
+        if "beats" in sc and "board" not in sc:
+            sv = vmap.get(sc["id"]) or {"duration": 6.0}
+            beats = sc.get("beats") or []
+            nsent = len(sv.get("sentences") or []) or 1
+            if not beats:
+                out.append(f"scene {sc['id']}: empty board (no beats)")
+                continue
+            try:
+                from .. import motion
+                m = motion.MotionScene(cfg.fonts_dir, str(cfg.get("look.theme", "paper")), beats,
+                                       whiteboard.sentence_times(sv), float(sv["duration"]), whiteboard.sentence_texts(sv))
+                longest = max([b.t1 - b.t0 for b in m.beats] or [0])
+                if longest > 9:
+                    out.append(f"scene {sc['id']}: one picture stays {longest:.0f}s (aim for a change every 3-5 s)")
+                if len(m.beats) < max(1, nsent // 2):
+                    out.append(f"scene {sc['id']}: {len(m.beats)} pictures for {nsent} sentences")
+            except Exception as e:
+                out.append(f"scene {sc['id']}: beats could not be drawn ({e})")
+            continue
         if "board" not in sc:
             continue
         board = sc.get("board") or []
@@ -107,7 +126,7 @@ def check_title(seo: dict, script: dict) -> list[str]:
         except ValueError:
             pass
     for sc in script.get("scenes", []):  # board numbers keep their unit in a separate field
-        for el in sc.get("board") or []:
+        for el in (sc.get("board") or []) + (sc.get("beats") or []):
             if not isinstance(el, dict):
                 continue
             k = mult.get(str(el.get("unit", "")).strip().lower(), 1)
@@ -219,8 +238,9 @@ def check_hook(script: dict, voice: dict, english: bool) -> tuple[list[str], lis
         problems.append(f"hook: first sentence has {n} words (should be at most ~14)")
     elif n > 16:
         warnings.append(f"hook: first sentence has {n} words (aim for at most 14)")
-    opening = " ".join(sc.get("narration", "") for sc in scenes[:3]) + " " + str(scenes[0].get("board", ""))
-    if not re.search(r"\d", str(scenes[0].get("board", ""))) and not re.search(r"\d", opening):
+    vis0 = str(scenes[0].get("board", "")) + str(scenes[0].get("beats", ""))
+    opening = " ".join(sc.get("narration", "") for sc in scenes[:3]) + " " + vis0
+    if not re.search(r"\d", vis0) and not re.search(r"\d", opening):
         warnings.append("hook: no number in the first scenes")
     bad = ["welcome back", "in this video", "today we", "hey guys", "नमस्ते", "दोस्तों", "आज हम"]
     if any(b in first_sentence.lower() for b in bad):

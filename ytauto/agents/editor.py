@@ -393,12 +393,43 @@ def render_short(cfg, wd: Path, sh_index: int, short: dict, script: dict, voice:
         total += d
     total = min(total, max_s)
     seg = sdir / "segment.mp4"
-    _concat([wd / "clips" / f"scene_{sid:03d}.mp4" for sid in chosen], seg)
+    motion_short = str(cfg.get("production.visual", "board")) == "motion"
+    sfx_track = None
+    if motion_short:
+        # the Short is drawn natively in 9:16 (not a crop of the long video): a hook headline, then the scenes
+        from .. import motion, whiteboard
+        from .. import sfx as sfxmod
+        scenes = {sc["id"]: sc for sc in script["scenes"]}
+        theme = str(cfg.get("look.theme", "paper"))
+        parts = []
+        if hook_d > 0:
+            hp = sdir / "v_hook.mp4"
+            motion.render_scene_clip(cfg.fonts_dir, theme, [{"at": 0, "type": "headline",
+                                     "text": short.get("hook_narration") or short.get("hook_text", ""),
+                                     "highlight": ""}], [(0.0, hook_d)], hook_d, hp, fps=int(cfg.get("video.fps", 30)),
+                                     encode_args=video_encode_args(cfg), size=(W, H), seed=99)
+            parts.append((hp, hook_d))
+        for sid in chosen:
+            sv = vmap[sid]
+            vp = sdir / f"v_scene_{sid:03d}.mp4"
+            motion.render_scene_clip(cfg.fonts_dir, theme, scenes[sid].get("beats") or [], whiteboard.sentence_times(sv),
+                                     float(sv["duration"]), vp, fps=int(cfg.get("video.fps", 30)),
+                                     encode_args=video_encode_args(cfg), sent_texts=whiteboard.sentence_texts(sv),
+                                     size=(W, H), seed=sid)
+            parts.append((vp, float(sv["duration"])))
+        _concat([p_ for p_, _ in parts], seg)
+        if cfg.get("video.sfx", True):
+            try:
+                sfx_track = sfxmod.build_track(parts, total, sdir / "sfx.wav")
+            except Exception as e:
+                log.warning("short sound effects skipped: %s", e)
+    else:
+        _concat([wd / "clips" / f"scene_{sid:03d}.mp4" for sid in chosen], seg)
     wavs = ([wd / "audio" / hook["wav"]] if hook else []) + [wd / "audio" / vmap[s]["wav"] for s in chosen]
     nar = sdir / "narration.wav"
     _concat(wavs, nar, copy=False)
     audio = sdir / "mix.m4a"
-    mix_audio(cfg, nar, audio, total, seed=sh_index)
+    mix_audio(cfg, nar, audio, total, seed=sh_index, sfx=sfx_track)
     events, t = [], 0.0
     if hook:
         for s in hook["sentences"]:
@@ -417,7 +448,10 @@ def render_short(cfg, wd: Path, sh_index: int, short: dict, script: dict, voice:
     _hook_png(cfg, short.get("hook_text", ""), sdir / "hook.png", W)
     fontsdir = _posix_rel(cfg.fonts_dir, sdir)
     fg_h = int(W * 9 / 16)
-    if str(cfg.get("production.style", "v1")) == "v3":
+    if motion_short:
+        fc = ("[0:v]format=yuv420p[v2];" + (f"[v2]ass=captions.ass:fontsdir={fontsdir}:shaping=complex,format=yuv420p[v]"
+                                            if burn else "[v2]null[v]"))
+    elif str(cfg.get("production.style", "v1")) == "v3":
         # whiteboard: no blurred copy; crop the drawing area (slots sit at x 400-1520 of 1920) and put it large
         # on the same paper colour, so a phone screen shows big drawings instead of a small strip
         cw = 1480

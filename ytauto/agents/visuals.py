@@ -638,14 +638,21 @@ def run_whiteboard(cfg, script: dict, voice: dict, wd: Path, out: Path) -> dict:
         sdir = wd / "visuals" / f"scene_{sid:03d}"
         sdir.mkdir(parents=True, exist_ok=True)
         clip = sdir / "board.mp4"
-        if not clip.exists():
+        if not clip.exists() and str(cfg.get("production.visual", "board")) == "motion":
+            from .. import motion
+            motion.render_scene_clip(cfg.fonts_dir, str(cfg.get("look.theme", "paper")), sc.get("beats") or [],
+                                     whiteboard.sentence_times(sv), float(sv["duration"]), clip, fps=fps,
+                                     encode_args=video_encode_args(cfg), sent_texts=whiteboard.sentence_texts(sv),
+                                     size=(1920, 1080), seed=sid, title=str(sc.get("section", "")))
+        elif not clip.exists():
             whiteboard.render_scene_clip(cfg.fonts_dir, cast, sc.get("board") or [], whiteboard.sentence_times(sv),
                                          float(sv["duration"]), clip, fps=fps, encode_args=video_encode_args(cfg),
                                          currency=currency, sent_texts=whiteboard.sentence_texts(sv),
                                          camera=bool(cfg.get("video.camera_motion", True)))
         result.append({"id": sid, "type": "board", "mode": "clip", "clip": str(clip.relative_to(wd)),
                        "duration": sv["duration"], "dir": str(sdir.relative_to(wd))})
-        log.info("whiteboard scene %d: %d elements, %.1fs", sid, len(sc.get("board") or []), sv["duration"])
+        log.info("scene %d: %d board elements / %d beats, %.1fs", sid, len(sc.get("board") or []),
+                 len(sc.get("beats") or []), sv["duration"])
     data = {"scenes": result, "credits": []}
     write_json(out, data)
     return data
