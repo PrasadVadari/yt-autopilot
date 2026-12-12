@@ -1,0 +1,24 @@
+name: Voice compare
+# Same lines in Gemini TTS voices (free tier) and our Kokoro voices; mp3s saved to the `research` branch.
+on: workflow_dispatch
+
+permissions:
+  contents: write
+
+jobs:
+  voices:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+      - run: PYTHONPATH=. python scripts/voice_compare.py
+      - if: always()
+        run: |
+          git config user.name "yt-autopilot-bot"; git config user.email "bot@users.noreply.github.com"
+          git fetch origin research
+          git worktree add /tmp/rb research
+          mkdir -p /tmp/rb/voices && rm -rf /tmp/rb/voices/latest && cp -r research/voices /tmp/rb/voices/latest
+          cd /tmp/rb && git add voices && git commit -qm "voice samples" && git push -q origin HEAD:research
