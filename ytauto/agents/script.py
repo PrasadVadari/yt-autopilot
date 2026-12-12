@@ -349,15 +349,19 @@ def run(cfg, db, claude, vid: int) -> dict:
     else:
         make = build_prompt_v3 if is_v3(cfg) else (build_prompt_v2 if is_v2(cfg) else build_prompt)
         prompt = make(cfg, topic, topic.get("structure", ""), learnings, prev_titles)
-    draft = claude.ask("script", prompt, tools=["WebSearch", "WebFetch"], max_turns=60)
+    from .motion_prompt import is_motion, motionize
+    motion = is_motion(cfg) and is_v3(cfg)
+    lang = "en" if english else "hi"
+    mz = (lambda x: motionize(x, lang)) if motion else (lambda x: x)
+    draft = claude.ask("script", mz(prompt), tools=["WebSearch", "WebFetch"], max_turns=60)
     write_json(wd / "script_draft.json", draft)
-    reviewed = claude.ask("critic", critic_prompt_en(draft) if english else critic_prompt(draft, is_v3(cfg)),
+    reviewed = claude.ask("critic", mz(critic_prompt_en(draft) if english else critic_prompt(draft, is_v3(cfg))),
                           tools=["WebSearch", "WebFetch"], max_turns=40)
     script = reviewed.get("script", draft) if isinstance(reviewed, dict) else draft
     write_json(wd / "critic_notes.json", {"issues_found": reviewed.get("issues_found", []) if isinstance(reviewed, dict) else []})
     if is_v2(cfg) or is_v3(cfg):
         retention = retention_prompt_v3_en if english else (retention_prompt_v3 if is_v3(cfg) else boring_prompt)
-        tightened = claude.ask("retention", retention(script), max_turns=10)
+        tightened = claude.ask("retention", mz(retention(script)), max_turns=10)
         if isinstance(tightened, dict) and isinstance(tightened.get("script"), dict) and tightened["script"].get("scenes"):
             script = tightened["script"]
             write_json(wd / "retention_notes.json", {"changes": tightened.get("changes", [])})
@@ -367,7 +371,7 @@ def run(cfg, db, claude, vid: int) -> dict:
         if not problems:
             break
         log.warning("Quality issues (attempt %d): %s", attempt + 1, problems)
-        script = claude.ask("fix_script", fix_prompt(script, problems), max_turns=10)
+        script = claude.ask("fix_script", mz(fix_prompt(script, problems)), max_turns=10)
     else:
         problems = check_script(cfg, script, prev)
         if problems:

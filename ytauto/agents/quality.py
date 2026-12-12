@@ -173,8 +173,12 @@ def check_script(cfg, script: dict, previous: list[str]) -> list[str]:
                 p.append(f"scene {sid}: narration must be English only")
         elif LATIN.search(nar):
             p.append(f"scene {sid}: narration contains Roman letters; transliterate to Devanagari")
-        if "board" in sc:
-            p += _check_board(sc, {str(c.get("id")) for c in script.get("cast") or []})
+        if "board" in sc or "beats" in sc:
+            if "beats" in sc and "board" not in sc:
+                from .motion_prompt import check_beats
+                p += check_beats(sc, _sentence_count(sc.get("narration", "")))
+            else:
+                p += _check_board(sc, {str(c.get("id")) for c in script.get("cast") or []})
             continue
         if sc.get("beats"):
             p += _check_beats(sc)
