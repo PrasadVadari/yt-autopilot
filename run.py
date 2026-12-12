@@ -75,7 +75,7 @@ def main() -> int:
                                         "analytics", "optimize", "niche-review", "dashboard", "nightly", "daily",
                                         "cloud-produce", "cloud-decide", "cloud-daily", "cloud-demo", "cloud-pilot",
                                         "cloud-plan", "cloud-onboard", "cloud-precheck",
-                                        "cloud-reschedule", "cloud-ai-label-off"])
+                                        "cloud-reschedule", "cloud-ai-label-off", "cloud-remake"])
     ap.add_argument("--count", type=int, default=None)
     ap.add_argument("--no-browser", action="store_true")
     args = ap.parse_args()
@@ -113,6 +113,8 @@ def main() -> int:
         return cmd_cloud_reschedule(cfg)
     if args.command == "cloud-ai-label-off":
         return cmd_cloud_ai_label_off(cfg)
+    if args.command == "cloud-remake":
+        return cmd_cloud_remake(cfg)
     from ytauto.pipeline import Pipeline
     if args.command.startswith("cloud-"):
         return cloud_main(cfg, args.command)
@@ -246,6 +248,86 @@ def cmd_cloud_ai_label_off(cfg) -> int:
             yt.videos().update(part="snippet", body={"id": item["id"], "snippet": body}).execute()
             print("description cleaned:", item["id"])
     print(f"{changed} videos changed")
+    return 0
+
+
+def cmd_cloud_remake(cfg) -> int:
+    """Makes a video waiting for review again from its saved script, voice text and SEO (after an engine fix):
+    deletes the old private uploads, closes the old review, then voice -> visuals -> render -> Shorts -> new
+    thumbnail -> upload -> new review with a fresh inspection. No Claude call (the script and SEO are reused).
+    Env: VIDEO_ID; optional THUMB_TEXT, THUMB_HIGHLIGHT, THUMB_PHOTO (photo search), THUMB_FACE."""
+    from ytauto import cloud
+    from ytauto import whiteboard as wb
+    from ytauto import youtube_client as ytc
+    from ytauto.agents import package
+    from ytauto.agents.publisher import delete_video
+    from ytauto.llm import read_json, write_json
+    from ytauto.pipeline import Pipeline
+    _write_cloud_secrets(cfg)
+    p = Pipeline(cfg)
+    db = p.db
+    vid = int(os.environ["VIDEO_ID"])
+    v = db.get_video(vid)
+    retry = v and v["status"] == "failed" and v["meta"].get("remake")
+    if not v or v["kind"] != "long" or not (v["status"] == "awaiting_review" or retry):
+        raise SystemExit(f"video {vid} is not a long video waiting for review")
+    wd = cfg.path(v["workdir"])
+    seo = read_json(wd / "seo.json")
+    script = read_json(wd / "script.json")
+    if not seo or not script:
+        raise SystemExit("saved script / seo missing: cannot remake without Claude")
+    shorts = db.list_videos(kind="short", parent_id=vid)
+    # remember the old uploads; they are deleted only after the new video is ready
+    old = v["meta"].get("remake") or {"issue": v["meta"].get("issue"),
+                                       "youtube_ids": [x["youtube_id"] for x in [v, *shorts] if x.get("youtube_id")]}
+    meta = dict(v["meta"])
+    meta.pop("issue", None)
+    meta["remake"] = old
+    db.update_video(vid, status="scripted", step=None, attempts=0, error=None, youtube_id=None, meta=meta)
+    for x in shorts:
+        m = dict(x["meta"])
+        m.pop("issue", None)
+        db.update_video(x["id"], status="packaged", youtube_id=None, meta=m)
+    # the media files are not kept between cloud runs: drop the step outputs so every media step really runs again
+    for f in ("inspection.json", "voice.json", "visuals.json", "render.json", "shorts.json", "thumbnail.jpg"):
+        (wd / f).unlink(missing_ok=True)
+    # new thumbnail first, so the package step keeps the saved SEO and does not ask Claude again
+    wb.apply_theme(cfg.get("look.theme"))
+    text = os.environ.get("THUMB_TEXT") or seo.get("thumbnail_text") or seo["title"]
+    hl = os.environ.get("THUMB_HIGHLIGHT") or seo.get("thumbnail_highlight") or ""
+    thumb = None
+    if os.environ.get("THUMB_PHOTO"):
+        from ytauto.thumb_photo import make_photo_thumbnail
+        used = set(db.kv_get("thumb_photos_used", []) or [])
+        res = make_photo_thumbnail(cfg, wd, text, hl, script, os.environ["THUMB_PHOTO"],
+                                   os.environ.get("THUMB_FACE", "surprised"), used, seed=vid + 1)
+        if res:
+            thumb, credits = res
+            db.kv_set("thumb_photos_used", sorted(used)[-500:])
+            seo["thumbnail_photos"] = credits
+    if thumb is None:
+        thumb = package.make_bold_thumbnail(cfg, wd, text, hl, script)
+    seo["thumbnail"] = thumb.name
+    write_json(wd / "seo.json", seo)
+    if not p.advance(vid):
+        v = db.get_video(vid)
+        cloud.raise_alarm(cfg, f"remake of video #{vid} failed (old video kept)",
+                          f"**Step:** {v.get('step')}\n\n`{str(v.get('error'))[:400]}`")
+        return 1
+    yt = ytc.youtube(cfg)
+    for yid in old.get("youtube_ids") or []:
+        try:
+            delete_video(yt, yid)
+        except Exception as e:
+            print("delete failed (continuing):", e)
+    if old.get("issue"):
+        cloud.gh("POST", f"/issues/{old['issue']}/comments",
+                 json={"body": "🔁 Yeh video engine fix ke saath dobara bani (wahi script). Purani private upload delete; nayi review alag issue me hai."})
+        cloud.gh("PATCH", f"/issues/{old['issue']}", json={"state": "closed"})
+    meta = db.get_video(vid)["meta"]
+    meta.pop("remake", None)
+    db.update_video(vid, meta=meta)
+    print("review issue:", cloud.upload_for_review(cfg, db, vid))
     return 0
 
 

@@ -1,0 +1,48 @@
+name: Remake video
+# Makes a video that waits for review again from its saved script (after an engine fix). No Claude call.
+on:
+  workflow_dispatch:
+    inputs:
+      channel: {description: "Channel id", default: "dhande"}
+      video_id: {description: "Video number (from the dashboard)", required: true}
+      thumb_text: {description: "Thumbnail words (optional)", default: ""}
+      thumb_highlight: {description: "Thumbnail key word (optional)", default: ""}
+      thumb_photo: {description: "Thumbnail photo search (optional)", default: ""}
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  remake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    concurrency:
+      group: ytauto-state${{ inputs.channel != 'dhande' && format('-{0}', inputs.channel) || '' }}
+      cancel-in-progress: false
+    env:
+      YT_CHANNEL: ${{ inputs.channel }}
+      VIDEO_ID: ${{ inputs.video_id }}
+      THUMB_TEXT: ${{ inputs.thumb_text }}
+      THUMB_HIGHLIGHT: ${{ inputs.thumb_highlight }}
+      THUMB_PHOTO: ${{ inputs.thumb_photo }}
+      ALL_SECRETS: ${{ toJSON(secrets) }}
+      PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+      PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+      - name: Restore state
+        run: scripts/state.sh restore "$YT_CHANNEL"
+      - name: Remake video and open a new review
+        run: python run.py cloud-remake
+      - name: Save state
+        if: always()
+        run: scripts/state.sh save "$YT_CHANNEL"
+      - name: Alarm on the phone if this broke
+        if: failure()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          WORKFLOW_NAME: ${{ github.workflow }}
+        run: scripts/alarm_on_failure.sh
