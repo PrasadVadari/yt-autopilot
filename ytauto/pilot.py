@@ -101,7 +101,7 @@ def run(cfg, label: str = "v2", source_id: int | None = None, voice: str | None 
     seo = read_json(wd / "seo.json")
     beats = [b for sc in visuals["scenes"] for b in sc.get("beats", [])]
     if not beats:  # whiteboard: count board elements instead of shots
-        beats = [{"type": e.get("type")} for sc in script["scenes"] for e in sc.get("board") or []]
+        beats = [{"type": e.get("type")} for sc in script["scenes"] for e in (sc.get("beats") or sc.get("board") or [])]
     kinds: dict[str, int] = {}
     for b in beats:
         k = "image" if b.get("mode") == "image" else str(b.get("type"))
@@ -114,7 +114,10 @@ def run(cfg, label: str = "v2", source_id: int | None = None, voice: str | None 
         "beat_types": kinds, "images_found": sum(1 for b in beats if b.get("mode") == "image"),
         "credits": len(visuals.get("credits", [])), "step_seconds": steps,
         "pipeline_minutes": round((time.time() - t0) / 60, 1), "claude": p.claude.usage_summary(),
-        "voice": pcfg.get("voice.voice"), "voice_engine": pcfg.get("voice.engine", "kokoro"),
+        "voice": pcfg.get("voice.voice"),
+        "voice_engine": (read_json(wd / "voice.json").get("tts_report") or {}).get("engine")
+        or pcfg.get("voice.engine", "kokoro"),
+        "voice_report": read_json(wd / "voice.json").get("tts_report"),
         "script_reused": bool(reused), "inspection": inspection,
     }
     write_json(wd / "pilot_report.json", report)

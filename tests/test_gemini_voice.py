@@ -67,3 +67,14 @@ def test_gemini_chunks_and_cache(monkeypatch, tmp_path):
     for nn in nar:
         for s in v.sentences_for(nn):
             assert v.synth(s).size > 0
+
+
+def test_split_ignores_long_pause_inside_a_sentence():
+    # the real failure (12 Dec): a dramatic pause inside a long sentence was longer than the pause after "मिलिए नेहा से।"
+    parts = ["मिलिए नेहा से।", "नेहा पुणे में रहती हैं और हर महीने अपने होम लोन की किस्त भरती हैं, जो अब बढ़ने वाली है।",
+             "क्यों?"]
+    long1 = np.concatenate([_speech(2.6, 4), np.zeros(int(0.7 * SR), np.float32), _speech(2.6, 5)])
+    small = np.zeros(int(0.35 * SR), np.float32)
+    wav = np.concatenate([_speech(1.1, 1), small, long1, small, _speech(0.6, 2)])
+    got = [len(p) / SR for p in V.split_by_longest_pauses(wav, SR, parts)]
+    assert abs(got[0] - 1.3) < 0.3 and abs(got[1] - 6.25) < 0.4 and abs(got[2] - 0.75) < 0.3

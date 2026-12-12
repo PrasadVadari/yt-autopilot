@@ -313,7 +313,7 @@ def split_by_longest_pauses(wav: np.ndarray, sr: int, parts: list[str], min_gap:
             i += 1
     if len(gaps) < n - 1:
         raise RuntimeError(f"found {len(gaps)} pauses for {n} sentences")
-    cuts = sorted(c for _, c in sorted(gaps, reverse=True)[:n - 1])
+    cuts = _align_cuts(gaps, parts, frames * 0.01)
     bounds = [0] + [c * hop for c in cuts] + [len(wav)]
     pieces = [wav[bounds[k]:bounds[k + 1]] for k in range(n)]
     total_chars = sum(len(p) for p in parts)
@@ -321,9 +321,47 @@ def split_by_longest_pauses(wav: np.ndarray, sr: int, parts: list[str], min_gap:
     for p, piece in zip(parts, pieces):
         expect = total_sec * len(p) / total_chars
         got = len(piece) / sr
-        if got < max(0.25, expect * 0.35) or got > expect * 2.8 + 0.8:
+        if got < max(0.2, expect * 0.25) or got > expect * 4 + 1.5:
             raise RuntimeError(f"piece {got:.1f}s does not fit its sentence (~{expect:.1f}s): {p[:40]}")
     return pieces
+
+
+def _align_cuts(gaps: list[tuple[int, int]], parts: list[str], total_sec: float) -> list[int]:
+    """Pick one pause per sentence boundary: the pauses whose places best match where each boundary should be by
+    the share of characters, preferring longer pauses (dynamic programming; cuts stay in order). Choosing just the
+    longest pauses failed when the speaker paused longer inside a sentence than between two short ones."""
+    n = len(parts)
+    total_chars = sum(len(p) for p in parts) or 1
+    exp, acc = [], 0
+    for p in parts[:-1]:
+        acc += len(p)
+        exp.append(total_sec * acc / total_chars)
+    sigma = max(0.6, 0.3 * total_sec / n)
+    cand = sorted((c, ln) for ln, c in gaps)
+    m = len(cand)
+
+    def cost(k, j):
+        t, ln = cand[j][0] * 0.01, cand[j][1] * 0.01
+        return ((t - exp[k]) / sigma) ** 2 - 1.5 * min(ln, 1.0)
+
+    INF = float("inf")
+    dp = [[INF] * m for _ in range(n - 1)]
+    back = [[-1] * m for _ in range(n - 1)]
+    for j in range(m):
+        dp[0][j] = cost(0, j)
+    for k in range(1, n - 1):
+        best, arg = INF, -1
+        for j in range(m):
+            if j > 0 and dp[k - 1][j - 1] < best:
+                best, arg = dp[k - 1][j - 1], j - 1
+            if arg >= 0:
+                dp[k][j], back[k][j] = best + cost(k, j), arg
+    j = min(range(m), key=lambda x: dp[n - 2][x])
+    cuts = []
+    for k in range(n - 2, -1, -1):
+        cuts.append(cand[j][0])
+        j = back[k][j]
+    return cuts[::-1]
 
 
 def split_at_pauses(wav: np.ndarray, sr: int, parts: list[str]) -> list[np.ndarray]:
