@@ -138,3 +138,12 @@ def test_photo_relevance():
     from ytauto.thumb_photo import relevant
     assert not relevant("Reserve Bank of India", {"alt": "svenska teatern swedish national theatre"})
     assert relevant("Reserve Bank of India", {"alt": "reserve bank of india main entrance kolkata"})
+
+
+def test_motion_thumbnail(tmp_path):
+    from PIL import Image
+    from ytauto.agents import package
+    cfg = load_config(channel="launch-ledger")
+    p = package.make_motion_thumbnail(cfg, tmp_path, "$90M SPACEX SECRET", "SECRET",
+                                      {"scenes": [{"beats": [{"type": "icons", "items": [{"icon": "rocket"}]}]}]})
+    assert Image.open(p).size == (1280, 720)

@@ -278,6 +278,46 @@ def _draw_bold_words(cfg, img, d, text: str, highlight: str, banner, maxw: int =
         img.paste(st, (48, 36), st)
 
 
+def _script_icon(script: dict) -> str:
+    """The most telling icon of the video: the first icon used in its beats."""
+    for sc in script.get("scenes", []):
+        for b in sc.get("beats") or []:
+            if b.get("type") == "icons":
+                for it in b.get("items") or []:
+                    if isinstance(it, dict) and it.get("icon"):
+                        return str(it["icon"])
+            if b.get("type") == "versus" and isinstance(b.get("right"), dict) and b["right"].get("icon"):
+                return str(b["right"]["icon"])
+    return "coin"
+
+
+def make_motion_thumbnail(cfg, wd, text: str, highlight: str, script: dict, scene_id=None):
+    """Same look as the motion videos: the channel's dark background with soft lights, one big icon in a glowing
+    ring on the right, heavy words + red banner + yellow number sticker on the left."""
+    from PIL import Image, ImageDraw, ImageFilter
+    from .. import motion
+    theme = str(cfg.get("look.theme", "paper"))
+    th = motion.THEMES.get(theme, motion.THEMES["paper"])
+    W, H = 1280, 720
+    bg = motion.make_background(th, W, H, seed=len(str(text))).convert("RGBA")
+    img = bg.crop((0, 0, W, H)).copy()
+    glow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    ImageDraw.Draw(glow).ellipse([760, 130, 1240, 610], fill=th[2] + (120,))
+    img.alpha_composite(glow.filter(ImageFilter.GaussianBlur(70)))
+    d = ImageDraw.Draw(img)
+    cx, cy, r = 1000, 370, 200
+    d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=(255, 255, 255, 255))
+    d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=th[2] + (255,), width=16)
+    icon = motion.icon_img(_script_icon(script), 250, motion.INK)
+    if icon is not None:
+        img.alpha_composite(icon, (cx - icon.width // 2, cy - icon.height // 2))
+    rgb = img.convert("RGB")
+    _draw_bold_words(cfg, rgb, ImageDraw.Draw(rgb), text, highlight, th[3], maxw=640)
+    out = wd / "thumbnail.jpg"
+    rgb.save(out, quality=92)
+    return out
+
+
 def make_bold_thumbnail(cfg, wd, text: str, highlight: str, script: dict, scene_id=None):
     """Thumbnail in the style that wins in our niches (YouTube data, 9 Dec 2026): dark high-contrast
     background, one big emotional face, 2-4 heavy words (second line on a red banner), the number on a yellow
@@ -474,7 +514,10 @@ def run(cfg, db, claude, vid: int) -> dict:
                          f"{bgc['license']} ({bgc.get('url')}), cropped and edited.").replace("<", "").replace(">", "")
     if thumb is None:
         if str(cfg.get("production.style", "v1")) == "v3":
-            maker = make_bold_thumbnail if style in ("photo", "bold") else make_wb_thumbnail
+            if str(cfg.get("production.visual", "board")) == "motion":
+                maker = make_motion_thumbnail
+            else:
+                maker = make_bold_thumbnail if style in ("photo", "bold") else make_wb_thumbnail
         else:
             maker = make_thumbnail
         thumb = maker(cfg, wd, ttext, thl, script, tidea.get("visual_scene_id"))
