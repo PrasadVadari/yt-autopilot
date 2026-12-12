@@ -156,6 +156,8 @@ def rounded(draw, box, r, fill):
 
 
 def fmt_num(v: float, prefix: str = "", suffix: str = "") -> str:
+    if v < 0:
+        return "-" + fmt_num(-v, prefix, suffix)
     if abs(v) >= 100 or float(v).is_integer():
         s = f"{int(round(v)):,}"
     elif abs(v) >= 10:
@@ -308,9 +310,10 @@ class Beat:
         s = fmt_num(v, str(self.ev.get("prefix", "")), str(self.ev.get("suffix", "")))
         final = fmt_num(v1, str(self.ev.get("prefix", "")), str(self.ev.get("suffix", "")))
         unit = str(self.ev.get("unit", "")).strip()
-        size = fit_size(fd, final + (" " + unit if unit else ""), int(self.W * 0.86),
+        sep = "" if unit.upper() in ("K", "M", "B", "T", "%") else " "
+        size = fit_size(fd, final + (sep + unit if unit else ""), int(self.W * 0.86),
                         int(self.H * (0.30 if not self.vertical else 0.14)))
-        img = text_img(fd, s + (" " + unit if unit else ""), size, acc)
+        img = text_img(fd, s + (sep + unit if unit else ""), size, acc)
         pop = 1 + 0.06 * math.sin(math.pi * clamp((lt - 1.1) / 0.25))  # small punch when it lands
         cy = self.H * 0.5
         paste(canvas, img, self.W / 2, cy, scale=(0.7 + 0.3 * ease_back(lt / 0.4)) * pop, alpha=clamp(lt / 0.2))
@@ -343,7 +346,8 @@ class Beat:
             cx = x0 + slot * (i + 0.5)
             col = acc if i == hi else (200, 205, 215)
             rounded(d, (cx - bw / 2, base - max(hgt, 6), cx + bw / 2, base), bw * 0.12, col + (255,))
-            vs = int(self.H * 0.05)
+            vtxt = fmt_num(v, pre, suf)
+            vs = fit_size(fd, vtxt, int(slot * 0.9), int(self.H * (0.05 if not self.vertical else 0.03)), "x", 18)
             vi = text_img(fd, fmt_num(v * q if q < 1 else v, pre, suf), vs, WHITE)
             paste(canvas, vi, cx, base - hgt - vi.height * 0.75, alpha=clamp(q * 2))
             lab = str(it.get("label", ""))
@@ -465,7 +469,7 @@ class Beat:
         self.title(canvas, lt, self.ev.get("title"))
         d = ImageDraw.Draw(canvas)
         if self.vertical:
-            p1, p2, r = (self.W / 2, self.H * 0.33), (self.W / 2, self.H * 0.70), self.W * 0.14
+            p1, p2, r = (self.W / 2, self.H * 0.30), (self.W / 2, self.H * 0.74), self.W * 0.14
         else:
             p1, p2, r = (self.W * 0.28, self.H * 0.55), (self.W * 0.72, self.H * 0.55), self.H * 0.15
         q = ease_out(lt / 0.4)
@@ -476,7 +480,7 @@ class Beat:
         vs = text_img(fd, "VS", int(self.H * (0.07 if not self.vertical else 0.04)), INK)
         qv = ease_back((lt - 0.25) / 0.35)
         if qv > 0.01:
-            cx, cy = (self.W / 2, self.H * 0.55) if not self.vertical else (self.W / 2, self.H * 0.515)
+            cx, cy = (self.W / 2, self.H * 0.55) if not self.vertical else (self.W / 2, self.H * 0.535)
             rr = vs.width * 0.75 * qv
             d.ellipse([cx - rr, cy - rr, cx + rr, cy + rr], fill=acc2 + (255,))
             paste(canvas, vs, cx, cy, scale=qv)
@@ -487,8 +491,8 @@ class Beat:
         if not items:
             return self.draw_headline(canvas, lt, True)
         self.title(canvas, lt, self.ev.get("title"), self.H * (0.16 if not self.vertical else 0.2))
-        size = int(self.H * (0.065 if not self.vertical else 0.034))
-        maxw = int(self.W * 0.70)
+        size = int(self.H * (0.065 if not self.vertical else 0.042))
+        maxw = int(self.W * (0.70 if not self.vertical else 0.78))
         size = min(fit_size(fd, it, maxw, size, "b", 26) for it in items)
         gap = size * 2.0
         y = self.H * 0.55 - gap * (len(items) - 1) / 2
