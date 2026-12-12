@@ -27,7 +27,13 @@ quality:
 voice:
   # Hindi voice "A" chosen by Prasad (6 Dec 15:21): Kokoro hm_psi, as it is. (Chatterbox "B" was too slow on
   # GitHub's free 2-CPU machine: ~80 min of voice per video. The code stays for later.)
-  engine: kokoro
+  # 12 Dec: Prasad chose Gemini "Charon" for Hindi (free tier: 3 calls/min, 10/day -> ~4 calls per video).
+  # If Gemini fails or the daily limit is used up, the whole video uses Kokoro hm_psi.
+  engine: gemini
+  gemini_voice: Charon
+  gemini_model: gemini-3.8-flash-tts
+  gemini_fallback_model: gemini-3.8-flash-lite-tts
+  fallback_voice: hm_psi
   voice: hm_psi
 limits:
   max_long_videos_per_week: 2

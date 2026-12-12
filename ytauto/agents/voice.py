@@ -74,6 +74,9 @@ class Voice:
         self.engine = str(cfg.get("voice.engine", "kokoro")).lower()
         if self.engine == "chatterbox":
             self.voice = "chatterbox-multilingual"
+        if self.engine == "gemini":
+            self.gemini_voice = str(cfg.get("voice.gemini_voice", "Charon"))
+            self.voice = f"gemini:{self.gemini_voice}"
         self.cache: dict[str, Path] = {}
 
     # ---------------------------------------------------------------- Chatterbox (Hindi voice "B")
@@ -87,7 +90,11 @@ class Voice:
         babble after them) and the audio is split back at the pause between them. Returns a report summary."""
         import hashlib
         import subprocess
-        if self.mock or self.engine != "chatterbox":
+        if self.mock:
+            return {}
+        if self.engine == "gemini":
+            return self._gemini_pregenerate(narrations, cache_dir)
+        if self.engine != "chatterbox":
             return {}
         cache_dir.mkdir(parents=True, exist_ok=True)
         min_words = int(self.cfg.get("voice.chatterbox_min_words", 5))
@@ -146,11 +153,96 @@ class Voice:
                 "weak_examples": [{"text": r["text"], "verdict": r["takes"][-1].get("verdict"),
                                    "heard": r.get("heard", "")} for r in weak[:10]]}
 
+    # ---------------------------------------------------------------- Gemini TTS (free tier: 3 calls/min, 10/day)
+    def _gemini_call(self, model: str, text: str) -> np.ndarray:
+        import base64
+        import io
+        import requests
+        key = os.environ.get("GEMINI_API_KEY", "")
+        if not key:
+            raise RuntimeError("GEMINI_API_KEY missing")
+        body = {"contents": [{"parts": [{"text": text}]}],
+                "generationConfig": {"responseModalities": ["AUDIO"],
+                                     "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": self.gemini_voice}}}}}
+        r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+                          headers={"x-goog-api-key": key, "Content-Type": "application/json"}, json=body, timeout=300)
+        if r.status_code == 429:
+            raise GeminiQuota(r.text[:300])
+        if r.status_code != 200:
+            raise RuntimeError(f"Gemini TTS HTTP {r.status_code}: {r.text[:300]}")
+        data = base64.b64decode(r.json()["candidates"][0]["content"]["parts"][0]["inlineData"]["data"])
+        if data[:4] == b"RIFF":
+            a, sr = sf.read(io.BytesIO(data), dtype="float32")
+        else:
+            a, sr = np.frombuffer(data, dtype="<i2").astype(np.float32) / 32768.0, 24000
+        if sr != SR:
+            raise RuntimeError(f"unexpected Gemini sample rate {sr}")
+        return a if a.ndim == 1 else a.mean(axis=1)
+
+    def _gemini_chunk(self, text: str) -> np.ndarray:
+        import time
+        models = [str(self.cfg.get("voice.gemini_model", "gemini-3.8-flash-tts")),
+                  str(self.cfg.get("voice.gemini_fallback_model", "gemini-3.8-flash-lite-tts"))]
+        last = None
+        for model in models:
+            for attempt in range(3):
+                try:
+                    return self._gemini_call(model, text)
+                except GeminiQuota as e:  # per-minute limit: wait; a second 429 = daily limit, try the next model
+                    last = e
+                    if attempt == 0:
+                        time.sleep(65)
+                        continue
+                    break
+                except Exception as e:
+                    last = e
+                    time.sleep(10)
+        raise RuntimeError(f"Gemini TTS failed: {last}")
+
+    def _gemini_pregenerate(self, narrations: list[str], cache_dir: Path) -> dict:
+        """Few big requests (the free tier gives only 10 a day): sentences joined with <long pause>, the audio is cut
+        back into sentences at the longest pauses and every piece is checked against its text length. Any problem
+        -> the WHOLE video falls back to Kokoro (never two voices in one video)."""
+        import time
+        cache_dir.mkdir(parents=True, exist_ok=True)
+        sents: list[str] = []
+        for nar in narrations:
+            for x in self.sentences_for(nar):
+                if x not in sents:
+                    sents.append(x)
+        max_chars = int(self.cfg.get("voice.gemini_chunk_chars", 1400))
+        chunks, cur = [], []
+        for x in sents:
+            if cur and sum(len(y) for y in cur) + len(x) > max_chars:
+                chunks.append(cur)
+                cur = []
+            cur.append(x)
+        if cur:
+            chunks.append(cur)
+        try:
+            for ci, chunk in enumerate(chunks):
+                if ci:
+                    time.sleep(21)  # 3 requests per minute
+                audio = self._gemini_chunk(" <long pause> ".join(chunk))
+                pieces = split_by_longest_pauses(audio, SR, chunk)
+                for k, (sent, piece) in enumerate(zip(chunk, pieces)):
+                    path = cache_dir / f"g{ci:02d}_{k:03d}.wav"
+                    sf.write(path, _trim(piece), SR, subtype="PCM_16")
+                    self.cache[sent] = path
+            log.info("gemini voice %s: %d sentences in %d requests", self.gemini_voice, len(sents), len(chunks))
+            return {"engine": "gemini", "voice": self.gemini_voice, "requests": len(chunks), "sentences": len(sents)}
+        except Exception as e:
+            log.warning("Gemini voice failed (%s); the whole video uses Kokoro", e)
+            self.engine = "kokoro"
+            self.voice = str(self.cfg.get("voice.fallback_voice", "hm_psi"))
+            self.cache.clear()
+            return {"engine": "kokoro (fallback)", "gemini_error": str(e)[:400]}
+
     def synth(self, sentence: str) -> np.ndarray:
-        if self.engine == "chatterbox" and not self.mock:
+        if self.engine in ("chatterbox", "gemini") and not self.mock:
             path = self.cache.get(sentence)
             if not path or not path.exists():
-                raise RuntimeError(f"chatterbox audio missing for: {sentence[:60]}")
+                raise RuntimeError(f"{self.engine} audio missing for: {sentence[:60]}")
             a, sr = sf.read(path, dtype="float32")
             if sr != SR:
                 raise RuntimeError(f"unexpected sample rate {sr}")
@@ -191,6 +283,47 @@ class Voice:
         out_wav.parent.mkdir(parents=True, exist_ok=True)
         sf.write(out_wav, audio, SR, subtype="PCM_16")
         return {"wav": out_wav.name, "duration": round(len(audio) / SR, 3), "sentences": timings}
+
+
+class GeminiQuota(RuntimeError):
+    pass
+
+
+def split_by_longest_pauses(wav: np.ndarray, sr: int, parts: list[str], min_gap: float = 0.15) -> list[np.ndarray]:
+    """Cuts one recording of len(parts) sentences at its len(parts)-1 longest pauses. Raises when the pieces do not
+    match the sentences (a piece far shorter or longer than its share of the text)."""
+    n = len(parts)
+    if n == 1:
+        return [wav]
+    hop = int(sr * 0.01)
+    frames = len(wav) // hop
+    rms = np.sqrt(np.mean(wav[:frames * hop].reshape(frames, hop) ** 2, axis=1) + 1e-12)
+    thr = max(0.01, float(np.percentile(rms, 95)) * 0.06)
+    silent = rms < thr
+    gaps, i = [], 0
+    while i < frames:
+        if silent[i]:
+            j = i
+            while j < frames and silent[j]:
+                j += 1
+            if (j - i) * 0.01 >= min_gap and i > 0 and j < frames:
+                gaps.append((j - i, (i + j) // 2))
+            i = j
+        else:
+            i += 1
+    if len(gaps) < n - 1:
+        raise RuntimeError(f"found {len(gaps)} pauses for {n} sentences")
+    cuts = sorted(c for _, c in sorted(gaps, reverse=True)[:n - 1])
+    bounds = [0] + [c * hop for c in cuts] + [len(wav)]
+    pieces = [wav[bounds[k]:bounds[k + 1]] for k in range(n)]
+    total_chars = sum(len(p) for p in parts)
+    total_sec = len(wav) / sr
+    for p, piece in zip(parts, pieces):
+        expect = total_sec * len(p) / total_chars
+        got = len(piece) / sr
+        if got < max(0.25, expect * 0.35) or got > expect * 2.8 + 0.8:
+            raise RuntimeError(f"piece {got:.1f}s does not fit its sentence (~{expect:.1f}s): {p[:40]}")
+    return pieces
 
 
 def split_at_pauses(wav: np.ndarray, sr: int, parts: list[str]) -> list[np.ndarray]:
