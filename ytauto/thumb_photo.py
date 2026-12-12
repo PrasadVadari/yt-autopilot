@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import os
 import random
+import re
 from io import BytesIO
 from pathlib import Path
 
@@ -96,9 +97,25 @@ def _get(url: str) -> Image.Image:
     return Image.open(BytesIO(r.content)).convert("RGB")
 
 
-def _pick(photos: list[dict], used: set[str], rng: random.Random) -> dict | None:
+STOP = {"the", "a", "an", "of", "and", "in", "on", "for", "with", "photo", "image", "picture", "stock", "isolated",
+        "person", "people", "view", "front", "inside", "outside", "building", "food"}
+
+
+def relevant(query: str, photo: dict) -> bool:
+    """Openverse returns loose matches (a theatre for "Reserve Bank of India"): keep a photo only when its title or
+    tags contain the query's main words (at least half of them, and at least one)."""
+    words = [w for w in re.findall(r"[a-z0-9]+", query.lower()) if w not in STOP and len(w) > 2]
+    if not words:
+        return True
+    text = " ".join([str(photo.get("alt", "")), str(photo.get("title", ""))]).lower()
+    hits = sum(1 for w in words if w in text)
+    return hits >= max(1, (len(words) + 1) // 2)
+
+
+def _pick(photos: list[dict], used: set[str], rng: random.Random, query: str = "") -> dict | None:
     ok = [p for p in photos if str(p["id"]) not in used
-          and not any(w in str(p.get("alt", "")).lower() for w in RISKY)]
+          and not any(w in str(p.get("alt", "")).lower() for w in RISKY)
+          and (not query or relevant(query, p))]
     if not ok:
         return None
     return rng.choice(ok[:8])  # one of the best matches, not always the first one
@@ -151,7 +168,7 @@ def make_photo_thumbnail(cfg, wd, text: str, highlight: str, script: dict, photo
     theme = str(cfg.get("look.theme", "paper"))
     top, bottom, banner, glow = BOLD_STYLE.get(theme, BOLD_STYLE["paper"])
     try:
-        bg_hit = _pick(_search(photo_query, "landscape"), used, rng)
+        bg_hit = _pick(_search(photo_query, "landscape"), used, rng, photo_query)
         if not bg_hit:
             log.info("no background photo for %r", photo_query)
             return None

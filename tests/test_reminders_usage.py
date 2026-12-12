@@ -81,7 +81,7 @@ def test_photo_thumbnail_offline(tmp_path, monkeypatch):
     monkeypatch.setenv("PEXELS_API_KEY", "x")
     scene = Image.new("RGB", (1600, 1000), (200, 120, 60))
     monkeypatch.setattr(tp, "_search", lambda q, o, per_page=30: [
-        {"id": "5", "alt": "food", "big": "S", "large": "S"}])
+        {"id": "5", "alt": "buffet food", "big": "S", "large": "S"}])
     monkeypatch.setattr(tp, "_get", lambda u: scene)
     monkeypatch.setattr(tp, "_model_path", lambda cfg: tmp_path / "missing.onnx")  # no person cut-out
     cfg = load_config(channel="money-behind-brands")
@@ -132,3 +132,9 @@ def test_board_never_starts_empty():
     b = wb.Board(cfg.fonts_dir, {}, [{"at": 0, "type": "object", "kind": "car", "word": "car"}], st, 6.0, "₹",
                  ["a long sentence that only at the very end says car"])
     assert min(e.t0 for e in b.els) <= 0.4
+
+
+def test_photo_relevance():
+    from ytauto.thumb_photo import relevant
+    assert not relevant("Reserve Bank of India", {"alt": "svenska teatern swedish national theatre"})
+    assert relevant("Reserve Bank of India", {"alt": "reserve bank of india main entrance kolkata"})
