@@ -123,3 +123,12 @@ def test_title_numbers_spoken_or_rounded():
     script = {"scenes": [{"narration": "The sticker says forty-one thousand dollars.", "board": [{"to": 65.9, "unit": "K"}]}]}
     assert i.check_title({"title": "A $41,630 Car Really Costs $65,854"}, script) == []
     assert i.check_title({"title": "A $90,000 Car"}, script) != []
+
+
+def test_board_never_starts_empty():
+    from ytauto import whiteboard as wb
+    cfg = load_config(channel="dhande")
+    st = [(0.0, 6.0)]
+    b = wb.Board(cfg.fonts_dir, {}, [{"at": 0, "type": "object", "kind": "car", "word": "car"}], st, 6.0, "₹",
+                 ["a long sentence that only at the very end says car"])
+    assert min(e.t0 for e in b.els) <= 0.4

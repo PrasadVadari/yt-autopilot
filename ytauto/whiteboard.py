@@ -498,6 +498,13 @@ class Board:
             self.els.append(El(ev, t0))
         self.els.sort(key=lambda e: e.t0)
         self.sent_times = sent_times
+        # never an empty board: whatever is drawn first starts right away, even if its word comes later
+        drawn = [e for e in self.els if e.type not in ("arrow", "circle", "cross", "flow")] or self.els
+        if drawn:
+            first = min(drawn, key=lambda e: e.t0)
+            start = sent_times[0][0] if sent_times else 0.0
+            if first.t0 > start + 0.4:
+                first.t0 = start + 0.2
         self._layout()
 
     # ---------------------------------------------------------------- layout
