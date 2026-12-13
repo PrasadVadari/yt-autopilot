@@ -98,3 +98,18 @@ def test_topic_queue_used_in_order():
     assert q["topic"] == "How gyms make money" and "VERIFY" in q["angle"]
     assert next_queued_topic(cfg, ["How gyms make money"])["topic"] == "Why theaters lose on movies"
     assert next_queued_topic(cfg, ["How gyms make money", "Why theaters lose on movies"]) is None
+
+
+def test_thumbnail_v2_styles(tmp_path):
+    from ytauto.thumb_cinema import make_thumbnail_v2, _styled_line, STYLES
+    cfg = load_config(channel="money-behind-brands")
+    a, _, _ = _imgs(tmp_path)
+    (tmp_path / "art").mkdir()
+    Image.open(a).resize((1280, 720)).save(tmp_path / "art" / "thumb_v2.jpg")
+    for st in STYLES:
+        assert _styled_line(cfg.fonts_dir, "WANTS YOU", st, 90).width > 100
+    p = make_thumbnail_v2(cfg, tmp_path, {"thumbnail_idea": {
+        "lines": [{"text": "$15 gym", "style": "plain"}, {"text": "wants you", "style": "box_red"},
+                  {"text": "to quit", "style": "outline_yellow"}], "sticker": "$15/MO", "arrow": True}})
+    assert Image.open(p).size == (1280, 720)
+    assert make_thumbnail_v2(cfg, tmp_path, {"thumbnail_idea": {"text": "old style"}}) is None
