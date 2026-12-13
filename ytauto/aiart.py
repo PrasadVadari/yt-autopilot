@@ -249,9 +249,17 @@ def make_shots(cfg, script: dict, wd: Path, log=None, attach_only: bool = False)
 
     cast = {}
     for c in script.get("cast") or []:
-        look = str(c.get("look") or "").strip()
-        if not isinstance(c, dict) or not c.get("id") or not look:
+        if not isinstance(c, dict) or not c.get("id"):
             continue
+        look = str(c.get("look") or "").strip()
+        if not look:
+            # 13 Dec rehearsal: Claude wrote the old cast fields (role, color) without "look"; build a fixed look
+            # from them so the person still keeps one face in every shot
+            role = str(c.get("role") or "an ordinary person").strip()
+            color = str(c.get("color") or "blue").strip()
+            look = f"{role}, an ordinary American adult, wearing a plain {color} top and jeans"
+            if not str(cfg.get("channel.language", "en")).startswith("en"):
+                look = f"{role}, an ordinary Indian adult, wearing a plain {color} kurta or shirt"
         cp = out_dir / f"cast_{c['id']}.jpg"
         if not cp.exists() and not stop:
             try:

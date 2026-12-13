@@ -388,6 +388,12 @@ TITLE_RULES_EN = """TITLE RULES:
   40-65 characters, plain American English.
 - Good patterns: contrast ("A $40 Rocket Part Costs NASA $4,000"), hidden winner ("The Real Winner of Every
   Satellite Launch Isn't SpaceX"), personal stake ("Your Phone Uses 31 Satellites Every Day").
+- Patterns that won 0.4M-5M views on SMALL channels in our 13 Dec research - prefer them:
+  "How Luxury Hotels Make Money From Empty Rooms", "Why Buffets Don't Care How Much You Eat",
+  "The Real Reason SpaceX Makes Billions (It's Not Rockets)", "China's $40 Speakers Just Destroyed JBL's $68
+  Billion Empire", "Is Becoming an Airline Pilot Worth It? (The Honest Math)".
+- ONE clear idea a stranger understands in 2 seconds; at most one number; no lists of numbers, no "+", no
+  colon-separated fragments (13 Dec bad example: "Tesla Charging Is 4¢ a Mile. Depreciation + Insurance: $41,600").
 - No generic labels ("Explained", "The Truth About", "Everything You Need to Know"), no ALL CAPS sentences, no
   emoji, no false promises. Every number in the title must appear in the video.
 - Write 5 candidates, then pick the best. Thumbnail text: 2-4 words that ADD to the title, not repeat it;
