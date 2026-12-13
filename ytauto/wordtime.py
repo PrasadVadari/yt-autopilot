@@ -57,8 +57,8 @@ def transcribe_words(wav: Path, lang: str = "en", model: str = "base.en", prompt
     """[{"w": word, "s": start, "e": end}] for one audio file (seconds from its start). [] on any failure."""
     try:
         segs, _ = _model(model).transcribe(load_16k(wav), language=lang, word_timestamps=True, beam_size=1,
-                                           vad_filter=False, initial_prompt=prompt[:400] or None,
-                                           condition_on_previous_text=False)
+                                           vad_filter=False, condition_on_previous_text=False)
+        # (no initial_prompt: giving whisper the script made it skip most words in the 13 Dec test)
         out = []
         for seg in segs:
             for w in seg.words or []:

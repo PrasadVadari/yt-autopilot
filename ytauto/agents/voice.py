@@ -414,12 +414,13 @@ def run(cfg, db, vid: int) -> dict:
         wav = wd / "audio" / f"scene_{sc['id']:03d}.wav"
         info = voice.scene(sc["narration"], wav)
         info["id"] = sc["id"]
-        if word_timing:
+        if word_timing:  # exact word times; logged as "timed words" vs words in the narration
             from ..wordtime import transcribe_words
             info["words"] = transcribe_words(wav, lang="en", model=str(cfg.get("voice.word_timing_model", "base.en")),
                                              prompt=sc["narration"])
         scenes.append(info)
-        log.info("voice scene %d: %.1fs, %d timed words", sc["id"], info["duration"], len(info.get("words") or []))
+        log.info("voice scene %d: %.1fs, %d/%d timed words", sc["id"], info["duration"], len(info.get("words") or []),
+                 len(sc["narration"].split()))
     for sh_i, sh in enumerate(script.get("shorts", [])):
         if sh.get("hook_narration"):
             info = voice.scene(sh["hook_narration"], wd / "audio" / f"short_hook_{sh_i + 1}.wav")
