@@ -57,7 +57,7 @@ EVERY sentence gets a shot; a sentence longer than ~12 words gets a second shot 
 many beats as sentences or more.
 "at" = index of the narration sentence (0 = first sentence of the scene) when the shot starts.
 "word" = the exact word or number of that sentence at which it starts (for every shot after the first of a scene).
-EVERY beat has these three fields:
+EVERY "scene" beat has these fields:
   "scene": English description for the illustrator, 15-45 words: the place, the objects, the action and the mood,
            plus the framing (wide shot / medium shot / close-up / over-the-shoulder / top-down). Concrete and true
            to your research: the real kind of place and the right objects (a bank branch counter, a shipping port
@@ -79,7 +79,8 @@ spoken (about 1 beat in 3, never two overlays in a row):
 - versus:   {{"type":"versus","title":"optional","left":{{"icon":"tabler icon","label":"...","value":"{money.split(' / ')[0]}"}},"right":{{...}}}}
 - list:     {{"type":"list","title":"max 6 words","items":["max 5 words", ...2-4]}}
 - stamp:    {{"type":"stamp","text":"1-2 words (LOSS, MYTH, TRAP, ₹0, 10x)","sub":"optional, max 7 words"}}
-(an overlay beat still has scene/char/camera: the picture behind it.) Icons are Tabler names, e.g. {ICON_HINTS}.
+(an overlay beat needs no scene/char: the previous shot's picture stays behind it, dimmed, with a new camera
+move; so overlays also save pictures.) Icons are Tabler names, e.g. {ICON_HINTS}.
 Film rules: cut like a film: vary the framing from shot to shot (wide, then medium, then close-up); stay in the
 same place for a few shots while the story is there, then move on; the first shot of the video is the most
 striking picture of the story. Numbers as digits only in overlays ({money}); overlay text short and in {words};
@@ -88,6 +89,23 @@ THUMBNAIL: "thumbnail_idea" also gets "scene": English description of the thumbn
 words, no narrator, no written text): the single most curiosity-making image of the story (the empty luxury
 hotel, the rocket on the pad, the shocked family at the bill), main subject on the LEFT half; the narrator is
 added on the right and 2-5 huge words on top."""
+
+
+RETENTION_RULES = """RETENTION RULES (research 13 Dec 2026; YouTube pays for watch time, and the first 30 seconds decide
+whether a video is shown to more people):
+- Seconds 0-7: prove the title/thumbnail promise with ONE concrete, surprising example or number from the story
+  (the empty Ritz sold for £800M; the $1.50 hot dog since 1985). No greeting, no channel name, no "in this video".
+- Seconds 7-30: say what the viewer will understand by the end (the open loop) and give the first small payoff.
+- Every 60-90 seconds a new mini-question or reveal ("but that is the small trick; the big one is..."), ordered
+  from smaller to bigger, so there is always a reason to stay.
+- At the middle (~50 %) a turn: a surprising fact, a twist, or a new character's situation; the middle is where
+  viewers leave most after the hook.
+- Concrete worked examples with simple numbers (one person, one bill) beat abstract explanation.
+- The end pays off the opening loop with a callback to the first example, then one short line of value for the
+  viewer; the subscribe line is one sentence at the very end.
+- Never repeat the same point twice; never pad; every sentence must move the story.
+- Vary the structure from video to video (list, story, investigation, myth-busting, then vs now); a channel that
+  looks templated loses monetization ("inauthentic content")."""
 
 
 def is_motion(cfg) -> bool:
@@ -106,7 +124,7 @@ def motionize(prompt: str, lang: str, cinema: bool = False) -> str:
     if "BOARD = what the pen" in p:
         head, _, tail = p.partition("BOARD = what the pen")
         # the board documentation runs to the end of the schema doc (end of the prompt)
-        p = head + (shots_doc(lang) if cinema else beats_doc(lang))
+        p = head + (shots_doc(lang) if cinema else beats_doc(lang)) + "\n\n" + RETENTION_RULES
     p = re.sub(r"- Board: draw what is said, when it is said\.[^\n]*\n[^\n]*\n?",
                "- Visuals: every sentence gets a beat that shows exactly what is said at that moment; a number appears "
                "as a big number or chart when it is spoken; change the picture every 3-5 seconds.\n", p)
@@ -148,7 +166,7 @@ def check_beats(sc: dict, nsent: int, cinema: bool = False) -> list[str]:
         if cinema:
             if t not in OVERLAY_TYPES | {"scene"}:
                 p.append(f"scene {sid} beat {i}: type must be scene or one of {sorted(OVERLAY_TYPES)}")
-            if len(str(b.get("scene") or "").split()) < 8:
+            if t == "scene" and len(str(b.get("scene") or "").split()) < 8:
                 p.append(f"scene {sid} beat {i}: 'scene' must describe the picture in 15-45 English words")
         if t == "number":
             try:

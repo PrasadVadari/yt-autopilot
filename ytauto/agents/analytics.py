@@ -76,6 +76,39 @@ def retention_at(curve: list[tuple[float, float]], ratio: float) -> float | None
     return round(float(best[1]), 3)
 
 
+def said_at(voice: dict, sec: float) -> str:
+    """The sentence the narrator speaks at second `sec` of the long video (scenes play back to back)."""
+    t = 0.0
+    for sc in (voice or {}).get("scenes") or []:
+        d = float(sc.get("duration") or 0)
+        if t <= sec < t + d:
+            for x in sc.get("sentences") or []:
+                if float(x.get("start", 0)) <= sec - t < float(x.get("end", 0)) + 0.4:
+                    return str(x.get("text", ""))[:160]
+            return str((sc.get("sentences") or [{}])[0].get("text", ""))[:160]
+        t += d
+    return ""
+
+
+def drop_points(curve: list[tuple[float, float]], secs: float, voice: dict | None = None, n: int = 3) -> list[dict]:
+    """Where most viewers left: the n steepest falls of the retention curve (ignoring the very first 1 %, where
+    every video loses people), with the second and the sentence being said there, so the next script can learn
+    what made people leave."""
+    pts = sorted(curve)
+    falls = []
+    for (r0, a0), (r1, a1) in zip(pts, pts[1:]):
+        if r1 <= 0.01 or r1 >= 0.97:
+            continue
+        lost = a0 - a1
+        if lost > 0:
+            falls.append((lost, (r0 + r1) / 2))
+    out = []
+    for lost, r in sorted(falls, reverse=True)[:n]:
+        sec = round(r * secs, 1)
+        out.append({"at_sec": sec, "lost_pct": round(lost * 100, 1), "said": said_at(voice or {}, sec)})
+    return sorted(out, key=lambda x: x["at_sec"])
+
+
 def refresh_retention(cfg, db, ya, start: str, end: str, limit: int = 20) -> int:
     """How many viewers are still there after 30 seconds - the number that tells if a hook works."""
     done = 0
@@ -93,8 +126,10 @@ def refresh_retention(cfg, db, ya, start: str, end: str, limit: int = 20) -> int
         curve = [(float(r[0]), float(r[1])) for r in rep.get("rows", []) or []]
         if not curve:
             continue
+        voice = read_json(cfg.path(v["workdir"]) / "voice.json", {}) or {}
         db.kv_set(f"retention:{yid}", {"r30": retention_at(curve, 30 / secs), "r50pct": retention_at(curve, 0.5),
-                                       "end": retention_at(curve, 0.98), "points": len(curve)})
+                                       "end": retention_at(curve, 0.98), "points": len(curve),
+                                       "drops": drop_points(curve, secs, voice)})
         done += 1
     log.info("retention curves: %d videos", done)
     return done
@@ -145,7 +180,8 @@ def optimize(cfg, db, claude, force: bool = False) -> dict | None:
         ret = db.kv_get(f"retention:{v.get('youtube_id')}", {}) or {}
         rows.append({"topic": v["topic"], "title": seo.get("title"), "structure": v["meta"].get("structure"),
                      "minutes": round((render.get("seconds") or 0) / 60, 1), "age_days": age,
-                     "still_watching_at_30s": ret.get("r30"), "still_watching_at_half": ret.get("r50pct"), **m})
+                     "still_watching_at_30s": ret.get("r30"), "still_watching_at_half": ret.get("r50pct"),
+                     "viewers_left_most_at": ret.get("drops"), **m})
     if len(rows) < 3:
         log.info("optimizer: need >= 3 published videos older than 5 days (have %d)", len(rows))
         return None
@@ -153,7 +189,9 @@ def optimize(cfg, db, claude, force: bool = False) -> dict | None:
             else "a Hinglish YouTube channel for India")
     prompt = f"""You are the Optimization agent for "{cfg.get('channel.name')}", {kind} ({cfg.get('channel.niche')}).
 still_watching_at_30s = share of viewers who are still watching 30 seconds in (the hook); still_watching_at_half =
-at the middle. Our primary KPI is monthly income, which depends on long-form views, watch time (average view percentage) and
+at the middle. viewers_left_most_at = the steepest falls of the retention curve with what the narrator was
+saying there: look for what those moments have in common (slow setup, repeated point, a promise not kept, a
+boring list) and turn it into concrete "avoid" rules for the next scripts. Our primary KPI is monthly income, which depends on long-form views, watch time (average view percentage) and
 subscribers. Here is per-video performance (views, minutes watched, avg view %, subs gained, age in days):
 {json.dumps(rows, ensure_ascii=False)}
 Previous learnings: {json.dumps(read_json(cfg.data_dir / 'learnings.json', {}) or {}, ensure_ascii=False)}

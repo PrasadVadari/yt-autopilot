@@ -51,6 +51,7 @@ def tiles(w: int, h: int) -> int:
 # 13 Dec: our estimate said ~8,600 neurons when Cloudflare already refused (10,000), so real use is at least
 # ~20% higher than the price list suggests; count 1.3x to stay safe.
 REAL_FACTOR = 1.3
+OVERLAY_TYPES = {"number", "bars", "line", "versus", "list", "stamp"}
 
 
 def cost(model: str, w: int, h: int, n_refs: int = 0, steps: int = 4) -> float:
@@ -265,6 +266,8 @@ def make_shots(cfg, script: dict, wd: Path, log=None, attach_only: bool = False)
         for i, b in enumerate(sc.get("beats") or []):
             if not isinstance(b, dict) or not str(b.get("scene") or "").strip():
                 continue
+            if i > 0 and str(b.get("type")) in OVERLAY_TYPES and not b.get("new_picture"):
+                continue  # numbers/charts sit on the previous picture (dimmed): saves a third of the pictures
             out = out_dir / f"s{int(sc['id']):03d}_{i:02d}.jpg"
             if out.exists():
                 b["img"] = str(out.resolve())

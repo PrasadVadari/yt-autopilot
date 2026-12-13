@@ -18,12 +18,12 @@ production:
   days: [Tue, Fri]
   # whiteboard story style, approved by Prasad 6 Dec 15:55 (pilot #9)
   style: v3
-  target_minutes: [5, 6]
+  target_minutes: [7, 8]           # 13 Dec: longer for 8,000 watch hours (YPP from Feb 2027); Charon speaks fast
 quality:
   min_scenes: 14
   max_scenes: 28
-  min_words: 600
-  max_words: 900
+  min_words: 1150
+  max_words: 1450
 voice:
   # Hindi voice "A" chosen by Prasad (6 Dec 15:21): Kokoro hm_psi, as it is. (Chatterbox "B" was too slow on
   # GitHub's free 2-CPU machine: ~80 min of voice per video. The code stays for later.)
@@ -42,3 +42,4 @@ limits:
 art:
   character_desc: "a friendly Indian man around 35, short neat black hair, trimmed beard, rectangular glasses, navy blue Nehru jacket over a light blue shirt, khaki trousers"
   character_ref: assets/characters/dhande.jpg
+  max_neurons_per_video: 7000       # alone on its nights (free plan 10,000/day)

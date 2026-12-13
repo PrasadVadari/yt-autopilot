@@ -46,9 +46,9 @@ production:
   days:
   - Wed
   - Sat
-  target_minutes:
-  - 5
-  - 6
+  target_minutes:                  # 13 Dec: longer for 8,000 watch hours (YPP from Feb 2027)
+  - 7
+  - 8
 publishing:
   timezone: America/New_York
   long_video_days:
@@ -63,8 +63,8 @@ voice:
 quality:
   min_scenes: 14
   max_scenes: 28
-  min_words: 700
-  max_words: 950
+  min_words: 1000
+  max_words: 1250
   banned_phrases:
   - buy now
   - guaranteed returns
@@ -81,3 +81,4 @@ look:
 art:
   character_desc: "a curious young man around 28, messy brown hair, orange bomber jacket with a round mission patch, grey t-shirt, black jeans, white sneakers"
   character_ref: assets/characters/launch-ledger.jpg
+  max_neurons_per_video: 4800       # shares Wednesday night with another channel (free plan 10,000/day)

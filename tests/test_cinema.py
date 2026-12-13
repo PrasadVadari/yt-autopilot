@@ -43,8 +43,10 @@ def test_shot_prompts_and_checks():
     doc = shots_doc("hi")
     assert '"scene"' in doc and "narrator" in doc and "India" in doc
     sc = {"id": 1, "beats": [{"at": 0, "type": "scene", "scene": "wide shot of a busy bank branch counter in Mumbai with customers queuing", "char": False},
-                             {"at": 1, "type": "headline", "text": "x"}]}
+                             {"at": 1, "type": "headline", "text": "x"}, {"at": 1, "type": "scene", "scene": "a bank"},
+                             {"at": 1, "type": "number", "value": 5}]}
     p = check_beats(sc, 2, cinema=True)
+    assert not any("beat 4" in x for x in p)   # overlays need no picture description
     assert any("type must be scene" in x for x in p) and any("'scene' must describe" in x for x in p)
     nar = Path("/x/n.jpg")
     cast = {"neha": ("Neha", "a woman in a teal kurti", Path("/x/neha.jpg"))}
@@ -73,3 +75,15 @@ def test_cinema_thumbnail(tmp_path):
     p = make_cinema_thumbnail(cfg, tmp_path, "EMPTY ROOMS STILL RICH?", "RICH?", sc)
     assert Image.open(p).size == (1280, 720)
     assert make_cinema_thumbnail(cfg, tmp_path / "x", "A", "", {"scenes": []}) is None
+
+
+def test_retention_drop_points_name_the_sentence():
+    from ytauto.agents.analytics import drop_points
+    # YouTube gives 100 evenly spaced points; a slow fall everywhere and one cliff at 52-53 %
+    curve = [(i / 100, 1.0 - 0.003 * i - (0.2 if i >= 53 else 0)) for i in range(101)]
+    voice = {"scenes": [{"duration": 60, "sentences": [{"text": "hook", "start": 0, "end": 20},
+                                                       {"text": "slow setup", "start": 20, "end": 60}]},
+                        {"duration": 60, "sentences": [{"text": "boring list", "start": 0, "end": 60}]}]}
+    d = drop_points(curve, 120, voice)
+    big = max(d, key=lambda x: x["lost_pct"])
+    assert big["said"] == "boring list" and big["lost_pct"] == 20.3 and len(d) == 3
