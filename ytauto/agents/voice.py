@@ -407,12 +407,19 @@ def run(cfg, db, vid: int) -> dict:
     hooks = [sh["hook_narration"] for sh in script.get("shorts", []) if sh.get("hook_narration")]
     tts_report = voice.pregenerate([sc["narration"] for sc in script["scenes"]] + hooks, wd / "audio" / "tts")
     scenes = []
+    # 13 Dec: exact word times (numbers on screen exactly when they are spoken); English for now - whisper's
+    # Hindi timing is weaker, and Dhande is paused
+    word_timing = bool(cfg.get("voice.word_timing", str(cfg.get("channel.language", "hi")).startswith("en")))
     for sc in script["scenes"]:
         wav = wd / "audio" / f"scene_{sc['id']:03d}.wav"
         info = voice.scene(sc["narration"], wav)
         info["id"] = sc["id"]
+        if word_timing:
+            from ..wordtime import transcribe_words
+            info["words"] = transcribe_words(wav, lang="en", model=str(cfg.get("voice.word_timing_model", "base.en")),
+                                             prompt=sc["narration"])
         scenes.append(info)
-        log.info("voice scene %d: %.1fs", sc["id"], info["duration"])
+        log.info("voice scene %d: %.1fs, %d timed words", sc["id"], info["duration"], len(info.get("words") or []))
     for sh_i, sh in enumerate(script.get("shorts", [])):
         if sh.get("hook_narration"):
             info = voice.scene(sh["hook_narration"], wd / "audio" / f"short_hook_{sh_i + 1}.wav")

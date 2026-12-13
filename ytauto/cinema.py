@@ -54,12 +54,14 @@ class Shot:
 
 class CinemaScene:
     def __init__(self, fonts_dir, theme_name: str, beats: list[dict], sent_times: list[tuple], duration: float,
-                 sent_texts: list[str] | None = None, size=(1920, 1080), seed: int = 0, title: str = ""):
+                 sent_texts: list[str] | None = None, size=(1920, 1080), seed: int = 0, title: str = "",
+                 words: list[dict] | None = None):
         self.w, self.h = size
         self.vertical = self.h > self.w
         self.duration = max(0.5, float(duration))
         # the motion scene gives us beat timing (sentence + word), merging and the overlay drawing code
-        self.ms = motion.MotionScene(fonts_dir, theme_name, beats, sent_times, duration, sent_texts, size, seed, title)
+        self.ms = motion.MotionScene(fonts_dir, theme_name, beats, sent_times, duration, sent_texts, size, seed, title,
+                                     words)
         self.shots: list[Shot] = []
         last_img = None
         for i, b in enumerate(self.ms.beats):
@@ -183,8 +185,8 @@ class CinemaScene:
 
 def render_scene_clip(fonts_dir, theme_name: str, beats: list[dict], sent_times: list[tuple], duration: float,
                       out: Path, fps: int = motion.FPS, encode_args: list[str] | None = None, sent_texts=None,
-                      size=(1920, 1080), seed: int = 0, title: str = "") -> Path:
-    sc = CinemaScene(fonts_dir, theme_name, beats, sent_times, duration, sent_texts, size, seed, title)
+                      size=(1920, 1080), seed: int = 0, title: str = "", words=None) -> Path:
+    sc = CinemaScene(fonts_dir, theme_name, beats, sent_times, duration, sent_texts, size, seed, title, words)
     w, h = size
     n = max(1, int(round(sc.duration * fps)))
     enc = encode_args or ["-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p"]

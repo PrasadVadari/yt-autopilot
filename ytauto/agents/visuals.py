@@ -648,13 +648,13 @@ def run_whiteboard(cfg, script: dict, voice: dict, wd: Path, out: Path) -> dict:
             from .. import cinema
             cinema.render_scene_clip(cfg.fonts_dir, str(cfg.get("look.theme", "paper")), sc.get("beats") or [],
                                      whiteboard.sentence_times(sv), float(sv["duration"]), clip, fps=fps,
-                                     encode_args=video_encode_args(cfg), sent_texts=whiteboard.sentence_texts(sv),
+                                     encode_args=video_encode_args(cfg), sent_texts=whiteboard.sentence_texts(sv), words=sv.get("words"),
                                      size=(1920, 1080), seed=sid, title=str(sc.get("section", "")))
         elif not clip.exists() and visual == "motion":
             from .. import motion
             motion.render_scene_clip(cfg.fonts_dir, str(cfg.get("look.theme", "paper")), sc.get("beats") or [],
                                      whiteboard.sentence_times(sv), float(sv["duration"]), clip, fps=fps,
-                                     encode_args=video_encode_args(cfg), sent_texts=whiteboard.sentence_texts(sv),
+                                     encode_args=video_encode_args(cfg), sent_texts=whiteboard.sentence_texts(sv), words=sv.get("words"),
                                      size=(1920, 1080), seed=sid, title=str(sc.get("section", "")))
         elif not clip.exists():
             whiteboard.render_scene_clip(cfg.fonts_dir, cast, sc.get("board") or [], whiteboard.sentence_times(sv),

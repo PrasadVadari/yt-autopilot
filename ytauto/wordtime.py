@@ -1,0 +1,106 @@
+"""Exact word times from the finished narration (Prasad 13 Dec: a number on screen must appear exactly when the
+voice says it, not 2-3 seconds later).
+
+faster-whisper (MIT, runs on CPU) listens to each scene's audio and returns every spoken word with its start time.
+The engines then put a beat on the moment its "word" is actually spoken, instead of guessing from the position of
+the word in the sentence. If whisper is missing or fails, everything works as before (estimated times)."""
+from __future__ import annotations
+
+import re
+from pathlib import Path
+
+from .log import get_logger
+
+log = get_logger("wordtime")
+_MODEL = None
+
+ONES = {"zero": 0, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8,
+        "nine": 9, "ten": 10, "eleven": 11, "twelve": 12, "thirteen": 13, "fourteen": 14, "fifteen": 15,
+        "sixteen": 16, "seventeen": 17, "eighteen": 18, "nineteen": 19, "twenty": 20, "thirty": 30, "forty": 40,
+        "fifty": 50, "sixty": 60, "seventy": 70, "eighty": 80, "ninety": 90, "hundred": 100, "thousand": 1000,
+        "million": 10 ** 6, "billion": 10 ** 9}
+
+
+def norm(w: str) -> str:
+    w = str(w).lower().strip()
+    w = re.sub(r"[\$€£₹,]", "", w)
+    return re.sub(r"[^\w%.]+", "", w).strip(".")
+
+
+def _model(name: str):
+    global _MODEL
+    if _MODEL is None:
+        from faster_whisper import WhisperModel
+        _MODEL = WhisperModel(name, device="cpu", compute_type="int8")
+    return _MODEL
+
+
+def transcribe_words(wav: Path, lang: str = "en", model: str = "base.en", prompt: str = "") -> list[dict]:
+    """[{"w": word, "s": start, "e": end}] for one audio file (seconds from its start). [] on any failure."""
+    try:
+        segs, _ = _model(model).transcribe(str(wav), language=lang, word_timestamps=True, beam_size=1,
+                                           vad_filter=False, initial_prompt=prompt[:400] or None,
+                                           condition_on_previous_text=False)
+        out = []
+        for seg in segs:
+            for w in seg.words or []:
+                out.append({"w": w.word.strip(), "s": round(float(w.start), 3), "e": round(float(w.end), 3)})
+        return out
+    except Exception as e:  # never break a video over timing
+        log.warning("word timing failed for %s: %s", wav, e)
+        return []
+
+
+TENS = {2: "twenty", 3: "thirty", 4: "forty", 5: "fifty", 6: "sixty", 7: "seventy", 8: "eighty", 9: "ninety"}
+SMALL = {v: k for k, v in ONES.items() if v < 20}
+
+
+def _number_words(value) -> set[str]:
+    """How the start of a number may appear in the transcript: 65,854 -> {"65854", "65", "sixty"} (whisper writes
+    "$65,854", "65,000" or "sixty-five thousand"); 15 -> {"15", "fifteen"}."""
+    out = set()
+    try:
+        v = abs(float(value))
+    except (TypeError, ValueError):
+        return out
+    out.add(str(int(v)) if v.is_integer() else f"{v:g}")
+    lead = str(int(v))
+    head = int(lead[: len(lead) - 3 * ((len(lead) - 1) // 3)]) if v >= 1 else 0
+    out.add(str(head))
+    if head < 20:
+        out.add(SMALL.get(head, ""))
+    elif head < 100:
+        out.add(TENS[head // 10])
+    else:
+        out.add(SMALL.get(head // 100, ""))       # "one hundred..."
+    out.discard("")
+    return out
+
+
+def find_word_time(words: list[dict], target: str, near: float, window: tuple[float, float],
+                   number=None) -> float | None:
+    """Start time of `target` (or of the beat's number) in the transcript, inside the time window, closest to
+    `near` (the estimated time). None if not found."""
+    if not words:
+        return None
+    lo, hi = window
+    tnorm = norm(target) if target else ""
+    nums = _number_words(number) if number is not None else set()
+    cands = []
+    for w in words:
+        if not (lo - 0.6 <= w["s"] <= hi + 0.6):
+            continue
+        wn = norm(w["w"])
+        if not wn:
+            continue
+        hit = False
+        if tnorm and (wn == tnorm or (len(tnorm) > 3 and (wn.startswith(tnorm) or tnorm.startswith(wn) and len(wn) > 3))):
+            hit = True
+        if not hit and nums:
+            hit = wn in nums or any(wn.startswith(n) for n in nums if len(n) >= 2) or \
+                  (wn.replace(".", "").isdigit() and any(wn.startswith(n) for n in nums if n.isdigit()))
+        if hit:
+            cands.append(w["s"])
+    if not cands:
+        return None
+    return min(cands, key=lambda s: abs(s - near))

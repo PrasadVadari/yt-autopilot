@@ -420,7 +420,7 @@ def render_short(cfg, wd: Path, sh_index: int, short: dict, script: dict, voice:
             vp = sdir / f"v_scene_{sid:03d}.mp4"
             renderer.render_scene_clip(cfg.fonts_dir, theme, scenes[sid].get("beats") or [], whiteboard.sentence_times(sv),
                                      float(sv["duration"]), vp, fps=int(cfg.get("video.fps", 30)),
-                                     encode_args=video_encode_args(cfg), sent_texts=whiteboard.sentence_texts(sv),
+                                     encode_args=video_encode_args(cfg), sent_texts=whiteboard.sentence_texts(sv), words=sv.get("words"),
                                      size=(W, H), seed=sid)
             parts.append((vp, float(sv["duration"])))
         _concat([p_ for p_, _ in parts], seg)

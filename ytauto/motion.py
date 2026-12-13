@@ -542,7 +542,8 @@ class Beat:
 # ----------------------------------------------------------------------------------------------- scene
 class MotionScene:
     def __init__(self, fonts_dir, theme_name: str, beats: list[dict], sent_times: list[tuple], duration: float,
-                 sent_texts: list[str] | None = None, size=(1920, 1080), seed: int = 0, title: str = ""):
+                 sent_texts: list[str] | None = None, size=(1920, 1080), seed: int = 0, title: str = "",
+                 words: list[dict] | None = None):
         self.fonts_dir = str(fonts_dir)
         self.theme = THEMES.get(theme_name, THEMES["paper"])
         self.w, self.h = size
@@ -566,6 +567,13 @@ class MotionScene:
                 pos = txt.find(word)
                 if pos > 0 and txt:
                     t0 = max(s0, s0 + (s1 - s0) * pos / len(txt) - 0.2)
+            if words and (word or ev.get("type") == "number"):
+                # exact: when the narrator really says the word (or the number), from whisper's word times
+                from .wordtime import find_word_time
+                exact = find_word_time(words, word, t0, (s0, s1),
+                                       ev.get("value") if ev.get("type") == "number" else None)
+                if exact is not None:
+                    t0 = max(0.0, exact - 0.08)
             self.beats.append(Beat(ev, t0, self))
         self.beats.sort(key=lambda b: b.t0)
         self.beats[0].t0 = 0.0  # never an empty screen
@@ -622,8 +630,8 @@ class MotionScene:
 
 def render_scene_clip(fonts_dir, theme_name: str, beats: list[dict], sent_times: list[tuple], duration: float,
                       out: Path, fps: int = FPS, encode_args: list[str] | None = None, sent_texts=None,
-                      size=(1920, 1080), seed: int = 0, title: str = "") -> Path:
-    sc = MotionScene(fonts_dir, theme_name, beats, sent_times, duration, sent_texts, size, seed, title)
+                      size=(1920, 1080), seed: int = 0, title: str = "", words=None) -> Path:
+    sc = MotionScene(fonts_dir, theme_name, beats, sent_times, duration, sent_texts, size, seed, title, words)
     w, h = size
     n = max(1, int(round(sc.duration * fps)))
     enc = encode_args or ["-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p"]
