@@ -29,6 +29,7 @@ def _background(cfg, wd: Path, script: dict) -> Path | None:
         except aiart.ArtUnavailable:
             pass
     # otherwise the best picture of the video: from the thumbnail's scene, a shot without the narrator first
+    aiart.make_shots(cfg, script, wd, attach_only=True)  # script.json on disk does not carry the picture paths
     want = tidea.get("visual_scene_id")
     scenes = script.get("scenes") or []
     order = [s for s in scenes if s.get("id") == want] + scenes

@@ -307,6 +307,11 @@ class Beat:
         v1, v0 = num(self.ev.get("value")), num(self.ev.get("from", 0))
         q = ease_out(lt / 1.1)
         v = v0 + (v1 - v0) * q
+        if float(v1).is_integer() and float(v0).is_integer():
+            v = float(round(v))  # a whole final number counts in whole steps (no "45.0" on the way to 50)
+        else:
+            dec = len(str(v1).split(".")[1]) if "." in str(v1) else 0
+            v = round(v, dec)
         s = fmt_num(v, str(self.ev.get("prefix", "")), str(self.ev.get("suffix", "")))
         final = fmt_num(v1, str(self.ev.get("prefix", "")), str(self.ev.get("suffix", "")))
         unit = str(self.ev.get("unit", "")).strip()
