@@ -178,5 +178,5 @@ def character_prompt(desc: str, pose: str = "standing, arms crossed, confident f
 def scene_with_character(scene: str, desc: str) -> str:
     """Keep the person from the reference image but NOT their pose: the reference is a standing arms-crossed sheet,
     and without saying so the model copies that pose into every scene."""
-    return (f"{scene}. The person is the same character as in image 0 ({desc}): keep exactly the same face, hair, "
-            "glasses and outfit, but give them a new pose and facial expression that fit this scene, not arms crossed")
+    return (f"{scene}. The person is the same character as in image 0 ({desc}): keep exactly the same face, hair "
+            "and outfit (add nothing they do not wear in image 0), but give them a new pose and facial expression that fit this scene, not arms crossed")
