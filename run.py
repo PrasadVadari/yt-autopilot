@@ -69,6 +69,14 @@ def cmd_check(cfg) -> int:
     return 0 if ok else 1
 
 
+def _pilot_reuse_dir():
+    """PILOT_REUSE_RAW "repo:<folder>" = a script kept in the repo; otherwise the downloaded earlier pilot."""
+    raw = os.environ.get("PILOT_REUSE_RAW", "").strip()
+    if raw.startswith("repo:"):
+        return raw[5:].strip() or None
+    return os.environ.get("PILOT_REUSE_DIR", "").strip() or None
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="YT Autopilot")
     ap.add_argument("command", choices=["check", "voice-test", "demo", "auth", "produce", "resume", "publish",
