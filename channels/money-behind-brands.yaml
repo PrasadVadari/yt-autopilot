@@ -27,6 +27,30 @@ channel:
     proof: paradox format (Buffets 2.0M, Luxury Hotels 1.0M on small channels)
     must_check: [house edge of slots, blackjack and roulette from a gaming regulator or university source, Nevada Gaming Control Board gaming win figures for the Las Vegas Strip, how comp value is calculated (theoretical loss x reinvestment %), share of Strip revenue from gaming vs non-gaming]
     key_sources: [https://gaming.nv.gov/]
+  - topic: How car dealerships make money (it's not selling cars)
+    angle: The new car is close to break-even; the money is in financing, warranties, trade-ins and the service bay - follow one buyer's $45,000 purchase.
+    why_now: year-end car deals and New Year sales events
+    proof: it-is-not-X paradox format (The Real Reason SpaceX Makes Billions (It's Not Rockets) 1.4M views on a 3.4K-sub channel)
+    must_check: [NADA Data latest - average dealership gross profit split new vehicle vs used vs service and parts vs finance and insurance, average new-car gross margin, average F&I profit per vehicle (public dealer group 10-K such as AutoNation or Lithia), average new car transaction price (Kelley Blue Book)]
+    key_sources: [https://www.nada.org/nada-data]
+  - topic: The real reason Disney World makes billions (it's not tickets)
+    angle: A park ticket is the entry fee to a machine built to sell hotels, food, merchandise and line-skipping passes; follow one family's day.
+    why_now: holiday season at the parks
+    proof: it-is-not-X paradox format (SpaceX 1.4M on 3.4K subs; Luxury Hotels Make Money From Empty Rooms 1.0M)
+    must_check: [Disney latest 10-K Experiences segment revenue and operating income, what the 10-K says drives it (attendance, per-capita spending, hotel occupancy, cruise line), current Lightning Lane prices, a date-stamped one-day ticket price]
+    key_sources: [https://thewaltdisneycompany.com/investor-relations/]
+  - topic: How airports make money from people who aren't flying
+    angle: Parking, shops, rental cars and restaurants pay for the runways; the passenger is the product the airport sells to them.
+    why_now: busiest holiday travel days of the year
+    proof: paradox format (Why Buffets Don't Care How Much You Eat 2.0M on 7.8K subs)
+    must_check: [FAA CATS airport financial data - aeronautical vs non-aeronautical revenue split for large US airports, parking share of non-aeronautical revenue, one big airport's annual report figures (e.g. DFW or Denver), TSA record passenger days for the holidays]
+    key_sources: [https://cats.airports.faa.gov/]
+  - topic: How budget airlines make money from $19 tickets
+    angle: The fare is bait; bags, seats, snacks and change fees are the real price - add up one passenger's trip.
+    why_now: holiday travel
+    proof: paradox format, broad US curiosity
+    must_check: [Frontier Airlines latest 10-K - share of revenue from ancillary fees vs fares, average total revenue per passenger, BTS baggage fee revenue by airline, current bag and seat fees (date them)]
+    key_sources: [https://www.transtats.bts.gov/]
   seed_keywords:
   - how does costco make money
   - business model explained

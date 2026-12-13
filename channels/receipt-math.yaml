@@ -26,6 +26,30 @@ channel:
     proof: honest-math format (Pilot 67K on 121 subs) and the Costco brand's pull on US YouTube
     must_check: [Gold Star $65 and Executive $130 prices and the 2% reward cap, renewal rate from Costco's latest 10-K, price comparisons for 8-10 common items between Costco and a regular supermarket (date the prices), gas price difference]
     key_sources: [https://investor.costco.com/]
+  - topic: The true cost of owning a dog in America
+    angle: Puppy price is the smallest number - add 12 years of food, vet, insurance and boarding, and what it really costs per day.
+    why_now: holiday puppy gifts
+    proof: true-cost format (The SHOCKING True Cost of Owning a Porsche 214K on a 7K channel)
+    must_check: [American Pet Products Association latest spending per dog by category, average dog lifespan, average emergency vet bill, pet insurance average monthly premium (NAPHIA), date every figure]
+    key_sources: [https://americanpetproducts.org/]
+  - topic: Is becoming a nurse worth it? The honest math
+    angle: Two years for an ADN vs four for a BSN - tuition, years of pay, overtime and burnout, worked out to age 35.
+    why_now: new-year career decisions
+    proof: honest-math career format (Airline Pilot 67K on 121 subs; Flight Attendants What They Make 695K)
+    must_check: [BLS registered nurse median pay and outlook, ADN vs BSN typical costs (cite a source), travel nurse pay range from a reputable source, NCLEX pass rates, average student debt for nursing]
+    key_sources: [https://www.bls.gov/ooh/healthcare/registered-nurses.htm]
+  - topic: Should you rent or buy a home in 2026? The honest math
+    angle: Take one $400,000 house and the same home for rent, and run both for 7 years with real mortgage rates, taxes, repairs and investing the difference.
+    why_now: new-year money plans
+    proof: honest-math format, huge US search demand
+    must_check: [Freddie Mac PMMS latest 30-year mortgage rate, median existing-home price (NAR latest), median rent (a dated source), typical property tax and insurance rates, typical maintenance rule of thumb with a source, closing costs]
+    key_sources: [https://www.freddiemac.com/pmms]
+  - topic: The true cost of owning a pickup truck for five years
+    angle: The window sticker is half the story - fuel, insurance, depreciation and interest on America's best-selling vehicle, then compare with a sedan.
+    why_now: year-end truck deals
+    proof: true-cost format (Porsche 214K on 7K subs)
+    must_check: [current Ford F-150 average transaction price (Kelley Blue Book), 5-year cost to own (Edmunds True Cost to Own or Kelley Blue Book 5-Year Cost to Own), EPA combined mpg, average auto loan rate (Federal Reserve G.19), average insurance premium]
+    key_sources: [https://www.kbb.com/]
   seed_keywords:
   - true cost of owning a car
   - real cost of owning

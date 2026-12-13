@@ -132,7 +132,7 @@ def next_queued_topic(cfg, history: list[str]) -> dict | None:
     for q in cfg.get("channel.topic_queue", []) or []:
         if not isinstance(q, dict) or not str(q.get("topic", "")).strip():
             continue
-        if any(_similar(str(q["topic"]), h) > 0.8 for h in history):
+        if any(_similar(str(q["topic"]), h) > 0.93 for h in history):  # queued topics share formats on purpose
             continue
         angle = str(q.get("angle", ""))
         if q.get("proof"):
