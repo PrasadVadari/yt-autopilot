@@ -1,0 +1,13 @@
+{
+  "issues_found": [
+    "Word count was about 630, under the 750 minimum. Added short, sourced narration lines (about 780 words now).",
+    "Title said '$686 Billion Really Goes' as if current. It is 2025 data, so the title now says 2025 and 'Went'.",
+    "Data is 2025 numbers published in July 2026, more than 60 days old. Narration and board now date it clearly and call it the latest full-year count found, not current.",
+    "Scene 15 said 'almost fifty percent' while the board said +49%. Narration now says forty-nine percent.",
+    "Scene 16 said launch is in 'the smallest bucket'. The sources only support that launch sits inside the leftover slice, so it now says that.",
+    "Scene 12 board label now shows the 75%+ figure, matching 'more than three quarters'.",
+    "Scene 10: added a note that euros and dollars are not directly comparable.",
+    "Scene 3: the opening line was awkward and has been rewritten. Cut a mild filler line and tightened the voice.",
+    "Could not independently re-verify the July 2026 figures. They were kept only where they match the listed sources and are consistent with each other. Derived numbers ($80B, $223B, 565 euros) are still flagged 'by my math'."
+  ]
+}

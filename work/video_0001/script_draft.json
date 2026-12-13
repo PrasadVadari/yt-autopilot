@@ -1,0 +1,864 @@
+{
+  "working_title": "Dana Reads the Space Invoice: Where the $686 Billion Really Goes",
+  "summary": "A delivery driver follows a turn-by-turn instruction from her phone and decides to read the 2025 space economy like an invoice, line by line. She finds that governments, satellite services and ground equipment take most of the money, and launch is tucked inside the leftover slice.",
+  "open_loop": "Space earned $686 billion in 2025. How much of it is rockets, and who really gets the money?",
+  "cast": [
+    {
+      "id": "dana",
+      "name": "Dana",
+      "role": "delivery driver who relies on her phone's navigation",
+      "color": "orange",
+      "hat": true
+    }
+  ],
+  "scenes": [
+    {
+      "id": 1,
+      "section": "The bill",
+      "narration": "Space earned six hundred eighty-six billion dollars in twenty twenty-five. Guess how much of that is rockets? By the end, you'll see who really gets the money.",
+      "board": [
+        {
+          "at": 0,
+          "type": "counter",
+          "label": "Space economy 2025",
+          "from": 0,
+          "to": 686,
+          "unit": "B",
+          "prefix": "$",
+          "word": "six"
+        },
+        {
+          "at": 1,
+          "type": "object",
+          "id": "r1",
+          "kind": "rocket",
+          "label": "Rockets: ?",
+          "color": "red",
+          "pos": "center",
+          "word": "rockets"
+        },
+        {
+          "at": 2,
+          "type": "text",
+          "text": "Who really gets the money?",
+          "pos": "bottom",
+          "size": "normal",
+          "color": "",
+          "word": "money"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "section": "The bill",
+      "narration": "Meet Dana. She drives for a delivery app. She figures every space dollar goes to rocket launches. Then her phone says, turn left.",
+      "board": [
+        {
+          "at": 0,
+          "type": "person",
+          "id": "d",
+          "who": "dana",
+          "mood": "neutral",
+          "pos": "left",
+          "word": "Dana"
+        },
+        {
+          "at": 1,
+          "type": "object",
+          "id": "ph",
+          "kind": "phone",
+          "label": "Delivery app",
+          "color": "blue",
+          "pos": "center",
+          "word": "app"
+        },
+        {
+          "at": 2,
+          "type": "object",
+          "id": "rk",
+          "kind": "rocket",
+          "label": "All space $?",
+          "color": "red",
+          "pos": "right",
+          "word": "rocket"
+        },
+        {
+          "at": 3,
+          "type": "bubble",
+          "who": "ph",
+          "text": "Turn left in 200 feet",
+          "word": "left"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "section": "The bill",
+      "narration": "That one voice came from satellites. So Dana decides to read the whole space invoice, line by line. The biggest surprise is last.",
+      "board": [
+        {
+          "at": 0,
+          "type": "object",
+          "id": "sat",
+          "kind": "satellite",
+          "label": "Satellites",
+          "color": "blue",
+          "pos": "center",
+          "word": "satellites"
+        },
+        {
+          "at": 1,
+          "type": "object",
+          "id": "doc",
+          "kind": "document",
+          "label": "Space invoice 2025",
+          "value": "$686B",
+          "color": "orange",
+          "pos": "right",
+          "word": "invoice"
+        },
+        {
+          "at": 2,
+          "type": "text",
+          "text": "Biggest surprise: last line",
+          "pos": "bottom",
+          "size": "normal",
+          "color": "red",
+          "word": "last"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "section": "The invoice",
+      "narration": "The total comes from the Space Foundation's count for twenty twenty-five, published in July twenty twenty-six. Six hundred eighty-six billion dollars, up twelve percent from the year before. Other counters get different totals, depending on what they include.",
+      "board": [
+        {
+          "at": 0,
+          "type": "object",
+          "id": "inv",
+          "kind": "document",
+          "label": "Space Foundation 2025",
+          "color": "orange",
+          "pos": "left",
+          "word": "Foundation's"
+        },
+        {
+          "at": 1,
+          "type": "counter",
+          "label": "Total 2025",
+          "from": 0,
+          "to": 686,
+          "unit": "B",
+          "prefix": "$",
+          "word": "six"
+        },
+        {
+          "at": 1,
+          "type": "text",
+          "text": "+12% vs 2024",
+          "pos": "bottom",
+          "size": "normal",
+          "color": "green",
+          "word": "twelve"
+        },
+        {
+          "at": 2,
+          "type": "text",
+          "text": "Other counters: different totals",
+          "pos": "top",
+          "size": "normal",
+          "color": "",
+          "word": "different"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "section": "The invoice",
+      "narration": "Line one: governments. About one hundred forty-one billion dollars, spread across fifty-three national budgets. That's roughly one dollar in every five. Dana expected more. Taxpayers are not the main customer.",
+      "board": [
+        {
+          "at": 0,
+          "type": "object",
+          "id": "gov",
+          "kind": "government",
+          "label": "Governments",
+          "value": "$141B",
+          "color": "blue",
+          "pos": "center",
+          "word": "governments"
+        },
+        {
+          "at": 1,
+          "type": "text",
+          "text": "53 national budgets",
+          "pos": "top",
+          "size": "normal",
+          "color": "",
+          "word": "fifty-three"
+        },
+        {
+          "at": 2,
+          "type": "text",
+          "text": "about 1 in 5 dollars",
+          "pos": "bottom",
+          "size": "big",
+          "color": "",
+          "word": "five"
+        },
+        {
+          "at": 3,
+          "type": "person",
+          "id": "d",
+          "who": "dana",
+          "mood": "worried",
+          "pos": "left",
+          "word": "Dana"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "section": "The invoice",
+      "narration": "One country dominates that line. The United States makes up fifty-seven percent of all government space budgets. That's about eighty billion dollars, by my math. The rest of the world splits the other forty-three percent.",
+      "board": [
+        {
+          "at": 0,
+          "type": "stack",
+          "id": "us",
+          "label": "United States",
+          "value": 57,
+          "unit": "%",
+          "color": "blue",
+          "prefix": "",
+          "word": "United"
+        },
+        {
+          "at": 1,
+          "type": "stack",
+          "id": "row",
+          "label": "Rest of world",
+          "value": 43,
+          "unit": "%",
+          "color": "grey",
+          "prefix": "",
+          "word": "fifty-seven"
+        },
+        {
+          "at": 2,
+          "type": "text",
+          "text": "US ≈ $80B",
+          "pos": "bottom",
+          "size": "normal",
+          "color": "",
+          "word": "eighty"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "section": "The invoice",
+      "narration": "Line two: commercial. Five hundred forty-four billion dollars, or seventy-nine percent of the whole bill. Dana pictured a government project. It's mostly a business selling to ordinary people, like her.",
+      "board": [
+        {
+          "at": 0,
+          "type": "object",
+          "id": "shop",
+          "kind": "shop",
+          "label": "Commercial",
+          "value": "$544B",
+          "color": "green",
+          "pos": "center",
+          "word": "commercial"
+        },
+        {
+          "at": 1,
+          "type": "text",
+          "text": "79% of the bill",
+          "pos": "top",
+          "size": "big",
+          "color": "green",
+          "word": "seventy-nine"
+        },
+        {
+          "at": 2,
+          "type": "person",
+          "id": "d",
+          "who": "dana",
+          "mood": "shocked",
+          "pos": "left",
+          "word": "Dana"
+        },
+        {
+          "at": 2,
+          "type": "cross",
+          "target": "d",
+          "word": "pictured"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "section": "The twist",
+      "narration": "So where are the rockets inside that commercial pile? Dana guesses a third. Wrong. Let's slice the pile, starting with the biggest line.",
+      "board": [
+        {
+          "at": 0,
+          "type": "object",
+          "id": "pile",
+          "kind": "money_bag",
+          "label": "Commercial $544B",
+          "color": "green",
+          "pos": "center",
+          "word": "pile"
+        },
+        {
+          "at": 1,
+          "type": "bubble",
+          "who": "pile",
+          "text": "Rockets are a third?",
+          "word": "third"
+        },
+        {
+          "at": 1,
+          "type": "cross",
+          "target": "pile",
+          "word": "Wrong"
+        },
+        {
+          "at": 2,
+          "type": "text",
+          "text": "Slice it up",
+          "pos": "bottom",
+          "size": "normal",
+          "color": "",
+          "word": "slice"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "section": "The twist",
+      "narration": "Satellite services. About forty-one percent of commercial revenue. That's roughly two hundred twenty-three billion dollars, by my math. It includes the positioning and timing signals that just told Dana to turn left.",
+      "board": [
+        {
+          "at": 0,
+          "type": "object",
+          "id": "ss",
+          "kind": "satellite",
+          "label": "Satellite services",
+          "color": "blue",
+          "pos": "center",
+          "word": "services"
+        },
+        {
+          "at": 1,
+          "type": "stack",
+          "id": "ss1",
+          "label": "Of commercial revenue",
+          "value": 41,
+          "unit": "%",
+          "color": "blue",
+          "prefix": "",
+          "word": "forty-one"
+        },
+        {
+          "at": 2,
+          "type": "counter",
+          "label": "Satellite services",
+          "from": 0,
+          "to": 223,
+          "unit": "B",
+          "prefix": "$",
+          "word": "two"
+        },
+        {
+          "at": 3,
+          "type": "person",
+          "id": "d",
+          "who": "dana",
+          "mood": "neutral",
+          "pos": "left",
+          "word": "Dana"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "section": "The twist",
+      "narration": "Europe's space agency sees the same pattern. For twenty twenty-five it counts about four hundred ninety billion euros downstream, meaning services used on Earth. Upstream, the building and launching, is only seventy-five billion euros.",
+      "board": [
+        {
+          "at": 0,
+          "type": "object",
+          "id": "esa",
+          "kind": "building",
+          "label": "European Space Agency",
+          "color": "teal",
+          "pos": "left",
+          "word": "Europe's"
+        },
+        {
+          "at": 1,
+          "type": "stack",
+          "id": "dn",
+          "label": "Downstream (on Earth)",
+          "value": 490,
+          "unit": "B",
+          "color": "green",
+          "prefix": "€",
+          "word": "downstream"
+        },
+        {
+          "at": 2,
+          "type": "stack",
+          "id": "up",
+          "label": "Upstream (build + launch)",
+          "value": 75,
+          "unit": "B",
+          "color": "red",
+          "prefix": "€",
+          "word": "upstream"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "section": "The twist",
+      "narration": "And inside that downstream pile, satellite navigation alone is seventy-seven percent. Your map app. Your ride share. Your phone's clock. Navigation is the quiet monster of the space economy.",
+      "board": [
+        {
+          "at": 0,
+          "type": "stack",
+          "id": "gnss",
+          "label": "Navigation share of downstream",
+          "value": 77,
+          "unit": "%",
+          "color": "blue",
+          "prefix": "",
+          "word": "seventy-seven"
+        },
+        {
+          "at": 1,
+          "type": "object",
+          "id": "ph",
+          "kind": "phone",
+          "label": "Map app",
+          "color": "blue",
+          "pos": "left",
+          "word": "map"
+        },
+        {
+          "at": 2,
+          "type": "object",
+          "id": "cl",
+          "kind": "clock",
+          "label": "Phone clock",
+          "color": "orange",
+          "pos": "right",
+          "word": "clock"
+        },
+        {
+          "at": 3,
+          "type": "text",
+          "text": "The quiet monster",
+          "pos": "bottom",
+          "size": "big",
+          "color": "",
+          "word": "monster"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "section": "The leftovers",
+      "narration": "Line three: ground equipment. The dishes, chips and receivers that turn a satellite signal into something useful. Together with satellite services, it makes up more than three quarters of commercial revenue.",
+      "board": [
+        {
+          "at": 0,
+          "type": "object",
+          "id": "ge",
+          "kind": "building",
+          "label": "Ground equipment",
+          "color": "orange",
+          "pos": "center",
+          "word": "ground"
+        },
+        {
+          "at": 1,
+          "type": "object",
+          "id": "ss",
+          "kind": "satellite",
+          "label": "Dishes, chips, receivers",
+          "color": "teal",
+          "pos": "left",
+          "word": "dishes"
+        },
+        {
+          "at": 2,
+          "type": "stack",
+          "id": "t",
+          "label": "Services + ground gear",
+          "value": 75,
+          "unit": "%",
+          "color": "orange",
+          "prefix": "",
+          "word": "three"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "section": "The leftovers",
+      "narration": "Shrink the whole bill to one hundred dollars. About twenty-one go to governments. About thirty-three go to satellite services. Ground equipment takes more than a quarter. Everything else, launch included, fights over less than twenty dollars.",
+      "board": [
+        {
+          "at": 0,
+          "type": "stack",
+          "id": "a",
+          "label": "Governments",
+          "value": 21,
+          "unit": "",
+          "color": "blue",
+          "prefix": "$",
+          "word": "governments"
+        },
+        {
+          "at": 1,
+          "type": "stack",
+          "id": "b",
+          "label": "Satellite services",
+          "value": 33,
+          "unit": "",
+          "color": "green",
+          "prefix": "$",
+          "word": "satellite"
+        },
+        {
+          "at": 2,
+          "type": "stack",
+          "id": "c",
+          "label": "Ground equipment (27+)",
+          "value": 27,
+          "unit": "",
+          "color": "orange",
+          "prefix": "$",
+          "word": "ground"
+        },
+        {
+          "at": 3,
+          "type": "stack",
+          "id": "e",
+          "label": "Everything else (<20)",
+          "value": 19,
+          "unit": "",
+          "color": "red",
+          "prefix": "$",
+          "word": "else"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "section": "The leftovers",
+      "narration": "That leftover bucket is crowded. Satellite manufacturing grew sixty-seven percent. In-space servicing and space tracking grew almost forty-three percent. All of them share that last slice with the rockets.",
+      "board": [
+        {
+          "at": 0,
+          "type": "object",
+          "id": "bk",
+          "kind": "bag",
+          "label": "Leftover slice",
+          "value": "<25%",
+          "color": "brown",
+          "pos": "center",
+          "word": "bucket"
+        },
+        {
+          "at": 1,
+          "type": "text",
+          "text": "Satellite building: +67%",
+          "pos": "top",
+          "size": "normal",
+          "color": "green",
+          "word": "manufacturing"
+        },
+        {
+          "at": 2,
+          "type": "text",
+          "text": "Servicing + tracking: +43%",
+          "pos": "bottom",
+          "size": "normal",
+          "color": "green",
+          "word": "tracking"
+        },
+        {
+          "at": 3,
+          "type": "object",
+          "id": "rk",
+          "kind": "rocket",
+          "label": "Rockets",
+          "color": "red",
+          "pos": "right",
+          "word": "rockets"
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "section": "The last line",
+      "narration": "Last line on the invoice. Launch. The report says launch revenue grew almost fifty percent. But growth is not size. A fast-growing slice of the leftover slice is still a small slice.",
+      "board": [
+        {
+          "at": 0,
+          "type": "object",
+          "id": "l",
+          "kind": "rocket",
+          "label": "Launch",
+          "color": "red",
+          "pos": "center",
+          "word": "Launch"
+        },
+        {
+          "at": 1,
+          "type": "text",
+          "text": "Launch revenue: +49%",
+          "pos": "top",
+          "size": "normal",
+          "color": "green",
+          "word": "fifty"
+        },
+        {
+          "at": 2,
+          "type": "text",
+          "text": "Growth ≠ size",
+          "pos": "bottom",
+          "size": "big",
+          "color": "red",
+          "word": "size"
+        },
+        {
+          "at": 3,
+          "type": "circle",
+          "target": "l",
+          "delay": 0.6,
+          "word": "small"
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "section": "The last line",
+      "narration": "Here's the surprise. The part every video films sits inside the smallest bucket on the bill. Launch is not the product. It's the delivery truck. And Dana spends her days as a delivery driver.",
+      "board": [
+        {
+          "at": 0,
+          "type": "person",
+          "id": "d",
+          "who": "dana",
+          "mood": "shocked",
+          "pos": "left",
+          "word": "surprise"
+        },
+        {
+          "at": 1,
+          "type": "object",
+          "id": "r",
+          "kind": "rocket",
+          "label": "Launch",
+          "color": "red",
+          "pos": "center",
+          "word": "films"
+        },
+        {
+          "at": 2,
+          "type": "object",
+          "id": "t",
+          "kind": "truck",
+          "label": "Delivery truck",
+          "color": "orange",
+          "pos": "right",
+          "word": "truck"
+        },
+        {
+          "at": 2,
+          "type": "arrow",
+          "from": "r",
+          "to": "t",
+          "label": "same job",
+          "word": "truck"
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "section": "The ledger",
+      "narration": "A fair warning. These are twenty twenty-five numbers, and counters disagree. Europe's own totals add up to about five hundred sixty-five billion euros, by my math. Trust the shape of the bill. Treat the decimals as rough.",
+      "board": [
+        {
+          "at": 0,
+          "type": "object",
+          "id": "cal",
+          "kind": "calendar",
+          "label": "2025 data",
+          "color": "blue",
+          "pos": "left",
+          "word": "twenty"
+        },
+        {
+          "at": 1,
+          "type": "compare",
+          "left": {
+            "label": "Space Foundation ($B)",
+            "value": 686
+          },
+          "right": {
+            "label": "ESA (€B, my sum)",
+            "value": 565
+          },
+          "unit": "B",
+          "prefix": "",
+          "word": "five"
+        },
+        {
+          "at": 2,
+          "type": "text",
+          "text": "Shape solid, decimals rough",
+          "pos": "bottom",
+          "size": "normal",
+          "color": "",
+          "word": "shape"
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "section": "The ledger",
+      "narration": "Here's your takeaway. When you see a space headline, ask which line of the invoice it touches. Launch, satellites, ground gear, or navigation? This is education, not financial advice.",
+      "board": [
+        {
+          "at": 0,
+          "type": "person",
+          "id": "d",
+          "who": "dana",
+          "mood": "happy",
+          "pos": "left",
+          "word": "headline"
+        },
+        {
+          "at": 1,
+          "type": "object",
+          "id": "doc",
+          "kind": "document",
+          "label": "Which invoice line?",
+          "color": "orange",
+          "pos": "center",
+          "word": "line"
+        },
+        {
+          "at": 2,
+          "type": "text",
+          "text": "Launch? Satellites? Ground? GPS?",
+          "pos": "bottom",
+          "size": "normal",
+          "color": "",
+          "word": "Launch"
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "section": "The ledger",
+      "narration": "So who really gets the money? Governments, led by the United States, and companies selling services and ground gear to people like Dana. The rocket is just the truck. That's the ledger. If you like seeing the numbers behind space, subscribe.",
+      "board": [
+        {
+          "at": 0,
+          "type": "text",
+          "text": "Who gets the money?",
+          "pos": "top",
+          "size": "normal",
+          "color": "",
+          "word": "money"
+        },
+        {
+          "at": 1,
+          "type": "object",
+          "id": "g",
+          "kind": "government",
+          "label": "Governments",
+          "color": "blue",
+          "pos": "left",
+          "word": "governments"
+        },
+        {
+          "at": 1,
+          "type": "object",
+          "id": "s",
+          "kind": "satellite",
+          "label": "Services + ground gear",
+          "color": "green",
+          "pos": "center",
+          "word": "services"
+        },
+        {
+          "at": 2,
+          "type": "object",
+          "id": "r",
+          "kind": "rocket",
+          "label": "Rocket = truck",
+          "color": "red",
+          "pos": "right",
+          "word": "truck"
+        },
+        {
+          "at": 3,
+          "type": "text",
+          "text": "That's the ledger.",
+          "pos": "bottom",
+          "size": "big",
+          "color": "",
+          "word": "ledger"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Payload: Breaking down the $686B space economy (Space Foundation 2025 data, published July 22, 2026)",
+      "url": "https://payloadspace.com/breaking-down-the-686b-space-economy/",
+      "used_for": "$686B total, +12%, $141B across 53 government budgets, US 57%, $544.3B commercial (79%), satellite services about 41% of commercial, services plus ground equipment over three quarters, launch revenue +49.4%, manufacturing +67.2%, servicing and tracking +42.9%"
+    },
+    {
+      "title": "ESA releases 2026 Space Economy Report (13 July 2026)",
+      "url": "https://www.esa.int/About_Us/Business_with_ESA/ESA_releases_2026_Space_Economy_Report",
+      "used_for": "Upstream €75B, downstream about €490B, GNSS 77% of downstream (2025 figures)"
+    }
+  ],
+  "shorts": [
+    {
+      "scene_ids": [
+        13,
+        14,
+        15,
+        16
+      ],
+      "hook_narration": "Cut the space economy to one hundred dollars. Rockets are in the leftovers.",
+      "hook_text": "ROCKETS ARE LEFTOVERS"
+    },
+    {
+      "scene_ids": [
+        9,
+        10,
+        11
+      ],
+      "hook_narration": "Seventy-seven percent of Europe's downstream space market is one thing: navigation.",
+      "hook_text": "SPACE'S QUIET MONSTER"
+    }
+  ],
+  "thumbnail_idea": {
+    "text": "ROCKETS: LEFTOVERS?",
+    "highlight": "LEFTOVERS",
+    "doodle": "rocket on a $100 bill"
+  }
+}

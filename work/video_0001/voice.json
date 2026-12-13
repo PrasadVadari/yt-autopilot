@@ -1,0 +1,609 @@
+{
+  "voice": "am_michael",
+  "total_seconds": 307.62,
+  "scenes": [
+    {
+      "wav": "scene_001.wav",
+      "duration": 12.039,
+      "sentences": [
+        {
+          "text": "Space made six hundred eighty-six billion dollars in twenty twenty-five.",
+          "start": 0.0,
+          "end": 4.597
+        },
+        {
+          "text": "Guess how much is rockets?",
+          "start": 4.857,
+          "end": 6.42
+        },
+        {
+          "text": "Spoiler: they're in the leftovers.",
+          "start": 6.784,
+          "end": 8.757
+        },
+        {
+          "text": "By the end, you'll see who really gets the money.",
+          "start": 9.017,
+          "end": 11.619
+        }
+      ],
+      "id": 1
+    },
+    {
+      "wav": "scene_002.wav",
+      "duration": 10.016,
+      "sentences": [
+        {
+          "text": "Meet Dana, a delivery driver.",
+          "start": 0.0,
+          "end": 2.14
+        },
+        {
+          "text": "She follows her phone everywhere, and she figures every space dollar goes to rockets.",
+          "start": 2.4,
+          "end": 7.508
+        },
+        {
+          "text": "Then her phone says, turn left.",
+          "start": 7.768,
+          "end": 9.596
+        }
+      ],
+      "id": 2
+    },
+    {
+      "wav": "scene_003.wav",
+      "duration": 9.365,
+      "sentences": [
+        {
+          "text": "That voice comes from satellites overhead.",
+          "start": 0.0,
+          "end": 2.271
+        },
+        {
+          "text": "So Dana decides to read the whole space invoice, line by line.",
+          "start": 2.531,
+          "end": 6.736
+        },
+        {
+          "text": "The biggest surprise comes last.",
+          "start": 6.996,
+          "end": 8.945
+        }
+      ],
+      "id": 3
+    },
+    {
+      "wav": "scene_004.wav",
+      "duration": 19.208,
+      "sentences": [
+        {
+          "text": "The total comes from the Space Foundation's count for twenty twenty-five, published in July twenty twenty-six.",
+          "start": 0.0,
+          "end": 6.799
+        },
+        {
+          "text": "It's the latest full-year count I found.",
+          "start": 7.059,
+          "end": 9.354
+        },
+        {
+          "text": "Six hundred eighty-six billion dollars, up twelve percent from the year before.",
+          "start": 9.614,
+          "end": 14.542
+        },
+        {
+          "text": "Other counters get different totals, depending on what they include.",
+          "start": 14.802,
+          "end": 18.788
+        }
+      ],
+      "id": 4
+    },
+    {
+      "wav": "scene_005.wav",
+      "duration": 16.782,
+      "sentences": [
+        {
+          "text": "Line one: governments.",
+          "start": 0.0,
+          "end": 1.493
+        },
+        {
+          "text": "About one hundred forty-one billion dollars, spread across fifty-three national budgets.",
+          "start": 1.753,
+          "end": 7.478
+        },
+        {
+          "text": "That's roughly one dollar in every five.",
+          "start": 7.738,
+          "end": 10.132
+        },
+        {
+          "text": "Still, that's a lot of public money.",
+          "start": 10.392,
+          "end": 12.353
+        },
+        {
+          "text": "Dana expected more.",
+          "start": 12.613,
+          "end": 14.026
+        },
+        {
+          "text": "Taxpayers are not the main customer.",
+          "start": 14.286,
+          "end": 16.362
+        }
+      ],
+      "id": 5
+    },
+    {
+      "wav": "scene_006.wav",
+      "duration": 17.334,
+      "sentences": [
+        {
+          "text": "One country dominates that line.",
+          "start": 0.0,
+          "end": 2.089
+        },
+        {
+          "text": "The United States makes up fifty-seven percent of all government space budgets.",
+          "start": 2.349,
+          "end": 7.271
+        },
+        {
+          "text": "That's about eighty billion dollars, by my math.",
+          "start": 7.531,
+          "end": 10.368
+        },
+        {
+          "text": "The rest of the world splits the other forty-three percent.",
+          "start": 10.628,
+          "end": 13.613
+        },
+        {
+          "text": "Government space is mostly an American story.",
+          "start": 13.873,
+          "end": 16.913
+        }
+      ],
+      "id": 6
+    },
+    {
+      "wav": "scene_007.wav",
+      "duration": 16.78,
+      "sentences": [
+        {
+          "text": "Line two: commercial.",
+          "start": 0.0,
+          "end": 1.276
+        },
+        {
+          "text": "Five hundred forty-four billion dollars, or seventy-nine percent of the whole bill.",
+          "start": 1.536,
+          "end": 7.1
+        },
+        {
+          "text": "That's nearly four out of every five dollars.",
+          "start": 7.36,
+          "end": 10.056
+        },
+        {
+          "text": "Dana pictured a government project.",
+          "start": 10.316,
+          "end": 12.529
+        },
+        {
+          "text": "It's mostly a business selling to ordinary people, like her.",
+          "start": 12.789,
+          "end": 16.36
+        }
+      ],
+      "id": 7
+    },
+    {
+      "wav": "scene_008.wav",
+      "duration": 14.337,
+      "sentences": [
+        {
+          "text": "So where are the rockets inside that commercial pile?",
+          "start": 0.0,
+          "end": 2.881
+        },
+        {
+          "text": "Rockets feel like the whole show, so Dana guesses a third.",
+          "start": 3.245,
+          "end": 6.887
+        },
+        {
+          "text": "Wrong.",
+          "start": 7.147,
+          "end": 7.767
+        },
+        {
+          "text": "Far smaller.",
+          "start": 8.027,
+          "end": 9.046
+        },
+        {
+          "text": "Her jaw drops.",
+          "start": 9.306,
+          "end": 10.524
+        },
+        {
+          "text": "Let's slice the pile, starting with the biggest line.",
+          "start": 10.784,
+          "end": 13.917
+        }
+      ],
+      "id": 8
+    },
+    {
+      "wav": "scene_009.wav",
+      "duration": 17.408,
+      "sentences": [
+        {
+          "text": "Satellite services.",
+          "start": 0.0,
+          "end": 1.374
+        },
+        {
+          "text": "About forty-one percent of commercial revenue.",
+          "start": 1.634,
+          "end": 4.371
+        },
+        {
+          "text": "That's roughly two hundred twenty-three billion dollars, by my math.",
+          "start": 4.631,
+          "end": 8.614
+        },
+        {
+          "text": "It includes the positioning and timing signals that just told Dana to turn left.",
+          "start": 8.874,
+          "end": 14.166
+        },
+        {
+          "text": "Her phone relies on this line every day.",
+          "start": 14.427,
+          "end": 16.988
+        }
+      ],
+      "id": 9
+    },
+    {
+      "wav": "scene_010.wav",
+      "duration": 20.924,
+      "sentences": [
+        {
+          "text": "Europe's space agency sees the same pattern.",
+          "start": 0.0,
+          "end": 2.937
+        },
+        {
+          "text": "For twenty twenty-five it counts about four hundred ninety billion euros downstream, meaning services used on Earth.",
+          "start": 3.197,
+          "end": 11.112
+        },
+        {
+          "text": "Upstream, the building and launching, is only seventy-five billion euros.",
+          "start": 11.372,
+          "end": 16.28
+        },
+        {
+          "text": "Those are euros, not dollars, so don't compare them directly.",
+          "start": 16.54,
+          "end": 20.504
+        }
+      ],
+      "id": 10
+    },
+    {
+      "wav": "scene_011.wav",
+      "duration": 17.204,
+      "sentences": [
+        {
+          "text": "And inside that downstream pile, satellite navigation alone is seventy-seven percent.",
+          "start": 0.0,
+          "end": 5.928
+        },
+        {
+          "text": "Your map app.",
+          "start": 6.188,
+          "end": 7.196
+        },
+        {
+          "text": "Your ride share.",
+          "start": 7.456,
+          "end": 8.495
+        },
+        {
+          "text": "Your phone's clock.",
+          "start": 8.755,
+          "end": 9.994
+        },
+        {
+          "text": "Most of us use it without ever noticing.",
+          "start": 10.254,
+          "end": 12.868
+        },
+        {
+          "text": "Navigation is the quiet monster of the space economy.",
+          "start": 13.128,
+          "end": 16.785
+        }
+      ],
+      "id": 11
+    },
+    {
+      "wav": "scene_012.wav",
+      "duration": 17.098,
+      "sentences": [
+        {
+          "text": "Line three: ground equipment.",
+          "start": 0.0,
+          "end": 1.864
+        },
+        {
+          "text": "The dishes, chips and receivers that turn a satellite signal into something useful.",
+          "start": 2.124,
+          "end": 7.198
+        },
+        {
+          "text": "Think car navigation units and home satellite dishes.",
+          "start": 7.458,
+          "end": 11.07
+        },
+        {
+          "text": "Together with satellite services, it makes up more than three quarters of commercial revenue.",
+          "start": 11.33,
+          "end": 16.678
+        }
+      ],
+      "id": 12
+    },
+    {
+      "wav": "scene_013.wav",
+      "duration": 17.211,
+      "sentences": [
+        {
+          "text": "Shrink the whole bill to one hundred dollars.",
+          "start": 0.0,
+          "end": 2.518
+        },
+        {
+          "text": "Rounded, by my math: about twenty-one go to governments.",
+          "start": 2.778,
+          "end": 6.44
+        },
+        {
+          "text": "About thirty-three go to satellite services.",
+          "start": 6.7,
+          "end": 9.459
+        },
+        {
+          "text": "Ground equipment takes more than a quarter.",
+          "start": 9.719,
+          "end": 11.977
+        },
+        {
+          "text": "Everything else, launch included, fights over less than twenty dollars.",
+          "start": 12.237,
+          "end": 16.791
+        }
+      ],
+      "id": 13
+    },
+    {
+      "wav": "scene_014.wav",
+      "duration": 17.569,
+      "sentences": [
+        {
+          "text": "That leftover bucket is crowded.",
+          "start": 0.0,
+          "end": 1.962
+        },
+        {
+          "text": "Satellite manufacturing grew sixty-seven percent.",
+          "start": 2.222,
+          "end": 5.677
+        },
+        {
+          "text": "In-space servicing and space tracking grew almost forty-three percent.",
+          "start": 5.937,
+          "end": 10.145
+        },
+        {
+          "text": "All of them share that last slice with the rockets.",
+          "start": 10.405,
+          "end": 13.154
+        },
+        {
+          "text": "Remember, that slice is under a quarter of commercial revenue.",
+          "start": 13.414,
+          "end": 17.149
+        }
+      ],
+      "id": 14
+    },
+    {
+      "wav": "scene_015.wav",
+      "duration": 16.733,
+      "sentences": [
+        {
+          "text": "Last line on the invoice.",
+          "start": 0.0,
+          "end": 1.655
+        },
+        {
+          "text": "Launch.",
+          "start": 1.915,
+          "end": 2.621
+        },
+        {
+          "text": "The report says launch revenue grew forty-nine percent.",
+          "start": 2.881,
+          "end": 6.352
+        },
+        {
+          "text": "But growth is not size.",
+          "start": 6.612,
+          "end": 8.277
+        },
+        {
+          "text": "A fast-growing slice of the leftover slice is still a small slice.",
+          "start": 8.537,
+          "end": 12.838
+        },
+        {
+          "text": "Launch is real money, but it isn't the biggest line.",
+          "start": 13.098,
+          "end": 16.313
+        }
+      ],
+      "id": 15
+    },
+    {
+      "wav": "scene_016.wav",
+      "duration": 16.69,
+      "sentences": [
+        {
+          "text": "Here's the surprise.",
+          "start": 0.0,
+          "end": 1.262
+        },
+        {
+          "text": "The part every video films sits inside the leftover slice.",
+          "start": 1.522,
+          "end": 5.399
+        },
+        {
+          "text": "Launch is not the product.",
+          "start": 5.66,
+          "end": 7.35
+        },
+        {
+          "text": "It's the delivery truck.",
+          "start": 7.61,
+          "end": 9.017
+        },
+        {
+          "text": "The truck matters.",
+          "start": 9.277,
+          "end": 10.389
+        },
+        {
+          "text": "It's just not where most of the money lands.",
+          "start": 10.649,
+          "end": 13.03
+        },
+        {
+          "text": "And Dana spends her days as a delivery driver.",
+          "start": 13.29,
+          "end": 16.27
+        }
+      ],
+      "id": 16
+    },
+    {
+      "wav": "scene_017.wav",
+      "duration": 19.416,
+      "sentences": [
+        {
+          "text": "A fair warning.",
+          "start": 0.0,
+          "end": 1.078
+        },
+        {
+          "text": "These are twenty twenty-five numbers, and counters disagree.",
+          "start": 1.338,
+          "end": 5.052
+        },
+        {
+          "text": "They came out in July, so later revisions could shift them.",
+          "start": 5.312,
+          "end": 8.981
+        },
+        {
+          "text": "Europe's own totals add up to about five hundred sixty-five billion euros, by my math.",
+          "start": 9.241,
+          "end": 15.288
+        },
+        {
+          "text": "Trust the shape of the bill.",
+          "start": 15.548,
+          "end": 16.954
+        },
+        {
+          "text": "Treat the decimals as rough.",
+          "start": 17.214,
+          "end": 18.996
+        }
+      ],
+      "id": 17
+    },
+    {
+      "wav": "scene_018.wav",
+      "duration": 15.495,
+      "sentences": [
+        {
+          "text": "Here's your takeaway.",
+          "start": 0.0,
+          "end": 1.294
+        },
+        {
+          "text": "When you see a space headline, ask which line of the invoice it touches.",
+          "start": 1.554,
+          "end": 5.784
+        },
+        {
+          "text": "Launch, satellites, ground gear, or navigation?",
+          "start": 6.044,
+          "end": 8.922
+        },
+        {
+          "text": "That one question cuts through a lot of hype.",
+          "start": 9.286,
+          "end": 11.786
+        },
+        {
+          "text": "This is education, not financial advice.",
+          "start": 12.046,
+          "end": 15.075
+        }
+      ],
+      "id": 18
+    },
+    {
+      "wav": "scene_019.wav",
+      "duration": 16.01,
+      "sentences": [
+        {
+          "text": "So who really gets the money?",
+          "start": 0.0,
+          "end": 1.593
+        },
+        {
+          "text": "Governments, led by the United States, and companies selling services and ground gear to people like Dana.",
+          "start": 1.957,
+          "end": 8.652
+        },
+        {
+          "text": "The rocket is just the truck.",
+          "start": 8.912,
+          "end": 10.631
+        },
+        {
+          "text": "That's the ledger.",
+          "start": 10.891,
+          "end": 11.918
+        },
+        {
+          "text": "If you like seeing the numbers behind space, subscribe.",
+          "start": 12.178,
+          "end": 15.59
+        }
+      ],
+      "id": 19
+    }
+  ]
+}

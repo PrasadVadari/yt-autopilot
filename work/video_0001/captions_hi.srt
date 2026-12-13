@@ -1,0 +1,411 @@
+1
+00:00:00,000 --> 00:00:04,597
+Space made six hundred eighty-six billion dollars in twenty twenty-five.
+
+2
+00:00:04,857 --> 00:00:06,420
+Guess how much is rockets?
+
+3
+00:00:06,784 --> 00:00:08,757
+Spoiler: they're in the leftovers.
+
+4
+00:00:09,017 --> 00:00:11,619
+By the end, you'll see who really gets the money.
+
+5
+00:00:12,039 --> 00:00:14,179
+Meet Dana, a delivery driver.
+
+6
+00:00:14,439 --> 00:00:18,878
+She follows her phone everywhere, and she figures every space dollar goes
+
+7
+00:00:18,878 --> 00:00:19,547
+to rockets.
+
+8
+00:00:19,807 --> 00:00:21,635
+Then her phone says, turn left.
+
+9
+00:00:22,055 --> 00:00:24,326
+That voice comes from satellites overhead.
+
+10
+00:00:24,586 --> 00:00:28,791
+So Dana decides to read the whole space invoice, line by line.
+
+11
+00:00:29,051 --> 00:00:31,000
+The biggest surprise comes last.
+
+12
+00:00:31,420 --> 00:00:36,597
+The total comes from the Space Foundation's count for twenty twenty-five, published
+
+13
+00:00:36,597 --> 00:00:38,219
+in July twenty twenty-six.
+
+14
+00:00:38,479 --> 00:00:40,774
+It's the latest full-year count I found.
+
+15
+00:00:41,034 --> 00:00:45,962
+Six hundred eighty-six billion dollars, up twelve percent from the year before.
+
+16
+00:00:46,222 --> 00:00:50,208
+Other counters get different totals, depending on what they include.
+
+17
+00:00:50,628 --> 00:00:52,121
+Line one: governments.
+
+18
+00:00:52,381 --> 00:00:58,106
+About one hundred forty-one billion dollars, spread across fifty-three national budgets.
+
+19
+00:00:58,366 --> 00:01:00,760
+That's roughly one dollar in every five.
+
+20
+00:01:01,020 --> 00:01:02,981
+Still, that's a lot of public money.
+
+21
+00:01:03,241 --> 00:01:04,654
+Dana expected more.
+
+22
+00:01:04,914 --> 00:01:06,990
+Taxpayers are not the main customer.
+
+23
+00:01:07,410 --> 00:01:09,499
+One country dominates that line.
+
+24
+00:01:09,759 --> 00:01:14,681
+The United States makes up fifty-seven percent of all government space budgets.
+
+25
+00:01:14,941 --> 00:01:17,778
+That's about eighty billion dollars, by my math.
+
+26
+00:01:18,038 --> 00:01:21,023
+The rest of the world splits the other forty-three percent.
+
+27
+00:01:21,283 --> 00:01:24,323
+Government space is mostly an American story.
+
+28
+00:01:24,744 --> 00:01:26,020
+Line two: commercial.
+
+29
+00:01:26,280 --> 00:01:31,844
+Five hundred forty-four billion dollars, or seventy-nine percent of the whole bill.
+
+30
+00:01:32,104 --> 00:01:34,800
+That's nearly four out of every five dollars.
+
+31
+00:01:35,060 --> 00:01:37,273
+Dana pictured a government project.
+
+32
+00:01:37,533 --> 00:01:41,104
+It's mostly a business selling to ordinary people, like her.
+
+33
+00:01:41,524 --> 00:01:44,405
+So where are the rockets inside that commercial pile?
+
+34
+00:01:44,769 --> 00:01:48,411
+Rockets feel like the whole show, so Dana guesses a third.
+
+35
+00:01:48,671 --> 00:01:49,291
+Wrong.
+
+36
+00:01:49,551 --> 00:01:50,570
+Far smaller.
+
+37
+00:01:50,830 --> 00:01:52,048
+Her jaw drops.
+
+38
+00:01:52,308 --> 00:01:55,441
+Let's slice the pile, starting with the biggest line.
+
+39
+00:01:55,861 --> 00:01:57,235
+Satellite services.
+
+40
+00:01:57,495 --> 00:02:00,232
+About forty-one percent of commercial revenue.
+
+41
+00:02:00,492 --> 00:02:04,475
+That's roughly two hundred twenty-three billion dollars, by my math.
+
+42
+00:02:04,735 --> 00:02:09,357
+It includes the positioning and timing signals that just told Dana to
+
+43
+00:02:09,357 --> 00:02:10,027
+turn left.
+
+44
+00:02:10,288 --> 00:02:12,849
+Her phone relies on this line every day.
+
+45
+00:02:13,269 --> 00:02:16,206
+Europe's space agency sees the same pattern.
+
+46
+00:02:16,466 --> 00:02:22,247
+For twenty twenty-five it counts about four hundred ninety billion euros downstream,
+
+47
+00:02:22,247 --> 00:02:24,381
+meaning services used on Earth.
+
+48
+00:02:24,641 --> 00:02:29,549
+Upstream, the building and launching, is only seventy-five billion euros.
+
+49
+00:02:29,809 --> 00:02:33,773
+Those are euros, not dollars, so don't compare them directly.
+
+50
+00:02:34,193 --> 00:02:40,121
+And inside that downstream pile, satellite navigation alone is seventy-seven percent.
+
+51
+00:02:40,381 --> 00:02:41,389
+Your map app.
+
+52
+00:02:41,649 --> 00:02:42,688
+Your ride share.
+
+53
+00:02:42,948 --> 00:02:44,187
+Your phone's clock.
+
+54
+00:02:44,447 --> 00:02:47,061
+Most of us use it without ever noticing.
+
+55
+00:02:47,321 --> 00:02:50,978
+Navigation is the quiet monster of the space economy.
+
+56
+00:02:51,397 --> 00:02:53,261
+Line three: ground equipment.
+
+57
+00:02:53,521 --> 00:02:58,162
+The dishes, chips and receivers that turn a satellite signal into something
+
+58
+00:02:58,162 --> 00:02:58,595
+useful.
+
+59
+00:02:58,855 --> 00:03:02,467
+Think car navigation units and home satellite dishes.
+
+60
+00:03:02,727 --> 00:03:06,971
+Together with satellite services, it makes up more than three quarters of
+
+61
+00:03:06,971 --> 00:03:08,075
+commercial revenue.
+
+62
+00:03:08,495 --> 00:03:11,013
+Shrink the whole bill to one hundred dollars.
+
+63
+00:03:11,273 --> 00:03:14,935
+Rounded, by my math: about twenty-one go to governments.
+
+64
+00:03:15,195 --> 00:03:17,954
+About thirty-three go to satellite services.
+
+65
+00:03:18,214 --> 00:03:20,472
+Ground equipment takes more than a quarter.
+
+66
+00:03:20,732 --> 00:03:25,286
+Everything else, launch included, fights over less than twenty dollars.
+
+67
+00:03:25,706 --> 00:03:27,668
+That leftover bucket is crowded.
+
+68
+00:03:27,928 --> 00:03:31,383
+Satellite manufacturing grew sixty-seven percent.
+
+69
+00:03:31,643 --> 00:03:35,851
+In-space servicing and space tracking grew almost forty-three percent.
+
+70
+00:03:36,111 --> 00:03:38,860
+All of them share that last slice with the rockets.
+
+71
+00:03:39,120 --> 00:03:42,855
+Remember, that slice is under a quarter of commercial revenue.
+
+72
+00:03:43,275 --> 00:03:44,930
+Last line on the invoice.
+
+73
+00:03:45,190 --> 00:03:45,896
+Launch.
+
+74
+00:03:46,156 --> 00:03:49,627
+The report says launch revenue grew forty-nine percent.
+
+75
+00:03:49,887 --> 00:03:51,552
+But growth is not size.
+
+76
+00:03:51,812 --> 00:03:56,113
+A fast-growing slice of the leftover slice is still a small slice.
+
+77
+00:03:56,373 --> 00:03:59,588
+Launch is real money, but it isn't the biggest line.
+
+78
+00:04:00,008 --> 00:04:01,270
+Here's the surprise.
+
+79
+00:04:01,530 --> 00:04:05,407
+The part every video films sits inside the leftover slice.
+
+80
+00:04:05,668 --> 00:04:07,358
+Launch is not the product.
+
+81
+00:04:07,618 --> 00:04:09,025
+It's the delivery truck.
+
+82
+00:04:09,285 --> 00:04:10,397
+The truck matters.
+
+83
+00:04:10,657 --> 00:04:13,038
+It's just not where most of the money lands.
+
+84
+00:04:13,298 --> 00:04:16,278
+And Dana spends her days as a delivery driver.
+
+85
+00:04:16,698 --> 00:04:17,776
+A fair warning.
+
+86
+00:04:18,036 --> 00:04:21,750
+These are twenty twenty-five numbers, and counters disagree.
+
+87
+00:04:22,010 --> 00:04:25,679
+They came out in July, so later revisions could shift them.
+
+88
+00:04:25,939 --> 00:04:31,203
+Europe's own totals add up to about five hundred sixty-five billion euros,
+
+89
+00:04:31,203 --> 00:04:31,986
+by my math.
+
+90
+00:04:32,246 --> 00:04:33,652
+Trust the shape of the bill.
+
+91
+00:04:33,912 --> 00:04:35,694
+Treat the decimals as rough.
+
+92
+00:04:36,114 --> 00:04:37,408
+Here's your takeaway.
+
+93
+00:04:37,668 --> 00:04:41,243
+When you see a space headline, ask which line of the invoice
+
+94
+00:04:41,243 --> 00:04:41,898
+it touches.
+
+95
+00:04:42,158 --> 00:04:45,036
+Launch, satellites, ground gear, or navigation?
+
+96
+00:04:45,400 --> 00:04:47,900
+That one question cuts through a lot of hype.
+
+97
+00:04:48,160 --> 00:04:51,189
+This is education, not financial advice.
+
+98
+00:04:51,609 --> 00:04:53,202
+So who really gets the money?
+
+99
+00:04:53,566 --> 00:04:58,667
+Governments, led by the United States, and companies selling services and ground
+
+100
+00:04:58,667 --> 00:05:00,261
+gear to people like Dana.
+
+101
+00:05:00,521 --> 00:05:02,240
+The rocket is just the truck.
+
+102
+00:05:02,500 --> 00:05:03,527
+That's the ledger.
+
+103
+00:05:03,787 --> 00:05:07,199
+If you like seeing the numbers behind space, subscribe.

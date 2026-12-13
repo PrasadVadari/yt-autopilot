@@ -1,0 +1,159 @@
+{
+  "chosen": {
+    "topic": "The global space economy in numbers: who earns the money",
+    "angle": "Break down the roughly trillion-dollar space economy by segment (satellite services, ground equipment, launch, government budgets) and show that launch is only a small slice.",
+    "why_now": "The OECD Space Economy at a Glance 2026 report is new, and 'space economy' videos have proven curiosity.",
+    "demand": 4,
+    "competition_gap": 4,
+    "data_availability": 5,
+    "evergreen": 5,
+    "advertiser_value": 5,
+    "risk_notes": "Definitions of 'space economy' vary by source. State the definition used and avoid the hype 'quadrillion' figures.",
+    "key_sources": [
+      "https://www.oecd.org/en/publications/the-space-economy-at-a-glance-2026_cbf9b240-en/full-report/shifting-market-dynamics-in-the-space-economy-concentration-diversification-and-value-creation_6d4bd29d",
+      "https://kpmg.com/kpmg-us/content/dam/kpmg/pdf/2026/kpmg-cosmos-2025-q4-final.pdf"
+    ],
+    "score": 4.5,
+    "structure": "invoice teardown: one launch or satellite, cost line by cost line, biggest surprise last"
+  },
+  "candidates": [
+    {
+      "topic": "What a Starship launch actually costs: the per-kilogram math",
+      "angle": "Build the cost per kg from the ground up (propellant, hardware amortization, refurbishment, flight rate) and compare it with Falcon 9, Atlas V and the Space Shuttle, showing which assumptions the 'under $200/kg' claims depend on.",
+      "why_now": "Starship catch and S-1 cost claims are in the news, and the Starship launch-cost video by Million Dollar Machines is a 269x outlier.",
+      "demand": 5,
+      "competition_gap": 3,
+      "data_availability": 4,
+      "evergreen": 4,
+      "advertiser_value": 4,
+      "risk_notes": "Many figures are projections or company claims, so label them as such. Avoid any stock framing.",
+      "key_sources": [
+        "https://www.analysysmason.com/research/content/short-reports/starship-launch-pricing/",
+        "https://satnews.com/2026/08/10/projected-starship-cost-collapse-redefines-low-earth-orbit-infrastructure-economics/",
+        "https://research.contrary.com/report/breaking-down-the-orbital-launch-market"
+      ]
+    },
+    {
+      "topic": "How SpaceX makes money: Starlink vs launch revenue breakdown",
+      "angle": "Use a revenue-per-launch versus revenue-per-subscriber model to show where the money comes from, rather than another headline about billions.",
+      "why_now": "Recent coverage of SpaceX's filings and finances, and the 400x outlier 'It's Not Rockets' video, show proven demand.",
+      "demand": 5,
+      "competition_gap": 2,
+      "data_availability": 3,
+      "evergreen": 3,
+      "advertiser_value": 5,
+      "risk_notes": "Financial figures may be unaudited or estimates. Explain only, with no valuation or buy/sell talk.",
+      "key_sources": [
+        "https://pitchbook.brightspotcdn.com/3e/83/00a6175e411ea88a75854be0d251/q1-2026-pitchbook-analyst-note-spacex-initiation-report-when-venus-and-jupiter-align-preview.pdf",
+        "https://research.contrary.com/report/breaking-down-the-orbital-launch-market"
+      ]
+    },
+    {
+      "topic": "Why phones talking to satellites is so hard: direct-to-cell engineering and economics",
+      "angle": "Explain the link budget, spectrum, satellite count and cost per subscriber with real numbers, comparing Starlink Direct-to-Cell and AST SpaceMobile.",
+      "why_now": "AST's launch target slipped again, Starlink Direct-to-Cell launched in Ukraine, and a satellite-phone service in Congo drew 108k views from a tiny channel.",
+      "demand": 4,
+      "competition_gap": 4,
+      "data_availability": 3,
+      "evergreen": 3,
+      "advertiser_value": 4,
+      "risk_notes": "Company timelines change often, so verify against FCC filings and press releases. Do not give investment commentary.",
+      "key_sources": [
+        "https://lightreading.com/satellite/ast-spacemobile-d2d-satellite-launch-target-slips-again",
+        "https://satnews.com/category/connectivity/"
+      ]
+    },
+    {
+      "topic": "Amazon Leo (Kuiper) vs Starlink: the economics of building a constellation",
+      "angle": "Compare cost per satellite, launches required, launch-cost disadvantage and subscriber economics to show why second place in LEO broadband is so hard.",
+      "why_now": "Amazon Leo has had further setbacks, and the Ellie in Space video on Amazon's rival in trouble got 215k views.",
+      "demand": 4,
+      "competition_gap": 3,
+      "data_availability": 3,
+      "evergreen": 3,
+      "advertiser_value": 4,
+      "risk_notes": "Amazon's costs are not fully disclosed, so use ranges and cite sources. Avoid speculation.",
+      "key_sources": [
+        "https://lightreading.com/satellite/spacex-s-starship-program-advances-as-amazon-leo-suffers-another-setback",
+        "https://satnews.com/category/launch/launch-providers/"
+      ]
+    },
+    {
+      "topic": "The reusable rocket price paradox: why reuse took years to get cheaper",
+      "angle": "Walk through the Falcon 9 reuse economics (booster cost share, refurbishment cost, flights per booster) and the price history to show when reuse actually broke even.",
+      "why_now": "New Glenn's booster recovery and Japan's reusable rocket are in the news, and short-form reusable-rocket economics videos perform well.",
+      "demand": 4,
+      "competition_gap": 4,
+      "data_availability": 4,
+      "evergreen": 5,
+      "advertiser_value": 4,
+      "risk_notes": "SpaceX's internal costs are estimates. Use NASA OIG and the public price list.",
+      "key_sources": [
+        "https://research.contrary.com/report/breaking-down-the-orbital-launch-market",
+        "https://satnews.com/category/booster-recovery/"
+      ]
+    },
+    {
+      "topic": "The global space economy in numbers: who earns the money",
+      "angle": "Break down the roughly trillion-dollar space economy by segment (satellite services, ground equipment, launch, government budgets) and show that launch is only a small slice.",
+      "why_now": "The OECD Space Economy at a Glance 2026 report is new, and 'space economy' videos have proven curiosity.",
+      "demand": 4,
+      "competition_gap": 4,
+      "data_availability": 5,
+      "evergreen": 5,
+      "advertiser_value": 5,
+      "risk_notes": "Definitions of 'space economy' vary by source. State the definition used and avoid the hype 'quadrillion' figures.",
+      "key_sources": [
+        "https://www.oecd.org/en/publications/the-space-economy-at-a-glance-2026_cbf9b240-en/full-report/shifting-market-dynamics-in-the-space-economy-concentration-diversification-and-value-creation_6d4bd29d",
+        "https://kpmg.com/kpmg-us/content/dam/kpmg/pdf/2026/kpmg-cosmos-2025-q4-final.pdf"
+      ],
+      "score": 4.5,
+      "structure": "invoice teardown: one launch or satellite, cost line by cost line, biggest surprise last"
+    },
+    {
+      "topic": "Data centers in orbit: do the physics and power numbers work?",
+      "angle": "Test the orbital data center idea against heat rejection, solar area, launch mass and cost per kW compared with a ground data center.",
+      "why_now": "The Nvidia orbital computer news and a 1-hour space data center video on this topic show interest.",
+      "demand": 4,
+      "competition_gap": 4,
+      "data_availability": 3,
+      "evergreen": 3,
+      "advertiser_value": 4,
+      "risk_notes": "A speculative area. Present it as an engineering feasibility check with explicit assumptions, and avoid hype or stock angles.",
+      "key_sources": [
+        "https://stocktwits.com/news-articles/markets/equity/spacex-week-nvidia-orbital-computer-tesla-merger-talks-rklb-fly-asts-leave-it-in-dust/cN54ZeMR9re",
+        "https://newspaceeconomy.ca/2026/11/28/how-will-spacex-starship-reshape-launch-satellites-in-space-servicing-and-commercial-orbital-markets/"
+      ]
+    },
+    {
+      "topic": "China's commercial launch race: LandSpace, reusability and price per kilogram",
+      "angle": "Compare Chinese commercial launchers with US and European providers on price per kg, reuse progress and flight cadence, using public launch data.",
+      "why_now": "LandSpace and Chinese catapult launch clips drew 100k to 1.3M views, and reusable launcher news is frequent.",
+      "demand": 4,
+      "competition_gap": 4,
+      "data_availability": 3,
+      "evergreen": 3,
+      "advertiser_value": 3,
+      "risk_notes": "Keep it neutral and non-political, and cite state media claims carefully. Verify the status of vehicles such as the SkyBow concept.",
+      "key_sources": [
+        "https://research.contrary.com/report/breaking-down-the-orbital-launch-market",
+        "https://satnews.com/category/booster-recovery/"
+      ]
+    },
+    {
+      "topic": "What happens to the satellites: the cost and engineering of keeping 60 satellites a week in orbit",
+      "angle": "Follow the life of a Starlink satellite from factory cost to launch, lifespan, deorbit and replacement cadence, and what this means for the cost per subscriber.",
+      "why_now": "Production of roughly 60 satellites a week and Starlink V3 deployments are in the news, and Starlink's growth is a recurring search theme.",
+      "demand": 4,
+      "competition_gap": 4,
+      "data_availability": 3,
+      "evergreen": 4,
+      "advertiser_value": 4,
+      "risk_notes": "Satellite unit costs are estimates, so use ranges. Verify the production-rate claim against a primary source.",
+      "key_sources": [
+        "https://globalfinancialjournal.beehiiv.com/p/what-60-satellites-a-week-are-really-building",
+        "https://lightreading.com/satellite/spacex-s-starship-program-advances-as-amazon-leo-suffers-another-setback"
+      ]
+    }
+  ]
+}

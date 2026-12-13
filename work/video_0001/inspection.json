@@ -1,0 +1,16 @@
+{
+  "ok": false,
+  "problems": [
+    "board: scene 9: texts overlap: 'Satellite services' / '41%'",
+    "board: scene 12: texts overlap: 'Ground equipment' / '75%'"
+  ],
+  "warnings": [],
+  "checks": {
+    "narration": {
+      "longest_silence_s": 0.6,
+      "clipped_share": 0.0,
+      "seconds": 307.6
+    },
+    "final_seconds": 307.6
+  }
+}
