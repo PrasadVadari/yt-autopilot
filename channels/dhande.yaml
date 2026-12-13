@@ -1,6 +1,6 @@
 # Channel: Dhande Ki Baat (the first channel). config.yaml already holds its settings, so only the
 # channel-specific switches live here. A new channel = a new file like this one + one GitHub secret.
-active: true
+active: false  # 13 Dec: paused by Prasad - full focus on 2 US channels (MBB + Receipt Math)
 active_since: '2026-12-06'  # nights before this date are not checked for missed videos
 channel:
   name: "Dhande Ki Baat"
