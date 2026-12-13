@@ -48,10 +48,15 @@ def tiles(w: int, h: int) -> int:
     return math.ceil(w / 512) * math.ceil(h / 512)
 
 
+# 13 Dec: our estimate said ~8,600 neurons when Cloudflare already refused (10,000), so real use is at least
+# ~20% higher than the price list suggests; count 1.3x to stay safe.
+REAL_FACTOR = 1.3
+
+
 def cost(model: str, w: int, h: int, n_refs: int = 0, steps: int = 4) -> float:
     if model == SCHNELL:
-        return tiles(1024, 1024) * 4.80 + steps * 9.60
-    return tiles(w, h) * 26.05 + n_refs * 5.37
+        return (tiles(1024, 1024) * 4.80 + steps * 9.60) * REAL_FACTOR
+    return (tiles(w, h) * 26.05 + n_refs * 5.37) * REAL_FACTOR
 
 
 class Budget:

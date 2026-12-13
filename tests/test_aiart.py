@@ -46,14 +46,14 @@ def test_generate_klein_with_ref_cache_and_budget(tmp_path, keys):
     url, kw = s.calls[0]
     assert url.endswith("flux-2-klein-4b") and "input_image_0" in kw["files"]
     assert Image.open(io.BytesIO(kw["files"]["input_image_0"][1])).width < 512
-    assert b._load()["images"] == 1 and b._load()["used"] == pytest.approx(4 * 26.05 + 5.37)
+    assert b._load()["images"] == 1 and b._load()["used"] == pytest.approx((4 * 26.05 + 5.37) * aiart.REAL_FACTOR, abs=0.01)
     aiart.generate("a hotel lobby", tmp_path / "b.jpg", refs=[ref], budget=b, session=s, cache_dir=tmp_path / "cache")
     assert len(s.calls) == 1                      # second time from cache
 
 
 def test_schnell_crops_square_and_budget_stops(tmp_path, keys):
     s = FakeSession(FakeResp(img=Image.new("RGB", (1024, 1024), "blue")))
-    b = aiart.Budget(tmp_path / "b.json", limit=60)
+    b = aiart.Budget(tmp_path / "b.json", limit=80)
     out = aiart.generate("rocket", tmp_path / "r.jpg", model=aiart.SCHNELL, budget=b, session=s)
     assert Image.open(out).size == (1024, 576) and "json" in s.calls[0][1]
     with pytest.raises(aiart.ArtUnavailable):
