@@ -85,10 +85,21 @@ Film rules: cut like a film: vary the framing from shot to shot (wide, then medi
 same place for a few shots while the story is there, then move on; the first shot of the video is the most
 striking picture of the story. Numbers as digits only in overlays ({money}); overlay text short and in {words};
 bars/line data only from the research sources.
-THUMBNAIL: "thumbnail_idea" also gets "scene": English description of the thumbnail background picture (15-40
-words, no narrator, no written text): the single most curiosity-making image of the story (the empty luxury
-hotel, the rocket on the pad, the shocked family at the bill), main subject on the LEFT half; the narrator is
-added on the right and 2-5 huge words on top."""
+THUMBNAIL (the click decides everything; study of thumbnails that won 0.6M-3M views on small channels):
+"thumbnail_idea" = {{"lines": [{{"text": "...", "style": "plain|box_red|box_yellow|brush|outline_yellow"}}, ...2-3
+lines, 3-9 words in total], "scene": "...", "sticker": "optional price tag text, e.g. $15/MO", "arrow": true|false,
+"text": "all lines joined", "highlight": "the punch word"}}.
+- WORDS make a curiosity gap the viewer cannot close without clicking: a specific small number + a contradiction
+  ("$1.50 HOT DOG / $5 BILLION PROFIT?"), a direct question about money ("WHO REALLY PAYS FOR YOUR $15 GYM?"), an
+  accusation or reveal ("THEY WANT YOU TO QUIT", "THE REAL GAME"), or an insider phrase ("NOBODY TELLS YOU THIS").
+  Never repeat the video title word for word; never more than 9 words; no clickbait the video does not pay off.
+- STYLES: mix 2-3 different styles, like the references: line 1 plain (white, black outline), the key phrase in
+  box_red or box_yellow or brush, the punch number/word as outline_yellow (drawn 30 % bigger).
+- "scene": English, 20-45 words: the host ACTING in the story's most striking moment with a strong facial
+  expression (shocked at a bill, eating, pointing, thinking with a hand on the chin, holding the product), the
+  story's main object big in the lower left, money props (stacks of cash, coins, a receipt) where they fit; no
+  written text in the picture. "arrow": true when an arrow to the object adds curiosity. "sticker": a price tag
+  when one price is the hook."""
 
 
 RETENTION_RULES = """RETENTION RULES (research 13 Dec 2026; YouTube pays for watch time, and the first 30 seconds decide
@@ -101,6 +112,10 @@ whether a video is shown to more people):
 - At the middle (~50 %) a turn: a surprising fact, a twist, or a new character's situation; the middle is where
   viewers leave most after the hook.
 - Concrete worked examples with simple numbers (one person, one bill) beat abstract explanation.
+- Tell it as a STORY the viewer lives through, like a film: one main person (give them a name and a "cast"
+  entry) whose situation opens the video, gets worse or stranger in the middle, and is resolved at the end; the
+  facts and numbers are the plot twists, not a lecture. Vivid, visual sentences (the receipt is longer than her
+  arm) help the pictures; short sentences, spoken like a friend who knows the secret.
 - The end pays off the opening loop with a callback to the first example, then one short line of value for the
   viewer; the subscribe line is one sentence at the very end.
 - Never repeat the same point twice; never pad; every sentence must move the story.
