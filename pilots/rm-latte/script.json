@@ -1,0 +1,137 @@
+{
+ "working_title": "The Real Cost of a $5 Latte",
+ "summary": "A daily coffee habit costs far more than its price tag once you count time.",
+ "open_loop": "What does a five dollar latte really cost?",
+ "cast": [],
+ "sources": [
+  {
+   "title": "Investor.gov compound interest calculator (SEC)",
+   "url": "https://www.investor.gov/financial-tools-calculators/calculators/compound-interest-calculator"
+  }
+ ],
+ "shorts": [],
+ "thumbnail_idea": {
+  "text": "THE $122K LATTE",
+  "highlight": "$122K",
+  "visual_scene_id": 1
+ },
+ "scenes": [
+  {
+   "id": 1,
+   "section": "Hook",
+   "narration": "A latte costs five dollars. That does not sound like much. But the receipt you never see is a lot longer.",
+   "beats": [
+    {
+     "at": 0,
+     "type": "number",
+     "scene": "close-up of a barista handing a latte across a cozy cafe counter, morning light",
+     "char": false,
+     "camera": "push-in",
+     "value": 5,
+     "prefix": "$",
+     "label": "one latte"
+    },
+    {
+     "at": 1,
+     "type": "scene",
+     "scene": "the host sitting at a cafe table shrugging with a coffee cup, relaxed smile",
+     "char": true,
+     "camera": "pan-right"
+    },
+    {
+     "at": 2,
+     "type": "scene",
+     "scene": "the host pulling an extremely long paper receipt out of a coffee cup, surprised face, cafe background",
+     "char": true,
+     "camera": "pull-out"
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "section": "The math",
+   "narration": "Five work days a week is twenty-five dollars. Over a year, that is about thirteen hundred dollars. Now imagine putting that money in an index fund instead, earning seven percent a year.",
+   "beats": [
+    {
+     "at": 0,
+     "type": "scene",
+     "scene": "five coffee cups lined up on an office desk next to a calendar showing a work week, morning sun",
+     "char": false,
+     "camera": "pan-left"
+    },
+    {
+     "at": 1,
+     "type": "number",
+     "scene": "a big wall calendar with a coffee cup drawn on every weekday, a pile of dollar bills growing beside it",
+     "char": false,
+     "camera": "rise",
+     "value": 1300,
+     "prefix": "$",
+     "label": "lattes in one year"
+    },
+    {
+     "at": 2,
+     "type": "scene",
+     "scene": "the host at a kitchen table moving dollar bills from a coffee jar into a small piggy bank, thoughtful",
+     "char": true,
+     "camera": "push-in"
+    },
+    {
+     "at": 2,
+     "type": "line",
+     "scene": "a small green plant growing out of a pile of coins, getting bigger, sunlight, symbolic of compound growth",
+     "char": false,
+     "camera": "rise",
+     "word": "seven",
+     "label": "$1,300 a year at 7%",
+     "prefix": "$",
+     "points": [
+      0,
+      18000,
+      53000,
+      122800
+     ],
+     "labels": [
+      "Year 0",
+      "10",
+      "20",
+      "30"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "section": "Payoff",
+   "narration": "After thirty years, the coffee money would be worth about one hundred twenty-two thousand dollars. So the latte was never five dollars. You decide if it is worth it.",
+   "beats": [
+    {
+     "at": 0,
+     "type": "number",
+     "scene": "an older couple on a porch counting a big stack of money happily, sunset, house behind",
+     "char": false,
+     "camera": "push-in",
+     "value": 122800,
+     "prefix": "$",
+     "label": "after 30 years at 7%"
+    },
+    {
+     "at": 1,
+     "type": "stamp",
+     "scene": "a single latte cup on a table with a glowing price tag hanging from it, dramatic light",
+     "char": false,
+     "camera": "push-in",
+     "text": "$122K",
+     "sub": "the real price tag"
+    },
+    {
+     "at": 2,
+     "type": "scene",
+     "scene": "the host smiling and raising a coffee cup to the viewer like a toast, cozy cafe, warm light",
+     "char": true,
+     "camera": "push-in-left"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,160 @@
+{
+ "working_title": "How Costco Makes Money From a $1.50 Hot Dog",
+ "summary": "Costco's food court loses on price but the membership fee is the real business.",
+ "open_loop": "Why would a store sell a hot dog for less than it costs?",
+ "cast": [],
+ "sources": [
+  {
+   "title": "Costco Wholesale annual report (Form 10-K) fiscal 2024",
+   "url": "https://investor.costco.com/financials/annual-reports-and-proxy-statements/"
+  }
+ ],
+ "shorts": [],
+ "thumbnail_idea": {
+  "text": "$1.50... STILL RICH?",
+  "highlight": "RICH?",
+  "visual_scene_id": 1
+ },
+ "scenes": [
+  {
+   "id": 1,
+   "section": "Hook",
+   "narration": "Since 1985, a hot dog and a soda at Costco have cost one dollar fifty. Prices almost tripled since then. Costco never moved. So how does a company get rich selling something this cheap?",
+   "beats": [
+    {
+     "at": 0,
+     "type": "scene",
+     "scene": "wide shot of a busy warehouse store food court with families eating hot dogs at red tables, bright cheerful light",
+     "char": false,
+     "camera": "pan-right"
+    },
+    {
+     "at": 0,
+     "type": "number",
+     "scene": "close-up of a hot dog and a paper soda cup on a tray, steam rising, food court in the background",
+     "char": false,
+     "camera": "push-in",
+     "word": "fifty",
+     "value": 1.5,
+     "prefix": "$",
+     "label": "hot dog + soda since 1985"
+    },
+    {
+     "at": 1,
+     "type": "scene",
+     "scene": "a long row of price tags on a supermarket shelf flipping upward, numbers rising, symbolic of inflation",
+     "char": false,
+     "camera": "rise"
+    },
+    {
+     "at": 2,
+     "type": "scene",
+     "scene": "the host standing next to the food court counter, arms open, puzzled expression, warehouse store behind",
+     "char": true,
+     "camera": "push-in-left"
+    },
+    {
+     "at": 3,
+     "type": "scene",
+     "scene": "close-up of the host raising one eyebrow with a curious smile, holding a hot dog, warm light",
+     "char": true,
+     "camera": "push-in"
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "section": "The real product",
+   "narration": "Here is the trick. The hot dog is not the product. You are. To walk through the door, you pay a membership fee of sixty-five dollars a year, and most people renew.",
+   "beats": [
+    {
+     "at": 0,
+     "type": "scene",
+     "scene": "the host pointing at the camera with a knowing grin, warehouse aisles with tall shelves behind",
+     "char": true,
+     "camera": "push-in"
+    },
+    {
+     "at": 1,
+     "type": "stamp",
+     "scene": "a single hot dog on a pedestal in an empty spotlight, dramatic museum style lighting",
+     "char": false,
+     "camera": "push-in",
+     "text": "BAIT",
+     "sub": "the hot dog is not the product"
+    },
+    {
+     "at": 3,
+     "type": "number",
+     "scene": "shoppers showing a membership card at the entrance of a huge warehouse store, morning crowd",
+     "char": false,
+     "camera": "pan-left",
+     "word": "sixty-five",
+     "value": 65,
+     "prefix": "$",
+     "label": "membership fee per year"
+    },
+    {
+     "at": 4,
+     "type": "scene",
+     "scene": "a long happy queue of shoppers with big carts at the store entrance, sunny morning, wide shot",
+     "char": false,
+     "camera": "pull-out"
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "section": "The math",
+   "narration": "Those fees brought in about four point eight billion dollars in fiscal twenty twenty-four. That is roughly two thirds of the company's entire profit. The hot dog just makes sure you come back.",
+   "beats": [
+    {
+     "at": 0,
+     "type": "number",
+     "scene": "a giant stack of membership cards turning into a mountain of gold coins, symbolic, warm light",
+     "char": false,
+     "camera": "rise",
+     "value": 4.8,
+     "prefix": "$",
+     "unit": "B",
+     "label": "membership fees, fiscal 2024"
+    },
+    {
+     "at": 1,
+     "type": "bars",
+     "scene": "the host standing next to a tall pile of coins split into two parts, measuring it with a tape, focused",
+     "char": true,
+     "camera": "push-in",
+     "title": "Where the profit comes from",
+     "prefix": "$",
+     "suffix": "B",
+     "items": [
+      {
+       "label": "Fees",
+       "value": 4.8
+      },
+      {
+       "label": "Net profit",
+       "value": 7.4
+      }
+     ]
+    },
+    {
+     "at": 2,
+     "type": "scene",
+     "scene": "a family laughing at a food court table with hot dogs, the parent holding a membership card, cozy light",
+     "char": false,
+     "camera": "push-in"
+    },
+    {
+     "at": 2,
+     "type": "scene",
+     "scene": "the host smiling and walking towards the exit with a full shopping cart, waving goodbye",
+     "char": true,
+     "camera": "pull-out",
+     "word": "back"
+    }
+   ]
+  }
+ ]
+}

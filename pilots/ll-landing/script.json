@@ -1,0 +1,126 @@
+{
+ "working_title": "Why SpaceX Lands Its Rockets",
+ "summary": "Reusing the booster is what turned rocket launches into a business.",
+ "open_loop": "Why land a rocket at all?",
+ "cast": [],
+ "sources": [
+  {
+   "title": "SpaceX Falcon 9 vehicle page and capabilities & services",
+   "url": "https://www.spacex.com/vehicles/falcon-9/"
+  }
+ ],
+ "shorts": [],
+ "thumbnail_idea": {
+  "text": "WHY LAND A ROCKET?",
+  "highlight": "LAND",
+  "visual_scene_id": 1
+ },
+ "scenes": [
+  {
+   "id": 1,
+   "section": "Hook",
+   "narration": "For sixty years, every rocket was thrown away after one flight. Imagine flying a jumbo jet once, then dumping it in the ocean. That was the space business.",
+   "beats": [
+    {
+     "at": 0,
+     "type": "scene",
+     "scene": "an old rocket launch from the 1960s with a crowd watching from a distance, vintage warm colors",
+     "char": false,
+     "camera": "pull-out"
+    },
+    {
+     "at": 1,
+     "type": "scene",
+     "scene": "a huge passenger jet falling into a stormy ocean with a big splash, dramatic symbolic illustration",
+     "char": false,
+     "camera": "push-in"
+    },
+    {
+     "at": 2,
+     "type": "scene",
+     "scene": "the host standing on a beach looking at rocket debris washing up, hands on hips, disbelieving",
+     "char": true,
+     "camera": "pan-right"
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "section": "The fix",
+   "narration": "SpaceX changed the math. The first stage of a Falcon nine flies back and lands upright, and the same booster has flown more than twenty-five times. The list price of a launch is about seventy million dollars.",
+   "beats": [
+    {
+     "at": 0,
+     "type": "scene",
+     "scene": "the host in a mission control room with big screens, pointing at a rocket on a screen, excited",
+     "char": true,
+     "camera": "push-in"
+    },
+    {
+     "at": 1,
+     "type": "scene",
+     "scene": "a rocket booster landing upright on a floating drone ship at sea, flames under it, waves, sunset",
+     "char": false,
+     "camera": "rise"
+    },
+    {
+     "at": 2,
+     "type": "number",
+     "scene": "a booster standing in a hangar covered in soot marks from many flights, workers checking it",
+     "char": false,
+     "camera": "pan-left",
+     "value": 25,
+     "suffix": "+",
+     "label": "flights by one booster"
+    },
+    {
+     "at": 3,
+     "type": "number",
+     "scene": "a sleek white rocket on a launch pad at dawn, steam rising, palm trees nearby",
+     "char": false,
+     "camera": "push-in",
+     "word": "seventy",
+     "value": 70,
+     "prefix": "$",
+     "unit": "M",
+     "label": "list price of one launch"
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "section": "Payoff",
+   "narration": "When the most expensive part comes home, every new flight costs far less to build. That is why one company now launches most of the world's satellites. And the next step is catching the whole rocket.",
+   "beats": [
+    {
+     "at": 0,
+     "type": "scene",
+     "scene": "a rocket booster flying back toward a landing pad above clouds, dramatic sky",
+     "char": false,
+     "camera": "push-in-left"
+    },
+    {
+     "at": 1,
+     "type": "scene",
+     "scene": "the host standing in front of a factory where rocket parts are built, smiling with a tablet",
+     "char": true,
+     "camera": "pan-right"
+    },
+    {
+     "at": 2,
+     "type": "scene",
+     "scene": "night sky full of small satellites orbiting the Earth, glowing lines, wide shot from space",
+     "char": false,
+     "camera": "pull-out"
+    },
+    {
+     "at": 3,
+     "type": "scene",
+     "scene": "giant mechanical arms on a launch tower catching a huge rocket booster in mid air, fire and smoke",
+     "char": false,
+     "camera": "push-in"
+    }
+   ]
+  }
+ ]
+}
