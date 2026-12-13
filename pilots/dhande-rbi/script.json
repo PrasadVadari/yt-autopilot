@@ -1,0 +1,1142 @@
+{
+ "working_title": "Growth 7.9% But RBI Hit the Brake: The Thermostat Story",
+ "summary": "On Dec 4, 2026 the RBI raised the repo rate by 50 bps to 6% even though growth is strong, because October retail inflation was 6.09%, above its 6% limit. Through Neha's home loan, her father's FD and Sunil's shop loan, the video shows in rupees how the hike reaches different people. The loan, FD and business-loan rates are labelled as illustrative examples.",
+ "open_loop": "If growth is this strong, why did the RBI press the brake? The answer is one hidden number: retail inflation of 6.09%.",
+ "cast": [
+  {
+   "id": "neha",
+   "name": "नेहा",
+   "name_en": "Neha",
+   "role": "home loan borrower",
+   "look": "a young Indian woman around 30, long black hair in a side braid, small bindi, teal kurti with white leggings, simple watch"
+  },
+  {
+   "id": "papa",
+   "name": "पापा",
+   "name_en": "Papa",
+   "role": "FD saver",
+   "look": "an Indian man around 62, grey hair and grey moustache, round glasses, cream kurta with a brown sleeveless sweater vest"
+  },
+  {
+   "id": "sunil",
+   "name": "सुनील",
+   "name_en": "Sunil",
+   "role": "kirana shop owner",
+   "look": "an Indian man around 40, slightly chubby, short hair, thin moustache, checked orange shirt, grey trousers"
+  }
+ ],
+ "scenes": [
+  {
+   "id": 1,
+   "section": "Hook",
+   "narration": "ग्रोथ सात दशमलव नौ प्रतिशत थी, फिर भी आरबीआई ने ब्याज बढ़ा दिया। पचास बेसिस पॉइंट, यानी आधा प्रतिशत, और दो महीने में दूसरी बार।",
+   "beats": [
+    {
+     "at": 0,
+     "type": "number",
+     "value": 7.9,
+     "from": 0,
+     "prefix": "",
+     "suffix": "%",
+     "unit": "",
+     "label": "GDP ग्रोथ, जुलाई-सितंबर 2026",
+     "scene": "close-up of a big glowing upward green growth arrow made of rupee coins rising over a city skyline of Mumbai at dusk, dramatic light",
+     "char": false,
+     "camera": "push-in"
+    },
+    {
+     "at": 0,
+     "word": "आरबीआई",
+     "type": "scene",
+     "scene": "wide shot of the grand old Reserve Bank of India style colonial headquarters building in Mumbai at golden hour, the host standing in front pointing at it with a puzzled look",
+     "char": true,
+     "camera": "pull-out"
+    },
+    {
+     "at": 1,
+     "word": "पचास",
+     "type": "number",
+     "value": 50,
+     "from": 0,
+     "prefix": "+",
+     "suffix": " bps",
+     "unit": "",
+     "label": "रेपो रेट बढ़ोतरी, 4 दिसंबर 2026",
+     "scene": "medium shot of a stern bank official's hand pressing a big red brake lever on a control panel, dramatic red light, sparks",
+     "char": false,
+     "camera": "push-in"
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "section": "Hook",
+   "narration": "गाड़ी तेज़ हो, तो ब्रेक कौन दबाता है? जवाब एक आँकड़े में है, जो आपकी थाली में बैठा है। आख़िर तक आप जान जाएँगे, ये आपकी जेब से कैसे जुड़ता है।",
+   "beats": [
+    {
+     "at": 0,
+     "type": "scene",
+     "scene": "a fast red sports car speeding on an Indian highway and a giant foot pressing a brake pedal, motion blur, cinematic",
+     "char": false,
+     "camera": "pan-right"
+    },
+    {
+     "at": 1,
+     "word": "थाली",
+     "type": "scene",
+     "scene": "top-down close-up of a steel Indian thali with rice, dal, sabzi, roti and a small price tag shaped like a percent sign, warm kitchen light",
+     "char": false,
+     "camera": "push-in"
+    },
+    {
+     "at": 2,
+     "word": "आख़िर",
+     "type": "scene",
+     "scene": "medium shot of the host holding a wallet and pointing at the viewer with a knowing smile, cozy study background with bookshelves",
+     "char": true,
+     "camera": "push-in-left"
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "section": "Neha's loan",
+   "narration": "मिलिए नेहा से। तीस लाख का होम लोन, बीस साल के लिए। वो सोचती है, ग्रोथ अच्छी है, तो ब्याज क्यों बढ़ेगा?",
+   "beats": [
+    {
+     "at": 0,
+     "type": "scene",
+     "scene": "medium shot of Neha standing in front of a modern apartment building in Pune holding house keys, smiling proudly",
+     "char": false,
+     "camera": "push-in",
+     "cast": [
+      "neha"
+     ]
+    },
+    {
+     "at": 1,
+     "word": "तीस",
+     "type": "number",
+     "value": 30,
+     "from": 0,
+     "prefix": "₹",
+     "suffix": "",
+     "unit": "लाख",
+     "label": "होम लोन, 20 साल",
+     "scene": "Neha sitting across a bank loan officer's desk signing a thick home loan file, bank branch interior, calm daylight",
+     "char": false,
+     "camera": "pan-left",
+     "cast": [
+      "neha"
+     ]
+    },
+    {
+     "at": 2,
+     "word": "ब्याज",
+     "type": "scene",
+     "scene": "close-up of Neha on her sofa reading business news on her phone, relaxed, a cup of chai on the table",
+     "char": false,
+     "camera": "push-in",
+     "cast": [
+      "neha"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "section": "Neha's loan",
+   "narration": "लेकिन रेपो रेट अब छह प्रतिशत है। अक्टूबर में पच्चीस बेसिस पॉइंट बढ़े, दिसंबर में पचास। दो महीने में कुल पचहत्तर। नेहा ने सुना, तो माथा पकड़ लिया।",
+   "beats": [
+    {
+     "at": 0,
+     "type": "number",
+     "value": 6,
+     "from": 5.5,
+     "prefix": "",
+     "suffix": "%",
+     "unit": "",
+     "label": "रेपो रेट, 4 दिसंबर 2026",
+     "scene": "a large old wall calendar showing December with a big red circle, a bank notice board blurred behind, dramatic light",
+     "char": false,
+     "camera": "push-in"
+    },
+    {
+     "at": 1,
+     "word": "अक्टूबर",
+     "type": "list",
+     "title": "दो झटके",
+     "items": [
+      "अक्टूबर: +25 bps",
+      "दिसंबर: +50 bps"
+     ],
+     "scene": "two stacked staircases going up with coins on each step, the second staircase taller, clean background, symbolic illustration",
+     "char": false,
+     "camera": "rise"
+    },
+    {
+     "at": 2,
+     "word": "पचहत्तर",
+     "type": "scene",
+     "scene": "the host standing beside a tall staircase of coins, gesturing upward with a serious expression, studio background",
+     "char": true,
+     "camera": "pull-out"
+    },
+    {
+     "at": 3,
+     "word": "माथा",
+     "type": "scene",
+     "scene": "close-up of Neha holding her head in both hands with a shocked worried face, looking at a phone notification, living room",
+     "char": false,
+     "camera": "push-in",
+     "cast": [
+      "neha"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "section": "Thermostat",
+   "narration": "समझिए, आरबीआई एक थर्मोस्टैट है। कमरा ज़्यादा गर्म हो, तो एसी तेज़ करता है। महँगाई वही गर्मी है, और ब्याज दर वही एसी। बस इतना सा खेल है।",
+   "beats": [
+    {
+     "at": 0,
+     "type": "scene",
+     "scene": "close-up of a large round wall thermostat dial with a needle, warm orange glow, the host's hand turning it",
+     "char": true,
+     "camera": "push-in"
+    },
+    {
+     "at": 1,
+     "word": "एसी",
+     "type": "versus",
+     "title": "कमरा गर्म हुआ",
+     "left": {
+      "icon": "bolt",
+      "label": "महँगाई = गर्मी",
+      "value": ""
+     },
+     "right": {
+      "icon": "percentage",
+      "label": "ब्याज दर = एसी",
+      "value": ""
+     },
+     "scene": "a crowded hot living room with people fanning themselves and an air conditioner on the wall blowing cool blue air",
+     "char": false,
+     "camera": "pan-right"
+    },
+    {
+     "at": 2,
+     "word": "महँगाई",
+     "type": "scene",
+     "scene": "split illustration: left side red hot vegetable market with rising price tags, right side a cool blue air conditioner, the host standing in the middle explaining",
+     "char": true,
+     "camera": "pull-out"
+    },
+    {
+     "at": 3,
+     "word": "खेल",
+     "type": "stamp",
+     "text": "बस इतना सा खेल",
+     "sub": "गर्मी बढ़ी, एसी तेज़",
+     "scene": "medium shot of the host smiling and snapping his fingers, simple warm background",
+     "char": true,
+     "camera": "push-in"
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "section": "Thermostat",
+   "narration": "ग्रोथ मतलब कमरे में भीड़ बढ़ना। ख़रीदार ज़्यादा हों और माल कम, तो दाम चढ़ने लगते हैं। भीड़ अच्छी है, पर गर्मी भी लाती है। तो सवाल है, कमरा कितना गर्म हुआ?",
+   "beats": [
+    {
+     "at": 0,
+     "word": "भीड़",
+     "type": "scene",
+     "scene": "wide shot of a packed Indian shopping mall with crowds of shoppers carrying bags, bright lights",
+     "char": false,
+     "camera": "pan-left"
+    },
+    {
+     "at": 1,
+     "word": "दाम",
+     "type": "line",
+     "label": "माँग बढ़ी तो दाम (समझाने का चित्र)",
+     "prefix": "",
+     "suffix": "",
+     "points": [
+      1,
+      2,
+      3,
+      5,
+      8
+     ],
+     "labels": [
+      "",
+      "",
+      "",
+      "",
+      ""
+     ],
+     "scene": "a busy vegetable stall where many customers reach for the last few tomatoes, the vendor raising a price board, crowded market",
+     "char": false,
+     "camera": "push-in"
+    },
+    {
+     "at": 2,
+     "word": "गर्मी",
+     "type": "scene",
+     "scene": "the host standing in a crowded hot room wiping sweat from his forehead with a handkerchief, smiling wryly",
+     "char": true,
+     "camera": "push-in-left"
+    },
+    {
+     "at": 3,
+     "word": "सवाल",
+     "type": "scene",
+     "scene": "close-up of a big glass thermometer on a wall with the red line climbing high, heat haze",
+     "char": false,
+     "camera": "rise"
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "section": "The reveal",
+   "narration": "अब असली आँकड़ा, जो आपकी थाली में बैठा है। अक्टूबर दो हज़ार छब्बीस में खुदरा महँगाई छह दशमलव शून्य नौ प्रतिशत रही। आरबीआई की ऊपरी सीमा छह प्रतिशत है। कमरा सीमा से ज़्यादा गर्म हो चुका था।",
+   "beats": [
+    {
+     "at": 0,
+     "type": "scene",
+     "scene": "the host at a kitchen table lifting the lid off a steel thali dish revealing a glowing percent sign, dramatic reveal light",
+     "char": true,
+     "camera": "push-in"
+    },
+    {
+     "at": 1,
+     "word": "छह",
+     "type": "number",
+     "value": 6.09,
+     "from": 0,
+     "prefix": "",
+     "suffix": "%",
+     "unit": "",
+     "label": "खुदरा महँगाई, अक्टूबर 2026",
+     "scene": "a busy Indian sabzi mandi at morning with heaps of tomatoes, onions and vegetables, shoppers bargaining",
+     "char": false,
+     "camera": "pan-right"
+    },
+    {
+     "at": 2,
+     "word": "ऊपरी",
+     "type": "bars",
+     "title": "महँगाई बनाम सीमा",
+     "prefix": "",
+     "suffix": "%",
+     "items": [
+      {
+       "label": "सीमा",
+       "value": 6
+      },
+      {
+       "label": "अक्टूबर",
+       "value": 6.09
+      }
+     ],
+     "scene": "a tall red danger line painted across a wall with a measuring scale, water level rising just above it, symbolic",
+     "char": false,
+     "camera": "rise"
+    },
+    {
+     "at": 3,
+     "word": "गर्म",
+     "type": "scene",
+     "scene": "the host standing in a room glowing red hot, looking at a thermometer that has gone past the red line, alarmed face",
+     "char": true,
+     "camera": "push-in"
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "section": "The reveal",
+   "narration": "और बात सिर्फ़ सब्ज़ियों की नहीं थी। कोर महँगाई साल की शुरुआत में तीन दशमलव सात प्रतिशत थी। अक्टूबर तक वो चार दशमलव पाँच हो गई। यानी गर्मी धीरे-धीरे पूरे कमरे में फैल रही थी।",
+   "beats": [
+    {
+     "at": 0,
+     "type": "scene",
+     "scene": "wide shot of an Indian street with a pharmacy, a school, a barber shop and an auto rickshaw, ordinary daily life, warm light",
+     "char": false,
+     "camera": "pan-left"
+    },
+    {
+     "at": 1,
+     "word": "तीन",
+     "type": "bars",
+     "title": "कोर महँगाई (%)",
+     "prefix": "",
+     "suffix": "%",
+     "items": [
+      {
+       "label": "साल शुरू",
+       "value": 3.7
+      },
+      {
+       "label": "अक्टूबर",
+       "value": 4.5
+      }
+     ],
+     "scene": "a small calm orange flame on a gas stove at the start of the year, quiet kitchen, early morning",
+     "char": false,
+     "camera": "push-in"
+    },
+    {
+     "at": 2,
+     "word": "अक्टूबर",
+     "type": "number",
+     "value": 4.5,
+     "from": 3.7,
+     "prefix": "",
+     "suffix": "%",
+     "unit": "",
+     "label": "कोर महँगाई, अक्टूबर",
+     "scene": "the same gas stove flame now much bigger and spreading heat, steam rising, evening kitchen",
+     "char": false,
+     "camera": "push-in"
+    },
+    {
+     "at": 3,
+     "word": "फैल",
+     "type": "scene",
+     "scene": "a warm orange heat wave slowly spreading through a whole house, from kitchen to living room to bedroom, cutaway illustration",
+     "char": false,
+     "camera": "pull-out"
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "section": "The reveal",
+   "narration": "आरबीआई का अनुमान है कि इस वित्त वर्ष में औसत महँगाई पाँच दशमलव तीन प्रतिशत रहेगी। पर आगे की तिमाहियाँ गर्म हैं। अगली तीन तिमाहियों में महँगाई छह के आसपास रह सकती है। सोचिए, अगर ब्रेक न लगता?",
+   "beats": [
+    {
+     "at": 0,
+     "type": "number",
+     "value": 5.3,
+     "from": 0,
+     "prefix": "",
+     "suffix": "%",
+     "unit": "",
+     "label": "वित्त वर्ष 2027 महँगाई अनुमान",
+     "scene": "the host standing at a whiteboard in a meeting room drawing a forecast curve, focused expression",
+     "char": true,
+     "camera": "pan-right"
+    },
+    {
+     "at": 1,
+     "word": "तिमाहियाँ",
+     "type": "list",
+     "title": "आगे का अनुमान",
+     "items": [
+      "साल का औसत: 5.3%",
+      "अगली 3 तिमाही: 6% के आसपास"
+     ],
+     "scene": "four doors in a row labelled only by color, the doors further right glowing hotter orange and red, symbolic corridor",
+     "char": false,
+     "camera": "pan-right"
+    },
+    {
+     "at": 2,
+     "word": "छह",
+     "type": "scene",
+     "scene": "a weather-forecast style big screen showing a heat map of India in orange and red, empty newsroom",
+     "char": false,
+     "camera": "push-in"
+    },
+    {
+     "at": 3,
+     "word": "ब्रेक",
+     "type": "stamp",
+     "text": "ब्रेक न लगता?",
+     "sub": "गर्मी और बढ़ती",
+     "scene": "a car racing towards a cliff edge without brakes, dramatic, dusty road",
+     "char": false,
+     "camera": "push-in"
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "section": "Growth side",
+   "narration": "लेकिन दूसरा पलड़ा भी देखिए, ग्रोथ। जुलाई से सितंबर की तिमाही में जीडीपी सात दशमलव नौ प्रतिशत बढ़ी। आरबीआई का अपना अनुमान सात दशमलव दो था। पूरे साल का अनुमान अब सात दशमलव पाँच प्रतिशत है।",
+   "beats": [
+    {
+     "at": 0,
+     "type": "scene",
+     "scene": "a big old brass weighing scale with two pans, one pan holding a growing factory and city, the other a heap of price tags, the host beside it",
+     "char": true,
+     "camera": "pull-out"
+    },
+    {
+     "at": 1,
+     "word": "जुलाई",
+     "type": "number",
+     "value": 7.9,
+     "from": 0,
+     "prefix": "",
+     "suffix": "%",
+     "unit": "",
+     "label": "GDP ग्रोथ, जुलाई-सितंबर 2026",
+     "scene": "busy Indian factory floor with workers and machines, trucks loading goods outside, energetic",
+     "char": false,
+     "camera": "pan-left"
+    },
+    {
+     "at": 2,
+     "word": "अनुमान",
+     "type": "versus",
+     "title": "जुलाई-सितंबर 2026",
+     "left": {
+      "icon": "target",
+      "label": "RBI अनुमान",
+      "value": "7.2%"
+     },
+     "right": {
+      "icon": "rocket",
+      "label": "असल ग्रोथ",
+      "value": "7.9%"
+     },
+     "scene": "the host holding up a report card with a surprised happy face, office background",
+     "char": true,
+     "camera": "push-in"
+    },
+    {
+     "at": 3,
+     "word": "पूरे",
+     "type": "number",
+     "value": 7.5,
+     "from": 0,
+     "prefix": "",
+     "suffix": "%",
+     "unit": "",
+     "label": "FY27 ग्रोथ अनुमान",
+     "scene": "wide aerial view of a modern Indian city with highways, metro trains and construction cranes at sunrise",
+     "char": false,
+     "camera": "pull-out"
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "section": "Growth side",
+   "narration": "यानी अर्थव्यवस्था में दम है। इसलिए ब्याज बढ़ाने का जोखिम लिया जा सका। समिति में पाँच सदस्य पचास के पक्ष में थे। एक सदस्य सिर्फ़ पच्चीस चाहते थे। फ़ैसला लगभग एकमत था।",
+   "beats": [
+    {
+     "at": 0,
+     "type": "scene",
+     "scene": "close-up of a strong muscular arm made of steel girders and buildings flexing, symbolic economy strength, city background",
+     "char": false,
+     "camera": "push-in"
+    },
+    {
+     "at": 1,
+     "word": "जोखिम",
+     "type": "scene",
+     "scene": "a captain on a ship's bridge turning the wheel firmly through rough waves, confident",
+     "char": false,
+     "camera": "pan-right"
+    },
+    {
+     "at": 2,
+     "word": "पाँच",
+     "type": "versus",
+     "title": "MPC वोट",
+     "left": {
+      "icon": "users",
+      "label": "50 bps के पक्ष में",
+      "value": "5"
+     },
+     "right": {
+      "icon": "user",
+      "label": "25 bps के पक्ष में",
+      "value": "1"
+     },
+     "scene": "six people sitting around a long boardroom table voting with raised hands, five hands up and one person holding a card, formal room, no faces in focus",
+     "char": false,
+     "camera": "pan-left"
+    },
+    {
+     "at": 3,
+     "word": "पच्चीस",
+     "type": "scene",
+     "scene": "close-up of one committee member at the table raising a small card, calm thoughtful expression, formal boardroom",
+     "char": false,
+     "camera": "push-in"
+    },
+    {
+     "at": 4,
+     "word": "एकमत",
+     "type": "scene",
+     "scene": "the host nodding with satisfaction and closing a file folder, office background",
+     "char": true,
+     "camera": "push-in-left"
+    }
+   ]
+  },
+  {
+   "id": 12,
+   "section": "Real rate",
+   "narration": "एक और हिसाब देखिए। रेपो रेट छह प्रतिशत, महँगाई छह दशमलव शून्य नौ। यानी असली ब्याज दर लगभग शून्य थी। चौंकाने वाली बात है ना? इतने सस्ते पैसे में थर्मोस्टैट की पकड़ ढीली पड़ती है।",
+   "beats": [
+    {
+     "at": 0,
+     "type": "scene",
+     "scene": "the host at a desk pulling out a calculator and a notepad, curious expression, desk lamp light",
+     "char": true,
+     "camera": "push-in"
+    },
+    {
+     "at": 1,
+     "word": "रेपो",
+     "type": "versus",
+     "title": "",
+     "left": {
+      "icon": "building-bank",
+      "label": "रेपो रेट",
+      "value": "6%"
+     },
+     "right": {
+      "icon": "shopping-cart",
+      "label": "महँगाई",
+      "value": "6.09%"
+     },
+     "scene": "two identical stacks of coins of equal height side by side on a table, a magnifying glass between them",
+     "char": false,
+     "camera": "push-in"
+    },
+    {
+     "at": 2,
+     "word": "शून्य",
+     "type": "stamp",
+     "text": "≈ 0%",
+     "sub": "असली ब्याज दर",
+     "scene": "an empty glass jar with a zero-shaped hole, coins flowing in one side and out the other, symbolic",
+     "char": false,
+     "camera": "push-in"
+    },
+    {
+     "at": 3,
+     "word": "चौंकाने",
+     "type": "scene",
+     "scene": "the host with raised eyebrows and open mouth in surprise, hands up, studio background",
+     "char": true,
+     "camera": "push-in"
+    },
+    {
+     "at": 4,
+     "word": "थर्मोस्टैट",
+     "type": "scene",
+     "scene": "a thermostat dial on a wall with a loose wobbly knob, a hand trying to grip it and slipping",
+     "char": false,
+     "camera": "push-in-left"
+    }
+   ]
+  },
+  {
+   "id": 13,
+   "section": "Neha's EMI",
+   "narration": "अब नेहा का हिसाब। मान लीजिए उसका फ्लोटिंग लोन साढ़े आठ प्रतिशत पर था और नौ प्रतिशत हो गया। यह मेरा उदाहरण है, बैंक का असली रेट अलग हो सकता है। तो नेहा की जेब पर कितना बोझ आया?",
+   "beats": [
+    {
+     "at": 0,
+     "type": "scene",
+     "scene": "Neha at her dining table opening a bank statement envelope, a laptop open beside her, evening light",
+     "char": false,
+     "camera": "push-in",
+     "cast": [
+      "neha"
+     ]
+    },
+    {
+     "at": 1,
+     "word": "साढ़े",
+     "type": "versus",
+     "title": "मान लिया रेट (उदाहरण)",
+     "left": {
+      "icon": "percentage",
+      "label": "पहले",
+      "value": "8.5%"
+     },
+     "right": {
+      "icon": "percentage",
+      "label": "अब",
+      "value": "9%"
+     },
+     "scene": "close-up of a bank loan statement paper with a pen circling a line, a cup of chai nearby, warm light",
+     "char": false,
+     "camera": "pan-right"
+    },
+    {
+     "at": 2,
+     "word": "उदाहरण",
+     "type": "scene",
+     "scene": "the host standing next to a bank branch counter, raising one finger as a caution, friendly expression",
+     "char": true,
+     "camera": "push-in"
+    },
+    {
+     "at": 3,
+     "word": "बोझ",
+     "type": "scene",
+     "scene": "Neha looking at a heavy backpack labelled with a rupee symbol on her shoulder, tired face, apartment hallway",
+     "char": false,
+     "camera": "pull-out",
+     "cast": [
+      "neha"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 14,
+   "section": "Neha's EMI",
+   "narration": "बीस साल की ईएमआई क़रीब छब्बीस हज़ार पैंतीस रुपये से बढ़कर छब्बीस हज़ार नौ सौ तिरानवे हो गई। हर महीने क़रीब नौ सौ साठ रुपये ज़्यादा। बीस साल में लगभग दो लाख तीस हज़ार रुपये। नेहा ने कैलकुलेटर उठाया और चुप हो गई।",
+   "beats": [
+    {
+     "at": 0,
+     "type": "versus",
+     "title": "मासिक ईएमआई (अनुमान)",
+     "left": {
+      "icon": "wallet",
+      "label": "पहले",
+      "value": "₹26,035"
+     },
+     "right": {
+      "icon": "wallet",
+      "label": "अब",
+      "value": "₹26,993"
+     },
+     "scene": "two piles of rupee notes on a table, the right pile slightly taller, a calculator next to them, top-down shot",
+     "char": false,
+     "camera": "push-in"
+    },
+    {
+     "at": 1,
+     "word": "हर",
+     "type": "number",
+     "value": 960,
+     "from": 0,
+     "prefix": "+₹",
+     "suffix": "",
+     "unit": "",
+     "label": "हर महीने ज़्यादा (लगभग)",
+     "scene": "a monthly wall calendar with a stack of rupee notes on each month being taken away, symbolic",
+     "char": false,
+     "camera": "pan-left"
+    },
+    {
+     "at": 2,
+     "word": "लगभग",
+     "type": "number",
+     "value": 2.3,
+     "from": 0,
+     "prefix": "₹",
+     "suffix": "",
+     "unit": "लाख",
+     "label": "20 साल में अतिरिक्त (लगभग)",
+     "scene": "a long road stretching into the distance lined with small piles of coins, sunset, symbolic of 20 years",
+     "char": false,
+     "camera": "pull-out"
+    },
+    {
+     "at": 3,
+     "word": "कैलकुलेटर",
+     "type": "scene",
+     "scene": "Neha sitting silently at her table holding a calculator, staring ahead quietly, dim evening light",
+     "char": false,
+     "camera": "push-in",
+     "cast": [
+      "neha"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "section": "FD and shop loan",
+   "narration": "लेकिन हर किसी का नुक़सान नहीं होता। पापा ने पाँच लाख की एफ़डी करवाई है। मान लीजिए नई एफ़डी पर साढ़े छह की जगह सात प्रतिशत मिलने लगा। साल में पच्चीस सौ रुपये ज़्यादा, लेकिन सिर्फ़ नई एफ़डी पर।",
+   "beats": [
+    {
+     "at": 0,
+     "word": "नुक़सान",
+     "type": "scene",
+     "scene": "the host walking through a sunny Indian residential lane, smiling and turning to the camera",
+     "char": true,
+     "camera": "pan-right"
+    },
+    {
+     "at": 1,
+     "word": "पापा",
+     "type": "scene",
+     "scene": "Papa at a bank branch counter handing over a cheque to a smiling clerk, holding a fixed deposit receipt",
+     "char": false,
+     "camera": "push-in",
+     "cast": [
+      "papa"
+     ]
+    },
+    {
+     "at": 2,
+     "word": "साढ़े",
+     "type": "versus",
+     "title": "नई एफ़डी (उदाहरण)",
+     "left": {
+      "icon": "percentage",
+      "label": "पहले",
+      "value": "6.5%"
+     },
+     "right": {
+      "icon": "percentage",
+      "label": "अब",
+      "value": "7%"
+     },
+     "scene": "Papa sitting in an armchair at home reading a bank passbook with a pleased smile, cup of tea beside him",
+     "char": false,
+     "camera": "push-in-left",
+     "cast": [
+      "papa"
+     ]
+    },
+    {
+     "at": 3,
+     "word": "पच्चीस",
+     "type": "number",
+     "value": 2500,
+     "from": 0,
+     "prefix": "+₹",
+     "suffix": "",
+     "unit": "",
+     "label": "साल में ज़्यादा ब्याज",
+     "scene": "close-up of a small savings jar with a few extra coins dropping in, sunlight on a wooden table",
+     "char": false,
+     "camera": "push-in"
+    }
+   ]
+  },
+  {
+   "id": 16,
+   "section": "FD and shop loan",
+   "narration": "सुनील की किराना दुकान है। उसने दस लाख का कारोबारी लोन ग्यारह प्रतिशत पर लिया है। रेट साढ़े ग्यारह हुआ, तो साल में लगभग पाँच हज़ार रुपये ज़्यादा ब्याज लगेगा। यह भी उदाहरण है। सुनील सोच में पड़ गया, दाम बढ़ाऊँ तो ग्राहक भागेंगे।",
+   "beats": [
+    {
+     "at": 0,
+     "type": "scene",
+     "scene": "wide shot of a busy small kirana shop in an Indian neighbourhood with shelves of rice, dal and biscuits, Sunil behind the counter",
+     "char": false,
+     "camera": "pull-out",
+     "cast": [
+      "sunil"
+     ]
+    },
+    {
+     "at": 1,
+     "word": "दस",
+     "type": "bars",
+     "title": "कारोबारी लोन ₹10 लाख, ब्याज/साल",
+     "prefix": "₹",
+     "suffix": "",
+     "items": [
+      {
+       "label": "11%",
+       "value": 110000
+      },
+      {
+       "label": "11.5%",
+       "value": 115000
+      }
+     ],
+     "scene": "Sunil at a bank desk signing a business loan file, a bank officer across the table",
+     "char": false,
+     "camera": "pan-left",
+     "cast": [
+      "sunil"
+     ]
+    },
+    {
+     "at": 2,
+     "word": "पाँच",
+     "type": "scene",
+     "scene": "close-up of Sunil's shop ledger book with columns of numbers and a pen, his worried hand on his forehead",
+     "char": false,
+     "camera": "push-in",
+     "cast": [
+      "sunil"
+     ]
+    },
+    {
+     "at": 3,
+     "word": "उदाहरण",
+     "type": "scene",
+     "scene": "the host standing in the kirana shop aisle holding a packet of dal, explaining calmly",
+     "char": true,
+     "camera": "push-in-left"
+    },
+    {
+     "at": 4,
+     "word": "ग्राहक",
+     "type": "scene",
+     "scene": "Sunil holding a price tag gun over a shelf of products, hesitating, customers in the background",
+     "char": false,
+     "camera": "push-in",
+     "cast": [
+      "sunil"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 17,
+   "section": "Payoff",
+   "narration": "तो तीनों पर असर एक जैसा नहीं। फ्लोटिंग लोन वाली नेहा पर बोझ सीधा आता है। पापा को नई एफ़डी में फ़ायदा मिलता है। सुनील को ख़र्च और ग्राहकों का संतुलन बनाना पड़ता है।",
+   "beats": [
+    {
+     "at": 0,
+     "type": "scene",
+     "scene": "three framed portraits side by side on a wall in a corridor: a young woman, an old man and a shopkeeper, warm light",
+     "char": false,
+     "camera": "pan-right",
+     "cast": [
+      "neha",
+      "papa",
+      "sunil"
+     ]
+    },
+    {
+     "at": 1,
+     "word": "नेहा",
+     "type": "scene",
+     "scene": "Neha carrying a heavy stack of bills up a staircase, determined face",
+     "char": false,
+     "camera": "rise",
+     "cast": [
+      "neha"
+     ]
+    },
+    {
+     "at": 2,
+     "word": "पापा",
+     "type": "scene",
+     "scene": "Papa smiling and counting a few extra rupee notes at his table at home",
+     "char": false,
+     "camera": "push-in",
+     "cast": [
+      "papa"
+     ]
+    },
+    {
+     "at": 3,
+     "word": "सुनील",
+     "type": "list",
+     "title": "कौन कहाँ",
+     "items": [
+      "नेहा: ईएमआई ऊपर",
+      "पापा: नई एफ़डी बेहतर",
+      "सुनील: लागत ऊपर"
+     ],
+     "scene": "Sunil balancing on a seesaw with costs on one side and customers on the other, playful symbolic illustration",
+     "char": false,
+     "camera": "pan-left",
+     "cast": [
+      "sunil"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 18,
+   "section": "Payoff",
+   "narration": "तो खुले सवाल का जवाब। ग्रोथ का अनुमान सात दशमलव पाँच है, फिर भी ब्रेक लगा, क्योंकि महँगाई छह दशमलव शून्य नौ पर थी। आरबीआई ग्रोथ नहीं रोक रहा, कमरे की गर्मी उतार रहा है।",
+   "beats": [
+    {
+     "at": 0,
+     "type": "stamp",
+     "text": "जवाब",
+     "sub": "थाली की महँगाई",
+     "scene": "the host holding a big key and walking towards a door with a question mark shape on it, dramatic light",
+     "char": true,
+     "camera": "push-in"
+    },
+    {
+     "at": 1,
+     "word": "महँगाई",
+     "type": "versus",
+     "title": "ब्रेक की वजह",
+     "left": {
+      "icon": "chart-line",
+      "label": "FY27 ग्रोथ अनुमान",
+      "value": "7.5%"
+     },
+     "right": {
+      "icon": "shopping-cart",
+      "label": "महँगाई, अक्टूबर",
+      "value": "6.09%"
+     },
+     "scene": "the host standing between a growing green city on one side and a red hot thermometer on the other, pointing at the thermometer",
+     "char": true,
+     "camera": "pull-out"
+    },
+    {
+     "at": 2,
+     "word": "गर्मी",
+     "type": "scene",
+     "scene": "a large air conditioner cooling down a busy city skyline, blue cool air flowing over buildings, symbolic",
+     "char": false,
+     "camera": "pan-right"
+    }
+   ]
+  },
+  {
+   "id": 19,
+   "section": "Takeaway",
+   "narration": "आपके लिए सीख। अपना लोन देखिए कि उसका रेट रेपो से जुड़ा है या नहीं। ईएमआई बढ़ी या अवधि बढ़ी, बैंक से पूछ लीजिए। यह सिर्फ़ जानकारी है, निवेश सलाह नहीं।",
+   "beats": [
+    {
+     "at": 0,
+     "type": "scene",
+     "scene": "the host sitting on the edge of a desk talking to the viewer warmly, notebook in hand",
+     "char": true,
+     "camera": "push-in"
+    },
+    {
+     "at": 1,
+     "word": "रेपो",
+     "type": "list",
+     "title": "बैंक से पूछें",
+     "items": [
+      "रेट रेपो से जुड़ा?",
+      "ईएमआई बढ़ी या अवधि?"
+     ],
+     "scene": "top-down close-up of a home loan agreement document with a magnifying glass over the interest clause, pen beside",
+     "char": false,
+     "camera": "push-in"
+    },
+    {
+     "at": 2,
+     "word": "ईएमआई",
+     "type": "scene",
+     "scene": "Neha at a bank branch counter asking a clerk a question, the clerk pointing at a screen",
+     "char": false,
+     "camera": "pan-left",
+     "cast": [
+      "neha"
+     ]
+    },
+    {
+     "at": 3,
+     "word": "निवेश",
+     "type": "stamp",
+     "text": "सलाह नहीं",
+     "sub": "सिर्फ़ जानकारी",
+     "scene": "the host standing with a calm hand on his chest, simple warm background",
+     "char": true,
+     "camera": "push-in"
+    }
+   ]
+  },
+  {
+   "id": 20,
+   "section": "Takeaway",
+   "narration": "याद रखिए, ब्याज दर अर्थव्यवस्था का एसी है, और उसका बिल हमारी जेब से आता है। ऐसे हिसाब समझना पसंद है, तो चैनल सब्सक्राइब कर लीजिए।",
+   "beats": [
+    {
+     "at": 0,
+     "type": "scene",
+     "scene": "a large air conditioner on a wall whose cool air turns into a paper bill flowing into a family's wallet, symbolic, warm living room",
+     "char": false,
+     "camera": "pull-out"
+    },
+    {
+     "at": 0,
+     "word": "बिल",
+     "type": "scene",
+     "scene": "the host smiling and waving goodbye to the viewer in a cozy study with bookshelves",
+     "char": true,
+     "camera": "push-in"
+    },
+    {
+     "at": 1,
+     "word": "सब्सक्राइब",
+     "type": "scene",
+     "scene": "the host pointing to the side with a big friendly smile, cozy study with bookshelves, evening lamp light",
+     "char": true,
+     "camera": "push-in-left"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "title": "RBI MPC highlights: Repo rate hiked 50 bps to 6%; stance unchanged (Forbes India)",
+   "url": "https://www.forbesindia.com/business/economy/rbi-mpc-live-repo-rate-inflation-gdp-december-2026-governor-sanjay-malhotra-rate-decision-liveblog/3001352",
+   "used_for": "50 bps hike to 6%, 5-1 vote, FY27 inflation 5.3%, GDP 7.5%, Oct CPI 6.09%, Q2 GDP 7.9% vs 7.2% forecast"
+  },
+  {
+   "title": "RBI MPC December Meeting 2026 Highlights (Upstox)",
+   "url": "https://upstox.com/news/market-news/economy/rbi-mpc-meeting-live-updates-governor-sanjay-malhotra-speech-address-highlights-repo-rate-december-4-2026/liveblog-204453/",
+   "used_for": "Cumulative 75 bps in two months, quarterly inflation path, core inflation 3.7% to 4.5%, real rate near zero"
+  },
+  {
+   "title": "RBI Press Release: Monetary Policy Statement, Dec 4 2026",
+   "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64116",
+   "used_for": "Confirmed the MPC meeting of Dec 2-4, 2026, repo rate 6.00%, and the 5-1 vote (one member preferred 25 bps)"
+  }
+ ],
+ "shorts": [
+  {
+   "scene_ids": [
+    5,
+    6,
+    7
+   ],
+   "hook_narration": "आरबीआई एक थर्मोस्टैट है, और कमरा गर्म हो चुका था।",
+   "hook_text": "RBI'S THERMOSTAT EXPLAINED",
+   "hook_audio": {
+    "wav": "short_hook_1.wav",
+    "duration": 3.57,
+    "sentences": [
+     {
+      "text": "आरबीआई एक थर्मोस्टैट है, और कमरा गर्म हो चुका था।",
+      "start": 0.0,
+      "end": 3.15
+     }
+    ]
+   }
+  },
+  {
+   "scene_ids": [
+    13,
+    14
+   ],
+   "hook_narration": "तीस लाख के लोन पर ब्याज आधा प्रतिशत बढ़ा, तो कितना फ़र्क़?",
+   "hook_text": "₹30 LAKH LOAN: HIKE IMPACT",
+   "hook_audio": {
+    "wav": "short_hook_2.wav",
+    "duration": 4.006,
+    "sentences": [
+     {
+      "text": "तीस लाख के लोन पर ब्याज आधा प्रतिशत बढ़ा, तो कितना फ़र्क़?",
+      "start": 0.0,
+      "end": 3.586
+     }
+    ]
+   }
+  }
+ ],
+ "thumbnail_idea": {
+  "text": "RBI ka thermostat",
+  "highlight": "thermostat",
+  "doodle": "thermometer-like AC remote"
+ }
+}

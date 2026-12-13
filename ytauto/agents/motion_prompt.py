@@ -66,6 +66,9 @@ EVERY beat has these three fields:
   "char": true when the channel's narrator character is in the shot (about half the shots: explaining, pointing,
           reacting, walking through the place). Write their action and facial expression in "scene" as "the
           narrator ..." (the narrator looks shocked at a long bill). false for places, objects or other people.
+  "cast": optional list of story people in the shot, ids from "cast" (Neha, Papa, Sunil...). Give every cast
+          entry an English "look" (age, hair, clothes; 12-25 words, ordinary everyday clothes) and "name_en";
+          each person then keeps the same face in every shot. A shot shows at most 3 people from the cast + narrator.
   "camera": one of push-in, pull-out, pan-left, pan-right, rise, push-in-left (push-in for tension or a reveal,
             pan for places and crowds, pull-out to show the big picture). Vary it.
 "type" = "scene" (picture only) or an overlay drawn over the dimmed picture when a number or a comparison is

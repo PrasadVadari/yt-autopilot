@@ -118,7 +118,7 @@ def run(cfg, label: str = "v2", source_id: int | None = None, voice: str | None 
         "voice_engine": (read_json(wd / "voice.json").get("tts_report") or {}).get("engine")
         or pcfg.get("voice.engine", "kokoro"),
         "voice_report": read_json(wd / "voice.json").get("tts_report"),
-        "script_reused": bool(reused), "inspection": inspection,
+        "script_reused": bool(reused), "inspection": inspection, "art": visuals.get("art"),
     }
     write_json(wd / "pilot_report.json", report)
     print(json.dumps({k: v for k, v in report.items() if k != "claude"}, ensure_ascii=False, indent=1))

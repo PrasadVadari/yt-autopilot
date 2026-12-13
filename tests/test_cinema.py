@@ -46,8 +46,13 @@ def test_shot_prompts_and_checks():
                              {"at": 1, "type": "headline", "text": "x"}]}
     p = check_beats(sc, 2, cinema=True)
     assert any("type must be scene" in x for x in p) and any("'scene' must describe" in x for x in p)
-    prompt, ref = aiart.shot_prompt({"scene": "the narrator looks shocked at a bill", "char": True}, "a man")
-    assert ref and "the person looks shocked" in prompt and "image 0" in prompt
+    nar = Path("/x/n.jpg")
+    cast = {"neha": ("Neha", "a woman in a teal kurti", Path("/x/neha.jpg"))}
+    prompt, refs = aiart.shot_prompt({"scene": "the narrator explains a bill to Neha", "char": True, "cast": ["neha"]},
+                                     "a man", nar, cast)
+    assert refs == [nar, Path("/x/neha.jpg")] and "the host explains" in prompt
+    assert "image 0 (a man)" in prompt and "Neha is the person in image 1" in prompt
+    assert aiart.shot_prompt({"scene": "a busy port"}, "a man", nar, cast) == ("a busy port", [])
 
 
 def test_make_shots_attach_only(tmp_path, monkeypatch):

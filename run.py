@@ -433,7 +433,7 @@ def cloud_main(cfg, command: str) -> int:
         rep = pilot.run(cfg, label=os.environ.get("PILOT_LABEL", "v3-whiteboard") or "v3-whiteboard", source_id=int(src) if src else None,
                         voice=os.environ.get("PILOT_VOICE", "").strip() or None,
                         upload=os.environ.get("PILOT_UPLOAD", "true").strip().lower() != "false",
-                        reuse_dir=os.environ.get("PILOT_REUSE_DIR", "").strip() or None)
+                        reuse_dir=_pilot_reuse_dir())
         print("pilot issue:", rep.get("issue"), "youtube:", rep.get("youtube_id"))
         return 0
     p = Pipeline(cfg)

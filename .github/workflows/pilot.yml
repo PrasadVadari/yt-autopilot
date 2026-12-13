@@ -18,10 +18,10 @@ on:
         description: "Kokoro voice override (empty = config)"
         default: ""
       reuse_run:
-        description: "Earlier pilot run id whose script to reuse (no Claude use). Empty = write new script"
+        description: "Earlier pilot run id whose script to reuse, or repo:<folder with script.json> (no Claude use). Empty = new script"
         default: ""
       visual:
-        description: "Visual engine: motion (new) or board (whiteboard)"
+        description: "Visual engine: cinema (AI film), motion (infographics) or board (whiteboard)"
         default: "motion"
       upload:
         description: "Upload to YouTube as Private (false = only a preview mp4 on the pilot-previews branch)"
@@ -43,6 +43,8 @@ jobs:
       PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
       PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       CHATTERBOX_PYTHON: /tmp/cb/bin/python
       PILOT_LABEL: ${{ inputs.label }}
@@ -51,6 +53,7 @@ jobs:
       PILOT_VISUAL: ${{ inputs.visual }}
       PILOT_UPLOAD: ${{ inputs.upload }}
       PILOT_REUSE_DIR: ${{ inputs.reuse_run != '' && '/tmp/reuse' || '' }}
+      PILOT_REUSE_RAW: ${{ inputs.reuse_run }}
     steps:
       - uses: actions/checkout@v4
       - id: eng
@@ -65,7 +68,7 @@ jobs:
       - name: Restore state (read only, never saved)
         run: scripts/state.sh restore "$YT_CHANNEL"
       - name: Get script from earlier pilot run
-        if: inputs.reuse_run != ''
+        if: inputs.reuse_run != '' && !startsWith(inputs.reuse_run, 'repo:')
         uses: actions/download-artifact@v4
         with:
           name: pilot-${{ inputs.reuse_run }}
