@@ -18,7 +18,8 @@ ffmpeg -loglevel error -y -i "$wd/final.mp4" -vf scale=1280:-2 -c:v libx264 -pre
 cp data/claude_usage.jsonl "$out/" 2>/dev/null || true
 cd "$out"
 git init -q
-git checkout -q -b pilot-previews
+br=pilot-previews; [ "$ch" = "dhande" ] || br="pilot-previews-$ch"   # parallel pilots must not overwrite each other
+git checkout -q -b "$br"
 git add -A
 git -c user.name="ytauto-bot" -c user.email="ytauto-bot@users.noreply.github.com" commit -q -m "pilot preview $(date -u +%FT%TZ)"
-git push -q -f "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" pilot-previews
+git push -q -f "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "$br"
