@@ -78,8 +78,15 @@ publishing:
   shorts_time: '10:00'
   default_tags: []
 voice:
-  engine: kokoro
-  voice: bm_george
+  # 13 Dec: Prasad chose Gemini "Kore" (samples MBB_1_Kore / RM_1_Aoede). Free tier 10 requests/day per model;
+  # a 10-min video needs ~7. If Gemini fails or the day's limit is used up, the whole video uses Kokoro af_bella
+  # (a woman's voice, like the channel's narrator character).
+  engine: gemini
+  gemini_voice: Kore
+  gemini_model: gemini-3.8-flash-tts
+  gemini_fallback_model: gemini-3.8-flash-lite-tts
+  fallback_voice: af_bella
+  voice: af_bella
 look:
   theme: kraft
 quality:
