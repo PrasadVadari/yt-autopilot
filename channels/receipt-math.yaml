@@ -14,30 +14,30 @@ channel:
     proof: true-cost + honest math format (The SHOCKING True Cost of Owning a Porsche 214K on a 7K channel; Flight Attendants Reveal What They Make and How They Spend It 695K)
     must_check: [National Retail Federation holiday spending forecast per person for 2026 (gifts, food, decorations), share of holiday shoppers who use credit cards or buy now pay later and carry debt into the new year (LendingTree or similar 2026 survey), average credit card APR from the Federal Reserve G.19, average holiday travel cost (AAA)]
     key_sources: [https://nrf.com/, https://www.federalreserve.gov/releases/g19/current/]
-  - topic: Is becoming an electrician worth it? The honest math
-    angle: Compare 4 years as an apprentice electrician with 4 years of college - money earned vs money borrowed - and where each person stands at 30.
-    why_now: young Americans turning to the trades
-    proof: Is Becoming an Airline Pilot Worth It? (The Honest Math) - 67K views on a 121-sub channel
-    must_check: [BLS median pay for electricians (latest Occupational Outlook Handbook), apprentice wage progression (percent of journeyman wage, cite a union or state program), average student loan debt for a bachelor's degree, average starting salary for graduates (NACE), job outlook numbers]
-    key_sources: [https://www.bls.gov/ooh/construction-and-extraction/electricians.htm]
-  - topic: Is a Costco membership actually worth it? The honest math
-    angle: Find the exact break-even point for the $65 and $130 memberships with a real shopping list, and who should not buy one.
-    why_now: new-year budgeting
-    proof: honest-math format (Pilot 67K on 121 subs) and the Costco brand's pull on US YouTube
-    must_check: [Gold Star $65 and Executive $130 prices and the 2% reward cap, renewal rate from Costco's latest 10-K, price comparisons for 8-10 common items between Costco and a regular supermarket (date the prices), gas price difference]
-    key_sources: [https://investor.costco.com/]
+  - topic: What a $100,000 salary really buys in America in 2026
+    angle: Follow one $100,000 paycheck from gross to what is left - federal, state and payroll tax, rent, car, groceries, insurance - in two cities, and show why six figures can feel tight.
+    why_now: new-year salary raises and budgeting
+    proof: honest-math format (Flight Attendants Reveal What They Make and Exactly How They Spend It 695K on an 11K channel)
+    must_check: [2026 federal income tax brackets and standard deduction (IRS), Social Security and Medicare rates, state income tax for two example states (one with none, e.g. Texas, one high, e.g. California), median rent for a 1-bedroom in two named cities (dated source), average car payment (Experian or Edmunds), average health insurance employee premium (KFF), median household income for context (Census)]
+    key_sources: [https://www.irs.gov/, https://www.kff.org/]
+  - topic: The real cost of a free iPhone
+    angle: The free phone is paid for by a 36-month lock-in and a pricier plan - add up three years on a carrier deal vs buying the phone and using a cheap plan.
+    why_now: holiday phone deals
+    proof: hidden-cost format (true-cost videos 200K+ on small channels) and a phone everyone owns
+    must_check: [current free iPhone offer terms from the big three carriers (bill credits over 36 months, required plan, trade-in rules; date them), price of those required plans vs the carrier's cheapest plan, unlocked iPhone price from Apple, price of a popular prepaid or MVNO plan, what happens to the credits if you leave early]
+    key_sources: [https://www.apple.com/shop/buy-iphone]
   - topic: The true cost of owning a dog in America
     angle: Puppy price is the smallest number - add 12 years of food, vet, insurance and boarding, and what it really costs per day.
     why_now: holiday puppy gifts
     proof: true-cost format (The SHOCKING True Cost of Owning a Porsche 214K on a 7K channel)
     must_check: [American Pet Products Association latest spending per dog by category, average dog lifespan, average emergency vet bill, pet insurance average monthly premium (NAPHIA), date every figure]
     key_sources: [https://americanpetproducts.org/]
-  - topic: Is becoming a nurse worth it? The honest math
-    angle: Two years for an ADN vs four for a BSN - tuition, years of pay, overtime and burnout, worked out to age 35.
-    why_now: new-year career decisions
-    proof: honest-math career format (Airline Pilot 67K on 121 subs; Flight Attendants What They Make 695K)
-    must_check: [BLS registered nurse median pay and outlook, ADN vs BSN typical costs (cite a source), travel nurse pay range from a reputable source, NCLEX pass rates, average student debt for nursing]
-    key_sources: [https://www.bls.gov/ooh/healthcare/registered-nurses.htm]
+  - topic: The hidden cost of Buy Now, Pay Later
+    angle: Four easy payments look free - follow one shopper's Christmas split into BNPL loans and show the late fees, stacked loans and missed-payment math by spring.
+    why_now: right after Christmas, when the first BNPL payments come due
+    proof: hidden-cost format, timely with holiday spending
+    must_check: [CFPB research on BNPL use and stacking (latest report), a 2026 survey on BNPL users paying late (e.g. LendingTree), typical late fees of the big providers (Affirm, Klarna, Afterpay; date them), how BNPL interacts with credit reports in 2026, BNPL holiday spending figure (Adobe Analytics)]
+    key_sources: [https://www.consumerfinance.gov/]
   - topic: Should you rent or buy a home in 2026? The honest math
     angle: Take one $400,000 house and the same home for rent, and run both for 7 years with real mortgage rates, taxes, repairs and investing the difference.
     why_now: new-year money plans
