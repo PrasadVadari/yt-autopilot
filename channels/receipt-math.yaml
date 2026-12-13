@@ -2,7 +2,7 @@
 active: true
 active_since: '2026-12-07'  # nights before this date are not checked for missed videos
 channel:
-  name: Receipt Math
+  name: Checkbook Detective                 # renamed 13 Dec (was Receipt Math); handle @CheckbookDetective
   language: en
   niche: The real math behind everyday money decisions and bills
   audience: US adults 20-45 who want to understand prices, bills and money

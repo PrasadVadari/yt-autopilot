@@ -1,5 +1,5 @@
 # Channel created from issue #10. Switched off until `activate` is written on that issue.
-active: false  # 13 Dec: paused by Prasad - full focus on 2 US channels (MBB + Receipt Math)
+active: false  # 13 Dec: paused by Prasad - full focus on 2 US channels (Margo Margins + Checkbook Detective)
 active_since: '2026-12-06'  # nights before this date are not checked for missed videos
 channel:
   name: Launch Ledger

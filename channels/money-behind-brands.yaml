@@ -2,7 +2,8 @@
 active: true
 active_since: '2026-12-07'  # nights before this date are not checked for missed videos
 channel:
-  name: Money Behind Brands
+  name: Margo Margins                 # renamed 13 Dec (was Money Behind Brands); handle @MargoMargins
+  host: Margo                       # the narrator character's name (Grey Finances-style persona)
   language: en
   niche: How famous companies really make their money, explained with real numbers
   audience: US adults 18-45 curious about business and the brands they use every day

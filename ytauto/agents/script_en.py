@@ -91,7 +91,10 @@ NARRATION_RULES_EN = """Narration rules (read by a text-to-speech voice, so thes
 
 def build_prompt_v3_en(cfg, topic: dict, structure: str, learnings: dict, prev_titles: list[str],
                        object_kinds: str) -> str:
-    return f"""You are the Script Writing agent for the faceless English YouTube channel "{cfg.get('channel.name')}".
+    host = str(cfg.get("channel.host", "") or "")
+    host_line = (f"\nThe narrator is {host}, the channel's host (the cartoon character on screen). She may say her name "
+                 f"once, in the last 20 seconds (\"I'm {host}, and...\"), never in the opening.") if host else ""
+    return f"""You are the Script Writing agent for the faceless English YouTube channel "{cfg.get('channel.name')}".{host_line}
 Niche: {cfg.get('channel.niche')}. Audience: {cfg.get('channel.audience')}.
 
 TODAY'S DATE: {date.today().isoformat()}
