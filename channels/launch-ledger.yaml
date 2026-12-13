@@ -76,3 +76,8 @@ limits:
 look:
   # navy blueprint board, white chalk, technical handwriting (different from Dhande Ki Baat's cream paper)
   theme: blueprint
+
+# Cinema engine (13 Dec): narrator character chosen by Prasad; picture of it in assets/characters/launch-ledger.jpg
+art:
+  character_desc: "a curious young man around 28, messy brown hair, orange bomber jacket with a round mission patch, grey t-shirt, black jeans, white sneakers"
+  character_ref: assets/characters/launch-ledger.jpg

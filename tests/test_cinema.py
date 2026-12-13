@@ -1,0 +1,60 @@
+from pathlib import Path
+
+from PIL import Image
+
+from ytauto import aiart, cinema
+from ytauto.agents.motion_prompt import check_beats, motionize, shots_doc
+from ytauto.config import load_config
+
+
+def _imgs(tmp_path):
+    out = []
+    for i, c in enumerate(["red", "blue", "green"]):
+        p = tmp_path / f"i{i}.jpg"
+        Image.new("RGB", (1024, 512), c).save(p)
+        out.append(str(p))
+    return out
+
+
+def test_cinema_shots_dissolve_overlay_and_vertical(tmp_path):
+    cfg = load_config(channel="dhande")
+    a, b, c = _imgs(tmp_path)
+    beats = [{"at": 0, "type": "scene", "img": a}, {"at": 1, "type": "number", "value": 6, "suffix": "%", "img": a},
+             {"at": 2, "type": "scene", "img": b}, {"at": 3, "type": "scene"}]
+    st = [(0, 3), (3.2, 6), (6.2, 9), (9.2, 12)]
+    sc = cinema.CinemaScene(cfg.fonts_dir, "paper", beats, st, 12.5, ["a", "b", "c", "d"])
+    assert sc.has_art and [s.img.name for s in sc.shots] == ["i0.jpg", "i0.jpg", "i1.jpg", "i1.jpg"]
+    f0 = sc.frame_array(1.0)
+    assert f0.shape == (1080, 1920, 3) and f0[540, 960, 0] > 200            # red picture
+    assert sc.frame_array(4.5).mean() < f0.mean()                            # dimmed under the number
+    mid = sc.frame_array(6.2)                                                # half way red -> blue
+    assert mid[540, 960, 0] > 30 and mid[540, 960, 2] > 90   # old shot was dimmed under its number
+    v = cinema.CinemaScene(cfg.fonts_dir, "paper", beats, st, 12.5, size=(1080, 1920))
+    assert v.frame_array(1.0).shape == (1920, 1080, 3)
+
+
+def test_cinema_without_pictures_falls_back_to_motion(tmp_path):
+    cfg = load_config(channel="dhande")
+    sc = cinema.CinemaScene(cfg.fonts_dir, "paper", [{"at": 0, "type": "scene", "scene": "x"}], [(0, 2)], 2)
+    assert not sc.has_art and sc.frame_array(0.5).shape == (1080, 1920, 3)
+
+
+def test_shot_prompts_and_checks():
+    doc = shots_doc("hi")
+    assert '"scene"' in doc and "narrator" in doc and "India" in doc
+    sc = {"id": 1, "beats": [{"at": 0, "type": "scene", "scene": "wide shot of a busy bank branch counter in Mumbai with customers queuing", "char": False},
+                             {"at": 1, "type": "headline", "text": "x"}]}
+    p = check_beats(sc, 2, cinema=True)
+    assert any("type must be scene" in x for x in p) and any("'scene' must describe" in x for x in p)
+    prompt, ref = aiart.shot_prompt({"scene": "the narrator looks shocked at a bill", "char": True}, "a man")
+    assert ref and "the person looks shocked" in prompt and "image 0" in prompt
+
+
+def test_make_shots_attach_only(tmp_path, monkeypatch):
+    monkeypatch.delenv("CLOUDFLARE_ACCOUNT_ID", raising=False)
+    cfg = load_config(channel="dhande")
+    (tmp_path / "art").mkdir()
+    Image.new("RGB", (10, 10)).save(tmp_path / "art" / "s001_00.jpg")
+    script = {"scenes": [{"id": 1, "beats": [{"at": 0, "scene": "a b c"}, {"at": 1, "scene": "d e f"}]}]}
+    rep = aiart.make_shots(cfg, script, tmp_path, attach_only=True)
+    assert rep["reused"] == 1 and "img" in script["scenes"][0]["beats"][0] and "img" not in script["scenes"][0]["beats"][1]

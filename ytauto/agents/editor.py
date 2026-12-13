@@ -393,7 +393,8 @@ def render_short(cfg, wd: Path, sh_index: int, short: dict, script: dict, voice:
         total += d
     total = min(total, max_s)
     seg = sdir / "segment.mp4"
-    motion_short = str(cfg.get("production.visual", "board")) == "motion"
+    visual = str(cfg.get("production.visual", "board"))
+    motion_short = visual in ("motion", "cinema")
     sfx_track = None
     if motion_short:
         # the Short is drawn natively in 9:16 (not a crop of the long video): a hook headline, then the scenes
@@ -409,10 +410,15 @@ def render_short(cfg, wd: Path, sh_index: int, short: dict, script: dict, voice:
                                      "highlight": ""}], [(0.0, hook_d)], hook_d, hp, fps=int(cfg.get("video.fps", 30)),
                                      encode_args=video_encode_args(cfg), size=(W, H), seed=99)
             parts.append((hp, hook_d))
+        renderer = motion
+        if visual == "cinema":
+            from .. import aiart, cinema
+            aiart.make_shots(cfg, script, wd, attach_only=True)  # pictures of the long video
+            renderer = cinema
         for sid in chosen:
             sv = vmap[sid]
             vp = sdir / f"v_scene_{sid:03d}.mp4"
-            motion.render_scene_clip(cfg.fonts_dir, theme, scenes[sid].get("beats") or [], whiteboard.sentence_times(sv),
+            renderer.render_scene_clip(cfg.fonts_dir, theme, scenes[sid].get("beats") or [], whiteboard.sentence_times(sv),
                                      float(sv["duration"]), vp, fps=int(cfg.get("video.fps", 30)),
                                      encode_args=video_encode_args(cfg), sent_texts=whiteboard.sentence_texts(sv),
                                      size=(W, H), seed=sid)

@@ -175,8 +175,8 @@ def check_script(cfg, script: dict, previous: list[str]) -> list[str]:
             p.append(f"scene {sid}: narration contains Roman letters; transliterate to Devanagari")
         if "board" in sc or "beats" in sc:
             if "beats" in sc and "board" not in sc:
-                from .motion_prompt import check_beats
-                p += check_beats(sc, _sentence_count(sc.get("narration", "")))
+                from .motion_prompt import check_beats, is_cinema
+                p += check_beats(sc, _sentence_count(sc.get("narration", "")), is_cinema(cfg))
             else:
                 p += _check_board(sc, {str(c.get("id")) for c in script.get("cast") or []})
             continue

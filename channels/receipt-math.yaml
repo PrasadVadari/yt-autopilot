@@ -72,3 +72,8 @@ quality:
   - can't lose
 limits:
   max_long_videos_per_week: 2
+
+# Cinema engine (13 Dec): narrator character chosen by Prasad; picture of it in assets/characters/receipt-math.jpg
+art:
+  character_desc: "a cheerful American woman around 30, curly auburn hair in a ponytail, round glasses, mustard yellow cardigan over a white t-shirt, dark jeans"
+  character_ref: assets/characters/receipt-math.jpg

@@ -1,0 +1,200 @@
+"""Cinema engine (production.visual: cinema, Prasad 13 Dec): a new AI illustration for every sentence (sometimes two),
+the camera never stops (slow push-in, pull-out, pans), and one shot dissolves into the next like a film. Numbers,
+charts, lists and stamps from the motion engine are drawn over the picture, which dims while they are on screen.
+
+A shot = one beat of the script that has a picture (`beat["img"]`, made by ytauto/aiart.py in the visuals step).
+A beat without a picture continues the previous picture with a new camera move. A scene where no picture could be
+made at all falls back to the motion engine (dark branded background), so a video never fails because of art."""
+from __future__ import annotations
+
+import json
+import math
+import subprocess
+from pathlib import Path
+
+import cv2
+import numpy as np
+from PIL import Image
+
+from . import motion
+
+OVERLAY_TYPES = {"number", "bars", "line", "versus", "list", "stamp"}
+MOVES = ("push-in", "pan-right", "pull-out", "pan-left", "rise", "push-in-left")
+XFADE = 0.5          # dissolve between shots, seconds
+OVER = 1.16          # picture is drawn this much larger than the frame so the camera can move inside it
+
+
+def _ease(q: float) -> float:
+    q = min(1.0, max(0.0, q))
+    return 0.5 - 0.5 * math.cos(math.pi * q)
+
+
+def _camera(move: str, q: float) -> tuple[float, float, float]:
+    """zoom (1 = picture fills frame at OVER), x/y offset in -1..1 of the free margin, for progress q 0..1."""
+    e = _ease(q)
+    if move == "pull-out":
+        return 1.12 - 0.12 * e, 0.0, 0.0
+    if move == "pan-right":
+        return 1.04, -0.9 + 1.8 * e, 0.0
+    if move == "pan-left":
+        return 1.04, 0.9 - 1.8 * e, 0.0
+    if move == "rise":
+        return 1.06, 0.0, 0.8 - 1.6 * e
+    if move == "push-in-left":
+        return 1.0 + 0.12 * e, -0.5 * e, -0.2 * e
+    return 1.0 + 0.12 * e, 0.0, 0.0                       # push-in
+
+
+class Shot:
+    def __init__(self, img: Path | None, t0: float, move: str, overlay: dict | None):
+        self.img, self.t0, self.t1, self.move, self.overlay = img, t0, t0, move, overlay
+        self.src = None                                   # prepared numpy picture (lazy)
+        self.beat = None
+
+
+class CinemaScene:
+    def __init__(self, fonts_dir, theme_name: str, beats: list[dict], sent_times: list[tuple], duration: float,
+                 sent_texts: list[str] | None = None, size=(1920, 1080), seed: int = 0, title: str = ""):
+        self.w, self.h = size
+        self.vertical = self.h > self.w
+        self.duration = max(0.5, float(duration))
+        # the motion scene gives us beat timing (sentence + word), merging and the overlay drawing code
+        self.ms = motion.MotionScene(fonts_dir, theme_name, beats, sent_times, duration, sent_texts, size, seed, title)
+        self.shots: list[Shot] = []
+        last_img = None
+        for i, b in enumerate(self.ms.beats):
+            img = b.ev.get("img")
+            img = Path(img) if img and Path(img).exists() else None
+            if img is None:
+                img = last_img                            # keep the picture, new camera move
+            last_img = img or last_img
+            mv = str(b.ev.get("camera") or "")
+            if mv not in MOVES:
+                mv = MOVES[(i + seed) % len(MOVES)]
+            ov = b if b.type in OVERLAY_TYPES else None
+            s = Shot(img, b.t0, mv, b.ev if ov else None)
+            s.beat = ov
+            self.shots.append(s)
+        # shots before the first picture borrow it (never an empty screen)
+        first = next((s.img for s in self.shots if s.img is not None), None)
+        for s in self.shots:
+            if s.img is None:
+                s.img = first
+        for a, b in zip(self.shots, self.shots[1:]):
+            a.t1 = b.t0
+        if self.shots:
+            self.shots[-1].t1 = self.duration
+        self.has_art = first is not None
+        self._cache: dict[str, np.ndarray] = {}
+
+    # ---- pictures
+    def _prepared(self, path: Path) -> np.ndarray:
+        key = str(path)
+        if key not in self._cache:
+            if len(self._cache) > 3:
+                self._cache.pop(next(iter(self._cache)))
+            im = cv2.cvtColor(cv2.imread(key, cv2.IMREAD_COLOR), cv2.COLOR_BGR2RGB)
+            if self.vertical:
+                im = self._vertical_canvas(im)
+            W, H = int(self.w * OVER), int(self.h * OVER)
+            s = max(W / im.shape[1], H / im.shape[0])
+            im = cv2.resize(im, (round(im.shape[1] * s), round(im.shape[0] * s)), interpolation=cv2.INTER_LANCZOS4)
+            if s > 1.3:  # upscaled cartoon: a light unsharp mask keeps the outlines crisp
+                blur = cv2.GaussianBlur(im, (0, 0), 1.2)
+                im = cv2.addWeighted(im, 1.35, blur, -0.35, 0)
+            y, x = (im.shape[0] - H) // 2, (im.shape[1] - W) // 2
+            self._cache[key] = np.ascontiguousarray(im[y:y + H, x:x + W])
+        return self._cache[key]
+
+    def _vertical_canvas(self, im: np.ndarray) -> np.ndarray:
+        """9:16 from a wide picture: the picture across the middle, a blurred dark copy fills above and below."""
+        W, H = self.w, self.h
+        bg = cv2.resize(im, (round(im.shape[1] * H / im.shape[0]), H))
+        x = (bg.shape[1] - W) // 2
+        bg = cv2.GaussianBlur(bg[:, x:x + W], (0, 0), 25)
+        bg = cv2.convertScaleAbs(bg, alpha=0.45)
+        fh = round(im.shape[0] * W * 1.25 / im.shape[1])
+        fg = cv2.resize(im, (round(W * 1.25), fh), interpolation=cv2.INTER_LANCZOS4)
+        fx = (fg.shape[1] - W) // 2
+        y = int(H * 0.44 - fh / 2)
+        bg[max(0, y):y + fh, :] = fg[max(0, -y):max(0, -y) + min(fh, H - max(0, y)), fx:fx + W]
+        return bg
+
+    def _shot_frame(self, s: Shot, t: float) -> np.ndarray:
+        src = self._prepared(s.img)
+        span = max(0.5, s.t1 - s.t0 + XFADE)
+        q = (t - s.t0 + XFADE / 2) / span
+        z, ox, oy = _camera(s.move, q)
+        H, W = src.shape[:2]
+        cw, ch = W / OVER / z, H / OVER / z               # source window that maps to the output frame
+        cx = W / 2 + ox * (W - cw) / 2
+        cy = H / 2 + oy * (H - ch) / 2
+        sx = self.w / cw
+        m = np.float32([[sx, 0, -(cx - cw / 2) * sx], [0, sx, -(cy - ch / 2) * sx]])
+        return cv2.warpAffine(src, m, (self.w, self.h), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+
+    def _with_overlay(self, frame: np.ndarray, s: Shot, t: float) -> np.ndarray:
+        if s.beat is None:
+            return frame
+        lt = t - s.t0
+        if lt < 0:
+            return frame
+        dim = 0.42 + 0.58 * (1 - _ease(min(1.0, lt / 0.35)))
+        frame = cv2.convertScaleAbs(frame, alpha=dim)
+        layer = Image.new("RGBA", (self.w, self.h), (0, 0, 0, 0))
+        s.beat.draw(layer, lt)
+        base = Image.fromarray(frame).convert("RGBA")
+        base.alpha_composite(layer)
+        return np.asarray(base.convert("RGB"))
+
+    def frame_array(self, t: float) -> np.ndarray:
+        if not self.has_art:
+            return np.asarray(self.ms.frame(t))
+        i = 0
+        for k, s in enumerate(self.shots):
+            if s.t0 <= t:
+                i = k
+        cur = self.shots[i]
+        out = self._with_overlay(self._shot_frame(cur, t), cur, t)
+        if i > 0 and t - cur.t0 < XFADE / 2 and cur.img != self.shots[i - 1].img:
+            # dissolve: the previous shot fades out over the first half of the cross-fade window
+            prev = self.shots[i - 1]
+            a = 0.5 + (t - cur.t0) / XFADE
+            old = self._with_overlay(self._shot_frame(prev, t), prev, t)
+            out = cv2.addWeighted(out, a, old, 1 - a, 0)
+        elif i + 1 < len(self.shots) and self.shots[i + 1].t0 - t < XFADE / 2 \
+                and self.shots[i + 1].img != cur.img:
+            nxt = self.shots[i + 1]
+            a = 0.5 - (nxt.t0 - t) / XFADE
+            new = self._shot_frame(nxt, t)
+            out = cv2.addWeighted(new, a, out, 1 - a, 0)
+        return out
+
+    def frame(self, t: float) -> Image.Image:
+        return Image.fromarray(self.frame_array(t))
+
+    def sfx_events(self) -> list[dict]:
+        out = []
+        for s in self.shots:
+            if s.beat is not None:
+                out += [e for e in s.beat.sfx() if e["kind"] != "swish" and e["t"] < self.duration - 0.2]
+        return out
+
+
+def render_scene_clip(fonts_dir, theme_name: str, beats: list[dict], sent_times: list[tuple], duration: float,
+                      out: Path, fps: int = motion.FPS, encode_args: list[str] | None = None, sent_texts=None,
+                      size=(1920, 1080), seed: int = 0, title: str = "") -> Path:
+    sc = CinemaScene(fonts_dir, theme_name, beats, sent_times, duration, sent_texts, size, seed, title)
+    w, h = size
+    n = max(1, int(round(sc.duration * fps)))
+    enc = encode_args or ["-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p"]
+    proc = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{w}x{h}",
+                             "-r", str(fps), "-i", "-", *enc, "-r", str(fps), str(out)], stdin=subprocess.PIPE)
+    for i in range(n):
+        proc.stdin.write(np.ascontiguousarray(sc.frame_array(i / fps)).tobytes())
+    proc.stdin.close()
+    if proc.wait() != 0:
+        raise RuntimeError(f"ffmpeg failed writing {out}")
+    Path(str(out) + ".sfx.json").write_text(json.dumps(sc.sfx_events() if sc.has_art else sc.ms.sfx_events()),
+                                            encoding="utf-8")
+    return out

@@ -37,3 +37,8 @@ voice:
   voice: hm_psi
 limits:
   max_long_videos_per_week: 2
+
+# Cinema engine (13 Dec): narrator character chosen by Prasad; picture of it in assets/characters/dhande.jpg
+art:
+  character_desc: "a friendly Indian man around 35, short neat black hair, trimmed beard, rectangular glasses, navy blue Nehru jacket over a light blue shirt, khaki trousers"
+  character_ref: assets/characters/dhande.jpg

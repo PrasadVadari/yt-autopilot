@@ -31,7 +31,7 @@ production:
   shorts_per_video: 1               # Shorts cut from each long video (Prasad 6 Dec: 2 long + 2 Shorts a week;
                                     # 1 Short keeps one video at ~4,000 YouTube API units, so 2 channels fit in one night)
   target_minutes: [8, 12]           # target length of a long video, in minutes
-  visual: motion                    # 12 Dec: new motion-infographic engine (ytauto/motion.py); "board" = old whiteboard
+  visual: motion                    # board (whiteboard) | motion (infographics) | cinema (AI film, 13 Dec)
 
 publishing:
   timezone: "Asia/Kolkata"
@@ -136,3 +136,9 @@ reminders:
   - name: "Claude token (CLAUDE_CODE_OAUTH_TOKEN)"
     expires: "2027-12-04"
     how: "Laptop par `claude setup-token` chalao, naya token GitHub > repo Settings > Secrets > CLAUDE_CODE_OAUTH_TOKEN me update karo."
+
+# Cinema engine (production.visual: cinema): AI pictures from Cloudflare Workers AI free plan (ytauto/aiart.py)
+art:
+  width: 1024                       # 1024x512 = 2 tiles = ~57 neurons; cropped to 16:9 and upscaled
+  height: 512
+  max_neurons_per_video: 4800       # ~80 pictures; daily free plan is 10,000 (2 videos a day)

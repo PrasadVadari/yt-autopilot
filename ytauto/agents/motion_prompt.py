@@ -5,7 +5,9 @@ from __future__ import annotations
 
 import re
 
-BEAT_TYPES = {"headline", "number", "bars", "line", "icons", "versus", "list", "stamp"}
+BEAT_TYPES = {"headline", "number", "bars", "line", "icons", "versus", "list", "stamp", "scene"}
+OVERLAY_TYPES = {"number", "bars", "line", "versus", "list", "stamp"}
+CAMERAS = ("push-in", "pull-out", "pan-left", "pan-right", "rise", "push-in-left")
 
 ICON_HINTS = ("user, users, man, woman, building-bank, building-store, building-factory, building-skyscraper, home, "
               "car, motorbike, bus, truck, plane, rocket, satellite, world, phone, device-laptop, shopping-cart, "
@@ -43,19 +45,61 @@ must match what is said at that moment; never logos or brand marks (a company is
 building-store or building-skyscraper with its name as the label)."""
 
 
+def shots_doc(lang: str) -> str:
+    """Cinema engine (Prasad 13 Dec): the screen is a film of AI cartoon illustrations that follows the story."""
+    money = "₹40,000 / ₹1.2 करोड़" if lang != "en" else "$40,000 / $1.2M"
+    words = "Hindi (Devanagari) or Roman Hinglish" if lang != "en" else "English"
+    place = "India (Indian streets, homes, offices, shops, people)" if lang != "en" else "the USA unless the story is elsewhere"
+    return f"""BEATS = SHOTS. The video is a film of clean cartoon illustrations (like the top faceless finance channels):
+the picture follows the story in real time, sentence by sentence, and the camera always moves. A picture that
+does not match the words loses the viewer, so every shot shows exactly what is being said at that moment.
+EVERY sentence gets a shot; a sentence longer than ~12 words gets a second shot at a later word. Each scene: as
+many beats as sentences or more.
+"at" = index of the narration sentence (0 = first sentence of the scene) when the shot starts.
+"word" = the exact word or number of that sentence at which it starts (for every shot after the first of a scene).
+EVERY beat has these three fields:
+  "scene": English description for the illustrator, 15-45 words: the place, the objects, the action and the mood,
+           plus the framing (wide shot / medium shot / close-up / over-the-shoulder / top-down). Concrete and true
+           to your research: the real kind of place and the right objects (a bank branch counter, a shipping port
+           with containers, a rocket on a launch pad, a supermarket shelf). Set in {place}.
+           NEVER: written text, signs with words, logos, brand names, real or famous people, flags of real parties.
+  "char": true when the channel's narrator character is in the shot (about half the shots: explaining, pointing,
+          reacting, walking through the place). Write their action and facial expression in "scene" as "the
+          narrator ..." (the narrator looks shocked at a long bill). false for places, objects or other people.
+  "camera": one of push-in, pull-out, pan-left, pan-right, rise, push-in-left (push-in for tension or a reveal,
+            pan for places and crowds, pull-out to show the big picture). Vary it.
+"type" = "scene" (picture only) or an overlay drawn over the dimmed picture when a number or a comparison is
+spoken (about 1 beat in 3, never two overlays in a row):
+- number:   {{"type":"number","value":65854,"from":0,"prefix":"$ or ₹ or \"\"","suffix":"% or \"\"","unit":"K|M|B|लाख|करोड़|\"\"","label":"what the number is, max 6 words"}}
+- bars:     {{"type":"bars","title":"max 6 words","prefix":"","suffix":"","items":[{{"label":"max 2 words","value":19800}}, ...2-5 items]}}
+- line:     {{"type":"line","label":"what changes over time","prefix":"","suffix":"","points":[3-8 numbers],"labels":["2019", ...same count]}}
+- versus:   {{"type":"versus","title":"optional","left":{{"icon":"tabler icon","label":"...","value":"{money.split(' / ')[0]}"}},"right":{{...}}}}
+- list:     {{"type":"list","title":"max 6 words","items":["max 5 words", ...2-4]}}
+- stamp:    {{"type":"stamp","text":"1-2 words (LOSS, MYTH, TRAP, ₹0, 10x)","sub":"optional, max 7 words"}}
+(an overlay beat still has scene/char/camera: the picture behind it.) Icons are Tabler names, e.g. {ICON_HINTS}.
+Film rules: cut like a film: vary the framing from shot to shot (wide, then medium, then close-up); stay in the
+same place for a few shots while the story is there, then move on; the first shot of the video is the most
+striking picture of the story. Numbers as digits only in overlays ({money}); overlay text short and in {words};
+bars/line data only from the research sources."""
+
+
 def is_motion(cfg) -> bool:
-    return str(cfg.get("production.visual", "board")) == "motion"
+    return str(cfg.get("production.visual", "board")) in ("motion", "cinema")
 
 
-def motionize(prompt: str, lang: str) -> str:
-    """Turns a v3 (whiteboard) script / critic / retention prompt into the motion-infographic version."""
+def is_cinema(cfg) -> bool:
+    return str(cfg.get("production.visual", "board")) == "cinema"
+
+
+def motionize(prompt: str, lang: str, cinema: bool = False) -> str:
+    """Turns a v3 (whiteboard) script / critic / retention prompt into the motion-infographic (or cinema) version."""
     p = prompt
     p = p.replace('"board": [ {"at": 0, "type": "...", ...}, ... ]',
                   '"beats": [ {"at": 0, "type": "...", ...}, {"at": 1, "word": "...", "type": "...", ...}, ... ]')
     if "BOARD = what the pen" in p:
         head, _, tail = p.partition("BOARD = what the pen")
         # the board documentation runs to the end of the schema doc (end of the prompt)
-        p = head + beats_doc(lang)
+        p = head + (shots_doc(lang) if cinema else beats_doc(lang))
     p = re.sub(r"- Board: draw what is said, when it is said\.[^\n]*\n[^\n]*\n?",
                "- Visuals: every sentence gets a beat that shows exactly what is said at that moment; a number appears "
                "as a big number or chart when it is spoken; change the picture every 3-5 seconds.\n", p)
@@ -75,7 +119,7 @@ def motionize(prompt: str, lang: str) -> str:
     return p
 
 
-def check_beats(sc: dict, nsent: int) -> list[str]:
+def check_beats(sc: dict, nsent: int, cinema: bool = False) -> list[str]:
     p, sid = [], sc.get("id")
     beats = sc.get("beats") or []
     if not beats:
@@ -94,6 +138,11 @@ def check_beats(sc: dict, nsent: int) -> list[str]:
             at = -1
         if not 0 <= at < nsent:
             p.append(f"scene {sid} beat {i}: 'at' must be a sentence index 0-{nsent - 1}")
+        if cinema:
+            if t not in OVERLAY_TYPES | {"scene"}:
+                p.append(f"scene {sid} beat {i}: type must be scene or one of {sorted(OVERLAY_TYPES)}")
+            if len(str(b.get("scene") or "").split()) < 8:
+                p.append(f"scene {sid} beat {i}: 'scene' must describe the picture in 15-45 English words")
         if t == "number":
             try:
                 float(str(b.get("value")).replace(",", ""))

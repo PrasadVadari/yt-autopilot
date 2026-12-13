@@ -180,3 +180,58 @@ def scene_with_character(scene: str, desc: str) -> str:
     and without saying so the model copies that pose into every scene."""
     return (f"{scene}. The person is the same character as in image 0 ({desc}): keep exactly the same face, hair "
             "and outfit (add nothing they do not wear in image 0), but give them a new pose and facial expression that fit this scene, not arms crossed")
+
+
+def shot_prompt(beat: dict, desc: str) -> tuple[str, bool]:
+    scene = str(beat.get("scene") or "").strip()
+    char = bool(beat.get("char")) and bool(desc)
+    if char:
+        scene = (scene.replace("The narrator", "The person").replace("the narrator", "the person"))
+        return scene_with_character(scene, desc), True
+    return scene, False
+
+
+def make_shots(cfg, script: dict, wd: Path, log=None, attach_only: bool = False) -> dict:
+    """Draw a picture for every beat that has a "scene" description; writes beat["img"] (absolute path) into the
+    script dict in place. Stops early (beats then keep the previous picture) when the per-video or daily budget is
+    used up or the service fails, so a video never fails because of art. Returns a small report."""
+    ch = cfg.channel_id
+    desc = str(cfg.get("art.character_desc", "") or "")
+    ref = Path(str(cfg.get("art.character_ref", "") or f"assets/characters/{ch}.jpg"))
+    if not ref.is_absolute():
+        ref = Path(__file__).resolve().parent.parent / ref
+    refs = [ref] if ref.exists() else []
+    w, h = int(cfg.get("art.width", 1024)), int(cfg.get("art.height", 512))
+    per_video = float(cfg.get("art.max_neurons_per_video", 4800))
+    budget = Budget(Path(wd) / "aiart_budget.json", limit=min(SAFETY, per_video))
+    out_dir = Path(wd) / "art"
+    rep = {"made": 0, "reused": 0, "failed": 0, "error": None}
+    stop = attach_only or not enabled()
+    if stop and not attach_only:
+        rep["error"] = "no Cloudflare keys"
+    for sc in script.get("scenes", []):
+        for i, b in enumerate(sc.get("beats") or []):
+            if not isinstance(b, dict) or not str(b.get("scene") or "").strip():
+                continue
+            out = out_dir / f"s{int(sc['id']):03d}_{i:02d}.jpg"
+            if out.exists():
+                b["img"] = str(out.resolve())
+                rep["reused"] += 1
+                continue
+            if stop:
+                continue
+            prompt, use_ref = shot_prompt(b, desc)
+            try:
+                generate(prompt, out, w=w, h=h, seed=int(sc["id"]) * 100 + i, refs=refs if use_ref else (),
+                         budget=budget, cache_dir=out_dir / "cache")
+                b["img"] = str(out.resolve())
+                rep["made"] += 1
+            except ArtUnavailable as e:
+                rep["failed"] += 1
+                rep["error"] = str(e)[:300]
+                if log:
+                    log.warning("art: %s", e)
+                if "budget" in str(e) or "429" in str(e) or "not set" in str(e):
+                    stop = True
+    rep["neurons"] = budget._load()["used"]
+    return rep

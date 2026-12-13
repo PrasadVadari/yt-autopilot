@@ -72,3 +72,8 @@ quality:
   - can't lose
 limits:
   max_long_videos_per_week: 2
+
+# Cinema engine (13 Dec): narrator character chosen by Prasad; picture of it in assets/characters/money-behind-brands.jpg
+art:
+  character_desc: "a sharp woman around 40, black bob haircut, emerald green blazer, white blouse, black trousers"
+  character_ref: assets/characters/money-behind-brands.jpg

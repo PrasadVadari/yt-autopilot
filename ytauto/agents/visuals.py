@@ -632,13 +632,25 @@ def run_whiteboard(cfg, script: dict, voice: dict, wd: Path, out: Path) -> dict:
     from ..lang import currency_symbol
     currency = currency_symbol(cfg)
     result = []
+    visual = str(cfg.get("production.visual", "board"))
+    art_rep = None
+    if visual == "cinema":
+        from .. import aiart
+        art_rep = aiart.make_shots(cfg, script, wd, log)
+        log.info("art: %s", art_rep)
     for sc in script["scenes"]:
         sid = sc["id"]
         sv = voice[sid]
         sdir = wd / "visuals" / f"scene_{sid:03d}"
         sdir.mkdir(parents=True, exist_ok=True)
         clip = sdir / "board.mp4"
-        if not clip.exists() and str(cfg.get("production.visual", "board")) == "motion":
+        if not clip.exists() and visual == "cinema":
+            from .. import cinema
+            cinema.render_scene_clip(cfg.fonts_dir, str(cfg.get("look.theme", "paper")), sc.get("beats") or [],
+                                     whiteboard.sentence_times(sv), float(sv["duration"]), clip, fps=fps,
+                                     encode_args=video_encode_args(cfg), sent_texts=whiteboard.sentence_texts(sv),
+                                     size=(1920, 1080), seed=sid, title=str(sc.get("section", "")))
+        elif not clip.exists() and visual == "motion":
             from .. import motion
             motion.render_scene_clip(cfg.fonts_dir, str(cfg.get("look.theme", "paper")), sc.get("beats") or [],
                                      whiteboard.sentence_times(sv), float(sv["duration"]), clip, fps=fps,
@@ -654,6 +666,8 @@ def run_whiteboard(cfg, script: dict, voice: dict, wd: Path, out: Path) -> dict:
         log.info("scene %d: %d board elements / %d beats, %.1fs", sid, len(sc.get("board") or []),
                  len(sc.get("beats") or []), sv["duration"])
     data = {"scenes": result, "credits": []}
+    if art_rep is not None:
+        data["art"] = art_rep
     write_json(out, data)
     return data
 

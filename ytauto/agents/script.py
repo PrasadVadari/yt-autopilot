@@ -349,10 +349,11 @@ def run(cfg, db, claude, vid: int) -> dict:
     else:
         make = build_prompt_v3 if is_v3(cfg) else (build_prompt_v2 if is_v2(cfg) else build_prompt)
         prompt = make(cfg, topic, topic.get("structure", ""), learnings, prev_titles)
-    from .motion_prompt import is_motion, motionize
+    from .motion_prompt import is_cinema, is_motion, motionize
     motion = is_motion(cfg) and is_v3(cfg)
     lang = "en" if english else "hi"
-    mz = (lambda x: motionize(x, lang)) if motion else (lambda x: x)
+    cine = is_cinema(cfg)
+    mz = (lambda x: motionize(x, lang, cine)) if motion else (lambda x: x)
     draft = claude.ask("script", mz(prompt), tools=["WebSearch", "WebFetch"], max_turns=60)
     write_json(wd / "script_draft.json", draft)
     reviewed = claude.ask("critic", mz(critic_prompt_en(draft) if english else critic_prompt(draft, is_v3(cfg))),
