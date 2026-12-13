@@ -35,10 +35,28 @@ def _model(name: str):
     return _MODEL
 
 
+def load_16k(wav: Path):
+    """Mono float32 at 16 kHz as a numpy array (faster-whisper's own file reader breaks with new PyAV versions)."""
+    import wave
+
+    import numpy as np
+    with wave.open(str(wav), "rb") as w:
+        sr, ch, sw = w.getframerate(), w.getnchannels(), w.getsampwidth()
+        raw = w.readframes(w.getnframes())
+    dt = {2: np.int16, 4: np.int32}.get(sw, np.int16)
+    a = np.frombuffer(raw, dtype=dt).astype(np.float32) / float(np.iinfo(dt).max)
+    if ch > 1:
+        a = a.reshape(-1, ch).mean(axis=1)
+    if sr != 16000:
+        n = int(round(len(a) * 16000 / sr))
+        a = np.interp(np.linspace(0, len(a) - 1, n), np.arange(len(a)), a).astype(np.float32)
+    return a
+
+
 def transcribe_words(wav: Path, lang: str = "en", model: str = "base.en", prompt: str = "") -> list[dict]:
     """[{"w": word, "s": start, "e": end}] for one audio file (seconds from its start). [] on any failure."""
     try:
-        segs, _ = _model(model).transcribe(str(wav), language=lang, word_timestamps=True, beam_size=1,
+        segs, _ = _model(model).transcribe(load_16k(wav), language=lang, word_timestamps=True, beam_size=1,
                                            vad_filter=False, initial_prompt=prompt[:400] or None,
                                            condition_on_previous_text=False)
         out = []

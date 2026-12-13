@@ -34,3 +34,14 @@ def test_motion_beat_uses_exact_word_time():
                             words=WORDS)
     starts = [round(b.t0, 2) for b in sc.beats]
     assert starts == [0.0, 1.32, 2.62]
+
+
+def test_load_16k(tmp_path):
+    import wave
+    import numpy as np
+    from ytauto.wordtime import load_16k
+    x = (np.sin(np.linspace(0, 1000, 48000)) * 8000).astype(np.int16)
+    with wave.open(str(tmp_path / "a.wav"), "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(24000); w.writeframes(x.tobytes())
+    a = load_16k(tmp_path / "a.wav")
+    assert a.dtype == np.float32 and len(a) == 32000 and abs(a).max() <= 1.0
