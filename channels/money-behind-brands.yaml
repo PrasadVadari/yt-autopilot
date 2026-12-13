@@ -61,19 +61,27 @@ auth:
   youtube_token_secret: YOUTUBE_TOKEN_JSON_MONEY_BEHIND_BRANDS
 production:
   style: v3
-  shorts_per_video: 2              # 13 Dec focus: 2 Shorts per long video (one channel a night, so API quota fits; same pictures, no extra art)
-  days:                            # 13 Dec focus: one video a night, full art budget
+  shorts_per_video: 1              # 2 channels a night: 2 long + 2 Shorts fit YouTube's 10,000 API units
+  days:                            # 13 Dec 18:47: Prasad wants videos as fast as possible -> every night
+  - Mon
   - Tue
+  - Wed
   - Thu
+  - Fri
   - Sat
+  - Sun
   target_minutes:                  # 13 Dec: 9-11 min (watch hours; Grey Finances hit was 16 min)
   - 9
   - 11
 publishing:
   timezone: America/New_York
-  long_video_days:                 # 13 Dec: the day after each production night, 12:00 New York
+  long_video_days:                 # every day, 12:00 New York
+  - Mon
+  - Tue
   - Wed
+  - Thu
   - Fri
+  - Sat
   - Sun
   long_video_time: '12:00'
   shorts_time: '10:00'
@@ -102,10 +110,10 @@ quality:
   - 'financial advice:'
   - can't lose
 limits:
-  max_long_videos_per_week: 2
+  max_long_videos_per_week: 7     # 13 Dec: one a day while we focus on 2 channels
 
 # Cinema engine (13 Dec): narrator character chosen by Prasad; picture of it in assets/characters/money-behind-brands.jpg
 art:
   character_desc: "a sharp woman around 40, black bob haircut, emerald green blazer, white blouse, black trousers"
   character_ref: assets/characters/money-behind-brands.jpg
-  max_neurons_per_video: 7000       # alone on its night (free plan 10,000/day)
+  max_neurons_per_video: 4800       # both focus channels share each night's free 10,000
