@@ -60,6 +60,7 @@ auth:
   youtube_token_secret: YOUTUBE_TOKEN_JSON_MONEY_BEHIND_BRANDS
 production:
   style: v3
+  shorts_per_video: 2              # 13 Dec focus: 2 Shorts per long video (one channel a night, so API quota fits; same pictures, no extra art)
   days:                            # 13 Dec focus: one video a night, full art budget
   - Tue
   - Thu
