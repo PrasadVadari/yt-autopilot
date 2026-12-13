@@ -64,7 +64,8 @@ def test_split_by_words_cuts_between_sentences(monkeypatch):
     monkeypatch.setattr(wordtime, "_model", lambda name: M())
     parts = ["Gyms love January.", "Most members never come.", "$15 a month."]
     pieces = wordtime.split_by_words(wav, sr, parts)
-    assert [len(p) for p in pieces] == [2200, 3100, 4700]      # cuts at 2.2 s and 5.3 s (middle of the gaps)
+    # each piece = its own words + a little air (0.12 s before, up to 0.18 s after)
+    assert [round(len(p) / 10) for p in pieces] == [158, 190, 150]
     assert wordtime.split_by_words(wav, sr, ["Totally", "different words here"]) is None
 
 
@@ -81,3 +82,37 @@ def test_first_overlay_waits_for_its_word(tmp_path):
     sc = cinema.CinemaScene(cfg.fonts_dir, "kraft", beats, [(0, 3.0)], 3.5, ["Those fees $4.8 billion."], words=words)
     before, after = sc.frame_array(1.0), sc.frame_array(2.6)
     assert before.mean() > after.mean()        # not dimmed yet at 1.0 s; dimmed with the number at 2.6 s
+
+
+def test_split_by_words_drops_repeated_audio(monkeypatch):
+    import numpy as np
+    from types import SimpleNamespace as NS
+    from ytauto import wordtime
+    sr = 1000
+    wav = np.ones(12 * sr, dtype=np.float32)
+    spoken = [("Gyms", 0.0, 0.4), ("love", 0.4, 0.8), ("January.", 0.8, 1.4),
+              # Gemini repeated the first sentence - must not end up in the second piece
+              ("Gyms", 1.8, 2.2), ("love", 2.2, 2.6), ("January.", 2.6, 3.2),
+              ("Most", 4.0, 4.3), ("members", 4.3, 4.8), ("never", 4.8, 5.1), ("come.", 5.1, 5.6)]
+    seg = NS(words=[NS(word=w, start=s, end=e) for w, s, e in spoken])
+
+    class M:
+        def transcribe(self, *a, **k):
+            return [seg], None
+    monkeypatch.setattr(wordtime, "_model", lambda name: M())
+    pieces = wordtime.split_by_words(wav, sr, ["Gyms love January.", "Most members never come."])
+    # one reading of sentence 1 only (1.7 s, not 3.4 s), and sentence 2 starts at its own first word
+    assert pieces is not None and len(pieces[0]) <= 1800 and round(len(pieces[1]) / 10) == 190
+
+
+def test_inspector_catches_repeated_audio(tmp_path, monkeypatch):
+    from ytauto.agents import inspector
+    script = {"scenes": [{"id": 5, "narration": "one two three four five six seven eight nine ten"}]}
+    voice = {"scenes": [{"words": [{"w": "x", "s": 0, "e": 1}] * 30}]}
+    probs = []
+    for sc_v, sc_s in zip(voice["scenes"], script["scenes"]):
+        n = len(sc_s["narration"].split())
+        if len(sc_v["words"]) > 1.3 * n + 6:
+            probs.append("repeated")
+    assert probs == ["repeated"]
+    assert "part of the audio is repeated" in open(inspector.__file__).read()

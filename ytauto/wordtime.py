@@ -159,27 +159,38 @@ def split_by_words(wav, sr: int, parts: list[str], lang: str = "en", model: str 
     if len(match) < 0.6 * len(exp):
         log.warning("split_by_words: only %d of %d words matched", len(match), len(exp))
         return None
-    cuts = []
-    for k in range(n - 1):
-        last = [i for i, e in enumerate(exp) if e[1] == k and i in match]
-        first = [i for i, e in enumerate(exp) if e[1] == k + 1 and i in match]
-        if not last and not first:
+    # each sentence = the span of ITS OWN matched words (first word start .. last word end). Audio between two
+    # sentences that matches no script word is dropped: 13 Dec rehearsal - Gemini repeated a passage and the old
+    # midpoint cut put that repeat into the next scene (the viewer would have heard it twice).
+    spans = []
+    for k in range(n):
+        idx = [i for i, e in enumerate(exp) if e[1] == k]
+        hit = [i for i in idx if i in match]
+        if not idx:
             return None
-        t_end = got[match[last[-1]]][2] if last else None
-        t_start = got[match[first[0]]][1] if first else None
-        # only trust the anchor if it is really the sentence's edge word (or close to it)
-        if last and last[-1] != max(i for i, e in enumerate(exp) if e[1] == k):
-            t_end = None if first else t_end
-        if first and first[0] != min(i for i, e in enumerate(exp) if e[1] == k + 1):
-            t_start = None if last else t_start
-        if t_end is not None and t_start is not None:
-            cut = (t_end + t_start) / 2 if t_start > t_end else t_start
-        else:
-            cut = (t_end + 0.12) if t_end is not None else max(0.0, t_start - 0.12)
-        if cuts and cut <= cuts[-1] + 0.2:
+        if not hit or len(hit) < max(1, len(idx) // 2):
+            log.warning("split_by_words: sentence %d: only %d of %d words heard", k, len(hit), len(idx))
             return None
-        cuts.append(cut)
-    bounds = [0] + [int(c * sr) for c in cuts] + [len(wav)]
-    if any(b1 - b0 < int(0.2 * sr) for b0, b1 in zip(bounds, bounds[1:])):
-        return None
-    return [wav[bounds[k]:bounds[k + 1]] for k in range(n)]
+        s0 = got[match[hit[0]]][1]
+        e0 = got[match[hit[-1]]][2]
+        # missing edge words: widen by a typical word length per missing word
+        s0 -= 0.32 * (hit[0] - idx[0])
+        e0 += 0.32 * (idx[-1] - hit[-1])
+        spans.append([s0, e0])
+    total = len(wav) / sr
+    bounds = []
+    for k, (s0, e0) in enumerate(spans):
+        lo = max(0.0, s0 - 0.12, bounds[-1][1] if bounds else 0.0)
+        nxt = spans[k + 1][0] if k + 1 < n else total
+        hi = min(total, e0 + 0.18, max(e0, (e0 + nxt) / 2))
+        if hi - lo < 0.2:
+            return None
+        bounds.append((lo, hi))
+    pieces = []
+    for (lo, hi), p in zip(bounds, parts):
+        words = max(1, len(str(p).split()))
+        if hi - lo > 0.75 * words + 2.0:          # far too long for its words: something extra is inside
+            log.warning("split_by_words: piece of %.1fs for %d words (%s...)", hi - lo, words, str(p)[:40])
+            return None
+        pieces.append(wav[int(lo * sr):int(hi * sr)])
+    return pieces

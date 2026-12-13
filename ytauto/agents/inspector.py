@@ -216,6 +216,12 @@ def check_originality(db, vid: int, seo: dict, script: dict) -> tuple[list[str],
         old = (v.get("meta") or {}).get("opener") or ""
         if opener and old and _similar(opener, old) >= 0.5:
             warnings.append(f"opening line is like video #{v['id']} (vary how videos start)")
+    lines = [x for x in ((script.get("thumbnail_idea") or {}).get("lines") or []) if isinstance(x, dict)]
+    if lines:  # 13 Dec thumbnail v2: 2-3 styled lines of 3-9 words in total (reference thumbnails)
+        words = sum(len(str(x.get("text", "")).split()) for x in lines)
+        if words > 10:
+            problems.append(f"thumbnail lines have {words} words (max 9)")
+        return problems, warnings, opener
     words = len((seo.get("thumbnail_text") or "").split())
     if words > 6:
         problems.append(f"thumbnail text has {words} words (max 4 are readable on a phone)")
@@ -344,6 +350,19 @@ def run(cfg, db, vid: int) -> dict:
     p, info = check_narration(wd / "narration.wav")
     problems += [f"voice: {x}" for x in p]
     checks["narration"] = info
+    # 13 Dec: whisper heard each scene - far more words than the script means repeated audio, far fewer
+    # means missing audio (Gemini can repeat or drop a passage)
+    for sc_v, sc_s in zip(voice.get("scenes") or [], script.get("scenes") or []):
+        heard = sc_v.get("words")
+        if not heard:
+            continue
+        n = len(str(sc_s.get("narration", "")).split())
+        if len(heard) > 1.3 * n + 6:
+            problems.append(f"voice: scene {sc_s.get('id')}: {len(heard)} words heard for {n} in the script "
+                            "(part of the audio is repeated)")
+        elif len(heard) < 0.6 * n - 3:
+            problems.append(f"voice: scene {sc_s.get('id')}: only {len(heard)} words heard for {n} in the script "
+                            "(part of the audio is missing)")
 
     # 2. picture: board texts readable (not cut, not off screen, not on top of each other)
     if str(cfg.get("production.style", "v1")) == "v3":
