@@ -31,6 +31,30 @@ def norm(s):
     return re.sub(r"[^a-z0-9]", "", s.lower())
 
 
+STOP = {"the", "a", "an", "of", "and", "tv", "yt", "official", "channel"}
+
+
+def _words(s):
+    w = re.findall(r"[a-z0-9]+", s.lower())
+    out = set()
+    for x in w:
+        if x in STOP:
+            continue
+        out.add(x)
+        if x.endswith("tag") and len(x) > 5:      # "pricetag" also means "price tag"
+            out |= {x[:-3], "tag"}
+    return out
+
+
+def looks_alike(a, b):
+    """13 Dec: "Price Unpacked" was missed for "Pricetag Unpacked" - also count shared main words and near spellings."""
+    import difflib
+    wa, wb = _words(a), _words(b)
+    if wa and len(wa & wb) >= min(2, len(wa)):
+        return True
+    return difflib.SequenceMatcher(None, norm(a), norm(b)).ratio() >= 0.75
+
+
 def names(api, cands, search):
     rows = []
     for name in cands:
@@ -43,7 +67,7 @@ def names(api, cands, search):
             res = api.search().list(part="snippet", q=name, type="channel", maxResults=10).execute()
             for it in res.get("items", []):
                 t = it["snippet"]["title"]
-                if norm(name) in norm(t) or norm(t) in norm(name):
+                if norm(name) in norm(t) or norm(t) in norm(name) or looks_alike(name, t):
                     similar.append(t)
         rows.append({"name": name, "handle": "@" + handle, "handle_status": taken, "similar_names": similar})
         print(f"{name:32} @{handle:28} {taken}" + (f" | similar: {similar}" if search else ""))
