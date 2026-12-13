@@ -20,7 +20,14 @@ HI = ("ग्रोथ साढ़े सात प्रतिशत, फि�
 EN = ("The sticker says forty-one thousand dollars. But over five years, this Tesla really costs sixty-five "
       "thousand. So where does the other twenty-four thousand go?")
 MODELS = ["gemini-3.8-flash-tts", "gemini-3.1-flash-tts-preview", "gemini-2.5-flash-preview-tts"]
-VOICES = ["Charon", "Puck", "Kore", "Orus"]
+VOICES = [v for v in os.environ.get("VOICES", "Charon,Puck,Kore,Orus").split(",") if v]
+LANGS = [x for x in os.environ.get("LANGS", "hi,en").split(",") if x]
+# 13 Dec: lines in each US channel's own style (both narrators are women)
+EN_BY_VOICE = {}
+MBB = ("Planet Fitness charges fifteen dollars a month, and it is happiest when you never come. "
+       "Because the real business of a gym is not the people lifting weights. It is everyone who forgot they signed up.")
+RM = ("The average American will spend about a thousand dollars this Christmas. Put it on a credit card at twenty-one "
+      "percent, and by spring that holiday has quietly cost a lot more than the receipts say.")
 
 
 def to_mp3(wav_bytes: bytes, name: str):
@@ -56,7 +63,9 @@ def gemini(model: str, voice: str, text: str) -> bytes:
 def kokoro_samples():
     from ytauto.agents.voice import Voice
     from ytauto.config import load_config
-    for ch, lang, text in (("dhande", "hi", HI), ("receipt-math", "en", EN)):
+    for ch, lang, text in (("dhande", "hi", HI), ("receipt-math", "en", RM), ("money-behind-brands", "en", MBB)):
+        if lang not in LANGS:
+            continue
         try:
             wav = OUT / f"kokoro_{ch}_{lang}.wav"
             Voice(load_config(channel=ch)).scene(text, wav)
@@ -83,7 +92,10 @@ for m in MODELS:
 if not model_ok:
     sys.exit("no Gemini TTS model worked")
 for v in VOICES:
-    for lang, text in (("hi", HI), ("en", EN)):
+    pairs = [("hi", HI)] if "hi" in LANGS else []
+    if "en" in LANGS:
+        pairs += [("en_mbb", MBB), ("en_rm", RM)] if os.environ.get("BOTH_EN") else [("en", EN)]
+    for lang, text in pairs:
         if v == "Charon" and lang == "en":
             continue
         t = time.time()
@@ -92,5 +104,5 @@ for v in VOICES:
             print(f"{v} {lang}: OK {time.time() - t:.1f}s")
         except Exception as e:
             print(f"{v} {lang}: FAILED {e}")
-        time.sleep(7)  # stay far below free-tier per-minute limits
+        time.sleep(21)  # free tier: 3 requests a minute
 json.dump({"model": model_ok}, open(OUT / "result.json", "w"))

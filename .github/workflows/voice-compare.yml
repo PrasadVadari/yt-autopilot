@@ -1,6 +1,11 @@
 name: Voice compare
 # Same lines in Gemini TTS voices (free tier) and our Kokoro voices; mp3s saved to the `research` branch.
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      voices: {description: "Gemini voices, comma separated", default: "Charon,Puck,Kore,Orus"}
+      langs: {description: "hi,en or en", default: "hi,en"}
+      both_en: {description: "English: one line per US channel (MBB + Receipt Math)", default: ""}
 
 permissions:
   contents: write
@@ -14,7 +19,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/setup
-      - run: PYTHONPATH=. python scripts/voice_compare.py
+      - env:
+          VOICES: ${{ inputs.voices }}
+          LANGS: ${{ inputs.langs }}
+          BOTH_EN: ${{ inputs.both_en }}
+        run: PYTHONPATH=. python scripts/voice_compare.py
       - if: always()
         run: |
           git config user.name "yt-autopilot-bot"; git config user.email "bot@users.noreply.github.com"
