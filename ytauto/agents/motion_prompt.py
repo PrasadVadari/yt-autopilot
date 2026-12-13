@@ -83,7 +83,11 @@ spoken (about 1 beat in 3, never two overlays in a row):
 Film rules: cut like a film: vary the framing from shot to shot (wide, then medium, then close-up); stay in the
 same place for a few shots while the story is there, then move on; the first shot of the video is the most
 striking picture of the story. Numbers as digits only in overlays ({money}); overlay text short and in {words};
-bars/line data only from the research sources."""
+bars/line data only from the research sources.
+THUMBNAIL: "thumbnail_idea" also gets "scene": English description of the thumbnail background picture (15-40
+words, no narrator, no written text): the single most curiosity-making image of the story (the empty luxury
+hotel, the rocket on the pad, the shocked family at the bill), main subject on the LEFT half; the narrator is
+added on the right and 2-5 huge words on top."""
 
 
 def is_motion(cfg) -> bool:

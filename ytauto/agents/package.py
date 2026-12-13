@@ -500,7 +500,13 @@ def run(cfg, db, claude, vid: int) -> dict:
     thl = meta.get("thumbnail_highlight") or tidea.get("highlight", "")
     thumb, photo_credits = None, None
     style = str(cfg.get("look.thumbnail", "photo"))
-    if str(cfg.get("production.style", "v1")) == "v3" and style == "photo":
+    if str(cfg.get("production.visual", "board")) == "cinema":
+        from ..thumb_cinema import make_cinema_thumbnail
+        try:
+            thumb = make_cinema_thumbnail(cfg, wd, ttext, thl, script, tidea.get("visual_scene_id"))
+        except Exception as e:  # never lose a video over its thumbnail: the older makers below take over
+            log.warning("cinema thumbnail failed: %s", e)
+    if thumb is None and str(cfg.get("production.style", "v1")) == "v3" and style == "photo":
         from ..thumb_photo import make_photo_thumbnail
         used = set(db.kv_get("thumb_photos_used", []) or [])
         res = make_photo_thumbnail(cfg, wd, ttext, thl, script, str(meta.get("thumbnail_photo") or ""),
@@ -514,7 +520,7 @@ def run(cfg, db, claude, vid: int) -> dict:
                          f"{bgc['license']} ({bgc.get('url')}), cropped and edited.").replace("<", "").replace(">", "")
     if thumb is None:
         if str(cfg.get("production.style", "v1")) == "v3":
-            if str(cfg.get("production.visual", "board")) == "motion":
+            if str(cfg.get("production.visual", "board")) in ("motion", "cinema"):
                 maker = make_motion_thumbnail
             else:
                 maker = make_bold_thumbnail if style in ("photo", "bold") else make_wb_thumbnail

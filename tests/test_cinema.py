@@ -63,3 +63,13 @@ def test_make_shots_attach_only(tmp_path, monkeypatch):
     script = {"scenes": [{"id": 1, "beats": [{"at": 0, "scene": "a b c"}, {"at": 1, "scene": "d e f"}]}]}
     rep = aiart.make_shots(cfg, script, tmp_path, attach_only=True)
     assert rep["reused"] == 1 and "img" in script["scenes"][0]["beats"][0] and "img" not in script["scenes"][0]["beats"][1]
+
+
+def test_cinema_thumbnail(tmp_path):
+    from ytauto.thumb_cinema import make_cinema_thumbnail
+    cfg = load_config(channel="money-behind-brands")
+    a, _, _ = _imgs(tmp_path)
+    sc = {"scenes": [{"id": 1, "beats": [{"img": a, "char": False}]}]}
+    p = make_cinema_thumbnail(cfg, tmp_path, "EMPTY ROOMS STILL RICH?", "RICH?", sc)
+    assert Image.open(p).size == (1280, 720)
+    assert make_cinema_thumbnail(cfg, tmp_path / "x", "A", "", {"scenes": []}) is None
