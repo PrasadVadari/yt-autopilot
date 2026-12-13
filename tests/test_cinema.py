@@ -113,3 +113,9 @@ def test_thumbnail_v2_styles(tmp_path):
                   {"text": "to quit", "style": "outline_yellow"}], "sticker": "$15/MO", "arrow": True}})
     assert Image.open(p).size == (1280, 720)
     assert make_thumbnail_v2(cfg, tmp_path, {"thumbnail_idea": {"text": "old style"}}) is None
+
+
+def test_guard_hours_per_channel():
+    cfg = load_config(channel="money-behind-brands")
+    assert float(cfg.get("limits.min_hours_between_videos")) == 18
+    assert float(load_config(channel="dhande").get("limits.min_hours_between_videos", 30)) == 30

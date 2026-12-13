@@ -135,6 +135,7 @@ quality:
   - can't lose
 limits:
   max_long_videos_per_week: 7     # 13 Dec: one a day while we focus on 2 channels
+  min_hours_between_videos: 18    # a video every night (24 h apart); 30 h would skip every second night
 
 # Cinema engine (13 Dec): narrator character chosen by Prasad; picture of it in assets/characters/money-behind-brands.jpg
 art:

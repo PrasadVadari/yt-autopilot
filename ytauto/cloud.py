@@ -394,10 +394,12 @@ def produce_blocker(cfg, db, force: bool = False) -> str | None:
     cap = int(cfg.get("limits.max_long_videos_per_week", 2))
     if videos_this_week(db) >= cap:
         return f"weekly limit reached ({cap} long videos in 7 days) - protects Claude usage for office work"
-    recent = recent_long_video(db, hours=30)
+    hours = float(cfg.get("limits.min_hours_between_videos", 30))
+    recent = recent_long_video(db, hours=hours)
     if recent:
-        # GitHub can start a scheduled run hours late (5 Dec: a 5-hour-late run made an extra video)
-        return f"video #{recent['id']} was already made at {recent['created_at']} (guard 30 h)"
+        # GitHub can start a scheduled run hours late (5 Dec: a 5-hour-late run made an extra video); 13 Dec:
+        # channels that make a video every night use 18 h (still stops retries and late runs of the same night)
+        return f"video #{recent['id']} was already made at {recent['created_at']} (guard {hours:g} h)"
     return None
 
 
