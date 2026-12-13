@@ -224,7 +224,15 @@ class Voice:
                 if ci:
                     time.sleep(21)  # 3 requests per minute
                 audio = self._gemini_chunk(" <long pause> ".join(chunk))
-                pieces = split_by_longest_pauses(audio, SR, chunk)
+                pieces = None
+                if str(self.cfg.get("channel.language", "hi")).startswith("en") and \
+                        self.cfg.get("voice.word_timing", True):
+                    from ..wordtime import split_by_words
+                    pieces = split_by_words(audio, SR, chunk,
+                                            model=str(self.cfg.get("voice.word_timing_model", "base.en")))
+                    log.info("gemini chunk %d: cut by %s", ci, "word times" if pieces else "pauses (fallback)")
+                if pieces is None:
+                    pieces = split_by_longest_pauses(audio, SR, chunk)
                 for k, (sent, piece) in enumerate(zip(chunk, pieces)):
                     path = cache_dir / f"g{ci:02d}_{k:03d}.wav"
                     sf.write(path, _trim(piece), SR, subtype="PCM_16")

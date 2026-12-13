@@ -122,3 +122,64 @@ def find_word_time(words: list[dict], target: str, near: float, window: tuple[fl
     if not cands:
         return None
     return min(cands, key=lambda s: abs(s - near))
+
+
+def split_by_words(wav, sr: int, parts: list[str], lang: str = "en", model: str = "base.en"):
+    """Cut one recording of several sentences exactly between them, using whisper's word times: the last word of
+    sentence k and the first word of sentence k+1 are found in the transcript and the cut goes in the gap between
+    them. Returns the pieces, or None when the transcript does not match the text well enough (then the caller
+    uses the pause-based cut). 13 Dec: pause-based cuts put whole sentences 2-3 s into the wrong scene."""
+    import difflib
+
+    import numpy as np
+    n = len(parts)
+    if n <= 1:
+        return [wav]
+    try:
+        a = np.asarray(wav, dtype=np.float32)
+        if sr != 16000:
+            m = int(round(len(a) * 16000 / sr))
+            a16 = np.interp(np.linspace(0, len(a) - 1, m), np.arange(len(a)), a).astype(np.float32)
+        else:
+            a16 = a
+        segs, _ = _model(model).transcribe(a16, language=lang, word_timestamps=True, beam_size=1,
+                                           vad_filter=False, condition_on_previous_text=False)
+        got = [(norm(w.word), float(w.start), float(w.end)) for s in segs for w in (s.words or []) if norm(w.word)]
+    except Exception as e:
+        log.warning("split_by_words: whisper failed (%s)", e)
+        return None
+    exp = [(norm(w), k) for k, p in enumerate(parts) for w in str(p).split() if norm(w)]
+    if not exp or not got:
+        return None
+    sm = difflib.SequenceMatcher(None, [e[0] for e in exp], [g[0] for g in got], autojunk=False)
+    match = {}
+    for blk in sm.get_matching_blocks():
+        for j in range(blk.size):
+            match[blk.a + j] = blk.b + j
+    if len(match) < 0.6 * len(exp):
+        log.warning("split_by_words: only %d of %d words matched", len(match), len(exp))
+        return None
+    cuts = []
+    for k in range(n - 1):
+        last = [i for i, e in enumerate(exp) if e[1] == k and i in match]
+        first = [i for i, e in enumerate(exp) if e[1] == k + 1 and i in match]
+        if not last and not first:
+            return None
+        t_end = got[match[last[-1]]][2] if last else None
+        t_start = got[match[first[0]]][1] if first else None
+        # only trust the anchor if it is really the sentence's edge word (or close to it)
+        if last and last[-1] != max(i for i, e in enumerate(exp) if e[1] == k):
+            t_end = None if first else t_end
+        if first and first[0] != min(i for i, e in enumerate(exp) if e[1] == k + 1):
+            t_start = None if last else t_start
+        if t_end is not None and t_start is not None:
+            cut = (t_end + t_start) / 2 if t_start > t_end else t_start
+        else:
+            cut = (t_end + 0.12) if t_end is not None else max(0.0, t_start - 0.12)
+        if cuts and cut <= cuts[-1] + 0.2:
+            return None
+        cuts.append(cut)
+    bounds = [0] + [int(c * sr) for c in cuts] + [len(wav)]
+    if any(b1 - b0 < int(0.2 * sr) for b0, b1 in zip(bounds, bounds[1:])):
+        return None
+    return [wav[bounds[k]:bounds[k + 1]] for k in range(n)]

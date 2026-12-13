@@ -45,3 +45,24 @@ def test_load_16k(tmp_path):
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(24000); w.writeframes(x.tobytes())
     a = load_16k(tmp_path / "a.wav")
     assert a.dtype == np.float32 and len(a) == 32000 and abs(a).max() <= 1.0
+
+
+def test_split_by_words_cuts_between_sentences(monkeypatch):
+    import numpy as np
+    from types import SimpleNamespace as NS
+    from ytauto import wordtime
+    sr = 1000
+    wav = np.ones(10 * sr, dtype=np.float32)
+    spoken = [("Gyms", 0.0, 0.4), ("love", 0.4, 0.8), ("January.", 0.8, 1.4),               # sentence 0
+              ("Most", 3.0, 3.3), ("members", 3.3, 3.8), ("never", 3.8, 4.1), ("come.", 4.1, 4.6),  # sentence 1
+              ("$15", 6.0, 6.6), ("a", 6.6, 6.7), ("month.", 6.7, 7.2)]                     # sentence 2
+    seg = NS(words=[NS(word=w, start=s, end=e) for w, s, e in spoken])
+
+    class M:
+        def transcribe(self, *a, **k):
+            return [seg], None
+    monkeypatch.setattr(wordtime, "_model", lambda name: M())
+    parts = ["Gyms love January.", "Most members never come.", "$15 a month."]
+    pieces = wordtime.split_by_words(wav, sr, parts)
+    assert [len(p) for p in pieces] == [2200, 3100, 4700]      # cuts at 2.2 s and 5.3 s (middle of the gaps)
+    assert wordtime.split_by_words(wav, sr, ["Totally", "different words here"]) is None
