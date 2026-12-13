@@ -138,7 +138,8 @@ class CinemaScene:
     def _with_overlay(self, frame: np.ndarray, s: Shot, t: float) -> np.ndarray:
         if s.beat is None:
             return frame
-        lt = t - s.t0
+        # the overlay (number, chart) starts exactly when its word is spoken, even if the shot started earlier
+        lt = t - max(s.t0, float(getattr(s.beat, "spoken", s.t0)))
         if lt < 0:
             return frame
         dim = 0.42 + 0.58 * (1 - _ease(min(1.0, lt / 0.35)))

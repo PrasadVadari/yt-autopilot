@@ -574,7 +574,9 @@ class MotionScene:
                                        ev.get("value") if ev.get("type") == "number" else None)
                 if exact is not None:
                     t0 = max(0.0, exact - 0.08)
-            self.beats.append(Beat(ev, t0, self))
+            bt = Beat(ev, t0, self)
+            bt.spoken = t0   # when its word is said (t0 of the first beat is later forced to 0)
+            self.beats.append(bt)
         self.beats.sort(key=lambda b: b.t0)
         self.beats[0].t0 = 0.0  # never an empty screen
         # a beat shorter than 1.2 s is merged away (too fast to read)

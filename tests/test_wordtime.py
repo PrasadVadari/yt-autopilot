@@ -66,3 +66,18 @@ def test_split_by_words_cuts_between_sentences(monkeypatch):
     pieces = wordtime.split_by_words(wav, sr, parts)
     assert [len(p) for p in pieces] == [2200, 3100, 4700]      # cuts at 2.2 s and 5.3 s (middle of the gaps)
     assert wordtime.split_by_words(wav, sr, ["Totally", "different words here"]) is None
+
+
+def test_first_overlay_waits_for_its_word(tmp_path):
+    from PIL import Image
+    from ytauto import cinema
+    from ytauto.config import load_config
+    cfg = load_config(channel="money-behind-brands")
+    p = tmp_path / "a.jpg"
+    Image.new("RGB", (1024, 512), "red").save(p)
+    words = [{"w": "Those", "s": 0.0, "e": 0.3}, {"w": "fees", "s": 0.3, "e": 0.7}, {"w": "$4.8", "s": 2.0, "e": 2.6},
+             {"w": "billion.", "s": 2.6, "e": 3.0}]
+    beats = [{"at": 0, "type": "number", "value": 4.8, "prefix": "$", "unit": "B", "img": str(p)}]
+    sc = cinema.CinemaScene(cfg.fonts_dir, "kraft", beats, [(0, 3.0)], 3.5, ["Those fees $4.8 billion."], words=words)
+    before, after = sc.frame_array(1.0), sc.frame_array(2.6)
+    assert before.mean() > after.mean()        # not dimmed yet at 1.0 s; dimmed with the number at 2.6 s
