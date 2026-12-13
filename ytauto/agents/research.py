@@ -126,6 +126,27 @@ Reply with ONLY this JSON:
     return res.get("candidates", []) if isinstance(res, dict) else []
 
 
+def next_queued_topic(cfg, history: list[str]) -> dict | None:
+    """channel.topic_queue: topics picked by hand from YouTube outlier research (13 Dec: "ek sahi topic par ek
+    zabardast video"). The first one not made yet is used; it then counts as a past topic."""
+    for q in cfg.get("channel.topic_queue", []) or []:
+        if not isinstance(q, dict) or not str(q.get("topic", "")).strip():
+            continue
+        if any(_similar(str(q["topic"]), h) > 0.8 for h in history):
+            continue
+        angle = str(q.get("angle", ""))
+        if q.get("proof"):
+            angle += f" PROOF THIS FORMAT WORKS: {q['proof']}."
+        if q.get("must_check"):
+            angle += " VERIFY WITH CURRENT SOURCES BEFORE USING (use the newest figures; drop any you cannot " \
+                     "confirm): " + "; ".join(map(str, q["must_check"]))
+        return {"topic": str(q["topic"]).strip(), "angle": angle,
+                "why_now": str(q.get("why_now", "")), "key_sources": list(q.get("key_sources") or []),
+                "proof": str(q.get("proof", "")), "must_check": list(q.get("must_check") or []),
+                "risk_notes": "none"}
+    return None
+
+
 def choose_topic(candidates: list[dict], history: list[str], learnings: dict) -> dict:
     weights = {"demand": 0.3, "competition_gap": 0.2, "data_availability": 0.2, "evergreen": 0.15,
                "advertiser_value": 0.15}
@@ -171,8 +192,14 @@ def run(cfg, db, claude, vid: int) -> dict:
     history = past_topics(db, cfg)
     signals = trend_signals(cfg, db)
     write_json(cfg.path(v["workdir"]) / "trend_signals.json", signals)
-    candidates = propose_topics(cfg, claude, signals, history, learnings)
-    chosen = choose_topic(candidates, history, learnings)
+    queued = next_queued_topic(cfg, history)
+    if queued:
+        candidates = [queued]
+        chosen = dict(queued, score="queued")
+        log.info("Topic from the channel's topic_queue (picked from YouTube outlier data)")
+    else:
+        candidates = propose_topics(cfg, claude, signals, history, learnings)
+        chosen = choose_topic(candidates, history, learnings)
     chosen["structure"] = pick_structure(db, cfg)
     write_json(out_path, {"chosen": chosen, "candidates": candidates})
     db.update_video(vid, topic=chosen["topic"])

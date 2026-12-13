@@ -6,6 +6,26 @@ channel:
   language: en
   niche: How famous companies really make their money, explained with real numbers
   audience: US adults 18-45 curious about business and the brands they use every day
+  # 13 Dec: hand-picked from YouTube outlier research (small channels, US/English, last 6 months). Used in order.
+  topic_queue:
+  - topic: How gyms make money from people who never show up
+    angle: Planet Fitness-style gyms are built for members who pay and stay away; the January rush is the business model, not a problem. Publish before New Year resolutions.
+    why_now: New Year's resolutions; January is the biggest sign-up month for gyms
+    proof: same paradox format as Why Buffets Don't Care How Much You Eat (2.0M views, 7.8K-sub channel) and How Luxury Hotels Make Money From Empty Rooms (1.0M, 5.7K subs)
+    must_check: [Planet Fitness member count and revenue split (franchise, equipment, membership fees) from its latest 10-K, Classic and Black Card prices, how many members per club vs club capacity, share of members who rarely visit (cite a study or say it is an estimate), annual fee]
+    key_sources: [https://investor.planetfitness.com/]
+  - topic: Why movie theaters barely make money on movies
+    angle: The ticket mostly goes to the studio; the theater is really a popcorn and soda shop with a giant screen attached.
+    why_now: holiday blockbuster season
+    proof: paradox "makes money from X, not Y" format, as The Real Reason SpaceX Makes Billions (It's Not Rockets) (1.4M views, 3.4K-sub channel)
+    must_check: [AMC latest 10-K - admissions vs food and beverage revenue and film exhibition costs as share of admissions, concession cost of goods %, average ticket price and average concession spend per patron, how revenue split changes over a film's run]
+    key_sources: [https://investor.amctheatres.com/]
+  - topic: The real reason casinos give you free drinks
+    angle: Comps are math, not kindness - the house edge times how long you stay pays for every free drink, room and buffet.
+    why_now: evergreen, Las Vegas trip season
+    proof: paradox format (Buffets 2.0M, Luxury Hotels 1.0M on small channels)
+    must_check: [house edge of slots, blackjack and roulette from a gaming regulator or university source, Nevada Gaming Control Board gaming win figures for the Las Vegas Strip, how comp value is calculated (theoretical loss x reinvestment %), share of Strip revenue from gaming vs non-gaming]
+    key_sources: [https://gaming.nv.gov/]
   seed_keywords:
   - how does costco make money
   - business model explained

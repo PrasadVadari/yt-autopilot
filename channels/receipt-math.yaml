@@ -6,6 +6,26 @@ channel:
   language: en
   niche: The real math behind everyday money decisions and bills
   audience: US adults 20-45 who want to understand prices, bills and money
+  # 13 Dec: hand-picked from YouTube outlier research ("is it worth it - honest math" and "true cost" formats).
+  topic_queue:
+  - topic: The real cost of Christmas in America
+    angle: Add up what one average American household really spends for the holidays - gifts, food, travel, decorations and the credit card interest in January - and what that same money becomes in a year.
+    why_now: Christmas week
+    proof: true-cost + honest math format (The SHOCKING True Cost of Owning a Porsche 214K on a 7K channel; Flight Attendants Reveal What They Make and How They Spend It 695K)
+    must_check: [National Retail Federation holiday spending forecast per person for 2026 (gifts, food, decorations), share of holiday shoppers who use credit cards or buy now pay later and carry debt into the new year (LendingTree or similar 2026 survey), average credit card APR from the Federal Reserve G.19, average holiday travel cost (AAA)]
+    key_sources: [https://nrf.com/, https://www.federalreserve.gov/releases/g19/current/]
+  - topic: Is becoming an electrician worth it? The honest math
+    angle: Compare 4 years as an apprentice electrician with 4 years of college - money earned vs money borrowed - and where each person stands at 30.
+    why_now: young Americans turning to the trades
+    proof: Is Becoming an Airline Pilot Worth It? (The Honest Math) - 67K views on a 121-sub channel
+    must_check: [BLS median pay for electricians (latest Occupational Outlook Handbook), apprentice wage progression (percent of journeyman wage, cite a union or state program), average student loan debt for a bachelor's degree, average starting salary for graduates (NACE), job outlook numbers]
+    key_sources: [https://www.bls.gov/ooh/construction-and-extraction/electricians.htm]
+  - topic: Is a Costco membership actually worth it? The honest math
+    angle: Find the exact break-even point for the $65 and $130 memberships with a real shopping list, and who should not buy one.
+    why_now: new-year budgeting
+    proof: honest-math format (Pilot 67K on 121 subs) and the Costco brand's pull on US YouTube
+    must_check: [Gold Star $65 and Executive $130 prices and the 2% reward cap, renewal rate from Costco's latest 10-K, price comparisons for 8-10 common items between Costco and a regular supermarket (date the prices), gas price difference]
+    key_sources: [https://investor.costco.com/]
   seed_keywords:
   - true cost of owning a car
   - real cost of owning

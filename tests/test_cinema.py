@@ -87,3 +87,14 @@ def test_retention_drop_points_name_the_sentence():
     d = drop_points(curve, 120, voice)
     big = max(d, key=lambda x: x["lost_pct"])
     assert big["said"] == "boring list" and big["lost_pct"] == 20.3 and len(d) == 3
+
+
+def test_topic_queue_used_in_order():
+    from ytauto.agents.research import next_queued_topic
+    cfg = load_config(channel="money-behind-brands").with_overrides(
+        {"channel.topic_queue": [{"topic": "How gyms make money", "angle": "a", "must_check": ["x"]},
+                                 {"topic": "Why theaters lose on movies", "angle": "b"}]})
+    q = next_queued_topic(cfg, [])
+    assert q["topic"] == "How gyms make money" and "VERIFY" in q["angle"]
+    assert next_queued_topic(cfg, ["How gyms make money"])["topic"] == "Why theaters lose on movies"
+    assert next_queued_topic(cfg, ["How gyms make money", "Why theaters lose on movies"]) is None
