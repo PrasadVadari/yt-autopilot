@@ -98,7 +98,11 @@ def _small_ref(p: Path) -> bytes:
 
 def _decode(resp: requests.Response) -> Image.Image:
     if resp.status_code == 429:
-        raise ArtUnavailable("Cloudflare daily free allowance used up (429)")
+        try:
+            body = str(resp.json().get("errors") or resp.text)[:300]
+        except Exception:
+            body = str(getattr(resp, "text", ""))[:300]
+        raise ArtUnavailable(f"Cloudflare refused (429): {body}")
     if resp.headers.get("content-type", "").startswith("image/"):
         return Image.open(io.BytesIO(resp.content)).convert("RGB")
     try:
