@@ -1,0 +1,152 @@
+{
+  "chosen": {
+    "topic": "Who really makes the money in an Indian construction project: builder, contractor, cement, labour, bank",
+    "angle": "Split one ₹1 crore flat's price into land, approvals, materials, labour, GST, financing and builder margin using real developer disclosures.",
+    "why_now": "A construction economics video was a 58x outlier, and the repo-rate and EMI conversation keeps housing in the news.",
+    "demand": 4,
+    "competition_gap": 4,
+    "data_availability": 4,
+    "evergreen": 5,
+    "advertiser_value": 5,
+    "risk_notes": "Do not name or accuse specific builders. Use aggregate data from listed developers' filings and RERA.",
+    "key_sources": [
+      "https://www.nhb.org.in",
+      "https://rbi.org.in/Scripts/PublicationsView.aspx?id=",
+      "https://www.godrejproperties.com/investor"
+    ],
+    "score": 4.3,
+    "structure": "mystery-reveal: open with a surprising number, then explain step by step how it happened"
+  },
+  "candidates": [
+    {
+      "topic": "How a Hotel Actually Makes Money: RevPAR, occupancy and where the profit goes",
+      "angle": "Break one mid-size Indian hotel's room, food and event revenue into a per-₹100 cost waterfall, using listed hotel companies' annual reports.",
+      "why_now": "A 'how a ₹500 Cr hotel makes money' video was a 278x outlier in October 2026, and the wedding and winter travel season is starting.",
+      "demand": 4,
+      "competition_gap": 4,
+      "data_availability": 4,
+      "evergreen": 4,
+      "advertiser_value": 4,
+      "risk_notes": "Use listed-company disclosures only and say clearly that the numbers are averages, not one specific hotel.",
+      "key_sources": [
+        "https://www.indianhotelsindia.com/investor-relations",
+        "https://www.hotelierindia.com",
+        "https://tourism.gov.in/market-research-and-statistics"
+      ]
+    },
+    {
+      "topic": "Wholesale business: how traders earn crores on 40 paise per unit",
+      "angle": "Follow one FMCG product from factory to distributor, wholesaler and kirana, showing each margin and the working-capital cycle, with a worked example.",
+      "why_now": "A wholesale video drew 5M views on a 16K-subscriber channel, so demand is proven, and festive and winter stocking is under way.",
+      "demand": 5,
+      "competition_gap": 3,
+      "data_availability": 3,
+      "evergreen": 5,
+      "advertiser_value": 4,
+      "risk_notes": "Margins vary by category. Cite FMCG annual reports and AICPDF or industry margin data, and label every figure as illustrative.",
+      "key_sources": [
+        "https://www.hul.co.in/investor-relations/annual-reports/",
+        "https://www.mospi.gov.in",
+        "https://www.nielseniq.com/global/en/landing-page/india/"
+      ]
+    },
+    {
+      "topic": "Who really makes the money in an Indian construction project: builder, contractor, cement, labour, bank",
+      "angle": "Split one ₹1 crore flat's price into land, approvals, materials, labour, GST, financing and builder margin using real developer disclosures.",
+      "why_now": "A construction economics video was a 58x outlier, and the repo-rate and EMI conversation keeps housing in the news.",
+      "demand": 4,
+      "competition_gap": 4,
+      "data_availability": 4,
+      "evergreen": 5,
+      "advertiser_value": 5,
+      "risk_notes": "Do not name or accuse specific builders. Use aggregate data from listed developers' filings and RERA.",
+      "key_sources": [
+        "https://www.nhb.org.in",
+        "https://rbi.org.in/Scripts/PublicationsView.aspx?id=",
+        "https://www.godrejproperties.com/investor"
+      ],
+      "score": 4.3,
+      "structure": "mystery-reveal: open with a surprising number, then explain step by step how it happened"
+    },
+    {
+      "topic": "Sleeper bus business: investment, expenses, revenue and real profit per bus",
+      "angle": "Run a per-bus profit and loss with fuel, driver, permit, tax and occupancy numbers, and show how the redBus and abhibus platform commission affects it.",
+      "why_now": "A 34-minute sleeper bus video reached 5.3M views, and winter travel and recent bus-safety rules have drawn attention to the sector.",
+      "demand": 4,
+      "competition_gap": 3,
+      "data_availability": 3,
+      "evergreen": 4,
+      "advertiser_value": 3,
+      "risk_notes": "Avoid accident or blame claims. Use official fuel prices and state transport tax schedules, and label operator costs as estimates.",
+      "key_sources": [
+        "https://morth.nic.in",
+        "https://ppac.gov.in",
+        "https://www.redbus.in"
+      ]
+    },
+    {
+      "topic": "Why quick commerce loses money on a ₹300 order and how Blinkit plans to profit",
+      "angle": "Show the per-order unit economics (AOV, delivery cost, dark-store rent, ad revenue) from the Eternal and Swiggy filings, and say clearly what is reported versus estimated.",
+      "why_now": "Several Blinkit explainers are drawing views, and the company's results and labour-code rules for gig workers are live issues.",
+      "demand": 5,
+      "competition_gap": 3,
+      "data_availability": 5,
+      "evergreen": 3,
+      "advertiser_value": 5,
+      "risk_notes": "Do not call it a 'fooling' or 'expose'. Quote the company's own disclosures and avoid any stock-value judgement.",
+      "key_sources": [
+        "https://www.eternal.com/investor-relations",
+        "https://www.swiggy.com/investor-relations",
+        "https://labour.gov.in"
+      ]
+    },
+    {
+      "topic": "GST cut on everyday goods: did prices actually fall for you?",
+      "angle": "Compare pre- and post-cut GST rates with CPI category data for the items families buy, to show how much of the cut reached shoppers.",
+      "why_now": "The GST rate rationalisation and the inflation swings in the latest CPI releases are widely discussed in household budgets.",
+      "demand": 4,
+      "competition_gap": 4,
+      "data_availability": 5,
+      "evergreen": 3,
+      "advertiser_value": 4,
+      "risk_notes": "I could not confirm the latest CPI figures during research, so check MoSPI's release before scripting. Keep the video non-political.",
+      "key_sources": [
+        "https://www.mospi.gov.in/",
+        "https://www.gst.gov.in",
+        "https://pib.gov.in"
+      ]
+    },
+    {
+      "topic": "Why gold prices swing: what drives the price you pay at the jeweller",
+      "angle": "Explain the chain from international price to import duty, rupee rate, GST and making charges, using a real ₹1 lakh jewellery bill.",
+      "why_now": "Gold has had large swings, and the wedding season is peak buying time. I could not verify the recent price figures, so confirm them first.",
+      "demand": 5,
+      "competition_gap": 3,
+      "data_availability": 4,
+      "evergreen": 4,
+      "advertiser_value": 4,
+      "risk_notes": "Explain only and never say to buy or sell gold. Verify prices from the World Gold Council or IBJA, and avoid price predictions.",
+      "key_sources": [
+        "https://www.gold.org/goldhub/data",
+        "https://ibjarates.com",
+        "https://rbi.org.in"
+      ]
+    },
+    {
+      "topic": "Two-income families and the rising cost of living: where does the extra salary go?",
+      "angle": "Use the household consumption survey and CPI to show how rent, school fees, EMIs and childcare absorb a second salary.",
+      "why_now": "A 'two salaries making families poorer' video reached 745K views, and year-end budgeting and the appraisal season are near.",
+      "demand": 4,
+      "competition_gap": 4,
+      "data_availability": 4,
+      "evergreen": 4,
+      "advertiser_value": 5,
+      "risk_notes": "Sensitive on gender and family roles, so keep it neutral and data-led. Use MoSPI's HCES and PLFS figures with the survey year stated.",
+      "key_sources": [
+        "https://www.mospi.gov.in/",
+        "https://www.rbi.org.in/Scripts/PublicationsView.aspx",
+        "https://pib.gov.in"
+      ]
+    }
+  ]
+}

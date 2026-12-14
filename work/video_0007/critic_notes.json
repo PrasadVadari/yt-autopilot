@@ -1,0 +1,13 @@
+{
+  "issues_found": [
+    "I did not run web searches. The figures were only checked against the listed sources and for internal consistency: RevPAR 6751×76.1%≈5137, +18%, margins 44.6/30.7, and the portfolio total 670=390+280.",
+    "Scene 22 narration said ईबिटडा 28-45 but the on-screen text said ₹30-45. I made both thirty to forty-five and labelled the scene illustrative.",
+    "Scene 19 had a 'down' trend arrow on debt with no prior-period data to support it, so I set it to none.",
+    "Scene 24 said 'इस साल' for the guidance. It now says FY27 so the period is explicit.",
+    "Scene 6 had no date. It now says it is the same September 2026 quarter.",
+    "I removed or softened vague or clickbait claims: 'चौंकाने वाला', 'कई गुना', 'कमाल', 'सीधे मुनाफ़े की तरफ़'.",
+    "I split sentences longer than 20 words in scenes 2, 12, 13, 16, 18 and 22, and removed the filler opener in scene 2.",
+    "The 2019 commission and fee figures were already dated on screen and in narration. I kept them and made clear they are not current figures.",
+    "The scene 21 comparison caveat stays, because net EBITDA, consolidated EBITDA and standalone operating EBITDA are defined differently."
+  ]
+}

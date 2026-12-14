@@ -1,0 +1,478 @@
+{
+  "working_title": "Hotel Ka Hisaab: Ek Sau Rupaye Ka Bill, Kiski Jeb Mein Kitna?",
+  "summary": "We follow one rupee of hotel revenue from the guest to the travel app, the operator and the owner, using RevPAR math and Q2 FY27 (Sep 2026 quarter) numbers from Lemon Tree and IHCL. The insight is that room rate is only the top layer: occupancy, direct bookings and who owns the building decide who really keeps the money.",
+  "scenes": [
+    {
+      "id": 1,
+      "section": "Hook",
+      "narration": "आप होटल में एक रात के पाँच हज़ार रुपये देते हैं। सोचिए, उसमें से मालिक की जेब में कितने जाते हैं? जवाब आपके अंदाज़े से कम हो सकता है, क्योंकि कमरा बेचना तो बस शुरुआत है। यह सवाल इसलिए अहम है कि बिल की रकम और होटल की कमाई एक चीज़ नहीं हैं। बीच में कई हाथ लगते हैं।",
+      "visual": {
+        "type": "stat",
+        "value": "₹5,000",
+        "label": "One night's bill (illustrative)",
+        "trend": "none"
+      }
+    },
+    {
+      "id": 2,
+      "section": "Hook",
+      "narration": "हम एक रुपये का पीछा करेंगे। ग्राहक की जेब से निकलकर वह ट्रैवल ऐप, ऑपरेटर, स्टाफ़ और मालिक तक कैसे पहुँचता है। यह पूरा सफ़र हम धीरे-धीरे, एक-एक परत खोलकर देखेंगे। ताज़ा आँकड़े लेमन ट्री और इंडियन होटल्स की सितंबर दो हज़ार छब्बीस की तिमाही के हैं।",
+      "visual": {
+        "type": "title",
+        "text": "Follow The Hotel Rupee",
+        "subtitle": "Who takes what from your bill"
+      }
+    },
+    {
+      "id": 3,
+      "section": "Room math",
+      "narration": "पहले कमरे का गणित समझिए। होटल का हर कमरा रोज़ सिर्फ़ एक बार बिक सकता है। खाली रात का पैसा कभी वापस नहीं आता। जैसे उड़ चुके हवाई जहाज़ की खाली सीट दोबारा नहीं बिकती, वैसे ही बीती रात का खाली कमरा भी हमेशा के लिए गया। इसीलिए होटल वाले दाम और भरे हुए कमरे, दोनों पर नज़र रखते हैं।",
+      "visual": {
+        "type": "list",
+        "title": "Three numbers hotels watch",
+        "items": [
+          "ARR: average room rate",
+          "Occupancy: rooms filled",
+          "RevPAR: earning per available room"
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "section": "Room math",
+      "narration": "रेवपार निकालना आसान है। औसत कमरे का किराया गुणा ऑक्यूपेंसी। यानी हर उपलब्ध कमरे से औसतन कितनी कमाई हुई, चाहे कमरा बिका हो या खाली रहा हो। मान लीजिए किराया ऊँचा है पर आधे कमरे खाली हैं, तो रेवपार नीचे आ जाएगा। इसलिए सिर्फ़ दाम देखना अधूरा है।",
+      "visual": {
+        "type": "stat",
+        "value": "ARR × Occ.",
+        "label": "That is RevPAR",
+        "trend": "none"
+      }
+    },
+    {
+      "id": 5,
+      "section": "Room math",
+      "narration": "लेमन ट्री के अपने और लीज़ वाले होटलों में, सितंबर दो हज़ार छब्बीस की तिमाही में, औसत किराया छह हज़ार सात सौ इक्यावन रुपये रहा। ऑक्यूपेंसी छिहत्तर दशमलव एक प्रतिशत थी। ध्यान रखिए, ये अपने और लीज़ वाले होटलों के आँकड़े हैं।",
+      "visual": {
+        "type": "stat",
+        "value": "₹6,751",
+        "label": "Lemon Tree ARR, Sep-2026 quarter",
+        "trend": "up"
+      }
+    },
+    {
+      "id": 6,
+      "section": "Room math",
+      "narration": "छह हज़ार सात सौ इक्यावन को छिहत्तर दशमलव एक प्रतिशत से गुणा कीजिए, तो रेवपार करीब पाँच हज़ार एक सौ सैंतीस रुपये बैठता है। यानी उस तिमाही में हर कमरा रोज़ औसतन इतना कमाता था।",
+      "visual": {
+        "type": "stat",
+        "value": "₹5,137",
+        "label": "RevPAR, Sep-2026 quarter",
+        "trend": "up"
+      }
+    },
+    {
+      "id": 7,
+      "section": "Room math",
+      "narration": "एक साल पहले की उसी तिमाही में रेवपार चार हज़ार तीन सौ अट्ठावन रुपये था। यानी करीब अठारह प्रतिशत की बढ़त। दाम भी बढ़े और भरे कमरे भी।",
+      "visual": {
+        "type": "chart",
+        "kind": "bar",
+        "title": "Lemon Tree RevPAR, Q2 each year",
+        "labels": [
+          "Q2 FY26",
+          "Q2 FY27"
+        ],
+        "values": [
+          4358,
+          5137
+        ],
+        "unit": "₹",
+        "highlight": 1
+      }
+    },
+    {
+      "id": 8,
+      "section": "Room math",
+      "narration": "ध्यान दीजिए, ऑक्यूपेंसी उनहत्तर दशमलव आठ से बढ़कर छिहत्तर दशमलव एक प्रतिशत हुई। होटल का ज़्यादातर खर्च पहले से तय होता है, इसलिए अतिरिक्त भरे कमरे मार्जिन को अच्छा सहारा देते हैं। यानी दाम बढ़ाए बिना भी कमाई बढ़ सकती है।",
+      "visual": {
+        "type": "compare",
+        "title": "Lemon Tree occupancy",
+        "left": {
+          "name": "Q2 FY26",
+          "points": [
+            "69.8% rooms filled"
+          ]
+        },
+        "right": {
+          "name": "Q2 FY27",
+          "points": [
+            "76.1% rooms filled",
+            "+6.3 points"
+          ]
+        }
+      }
+    },
+    {
+      "id": 9,
+      "section": "Follow the rupee",
+      "narration": "अब रुपये का सफ़र शुरू करते हैं। मान लीजिए ग्राहक ने सौ रुपये का बिल चुकाया। यह समझाने का उदाहरण है, किसी एक होटल का असली हिसाब नहीं। आगे हर कदम पर देखिए कि इस सौ में से कितना कटता है।",
+      "visual": {
+        "type": "stat",
+        "value": "₹100",
+        "label": "Guest pays (illustrative)",
+        "trend": "none"
+      }
+    },
+    {
+      "id": 10,
+      "section": "Follow the rupee",
+      "narration": "अगर बुकिंग ट्रैवल ऐप से आई, तो पहली कटौती वहीं होती है। दो हज़ार अट्ठारह-उन्नीस की रिपोर्टों में कमीशन पंद्रह से बीस प्रतिशत बताया गया था। आज की दरें अलग हो सकती हैं। कुछ होटल संघों ने इससे ज़्यादा का आरोप भी लगाया था।",
+      "visual": {
+        "type": "stat",
+        "value": "15-20%",
+        "label": "App commission (2018-19 reports, not current)",
+        "trend": "none"
+      }
+    },
+    {
+      "id": 11,
+      "section": "Follow the rupee",
+      "narration": "इसीलिए समझदार होटल सीधी बुकिंग पर ज़ोर देते हैं। अपनी वेबसाइट, कॉर्पोरेट डील और वॉक-इन पर यह कटौती बच जाती है। ग्राहक सीधे आए, तो होटल अगली बुकिंग के लिए भी उससे सीधे बात कर सकता है। लॉयल्टी प्रोग्राम का एक बड़ा मक़सद यही है।",
+      "visual": {
+        "type": "compare",
+        "title": "Same room, two routes",
+        "left": {
+          "name": "Via travel app",
+          "points": [
+            "Pays commission",
+            "Guest belongs to app"
+          ]
+        },
+        "right": {
+          "name": "Direct booking",
+          "points": [
+            "No commission",
+            "Hotel keeps guest data"
+          ]
+        }
+      }
+    },
+    {
+      "id": 12,
+      "section": "Follow the rupee",
+      "narration": "दूसरा हिस्सा ऑपरेटर का है, यानी ब्रांड चलाने वाली कंपनी। एच वी एस की दो हज़ार उन्नीस की रिपोर्ट के मुताबिक, मैनेजमेंट कॉन्ट्रैक्ट में बेस फ़ीस करीब दो प्रतिशत रेवेन्यू थी।",
+      "visual": {
+        "type": "stat",
+        "value": "~2%",
+        "label": "Operator base fee (HVS, 2019)",
+        "trend": "none"
+      }
+    },
+    {
+      "id": 13,
+      "section": "Follow the rupee",
+      "narration": "इसके ऊपर इंसेंटिव फ़ीस होती है, जो मुनाफ़े से जुड़ी रहती है। मार्जिन कम हो, तो कई कॉन्ट्रैक्ट में यह फ़ीस घटती है या होती ही नहीं। यानी ऑपरेटर का फ़ायदा मालिक के फ़ायदे से बँधा है।",
+      "visual": {
+        "type": "list",
+        "title": "How the operator earns",
+        "items": [
+          "Base fee on revenue",
+          "Incentive fee on profit",
+          "Lower fee if margin is weak"
+        ]
+      }
+    },
+    {
+      "id": 14,
+      "section": "Owner vs operator",
+      "narration": "यहाँ दो अलग किरदार हैं। मालिक इमारत बनाता है और पैसा लगाता है। ऑपरेटर ब्रांड और मैनेजमेंट देता है। सवाल यह है कि जोखिम किसके सिर पर है। मालिक कर्ज़ चुकाता है, ऑपरेटर फ़ीस लेता है। कई कंपनियाँ दोनों काम करती हैं, जैसे लेमन ट्री और इंडियन होटल्स।",
+      "visual": {
+        "type": "compare",
+        "title": "Two roles in one hotel",
+        "left": {
+          "name": "Owner",
+          "points": [
+            "Builds the property",
+            "Takes loan risk",
+            "Keeps profit after fees"
+          ]
+        },
+        "right": {
+          "name": "Operator",
+          "points": [
+            "Brand and systems",
+            "Runs the hotel",
+            "Earns fees"
+          ]
+        }
+      }
+    },
+    {
+      "id": 15,
+      "section": "Owner vs operator",
+      "narration": "सितंबर दो हज़ार छब्बीस की तिमाही में लेमन ट्री ने आठ मैनेज्ड और फ़्रैंचाइज़ी होटल खोले, कुल पाँच सौ तेईस कमरों के साथ। इमारत दूसरे की, ब्रांड इनका। इमारत बनाने का बोझ इन पर नहीं आता।",
+      "visual": {
+        "type": "stat",
+        "value": "523 rooms",
+        "label": "Lemon Tree asset-light openings, Q2 FY27",
+        "trend": "up"
+      }
+    },
+    {
+      "id": 16,
+      "section": "Food and banquets",
+      "narration": "अब खाना-पीना, यानी एफ़ एंड बी। रेस्तराँ, रूम सर्विस और शादी के बैंक्वेट। इसका सटीक हिस्सा मुझे खुली रिपोर्टों से नहीं मिला, इसलिए आँकड़ा नहीं बोलूँगा। आम तौर पर सामान और शेफ़ का खर्च इसे कमरे से कम मार्जिन वाला बनाता है।",
+      "visual": {
+        "type": "list",
+        "title": "Where F&B money comes from",
+        "items": [
+          "Restaurants and bars",
+          "Room service",
+          "Weddings and banquets"
+        ]
+      }
+    },
+    {
+      "id": 17,
+      "section": "Food and banquets",
+      "narration": "सर्दियों की शादियों में बैंक्वेट भरे रहते हैं। एक ही हॉल, एक ही किचन, ज़्यादा मेहमान। और जब मेहमान कमरे भी लेते हैं, तो हर ग्राहक से होटल की कमाई बढ़ जाती है।",
+      "visual": {
+        "type": "stock",
+        "query": "indian wedding banquet hall",
+        "caption": "Wedding season fills banquets"
+      }
+    },
+    {
+      "id": 18,
+      "section": "What is left",
+      "narration": "लेमन ट्री की सितंबर दो हज़ार छब्बीस की तिमाही का कुल रेवेन्यू तीन सौ तिरसठ दशमलव आठ करोड़ रुपये रहा। नेट ईबिटडा एक सौ बासठ दशमलव दो करोड़ था। यानी हर सौ रुपये में करीब चौवालीस दशमलव छह रुपये। यह मार्जिन बहुत ऊँचा दिखता है, पर आगे देखिए कि इसमें क्या शामिल नहीं है।",
+      "visual": {
+        "type": "chart",
+        "kind": "bar",
+        "title": "Lemon Tree, Q2 FY27 (Sep 2026)",
+        "labels": [
+          "Revenue",
+          "Net EBITDA",
+          "PAT"
+        ],
+        "values": [
+          363.8,
+          162.2,
+          79.8
+        ],
+        "unit": "₹ Cr",
+        "highlight": 1
+      }
+    },
+    {
+      "id": 19,
+      "section": "What is left",
+      "narration": "पर ईबिटडा ब्याज, टैक्स और घिसावट से पहले की कमाई है। सितंबर दो हज़ार छब्बीस में लेमन ट्री का कुल कर्ज़ एक हज़ार चार सौ उनतीस करोड़ रुपये था। मालिक का असली मुनाफ़ा इन सबके बाद निकलता है। इसलिए सिर्फ़ ईबिटडा देखकर खुश हो जाना ठीक नहीं।",
+      "visual": {
+        "type": "stat",
+        "value": "₹1,429 Cr",
+        "label": "Lemon Tree gross debt, Sep 2026",
+        "trend": "none"
+      }
+    },
+    {
+      "id": 20,
+      "section": "What is left",
+      "narration": "अब टाज वाली इंडियन होटल्स। सितंबर दो हज़ार छब्बीस की तिमाही में कुल रेवेन्यू दो हज़ार पाँच सौ छियासठ करोड़ रुपये रहा। ईबिटडा सात सौ अट्ठासी करोड़, यानी तीस दशमलव सात प्रतिशत मार्जिन।",
+      "visual": {
+        "type": "stat",
+        "value": "₹2,566 Cr",
+        "label": "IHCL revenue, Q2 FY27",
+        "trend": "up"
+      }
+    },
+    {
+      "id": 21,
+      "section": "What is left",
+      "narration": "अकेली मूल कंपनी, यानी स्टैंडअलोन में, ऑपरेटिंग ईबिटडा मार्जिन अड़तीस दशमलव नौ प्रतिशत रहा। अपने मालिकाना, पुराने और बड़े होटल अक्सर ज़्यादा बचाते हैं। कंपनियों की परिभाषाएँ अलग हैं, इसलिए तुलना सावधानी से कीजिए।",
+      "visual": {
+        "type": "chart",
+        "kind": "hbar",
+        "title": "EBITDA margin, Q2 FY27 (Sep 2026)",
+        "labels": [
+          "IHCL consolidated",
+          "IHCL standalone",
+          "Lemon Tree net"
+        ],
+        "values": [
+          30.7,
+          38.9,
+          44.6
+        ],
+        "unit": "%",
+        "highlight": 2
+      }
+    },
+    {
+      "id": 22,
+      "section": "What is left",
+      "narration": "तो एक सौ रुपये का सफ़र कुछ ऐसा दिखता है, सिर्फ़ उदाहरण के लिए। ऐप की बुकिंग पर पंद्रह से बीस रुपये कमीशन। ऑपरेटर को करीब दो रुपये। स्टाफ़, बिजली और खाने पर बड़ा हिस्सा। बाक़ी बचता है तीस से पैंतालीस रुपये के आसपास ईबिटडा। असली होटलों में ये अनुपात अलग-अलग होंगे।",
+      "visual": {
+        "type": "list",
+        "title": "Illustrative ₹100 journey",
+        "items": [
+          "App commission: ₹15-20",
+          "Operator fee: ~₹2",
+          "Staff, food, power: big chunk",
+          "EBITDA left: ~₹30-45"
+        ]
+      }
+    },
+    {
+      "id": 23,
+      "section": "Big picture",
+      "narration": "और यह मालिक की जेब नहीं है। ज़मीन, इमारत और लोन की क़िस्त अभी बाक़ी हैं। मंदी आए, तब भी क़िस्त देनी पड़ती है, इसलिए भारी मॉडल में जोखिम ज़्यादा है। इसीलिए कई कंपनियाँ दूसरों के पैसे से बनी इमारतों में सिर्फ़ ब्रांड और मैनेजमेंट देना पसंद कर रही हैं।",
+      "visual": {
+        "type": "compare",
+        "title": "Heavy vs light model",
+        "left": {
+          "name": "Own the building",
+          "points": [
+            "High capital",
+            "Loan to repay",
+            "Keeps full profit"
+          ]
+        },
+        "right": {
+          "name": "Manage or franchise",
+          "points": [
+            "Low capital",
+            "Fee income",
+            "Faster growth"
+          ]
+        }
+      }
+    },
+    {
+      "id": 24,
+      "section": "Big picture",
+      "narration": "सितंबर दो हज़ार छब्बीस तक इंडियन होटल्स का कुल पोर्टफ़ोलियो छह सौ सत्तर होटलों का था। इनमें तीन सौ नब्बे चालू और दो सौ अस्सी पाइपलाइन में। कंपनी ने वित्त वर्ष सत्ताईस की रेवेन्यू ग्रोथ का अपना अनुमान पंद्रह से सत्रह प्रतिशत किया है।",
+      "visual": {
+        "type": "chart",
+        "kind": "bar",
+        "title": "IHCL portfolio, Sep 2026",
+        "labels": [
+          "Operating",
+          "Pipeline",
+          "Total"
+        ],
+        "values": [
+          390,
+          280,
+          670
+        ],
+        "unit": "hotels",
+        "highlight": 2
+      }
+    },
+    {
+      "id": 25,
+      "section": "Big picture",
+      "narration": "याद रखने वाली बात सीधी है। होटल कमरा नहीं, भरे हुए कमरे बेचता है। हर सीधी बुकिंग कमीशन बचाती है, और इमारत किसकी है, यह तय करता है कि मुनाफ़ा किसकी जेब में जाएगा।",
+      "visual": {
+        "type": "list",
+        "title": "Three things to remember",
+        "items": [
+          "Filled rooms beat high rates",
+          "Direct bookings save commission",
+          "Owner takes the building risk"
+        ]
+      }
+    },
+    {
+      "id": 26,
+      "section": "Big picture",
+      "narration": "यह सिर्फ़ जानकारी है, निवेश की सलाह नहीं। अगली बार होटल का बिल देखें, तो सोचिए कि यह रुपया कितने हाथों से गुज़रा। ऐसे और हिसाब देखने हों, तो चैनल सब्सक्राइब कर लीजिए।",
+      "visual": {
+        "type": "title",
+        "text": "Dhande Ki Baat",
+        "subtitle": "Not investment advice"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Indian Hotels Company Q2 FY27 results (Free Press Journal)",
+      "url": "https://www.freepressjournal.in/business/indian-hotels-company-reports-21-jump-in-q2-fy27-revenue-to-2566-crore-raises-full-year-guidance",
+      "used_for": "IHCL revenue ₹2,566 Cr, EBITDA ₹788 Cr (30.7%), standalone operating EBITDA margin 38.9%, portfolio 670/390/280, guidance 15-17%"
+    },
+    {
+      "title": "Lemon Tree Q2 and H1 FY27 results (Investywise)",
+      "url": "https://www.investywise.com/lemon-tree-hotels-q2-h1-fy27-unaudited-financial-results-presentation/",
+      "used_for": "Lemon Tree revenue ₹363.8 Cr, net EBITDA ₹162.2 Cr, 44.6% margin, PAT ₹79.8 Cr, ARR ₹6,751, occupancy 76.1%, gross debt ₹1,429.2 Cr, 8 managed and franchised openings (523 rooms)"
+    },
+    {
+      "title": "Lemon Tree Hotels Q2 FY27 earnings summary (Quartr)",
+      "url": "https://quartr.com/events/lemon-tree-hotels-limited-lemontree-q2-26-27_FPqw9rKA",
+      "used_for": "RevPAR ₹5,137 vs ₹4,358 in Q2 FY26, occupancy 69.8% in Q2 FY26 (from search summary)"
+    },
+    {
+      "title": "Hotel Management Contracts in India: The Game is Changing (HVS, May 2019)",
+      "url": "https://www.hospitalitynet.org/opinion/4093216/hotel-management-contracts-in-india-the-game-is-changing",
+      "used_for": "Base management fee ~2%, reduced or no incentive fee when GOP margin is low (2019, not current)"
+    },
+    {
+      "title": "Indian hotels are the latest to declare war on online aggregators (Quartz, 2018-19)",
+      "url": "https://qz.com/india/1484719/makemytrip-goibibo-oyo-face-backlash-from-some-indian-hotels",
+      "used_for": "Older reports of OTA commission of 15-20% and hoteliers' allegations of higher rates (2018-19, not current)"
+    }
+  ],
+  "shorts": [
+    {
+      "scene_ids": [
+        9,
+        10,
+        11,
+        12
+      ],
+      "hook_narration": "सौ रुपये के होटल बिल में ऐप कितना काटता है?",
+      "hook_text": "WHO CUTS YOUR HOTEL BILL?",
+      "hook_audio": {
+        "wav": "short_hook_1.wav",
+        "duration": 3.727,
+        "sentences": [
+          {
+            "text": "सौ रुपये के होटल बिल में ऐप कितना काटता है?",
+            "start": 0.0,
+            "end": 3.307
+          }
+        ]
+      }
+    },
+    {
+      "scene_ids": [
+        5,
+        6,
+        7
+      ],
+      "hook_narration": "होटल का कमरा रोज़ कितना कमाता है? रेवपार का गणित।",
+      "hook_text": "HOTEL ROOM DAILY EARNING",
+      "hook_audio": {
+        "wav": "short_hook_2.wav",
+        "duration": 4.788,
+        "sentences": [
+          {
+            "text": "होटल का कमरा रोज़ कितना कमाता है?",
+            "start": 0.0,
+            "end": 2.644
+          },
+          {
+            "text": "रेवपार का गणित।",
+            "start": 3.008,
+            "end": 4.368
+          }
+        ]
+      }
+    }
+  ],
+  "thumbnail_idea": {
+    "text": "HOTEL KA HISAAB",
+    "highlight": "HISAAB",
+    "visual_scene_id": 22
+  }
+}

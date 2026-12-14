@@ -1,0 +1,2257 @@
+{
+  "scenes": [
+    {
+      "id": 1,
+      "type": "stat",
+      "duration": 15.715,
+      "mode": "frames",
+      "frames": [
+        {
+          "file": "f_0000.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0001.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0002.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0003.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0004.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0005.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0006.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0007.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0008.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0009.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0010.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0011.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0012.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0013.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0014.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0015.png",
+          "sec": 0.1
+        },
+        {
+          "file": "f_0016.png",
+          "sec": 14.865
+        }
+      ],
+      "dir": "visuals/scene_001"
+    },
+    {
+      "id": 2,
+      "type": "title",
+      "duration": 12.107,
+      "mode": "frames",
+      "frames": [
+        {
+          "file": "f_0000.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0001.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0002.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0003.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0004.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0005.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0006.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0007.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0008.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0009.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0010.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0011.png",
+          "sec": 0.1
+        },
+        {
+          "file": "f_0012.png",
+          "sec": 11.457
+        }
+      ],
+      "dir": "visuals/scene_002"
+    },
+    {
+      "id": 3,
+      "type": "list",
+      "duration": 15.61,
+      "mode": "frames",
+      "frames": [
+        {
+          "file": "f_0000.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0001.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0002.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0003.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0004.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0005.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0006.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0007.png",
+          "sec": 1.6793000000000002
+        },
+        {
+          "file": "f_0008.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0009.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0010.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0011.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0012.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0013.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0014.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0015.png",
+          "sec": 1.6793000000000002
+        },
+        {
+          "file": "f_0016.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0017.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0018.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0019.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0020.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0021.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0022.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0023.png",
+          "sec": 1.6793000000000002
+        },
+        {
+          "file": "f_0024.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0025.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0026.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0027.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0028.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0029.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0030.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0031.png",
+          "sec": 1.6793000000000002
+        },
+        {
+          "file": "f_0032.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0033.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0034.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0035.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0036.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0037.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0038.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0039.png",
+          "sec": 7.142799999999997
+        }
+      ],
+      "dir": "visuals/scene_003"
+    },
+    {
+      "id": 4,
+      "type": "stock",
+      "duration": 15.479,
+      "mode": "frames",
+      "frames": [
+        {
+          "file": "f_0000.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0001.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0002.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0003.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0004.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0005.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0006.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0007.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0008.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0009.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0010.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0011.png",
+          "sec": 0.1
+        },
+        {
+          "file": "f_0012.png",
+          "sec": 14.829
+        }
+      ],
+      "note": "stock unavailable, used text card",
+      "dir": "visuals/scene_004"
+    },
+    {
+      "id": 5,
+      "type": "stat",
+      "duration": 17.31,
+      "mode": "frames",
+      "frames": [
+        {
+          "file": "f_0000.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0001.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0002.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0003.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0004.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0005.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0006.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0007.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0008.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0009.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0010.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0011.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0012.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0013.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0014.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0015.png",
+          "sec": 0.1
+        },
+        {
+          "file": "f_0016.png",
+          "sec": 16.46
+        }
+      ],
+      "dir": "visuals/scene_005"
+    },
+    {
+      "id": 6,
+      "type": "stat",
+      "duration": 12.809,
+      "mode": "frames",
+      "frames": [
+        {
+          "file": "f_0000.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0001.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0002.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0003.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0004.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0005.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0006.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0007.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0008.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0009.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0010.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0011.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0012.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0013.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0014.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0015.png",
+          "sec": 0.1
+        },
+        {
+          "file": "f_0016.png",
+          "sec": 11.959
+        }
+      ],
+      "dir": "visuals/scene_006"
+    },
+    {
+      "id": 7,
+      "type": "stock",
+      "duration": 16.221,
+      "mode": "frames",
+      "frames": [
+        {
+          "file": "f_0000.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0001.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0002.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0003.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0004.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0005.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0006.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0007.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0008.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0009.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0010.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0011.png",
+          "sec": 0.1
+        },
+        {
+          "file": "f_0012.png",
+          "sec": 15.571000000000002
+        }
+      ],
+      "note": "stock unavailable, used text card",
+      "dir": "visuals/scene_007"
+    },
+    {
+      "id": 8,
+      "type": "chart",
+      "duration": 17.341,
+      "mode": "frames",
+      "frames": [
+        {
+          "file": "f_0000.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0001.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0002.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0003.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0004.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0005.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0006.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0007.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0008.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0009.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0010.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0011.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0012.png",
+          "sec": 16.741000000000003
+        }
+      ],
+      "dir": "visuals/scene_008"
+    },
+    {
+      "id": 9,
+      "type": "stat",
+      "duration": 15.579,
+      "mode": "frames",
+      "frames": [
+        {
+          "file": "f_0000.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0001.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0002.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0003.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0004.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0005.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0006.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0007.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0008.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0009.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0010.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0011.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0012.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0013.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0014.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0015.png",
+          "sec": 0.1
+        },
+        {
+          "file": "f_0016.png",
+          "sec": 14.729000000000001
+        }
+      ],
+      "dir": "visuals/scene_009"
+    },
+    {
+      "id": 10,
+      "type": "list",
+      "duration": 13.81,
+      "mode": "frames",
+      "frames": [
+        {
+          "file": "f_0000.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0001.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0002.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0003.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0004.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0005.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0006.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0007.png",
+          "sec": 1.8941250000000005
+        },
+        {
+          "file": "f_0008.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0009.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0010.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0011.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0012.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0013.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0014.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0015.png",
+          "sec": 1.8941250000000005
+        },
+        {
+          "file": "f_0016.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0017.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0018.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0019.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0020.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0021.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0022.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0023.png",
+          "sec": 1.8941250000000005
+        },
+        {
+          "file": "f_0024.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0025.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0026.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0027.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0028.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0029.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0030.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0031.png",
+          "sec": 6.727624999999999
+        }
+      ],
+      "dir": "visuals/scene_010"
+    },
+    {
+      "id": 11,
+      "type": "stock",
+      "duration": 13.788,
+      "mode": "frames",
+      "frames": [
+        {
+          "file": "f_0000.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0001.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0002.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0003.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0004.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0005.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0006.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0007.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0008.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0009.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0010.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0011.png",
+          "sec": 0.1
+        },
+        {
+          "file": "f_0012.png",
+          "sec": 13.138000000000002
+        }
+      ],
+      "note": "stock unavailable, used text card",
+      "dir": "visuals/scene_011"
+    },
+    {
+      "id": 12,
+      "type": "compare",
+      "duration": 16.867,
+      "mode": "frames",
+      "frames": [
+        {
+          "file": "f_0000.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0001.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0002.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0003.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0004.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0005.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0006.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0007.png",
+          "sec": 5.131775
+        },
+        {
+          "file": "f_0008.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0009.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0010.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0011.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0012.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0013.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0014.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0015.png",
+          "sec": 11.035225
+        }
+      ],
+      "dir": "visuals/scene_012"
+    },
+    {
+      "id": 13,
+      "type": "stat",
+      "duration": 15.145,
+      "mode": "frames",
+      "frames": [
+        {
+          "file": "f_0000.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0001.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0002.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0003.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0004.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0005.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0006.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0007.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0008.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0009.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0010.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0011.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0012.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0013.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0014.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0015.png",
+          "sec": 0.1
+        },
+        {
+          "file": "f_0016.png",
+          "sec": 14.295
+        }
+      ],
+      "dir": "visuals/scene_013"
+    },
+    {
+      "id": 14,
+      "type": "list",
+      "duration": 16.521,
+      "mode": "frames",
+      "frames": [
+        {
+          "file": "f_0000.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0001.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0002.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0003.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0004.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0005.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0006.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0007.png",
+          "sec": 3.2295500000000006
+        },
+        {
+          "file": "f_0008.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0009.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0010.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0011.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0012.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0013.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0014.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0015.png",
+          "sec": 3.2295500000000006
+        },
+        {
+          "file": "f_0016.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0017.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0018.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0019.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0020.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0021.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0022.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0023.png",
+          "sec": 9.0119
+        }
+      ],
+      "dir": "visuals/scene_014"
+    },
+    {
+      "id": 15,
+      "type": "stat",
+      "duration": 17.959,
+      "mode": "frames",
+      "frames": [
+        {
+          "file": "f_0000.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0001.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0002.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0003.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0004.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0005.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0006.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0007.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0008.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0009.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0010.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0011.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0012.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0013.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0014.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0015.png",
+          "sec": 0.1
+        },
+        {
+          "file": "f_0016.png",
+          "sec": 17.109
+        }
+      ],
+      "dir": "visuals/scene_015"
+    },
+    {
+      "id": 16,
+      "type": "chart",
+      "duration": 15.847,
+      "mode": "frames",
+      "frames": [
+        {
+          "file": "f_0000.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0001.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0002.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0003.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0004.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0005.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0006.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0007.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0008.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0009.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0010.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0011.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0012.png",
+          "sec": 15.247
+        }
+      ],
+      "dir": "visuals/scene_016"
+    },
+    {
+      "id": 17,
+      "type": "stat",
+      "duration": 16.057,
+      "mode": "frames",
+      "frames": [
+        {
+          "file": "f_0000.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0001.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0002.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0003.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0004.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0005.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0006.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0007.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0008.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0009.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0010.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0011.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0012.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0013.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0014.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0015.png",
+          "sec": 0.1
+        },
+        {
+          "file": "f_0016.png",
+          "sec": 15.206999999999999
+        }
+      ],
+      "dir": "visuals/scene_017"
+    },
+    {
+      "id": 18,
+      "type": "stat",
+      "duration": 19.319,
+      "mode": "frames",
+      "frames": [
+        {
+          "file": "f_0000.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0001.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0002.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0003.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0004.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0005.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0006.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0007.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0008.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0009.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0010.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0011.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0012.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0013.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0014.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0015.png",
+          "sec": 0.1
+        },
+        {
+          "file": "f_0016.png",
+          "sec": 18.469
+        }
+      ],
+      "dir": "visuals/scene_018"
+    },
+    {
+      "id": 19,
+      "type": "chart",
+      "duration": 14.278,
+      "mode": "frames",
+      "frames": [
+        {
+          "file": "f_0000.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0001.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0002.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0003.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0004.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0005.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0006.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0007.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0008.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0009.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0010.png",
+          "sec": 0.1
+        },
+        {
+          "file": "f_0011.png",
+          "sec": 13.678
+        }
+      ],
+      "dir": "visuals/scene_019"
+    },
+    {
+      "id": 20,
+      "type": "stat",
+      "duration": 19.025,
+      "mode": "frames",
+      "frames": [
+        {
+          "file": "f_0000.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0001.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0002.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0003.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0004.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0005.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0006.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0007.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0008.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0009.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0010.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0011.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0012.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0013.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0014.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0015.png",
+          "sec": 0.1
+        },
+        {
+          "file": "f_0016.png",
+          "sec": 18.175
+        }
+      ],
+      "dir": "visuals/scene_020"
+    },
+    {
+      "id": 21,
+      "type": "chart",
+      "duration": 15.982,
+      "mode": "frames",
+      "frames": [
+        {
+          "file": "f_0000.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0001.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0002.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0003.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0004.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0005.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0006.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0007.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0008.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0009.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0010.png",
+          "sec": 15.482
+        }
+      ],
+      "dir": "visuals/scene_021"
+    },
+    {
+      "id": 22,
+      "type": "stat",
+      "duration": 15.681,
+      "mode": "frames",
+      "frames": [
+        {
+          "file": "f_0000.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0001.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0002.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0003.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0004.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0005.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0006.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0007.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0008.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0009.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0010.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0011.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0012.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0013.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0014.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0015.png",
+          "sec": 0.1
+        },
+        {
+          "file": "f_0016.png",
+          "sec": 14.831
+        }
+      ],
+      "dir": "visuals/scene_022"
+    },
+    {
+      "id": 23,
+      "type": "compare",
+      "duration": 15.895,
+      "mode": "frames",
+      "frames": [
+        {
+          "file": "f_0000.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0001.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0002.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0003.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0004.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0005.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0006.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0007.png",
+          "sec": 3.0939166666666664
+        },
+        {
+          "file": "f_0008.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0009.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0010.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0011.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0012.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0013.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0014.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0015.png",
+          "sec": 3.0939166666666664
+        },
+        {
+          "file": "f_0016.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0017.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0018.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0019.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0020.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0021.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0022.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0023.png",
+          "sec": 8.657166666666667
+        }
+      ],
+      "dir": "visuals/scene_023"
+    },
+    {
+      "id": 24,
+      "type": "timeline",
+      "duration": 17.909,
+      "mode": "frames",
+      "frames": [
+        {
+          "file": "f_0000.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0001.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0002.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0003.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0004.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0005.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0006.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0007.png",
+          "sec": 5.470425
+        },
+        {
+          "file": "f_0008.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0009.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0010.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0011.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0012.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0013.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0014.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0015.png",
+          "sec": 11.738574999999999
+        }
+      ],
+      "dir": "visuals/scene_024"
+    },
+    {
+      "id": 25,
+      "type": "stat",
+      "duration": 13.112,
+      "mode": "frames",
+      "frames": [
+        {
+          "file": "f_0000.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0001.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0002.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0003.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0004.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0005.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0006.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0007.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0008.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0009.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0010.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0011.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0012.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0013.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0014.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0015.png",
+          "sec": 0.1
+        },
+        {
+          "file": "f_0016.png",
+          "sec": 12.262
+        }
+      ],
+      "dir": "visuals/scene_025"
+    },
+    {
+      "id": 26,
+      "type": "chart",
+      "duration": 19.586,
+      "mode": "frames",
+      "frames": [
+        {
+          "file": "f_0000.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0001.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0002.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0003.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0004.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0005.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0006.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0007.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0008.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0009.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0010.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0011.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0012.png",
+          "sec": 18.986
+        }
+      ],
+      "dir": "visuals/scene_026"
+    },
+    {
+      "id": 27,
+      "type": "compare",
+      "duration": 17.324,
+      "mode": "frames",
+      "frames": [
+        {
+          "file": "f_0000.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0001.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0002.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0003.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0004.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0005.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0006.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0007.png",
+          "sec": 5.2803
+        },
+        {
+          "file": "f_0008.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0009.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0010.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0011.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0012.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0013.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0014.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0015.png",
+          "sec": 11.343700000000002
+        }
+      ],
+      "dir": "visuals/scene_027"
+    },
+    {
+      "id": 28,
+      "type": "quote",
+      "duration": 14.329,
+      "mode": "frames",
+      "frames": [
+        {
+          "file": "f_0000.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0001.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0002.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0003.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0004.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0005.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0006.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0007.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0008.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0009.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0010.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0011.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0012.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0013.png",
+          "sec": 0.1
+        },
+        {
+          "file": "f_0014.png",
+          "sec": 13.579
+        }
+      ],
+      "dir": "visuals/scene_028"
+    },
+    {
+      "id": 29,
+      "type": "title",
+      "duration": 9.315,
+      "mode": "frames",
+      "frames": [
+        {
+          "file": "f_0000.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0001.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0002.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0003.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0004.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0005.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0006.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0007.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0008.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0009.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0010.png",
+          "sec": 0.05
+        },
+        {
+          "file": "f_0011.png",
+          "sec": 0.1
+        },
+        {
+          "file": "f_0012.png",
+          "sec": 8.665000000000001
+        }
+      ],
+      "dir": "visuals/scene_029"
+    }
+  ],
+  "credits": []
+}

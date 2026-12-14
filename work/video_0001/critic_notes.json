@@ -1,0 +1,12 @@
+{
+  "issues_found": [
+    "Scene 19: the claim that construction costs rose 31 percent was not in the source. The 31 percent figure is collections growth. I removed the claim and now use only sourced numbers: total income up about 38 percent, bookings down about 6 percent.",
+    "Scene 8: the Delhi, Bangalore and Jaipur bars and the 'land and approval speed' remark were unsupported. The chart now shows only Mumbai and Ahmedabad, which the narration and source cover.",
+    "Scenes 15 and 16: the 'other costs' figure was described as a leftover and tied circularly to builder profit. Rewrote to say builder profit comes from the Godrej EBITDA margin applied to ₹1 crore, and other costs are the balancing figure.",
+    "Scenes 18 and 20: made clear that EBITDA is before interest and tax, not net profit. Added that the adjusted EBITDA (about ₹268 crore) is higher, so the 6.6 percent margin is a low-side reported number.",
+    "Scene 25: removed the 'don't trust' phrasing and kept the analyst views as unconfirmed. The 4 December decision is still pending as of today.",
+    "Scene 14: 'smart to demand' softened to 'you can ask' to avoid advice-like tone.",
+    "Shortened several long sentences (scenes 2, 11, 15, 19, 22). Fixed the sources list: the Godrej entry no longer claims cost growth, and a Drishti IAS entry was added for the October 2026 repo hike.",
+    "Verified by search: the Godrej Q2 FY27 numbers (₹171 Cr EBITDA, ₹2,575 Cr income, ₹8,008 Cr vs ₹8,505 Cr bookings, -72 percent EBITDA) and the 7 Oct 2026 repo hike to 5.50 percent. The EMI and interest figures (₹26,035, ₹26,511, ₹26,992, about ₹32.5 L and ₹87 L) were checked by my own calculation."
+  ]
+}

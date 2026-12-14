@@ -1,0 +1,21 @@
+[
+  {
+    "file": "short_1/short.mp4",
+    "seconds": 38.83,
+    "scene_ids": [
+      9,
+      10
+    ],
+    "hook_text": "WHO CUTS YOUR HOTEL BILL?"
+  },
+  {
+    "file": "short_2/short.mp4",
+    "seconds": 52.23,
+    "scene_ids": [
+      5,
+      6,
+      7
+    ],
+    "hook_text": "HOTEL ROOM DAILY EARNING"
+  }
+]

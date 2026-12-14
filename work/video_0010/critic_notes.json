@@ -1,0 +1,14 @@
+{
+  "issues_found": [
+    "Scene 7 and scene 17: removed the unsourced claim that the government pays subsidies from the budget. Narration and board now credit only banks and app companies.",
+    "Scene 8: removed the unsourced 'रिपोर्टों के मुताबिक़' on customers paying no MDR. MDR is by definition a merchant fee.",
+    "Scene 9: removed the P2P-transfer exemption because it is not in the listed sources. The ₹2,000 threshold is now described as the proposal, and the 'वो भी मुफ़्त रहेगा' line is now conditional. The board's P2P object became a 'प्रस्ताव' object.",
+    "Scene 11: removed the unsourced 'सुप्रीम कोर्ट' attribution and fixed the garbled 96% sentence. It now cites a report and says the ₹40 lakh exemption was under consideration in October.",
+    "Scene 15: removed the unsourced 'NPCI समिति' and the 15 Oct calendar date. The deferral is now dated to the 13 Oct report. Diwali 2026 has already passed, so the script says no confirmed new date appears in the sources and adds the 8 Oct Inc42 report of a possible 1 Jan 2027 start.",
+    "Scene 16: removed the 'record' claim. The source says November volume fell 2.9% from October, and the narration now says that.",
+    "Scene 17: made the MDR impact conditional ('अगर लागू हुआ') since it is deferred and not confirmed.",
+    "Scenes 6, 12, 14 and 18: shortened or split sentences longer than 20 words. Scene 18 now tells the shopkeeper to calculate rather than advising any action, and the investment-advice disclaimer stays.",
+    "Freshness: a web search found nothing newer than mid-September 2026 coverage, and the status after mid-October stays unconfirmed. The script states this, and every dated figure is dated in narration and on screen.",
+    "Sources list: the 13 Oct Business Today item now says it supports the deferral report only. The NPCI stats note is kept honest. The first Inc42 item no longer lists an unsupported Supreme Court claim."
+  ]
+}

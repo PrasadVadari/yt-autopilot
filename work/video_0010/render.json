@@ -1,0 +1,60 @@
+{
+  "final": "final.mp4",
+  "seconds": 294.33,
+  "captions": "captions_hi.srt",
+  "chapters": [
+    [
+      0.0,
+      "Hook"
+    ],
+    [
+      33.84,
+      "Myth 1: No cost"
+    ],
+    [
+      99.47,
+      "Myth 2: Customer pays"
+    ],
+    [
+      130.03,
+      "Myth 3: Everyone pays"
+    ],
+    [
+      164.8,
+      "Myth 4: Too small to matter"
+    ],
+    [
+      215.85,
+      "Where it stands"
+    ],
+    [
+      254.54,
+      "Payoff"
+    ],
+    [
+      268.24,
+      "Takeaway"
+    ]
+  ],
+  "scene_starts": [
+    0.0,
+    12.69,
+    23.307,
+    33.841,
+    50.855,
+    69.163,
+    84.763,
+    99.467,
+    114.67,
+    130.026,
+    146.566,
+    164.801,
+    181.792,
+    198.168,
+    215.847,
+    235.853,
+    254.54,
+    268.238,
+    281.093
+  ]
+}

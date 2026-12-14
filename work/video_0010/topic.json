@@ -1,0 +1,158 @@
+{
+  "chosen": {
+    "topic": "UPI is free for you: who pays for it, and what an MDR would change",
+    "angle": "Follow one ₹100 UPI payment through the bank, the app, NPCI and the government subsidy, then show what happens to a small shopkeeper's margin if MDR comes back.",
+    "why_now": "The MDR proposal is being debated, FMCG distributors have asked for merchant-to-merchant payments to be excluded, and festive-season UPI volumes are at records.",
+    "demand": 5,
+    "competition_gap": 4,
+    "data_availability": 5,
+    "evergreen": 4,
+    "advertiser_value": 4,
+    "risk_notes": "MDR policy is still moving, so state the date of every figure. Do not take a political side.",
+    "key_sources": [
+      "https://www.npci.org.in/what-we-do/upi/product-statistics",
+      "https://www.rbi.org.in/Scripts/BS_ViewBulletin.aspx?Id=23779"
+    ],
+    "score": 4.5,
+    "structure": "myth-vs-reality: 3-4 popular beliefs, each tested against data"
+  },
+  "candidates": [
+    {
+      "topic": "UPI is free for you: who pays for it, and what an MDR would change",
+      "angle": "Follow one ₹100 UPI payment through the bank, the app, NPCI and the government subsidy, then show what happens to a small shopkeeper's margin if MDR comes back.",
+      "why_now": "The MDR proposal is being debated, FMCG distributors have asked for merchant-to-merchant payments to be excluded, and festive-season UPI volumes are at records.",
+      "demand": 5,
+      "competition_gap": 4,
+      "data_availability": 5,
+      "evergreen": 4,
+      "advertiser_value": 4,
+      "risk_notes": "MDR policy is still moving, so state the date of every figure. Do not take a political side.",
+      "key_sources": [
+        "https://www.npci.org.in/what-we-do/upi/product-statistics",
+        "https://www.rbi.org.in/Scripts/BS_ViewBulletin.aspx?Id=23779"
+      ],
+      "score": 4.5,
+      "structure": "myth-vs-reality: 3-4 popular beliefs, each tested against data"
+    },
+    {
+      "topic": "Gold at record prices: why it keeps rising and why jewellery demand is falling",
+      "angle": "Explain the price drivers (central bank buying, dollar, rupee) and what high prices do to jewellers' making charges and household buying. No buy or sell advice.",
+      "why_now": "Reports say Q3 2026 jewellery demand fell about 20% and investment demand about 40% at elevated prices, just before the wedding season.",
+      "demand": 5,
+      "competition_gap": 3,
+      "data_availability": 5,
+      "evergreen": 4,
+      "advertiser_value": 4,
+      "risk_notes": "Do not predict prices or advise buying. Check the World Gold Council figures against the primary source.",
+      "key_sources": [
+        "https://www.gold.org/goldhub/research/gold-demand-trends",
+        "https://www.rbi.org.in/Scripts/BS_ViewBulletin.aspx?Id=23779"
+      ]
+    },
+    {
+      "topic": "How a wholesale / mandi trader earns on a 40-paise margin",
+      "angle": "Use one product (for example atta or soap) to show the margin at each stage from factory to distributor, wholesaler and retailer, covering volume, credit days and working capital. The angle is different from the viral competitor video because it uses real FMCG distributor margin data.",
+      "why_now": "The wholesale video from Tulpul Cash has 5.1M views and a 308x outlier. FMCG distributors are also in the news over the UPI/MDR proposal.",
+      "demand": 5,
+      "competition_gap": 3,
+      "data_availability": 3,
+      "evergreen": 5,
+      "advertiser_value": 4,
+      "risk_notes": "Margins vary by product. Use ranges from annual reports (HUL, Dabur) and AICPDF statements, and label them as estimates.",
+      "key_sources": [
+        "https://www.hul.co.in/investor-relations/",
+        "https://www.dabur.com/investors"
+      ]
+    },
+    {
+      "topic": "How a mall owner earns: rent, revenue share and footfall economics",
+      "angle": "A mall as a real-estate business: leasing rent against revenue share, CAM charges and REIT yields, using Indian listed mall operators' filings.",
+      "why_now": "Festive-season retail footfall is high. The Money Code mall video has 1.6M views, and the new-mall pipeline in India is large.",
+      "demand": 4,
+      "competition_gap": 3,
+      "data_availability": 4,
+      "evergreen": 4,
+      "advertiser_value": 4,
+      "risk_notes": "Do not recommend REITs or any stock. Keep it to how the business model works.",
+      "key_sources": [
+        "https://www.nexusselect.com/investors",
+        "https://www.phoenixmills.com/investors"
+      ]
+    },
+    {
+      "topic": "The cost of running a petrol pump or CNG station: dealer commission and what the owner keeps",
+      "angle": "Break the petrol price into base price, taxes, dealer commission and the operating costs the owner carries, using official dealer commission circulars.",
+      "why_now": "Fuel prices and the weak rupee are a continuing concern. The petrol pump video from HinExp has 1.26M views, but it does not use the current price structure.",
+      "demand": 4,
+      "competition_gap": 3,
+      "data_availability": 4,
+      "evergreen": 4,
+      "advertiser_value": 3,
+      "risk_notes": "State the date and city for the price breakdown. Avoid blaming any government.",
+      "key_sources": [
+        "https://ppac.gov.in/prices/price-build-up-of-petrol-diesel",
+        "https://iocl.com/"
+      ]
+    },
+    {
+      "topic": "Truck parking and logistics land business: what an empty plot can really earn",
+      "angle": "Run the numbers for a plot beside a highway, covering rent, utilisation, licences and costs, then compare with the claimed ₹1.1 lakh a month.",
+      "why_now": "The truck-parking short has 855K views and a 232x outlier. The Gati Shakti logistics push and the growth of warehousing parks make it relevant.",
+      "demand": 4,
+      "competition_gap": 4,
+      "data_availability": 3,
+      "evergreen": 4,
+      "advertiser_value": 3,
+      "risk_notes": "Income claims in viral videos are unverified. Present realistic ranges with clear assumptions and do not promise earnings.",
+      "key_sources": [
+        "https://www.nhai.gov.in/",
+        "https://logistics.gov.in/"
+      ]
+    },
+    {
+      "topic": "New labour codes: what changes in your take-home pay, PF and gratuity",
+      "angle": "Use a worked salary example (₹30,000 and ₹60,000 CTC) to show how the 50% wage definition changes in-hand pay, PF and gratuity.",
+      "why_now": "The four labour codes took effect on 21 November 2025, and employers are restructuring pay in the 2026 appraisal cycle.",
+      "demand": 5,
+      "competition_gap": 4,
+      "data_availability": 4,
+      "evergreen": 3,
+      "advertiser_value": 4,
+      "risk_notes": "Rules differ by state and the final rules may have changed. Verify against the Labour Ministry text and say it is not legal advice.",
+      "key_sources": [
+        "https://labour.gov.in/",
+        "https://pib.gov.in/"
+      ]
+    },
+    {
+      "topic": "How GST 2.0 changed prices: what got cheaper, what didn't, and who captured the saving",
+      "angle": "Track real price changes after the September 2025 two-rate GST on products such as cars, AC, soap and insurance, and ask whether firms passed on the cut.",
+      "why_now": "Roughly a year in, inflation data is available to check whether the cut reached consumers. The RBI and CPI data give a measurable answer.",
+      "demand": 4,
+      "competition_gap": 4,
+      "data_availability": 5,
+      "evergreen": 3,
+      "advertiser_value": 4,
+      "risk_notes": "Avoid political framing. Use CPI item-level data from MoSPI and name the exact months compared.",
+      "key_sources": [
+        "https://www.business-standard.com/amp/economy/news/gst-reforms-expected-to-lower-inflation-create-room-for-rate-cut-125090501378_1.html",
+        "https://www.mospi.gov.in/"
+      ]
+    },
+    {
+      "topic": "Why a ₹4,000 crore film needs more than the box office: film business economics",
+      "angle": "Explain how a big-budget Indian film earns back its cost: theatrical share, OTT rights, satellite, music and merchandise, with real examples of share splits.",
+      "why_now": "The Ramayana budget short has 1.4M views, but it is only 2 minutes. A long-form version has room to go deeper.",
+      "demand": 4,
+      "competition_gap": 3,
+      "data_availability": 3,
+      "evergreen": 3,
+      "advertiser_value": 3,
+      "risk_notes": "Keep it away from religious controversy. Frame the film only as a business and cite only reported budgets. Budget figures are often unofficial.",
+      "key_sources": [
+        "https://www.ey.com/en_in/media-entertainment",
+        "https://www.pvrinox.com/investors"
+      ]
+    }
+  ]
+}

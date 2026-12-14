@@ -1,0 +1,482 @@
+{
+  "working_title": "Who Really Makes The Money In A ₹1 Crore Flat",
+  "summary": "A ₹1 crore flat is split into land, construction, GST, other costs and builder profit using sourced ranges and Godrej Properties' September 2026 quarter. The surprise is that the bank's interest on a home loan can be larger than the loan itself, and much larger than the builder's margin.",
+  "scenes": [
+    {
+      "id": 1,
+      "section": "Hook",
+      "narration": "तीस लाख रुपये का होम लोन, बीस साल, साढ़े आठ प्रतिशत ब्याज। बैंक को इस पर कुल कितना ब्याज मिलता है? बत्तीस लाख अड़तालीस हज़ार रुपये से भी ज़्यादा। यानी उधार दिए पैसे से भी ज़्यादा कमाई।",
+      "visual": {
+        "type": "stat",
+        "value": "₹32.5 L",
+        "label": "Interest on ₹30 L loan",
+        "trend": "up"
+      }
+    },
+    {
+      "id": 2,
+      "section": "Hook",
+      "narration": "तो एक करोड़ रुपये के फ़्लैट में असली पैसा कौन बनाता है? बिल्डर, ठेकेदार, सीमेंट वाला, मज़दूर या बैंक? चलिए, एक करोड़ रुपये को टुकड़ों में काटकर, एक-एक हिस्सा खोलकर देखते हैं।",
+      "visual": {
+        "type": "title",
+        "text": "Who Earns From ₹1 Crore?",
+        "subtitle": "Breaking down one flat's price"
+      }
+    },
+    {
+      "id": 3,
+      "section": "The Map",
+      "narration": "सबसे पहले हिस्से गिन लेते हैं। ज़मीन, अप्रूवल और बाकी ख़र्चे, निर्माण का सामान और मज़दूरी, जीएसटी, फ़ाइनेंस का ख़र्चा, और आख़िर में बिल्डर का मुनाफ़ा। हर हिस्सा किसी न किसी की जेब में जाता है।",
+      "visual": {
+        "type": "list",
+        "title": "Where your ₹1 crore goes",
+        "items": [
+          "Land",
+          "Construction: materials, labour",
+          "Approvals, marketing, finance",
+          "GST",
+          "Builder profit"
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "section": "The Map",
+      "narration": "एक ज़रूरी बात। आगे के आँकड़े अंदाज़ा हैं, किसी एक प्रोजेक्ट की बैलेंस शीट नहीं। मैं सोर्स की गई रेंज का बीच का मान लूँगा, ताकि तस्वीर समझ आए। यह निवेश की सलाह नहीं है, सिर्फ़ समझाना है।",
+      "visual": {
+        "type": "stock",
+        "query": "construction site cranes",
+        "caption": "Illustrative numbers, not one project"
+      }
+    },
+    {
+      "id": 5,
+      "section": "Land",
+      "narration": "सबसे बड़ा हिस्सा अक्सर ईंट-सीमेंट नहीं, ज़मीन होती है। स्क्वेयर यार्ड्स के जुलाई दो हज़ार छब्बीस के विश्लेषण के मुताबिक़ बड़े महानगरों में ज़मीन प्रोजेक्ट की कुल पूँजी लागत का तीस से पचास प्रतिशत तक हो सकती है।",
+      "visual": {
+        "type": "stat",
+        "value": "30-50%",
+        "label": "Land share in metros (Jul 2026)",
+        "trend": "none"
+      }
+    },
+    {
+      "id": 6,
+      "section": "Land",
+      "narration": "यानी एक करोड़ के फ़्लैट में तीस से पचास लाख रुपये सिर्फ़ उस मिट्टी के नाम पर हैं, जिस पर इमारत खड़ी है। हम बीच का मान, यानी चालीस लाख रुपये, लेकर चलेंगे।",
+      "visual": {
+        "type": "stat",
+        "value": "₹40 L",
+        "label": "Land share, illustrative midpoint",
+        "trend": "none"
+      }
+    },
+    {
+      "id": 7,
+      "section": "Land",
+      "narration": "यह पैसा ज़मीन के पुराने मालिक के पास जाता है। सीमेंट कंपनी या मज़दूर को इसमें से कुछ नहीं मिलता। इसीलिए शहर बदलते ही फ़्लैट का दाम बदल जाता है, भले इमारत लगभग एक जैसी बन रही हो।",
+      "visual": {
+        "type": "stock",
+        "query": "city skyline apartments",
+        "caption": "Same building, different land price"
+      }
+    },
+    {
+      "id": 8,
+      "section": "Construction",
+      "narration": "अब इमारत की बात। जुलाई दो हज़ार छब्बीस के अनुमान में मुंबई में निर्माण की लागत ढाई हज़ार से चार हज़ार रुपये प्रति वर्ग फ़ुट है। अहमदाबाद में पंद्रह सौ से चौबीस सौ। यहाँ भी ज़मीन और अप्रूवल की रफ़्तार का फ़र्क़ दिखता है।",
+      "visual": {
+        "type": "chart",
+        "kind": "hbar",
+        "title": "Build cost, low end of range (Jul 2026)",
+        "labels": [
+          "Mumbai",
+          "Delhi",
+          "Bangalore",
+          "Ahmedabad",
+          "Jaipur"
+        ],
+        "values": [
+          2500,
+          2200,
+          2000,
+          1500,
+          1400
+        ],
+        "unit": "₹ per sq ft",
+        "highlight": 0
+      }
+    },
+    {
+      "id": 9,
+      "section": "Construction",
+      "narration": "मान लीजिए फ़्लैट हज़ार वर्ग फ़ुट का है। तीन हज़ार रुपये प्रति वर्ग फ़ुट के हिसाब से निर्माण का ख़र्चा तीस लाख रुपये बैठता है। इसी तीस लाख में सीमेंट, स्टील, ठेकेदार और मज़दूर, सब आते हैं।",
+      "visual": {
+        "type": "stat",
+        "value": "₹30 L",
+        "label": "Construction, 1,000 sq ft at ₹3,000",
+        "trend": "none"
+      }
+    },
+    {
+      "id": 10,
+      "section": "Construction",
+      "narration": "ध्यान रखिए, मैं सीमेंट, स्टील और मज़दूरी का अलग-अलग प्रतिशत नहीं बताऊँगा, क्योंकि मुझे कोई भरोसेमंद खुला सोर्स नहीं मिला। इन सबको एक साथ निर्माण का हिस्सा मानिए।",
+      "visual": {
+        "type": "list",
+        "title": "All inside the ₹30 L",
+        "items": [
+          "Cement and steel suppliers",
+          "Contractor's margin",
+          "Labour wages",
+          "No split verified"
+        ]
+      }
+    },
+    {
+      "id": 11,
+      "section": "Construction",
+      "narration": "ठेकेदार बीच की कड़ी है। वह बिल्डर से काम लेता है, मज़दूर और सामान जुटाता है, और अपना मार्जिन उसी निर्माण बजट के अंदर रखता है। मज़दूर को दिहाड़ी मिलती है, देरी और घाटे का जोखिम ऊपर वालों का रहता है।",
+      "visual": {
+        "type": "stock",
+        "query": "construction workers building",
+        "caption": "Wages inside the construction budget"
+      }
+    },
+    {
+      "id": 12,
+      "section": "GST",
+      "narration": "अब सरकार की बारी। निर्माणाधीन फ़्लैट पर आम तौर पर पाँच प्रतिशत जीएसटी लगता है। किफ़ायती घर, यानी पैंतालीस लाख रुपये तक, पर यह एक प्रतिशत है। तैयार फ़्लैट, जिसका कंप्लीशन सर्टिफ़िकेट आ चुका हो, पर शून्य।",
+      "visual": {
+        "type": "compare",
+        "title": "GST on flats",
+        "left": {
+          "name": "Under construction",
+          "points": [
+            "Affordable: 1%",
+            "Others: 5%"
+          ]
+        },
+        "right": {
+          "name": "Ready with OC",
+          "points": [
+            "0% GST"
+          ]
+        }
+      }
+    },
+    {
+      "id": 13,
+      "section": "GST",
+      "narration": "लेकिन पाँच प्रतिशत पूरे दाम पर नहीं लगता। ज़मीन के लिए तैंतीस प्रतिशत की कटौती मिलती है। यानी एक करोड़ में से सड़सठ लाख पर पाँच प्रतिशत, जो होता है तीन लाख पैंतीस हज़ार रुपये।",
+      "visual": {
+        "type": "stat",
+        "value": "₹3.35 L",
+        "label": "GST on ₹1 Cr flat at 5%",
+        "trend": "none"
+      }
+    },
+    {
+      "id": 14,
+      "section": "GST",
+      "narration": "और आप इस जीएसटी का क्रेडिट वापस नहीं ले सकते। यह सीधा ख़र्चा है। पार्किंग और पसंदीदा लोकेशन के चार्ज पर अठारह प्रतिशत जीएसटी अलग से लगता है, इसलिए बिल्डर से अलग-अलग इनवॉइस माँगना समझदारी है।",
+      "visual": {
+        "type": "list",
+        "title": "GST fine print",
+        "items": [
+          "No input credit for buyers",
+          "Parking, PLC taxed at 18%",
+          "Ask for itemised invoice"
+        ]
+      }
+    },
+    {
+      "id": 15,
+      "section": "The Split",
+      "narration": "बचे हुए हिस्से में अप्रूवल, मार्केटिंग, प्रशासन, सलाहकार की फ़ीस और बिल्डर का अपना ब्याज आता है। मेरा अंदाज़ा है कि यह लगभग बीस लाख रुपये होगा। यह आँकड़ा बाकी हिस्सों के बाद बचे हुए पैसे से निकाला गया है।",
+      "visual": {
+        "type": "stat",
+        "value": "~₹20 L",
+        "label": "Approvals, marketing, finance, other",
+        "trend": "none"
+      }
+    },
+    {
+      "id": 16,
+      "section": "The Split",
+      "narration": "अब पूरी तस्वीर देखिए। चालीस लाख ज़मीन, तीस लाख निर्माण, बीस लाख बाकी ख़र्चे, साढ़े तीन लाख जीएसटी, और लगभग साढ़े छह लाख बिल्डर का मुनाफ़ा। आख़िरी हिस्सा हम अगले सीन में समझेंगे।",
+      "visual": {
+        "type": "chart",
+        "kind": "bar",
+        "title": "Illustrative split of ₹1 crore flat",
+        "labels": [
+          "Land",
+          "Construction",
+          "Other costs",
+          "GST",
+          "Builder profit"
+        ],
+        "values": [
+          40,
+          30,
+          20,
+          3.4,
+          6.6
+        ],
+        "unit": "₹ Lakh",
+        "highlight": 0
+      }
+    },
+    {
+      "id": 17,
+      "section": "Builder Margin",
+      "narration": "असली सवाल, बिल्डर का मुनाफ़ा। गोदरेज प्रॉपर्टीज़ ने सितंबर दो हज़ार छब्बीस की तिमाही में एक सौ इकहत्तर करोड़ रुपये का एबिटडा कमाया। कुल आमदनी थी दो हज़ार पाँच सौ पचहत्तर करोड़ रुपये।",
+      "visual": {
+        "type": "stat",
+        "value": "₹171 Cr",
+        "label": "Godrej Prop EBITDA, Sep 2026 qtr",
+        "trend": "down"
+      }
+    },
+    {
+      "id": 18,
+      "section": "Builder Margin",
+      "narration": "यह मेरी गणना के हिसाब से लगभग साढ़े छह प्रतिशत बैठता है। एक करोड़ के फ़्लैट पर करीब साढ़े छह लाख रुपये। और यह पिछले साल की उसी तिमाही से बहत्तर प्रतिशत कम है।",
+      "visual": {
+        "type": "stat",
+        "value": "~6.6%",
+        "label": "EBITDA margin, Sep 2026 qtr",
+        "trend": "down"
+      }
+    },
+    {
+      "id": 19,
+      "section": "Builder Margin",
+      "narration": "क्यों गिरा? रिपोर्ट के मुताबिक़ उसी तिमाही में निर्माण और उससे जुड़े ख़र्चे इकतीस प्रतिशत बढ़े। साथ ही बुकिंग आठ हज़ार आठ करोड़ रुपये रही, जो पिछले साल के आठ हज़ार पाँच सौ पाँच करोड़ से कम है।",
+      "visual": {
+        "type": "chart",
+        "kind": "bar",
+        "title": "Godrej Prop booking value, Q2",
+        "labels": [
+          "Q2 FY26",
+          "Q2 FY27"
+        ],
+        "values": [
+          8505,
+          8008
+        ],
+        "unit": "₹ Cr",
+        "highlight": 1
+      }
+    },
+    {
+      "id": 20,
+      "section": "Builder Margin",
+      "narration": "यानी एक तिमाही का मार्जिन पूरी कहानी नहीं है। यह ऊपर-नीचे होता रहता है। इसलिए एक आँकड़े से यह कह देना कि बिल्डर लूट रहा है, या बिल्डर घाटे में है, दोनों ही ग़लत होंगे।",
+      "visual": {
+        "type": "stat",
+        "value": "-72%",
+        "label": "EBITDA vs last year, Sep 2026",
+        "trend": "down"
+      }
+    },
+    {
+      "id": 21,
+      "section": "The Bank",
+      "narration": "अब बैंक की बारी। तीस लाख के लोन पर बीस साल में ब्याज बत्तीस लाख अड़तालीस हज़ार रुपये से ज़्यादा होता है। मासिक किस्त छब्बीस हज़ार पैंतीस रुपये। यानी ब्याज, मूलधन से भी बड़ा निकलता है।",
+      "visual": {
+        "type": "chart",
+        "kind": "bar",
+        "title": "₹30 L loan, 20 yrs, 8.5%",
+        "labels": [
+          "Principal",
+          "Interest paid"
+        ],
+        "values": [
+          30,
+          32.5
+        ],
+        "unit": "₹ Lakh",
+        "highlight": 1
+      }
+    },
+    {
+      "id": 22,
+      "section": "The Bank",
+      "narration": "किस्त लोन के अनुपात में बढ़ती है। इसलिए अस्सी लाख के लोन पर, इसी दर और अवधि में, ब्याज करीब सत्तासी लाख रुपये होगा। मतलब बैंक अकेला, बीस साल में, बिल्डर के मुनाफ़े से कई गुना ज़्यादा ब्याज कमा सकता है।",
+      "visual": {
+        "type": "stat",
+        "value": "~₹87 L",
+        "label": "Interest on ₹80 L loan, est.",
+        "trend": "up"
+      }
+    },
+    {
+      "id": 23,
+      "section": "The Bank",
+      "narration": "पर बैंक की कमाई पूरी बचत नहीं है। उसे जमाकर्ताओं को ब्याज देना पड़ता है और कुछ लोन डूब भी सकते हैं। फ़र्क़ बस इतना है कि बिल्डर का मुनाफ़ा एक बार आता है, और बैंक का बीस साल तक धीरे-धीरे।",
+      "visual": {
+        "type": "compare",
+        "title": "Builder vs bank",
+        "left": {
+          "name": "Builder",
+          "points": [
+            "One-time margin",
+            "Project risk",
+            "~₹6.6 L per ₹1 Cr"
+          ]
+        },
+        "right": {
+          "name": "Bank",
+          "points": [
+            "Interest over 20 years",
+            "Pays depositors",
+            "~₹87 L on ₹80 L loan"
+          ]
+        }
+      }
+    },
+    {
+      "id": 24,
+      "section": "Repo Rate",
+      "narration": "रेपो रेट इसी खेल का स्विच है। सात अक्टूबर दो हज़ार छब्बीस को आरबीआई ने रेपो रेट पच्चीस बेसिस पॉइंट बढ़ाकर पाँच दशमलव पाँच शून्य प्रतिशत कर दिया। इससे फ़्लोटिंग रेट वाले लोन महँगे होने का दबाव बनता है।",
+      "visual": {
+        "type": "timeline",
+        "title": "Repo rate, 2026",
+        "items": [
+          {
+            "when": "Oct 7, 2026",
+            "what": "Hiked 25 bps to 5.50%"
+          },
+          {
+            "when": "Dec 4, 2026",
+            "what": "Next decision due"
+          }
+        ]
+      }
+    },
+    {
+      "id": 25,
+      "section": "Repo Rate",
+      "narration": "अगला फ़ैसला चार दिसंबर को, यानी कल आना है। अभी नतीजा नहीं आया है। कुछ विश्लेषक और बढ़ोतरी मान रहे हैं, कुछ ठहराव। ये अनुमान हैं, पक्की बात नहीं, इसलिए इन पर भरोसा मत कीजिए।",
+      "visual": {
+        "type": "stat",
+        "value": "5.50%",
+        "label": "Repo rate, as of Dec 3, 2026",
+        "trend": "none"
+      }
+    },
+    {
+      "id": 26,
+      "section": "Repo Rate",
+      "narration": "देखिए असर कितना होता है। तीस लाख के लोन पर आठ दशमलव पाँच से आठ दशमलव सात पाँच प्रतिशत होने पर किस्त छब्बीस हज़ार पैंतीस से बढ़कर छब्बीस हज़ार पाँच सौ ग्यारह रुपये होती है। यानी चार सौ छिहत्तर रुपये महीना ज़्यादा।",
+      "visual": {
+        "type": "chart",
+        "kind": "bar",
+        "title": "EMI on ₹30 L, 20 yrs",
+        "labels": [
+          "8.50%",
+          "8.75%",
+          "9.00%"
+        ],
+        "values": [
+          26035,
+          26511,
+          26992
+        ],
+        "unit": "₹ per month",
+        "highlight": 1
+      }
+    },
+    {
+      "id": 27,
+      "section": "Verdict",
+      "narration": "तो नतीजा क्या निकला? ज़मीन का हिस्सा सबसे बड़ा है। फिर निर्माण, जिसमें ठेकेदार, सीमेंट और मज़दूर सब बँटते हैं। सरकार लगभग साढ़े तीन लाख लेती है। बिल्डर का मुनाफ़ा, इस तिमाही में, सबसे छोटे हिस्सों में है।",
+      "visual": {
+        "type": "compare",
+        "title": "₹1 Cr flat, illustrative",
+        "left": {
+          "name": "Biggest slices",
+          "points": [
+            "Land ~₹40 L",
+            "Construction ~₹30 L"
+          ]
+        },
+        "right": {
+          "name": "Smallest slices",
+          "points": [
+            "GST ~₹3.4 L",
+            "Builder ~₹6.6 L"
+          ]
+        }
+      }
+    },
+    {
+      "id": 28,
+      "section": "Verdict",
+      "narration": "और बैंक? अगर आप लोन लेते हैं, तो ब्याज अक्सर बिल्डर के मुनाफ़े से कहीं बड़ा निकलता है। इसलिए फ़्लैट ख़रीदने से पहले सिर्फ़ दाम नहीं, लोन की कुल लागत भी देखिए। यह निवेश की सलाह नहीं है।",
+      "visual": {
+        "type": "quote",
+        "text": "Check the total loan cost, not just the flat's price.",
+        "by": "Dhande Ki Baat"
+      }
+    },
+    {
+      "id": 29,
+      "section": "Verdict",
+      "narration": "अगर यह हिसाब काम का लगा, तो चैनल सब्सक्राइब कर लीजिए। अगली बार किसी और चीज़ का हिसाब खोलेंगे, एक-एक रुपये का।",
+      "visual": {
+        "type": "title",
+        "text": "Follow The Money",
+        "subtitle": "Dhande Ki Baat"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Godrej Properties Q2 FY27 Results (Kotak Neo)",
+      "url": "https://www.kotakneo.com/news/stocks/godrej-properties-q2-fy27-results-share-price-in-focus/",
+      "used_for": "Booking value, EBITDA, total income, cost growth, Sep 2026 quarter. The margin is my own calculation."
+    },
+    {
+      "title": "India's construction cost gap is widening as land economics outweigh the cost of building (Square Yards)",
+      "url": "https://www.squareyards.com/blog/indias-construction-cost-gap-is-widening-as-land-economics-outweigh-the-cost-of-building",
+      "used_for": "Land share of 30-50% and construction cost per sq ft by city, updated Jul 2026"
+    },
+    {
+      "title": "GST on Flat Purchase Guide (Aurum PropTech)",
+      "url": "https://www.aurumproptech.in/pulse/blog/gst-on-flat-purchase-guide",
+      "used_for": "GST rates, 33% land deduction, no input credit, 18% on parking and PLC"
+    },
+    {
+      "title": "RBI Policy December 2026: date, forecasts and EMI impact (BillCut)",
+      "url": "https://www.billcut.com/blogs/rbi-policy-december-2026/",
+      "used_for": "Repo rate 5.50% after the 7 Oct 2026 hike, 4 Dec decision date, EMI and total-interest figures for a ₹30 L loan"
+    }
+  ],
+  "shorts": [
+    {
+      "scene_ids": [
+        21,
+        22,
+        23
+      ],
+      "hook_narration": "तीस लाख के लोन पर बैंक बत्तीस लाख ब्याज कमाता है।",
+      "hook_text": "BANK EARNS MORE THAN LOAN"
+    },
+    {
+      "scene_ids": [
+        17,
+        18,
+        19
+      ],
+      "hook_narration": "एक करोड़ के फ़्लैट पर बिल्डर को असल में कितना बचता है?",
+      "hook_text": "BUILDER'S REAL PROFIT?"
+    }
+  ],
+  "thumbnail_idea": {
+    "text": "BANK KI KAMAI",
+    "highlight": "BANK",
+    "visual_scene_id": 21
+  }
+}

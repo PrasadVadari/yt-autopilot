@@ -1,0 +1,143 @@
+{
+  "chosen": {
+    "topic": "How a hotel actually makes money: room rates, occupancy, RevPAR and F&B",
+    "angle": "Walk through a mid-size Indian hotel's P&L using listed hotel chains' annual reports (Indian Hotels, Lemon Tree, Chalet), and show who takes what: owner, operator, aggregator.",
+    "why_now": "A hotel economics video had a 277x outlier (Mr. Dhanda, ₹500 Cr hotel). Winter wedding and travel season is also starting.",
+    "demand": 5,
+    "competition_gap": 4,
+    "data_availability": 4,
+    "evergreen": 4,
+    "advertiser_value": 4,
+    "risk_notes": "Use company-reported RevPAR and margins only. Label any illustrative numbers as examples.",
+    "key_sources": [
+      "https://www.tajhotels.com/en-in/ihcl/investors/",
+      "https://www.lemontreehotels.com/investors"
+    ],
+    "score": 4.3,
+    "structure": "follow-the-money: trace one rupee from customer to every party that takes a cut"
+  },
+  "candidates": [
+    {
+      "topic": "How a hotel actually makes money: room rates, occupancy, RevPAR and F&B",
+      "angle": "Walk through a mid-size Indian hotel's P&L using listed hotel chains' annual reports (Indian Hotels, Lemon Tree, Chalet), and show who takes what: owner, operator, aggregator.",
+      "why_now": "A hotel economics video had a 277x outlier (Mr. Dhanda, ₹500 Cr hotel). Winter wedding and travel season is also starting.",
+      "demand": 5,
+      "competition_gap": 4,
+      "data_availability": 4,
+      "evergreen": 4,
+      "advertiser_value": 4,
+      "risk_notes": "Use company-reported RevPAR and margins only. Label any illustrative numbers as examples.",
+      "key_sources": [
+        "https://www.tajhotels.com/en-in/ihcl/investors/",
+        "https://www.lemontreehotels.com/investors"
+      ],
+      "score": 4.3,
+      "structure": "follow-the-money: trace one rupee from customer to every party that takes a cut"
+    },
+    {
+      "topic": "Masala business economics: from farm to ₹10 packet (Everest, MDH, local brands)",
+      "angle": "Trace the margin on a ₹10 sachet through farmer, mandi, grinder, distributor and retailer, and explain why FSSAI and export-quality rules matter.",
+      "why_now": "A masala business short got 90x outlier. Spice quality and FSSAI testing have been in the news.",
+      "demand": 4,
+      "competition_gap": 4,
+      "data_availability": 3,
+      "evergreen": 4,
+      "advertiser_value": 3,
+      "risk_notes": "Avoid claims about specific brands being unsafe. Cite regulator statements only.",
+      "key_sources": [
+        "https://www.indianspices.com/",
+        "https://www.fssai.gov.in/"
+      ]
+    },
+    {
+      "topic": "How the gig worker welfare levy under the new labour codes changes Zomato, Swiggy and Uber economics",
+      "angle": "Run the 1-2% of turnover levy (capped at 5% of payouts) through a ₹300 order and a ₹150 ride to see who bears the cost: platform, restaurant or customer.",
+      "why_now": "Labour codes are being implemented and rules are being notified. Gig work and delivery fees are widely discussed.",
+      "demand": 4,
+      "competition_gap": 4,
+      "data_availability": 3,
+      "evergreen": 3,
+      "advertiser_value": 4,
+      "risk_notes": "Rules are still changing, so verify the latest notification. Keep the video political-neutral.",
+      "key_sources": [
+        "https://labour.gov.in/",
+        "https://yourstory.com/2025/11/new-labour-codes-aggregators-pay-1-2-turnover-gig-workers-welfare"
+      ]
+    },
+    {
+      "topic": "Why Big Bazaar and Future Group collapsed: debt, rent and the retail math",
+      "angle": "Short, number-first breakdown of the debt, rent-to-sales and working-capital cycle, followed by the lessons for any small retailer.",
+      "why_now": "The long Big Bazaar case study (HinExp, 1.18M views) shows steady demand for failed-company stories.",
+      "demand": 4,
+      "competition_gap": 3,
+      "data_availability": 4,
+      "evergreen": 4,
+      "advertiser_value": 4,
+      "risk_notes": "Defamation risk. Use court, NCLT and filing facts only, and avoid blaming individuals.",
+      "key_sources": [
+        "https://www.mca.gov.in/",
+        "https://www.bseindia.com/"
+      ]
+    },
+    {
+      "topic": "Why two-income families still feel poorer: household budget math in India",
+      "angle": "Use RBI household survey and NSSO/HCES data to show where a ₹1 lakh monthly household income goes: EMI, rent, school fees, food, medical.",
+      "why_now": "The 'two salaries make families poorer' video got 745K views. Inflation was above the RBI target in mid-2026.",
+      "demand": 4,
+      "competition_gap": 3,
+      "data_availability": 4,
+      "evergreen": 4,
+      "advertiser_value": 5,
+      "risk_notes": "Do not give personal-finance advice. Describe the data only.",
+      "key_sources": [
+        "https://www.mospi.gov.in/",
+        "https://www.rbi.org.in/Scripts/AnnualReportPublications.aspx"
+      ]
+    },
+    {
+      "topic": "Why India's inflation rose again in 2026: energy, food and the RBI's response",
+      "angle": "Explain the RBI Monetary Policy Report's drivers (West Asia energy shock, food supply) using a monthly grocery-basket example.",
+      "why_now": "The RBI's October 2026 report flagged CPI above target during June-August. The December policy meeting is close.",
+      "demand": 4,
+      "competition_gap": 3,
+      "data_availability": 5,
+      "evergreen": 3,
+      "advertiser_value": 4,
+      "risk_notes": "Avoid forecasts. Check the latest CPI print before publishing. This overlaps lightly with the repo rate video, so focus on prices, not EMI.",
+      "key_sources": [
+        "https://rbi.org.in/SCRIPts/PublicationsView.aspx?id=24085",
+        "https://www.mospi.gov.in/"
+      ]
+    },
+    {
+      "topic": "How a mineral water brand makes money: bottle, distributor and the ₹20 price",
+      "angle": "Cost breakdown of a ₹20 litre bottle (PET, plant, BIS licence, distribution) and why the market is so crowded with small brands.",
+      "why_now": "A water-brand story reached 1.28M views at 157x outlier. Demand for small-business-model explainers is proven.",
+      "demand": 4,
+      "competition_gap": 4,
+      "data_availability": 3,
+      "evergreen": 4,
+      "advertiser_value": 3,
+      "risk_notes": "Use BIS, FSSAI and industry-report figures. Mark any estimates clearly.",
+      "key_sources": [
+        "https://www.bis.gov.in/",
+        "https://www.fssai.gov.in/"
+      ]
+    },
+    {
+      "topic": "How a sabzi mandi works: from farmer to your thali, and who keeps the margin",
+      "angle": "Follow ₹10 of tomato price from the farm through the APMC mandi, commission agent, transporter and retailer, using government price data.",
+      "why_now": "The existing sabzi mandi video is tiny (1.3K views), so the topic is under-served. Vegetable price spikes are a recurring news story.",
+      "demand": 4,
+      "competition_gap": 5,
+      "data_availability": 4,
+      "evergreen": 5,
+      "advertiser_value": 3,
+      "risk_notes": "Rules vary by state APMC. Cite the Agmarknet and Department of Consumer Affairs retail-versus-mandi price data.",
+      "key_sources": [
+        "https://agmarknet.gov.in/",
+        "https://consumeraffairs.nic.in/"
+      ]
+    }
+  ]
+}

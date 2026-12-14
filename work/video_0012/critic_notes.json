@@ -1,0 +1,11 @@
+{
+  "issues_found": [
+    "Scene 5: the claims that food items drove the rise and that core inflation was climbing aren't in the listed sources. I replaced them with the sourced September-to-October jump (5.5% to 6.1%), and changed the board to match.",
+    "Scene 16: removed the unsupported claim that demand was strong, and used the sourced credit growth instead.",
+    "Scene 14: changed 'इस साल' to 'इस वित्त वर्ष' so the FY27 figure is dated correctly.",
+    "Scene 15: the 5-1 vote split is confirmed by the RBI release (one member voted for 25 bps). Keeping it.",
+    "Scene 18: shortened the generic subscribe line.",
+    "Checked and left unchanged: repo rate 6% (+50 bps) on 4 Dec 2026, the EMI figures (₹26,035 and ₹26,993, a difference of about ₹958 a month, about ₹2.3 lakh over 20 years), the FD example (₹2,500 a year) and the business loan example (₹5,000 a year).",
+    "Sources: the Goodreturns article's body contradicts its own headline, so it stays marked as used only for the 4% target and 2-6% band. I also added a note about the vote split to the RBI source."
+  ]
+}

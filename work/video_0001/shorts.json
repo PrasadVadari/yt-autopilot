@@ -1,0 +1,22 @@
+[
+  {
+    "file": "short_1/short.mp4",
+    "seconds": 52.18,
+    "scene_ids": [
+      21,
+      22,
+      23
+    ],
+    "hook_text": "BANK EARNS MORE THAN LOAN"
+  },
+  {
+    "file": "short_2/short.mp4",
+    "seconds": 54.07,
+    "scene_ids": [
+      17,
+      18,
+      19
+    ],
+    "hook_text": "BUILDER'S REAL PROFIT?"
+  }
+]

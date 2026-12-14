@@ -1,0 +1,15 @@
+{
+  "issues_found": [
+    "Not independently re-verified by web search in this pass: figures kept only where they are internally consistent and match the listed sources. Checks run: AOV ₹525 = NOV ÷ orders, 0.9% margin ≈ ₹4.50 per ₹500, ₹9 lakh NOV per store per day, ₹6.7 lakh profit per store.",
+    "Title promised a 'line by line' breakdown, but scene 17 says the split is undisclosed. Retitled and dated.",
+    "Scene 26 and its visual claimed the platform's share is the smallest. The sources do not support this, since the platform's gross take, including commission and ads, is undisclosed. Rewritten.",
+    "Adjusted EBITDA was called 'profit' or 'jeb mein bachte' in places. Clarified as adjusted EBITDA, not net profit.",
+    "Scene 10: the exact quarter of the revenue-accounting change is not supported by the sources. Made generic.",
+    "Scene 15: removed the speculative claim that rider share will rise.",
+    "Scene 19: removed the unsupported 'up' trend and marked the ad-cost figure as a single founder's estimate.",
+    "Scene 5: narration now mentions the Mar 2027 target so the chart matches.",
+    "Scene 16: mature-city bar marked as a 5% floor.",
+    "Latin acronyms in narration (EBITDA, ESIC) transliterated.",
+    "Long, robotic or odd sentences rewritten ('रिवर्स-रेस', long sentences in scenes 7, 10, 19, 25)."
+  ]
+}

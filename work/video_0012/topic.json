@@ -1,0 +1,143 @@
+{
+  "chosen": {
+    "topic": "RBI hikes repo rate to 6%: why RBI raised rates when growth is 7.5%, and what it means for your loans and savings",
+    "angle": "Explain the inflation forecast (5.3% FY27) versus growth trade-off with a simple 'RBI ka thermostat' analogy. Show the effect on a ₹30 lakh loan, an FD and a small business loan in rupees. It must not repeat our earlier repo/EMI video, so the focus is the why behind the hike and how it passes to different borrowers.",
+    "why_now": "The RBI MPC meeting was on Dec 4, 2026, and a rate hike is a big change for borrowers.",
+    "demand": 5,
+    "competition_gap": 3,
+    "data_availability": 5,
+    "evergreen": 3,
+    "advertiser_value": 5,
+    "risk_notes": "Check the exact repo figure and forecasts against the official RBI policy statement before scripting, because the search result only showed a headline. It overlaps with the repo video we already made, so keep it on the decision logic and the transmission to the MSME, FD and credit-card side. No investment advice.",
+    "key_sources": [
+      "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx",
+      "https://www.business-standard.com/economy"
+    ],
+    "score": 4.3,
+    "structure": "mystery-reveal: open with a surprising number, then explain step by step how it happened"
+  },
+  "candidates": [
+    {
+      "topic": "RBI hikes repo rate to 6%: why RBI raised rates when growth is 7.5%, and what it means for your loans and savings",
+      "angle": "Explain the inflation forecast (5.3% FY27) versus growth trade-off with a simple 'RBI ka thermostat' analogy. Show the effect on a ₹30 lakh loan, an FD and a small business loan in rupees. It must not repeat our earlier repo/EMI video, so the focus is the why behind the hike and how it passes to different borrowers.",
+      "why_now": "The RBI MPC meeting was on Dec 4, 2026, and a rate hike is a big change for borrowers.",
+      "demand": 5,
+      "competition_gap": 3,
+      "data_availability": 5,
+      "evergreen": 3,
+      "advertiser_value": 5,
+      "risk_notes": "Check the exact repo figure and forecasts against the official RBI policy statement before scripting, because the search result only showed a headline. It overlaps with the repo video we already made, so keep it on the decision logic and the transmission to the MSME, FD and credit-card side. No investment advice.",
+      "key_sources": [
+        "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx",
+        "https://www.business-standard.com/economy"
+      ],
+      "score": 4.3,
+      "structure": "mystery-reveal: open with a surprising number, then explain step by step how it happened"
+    },
+    {
+      "topic": "How IndiGo makes money: fuel, leasing, load factor, and why one operations crisis cost it so much",
+      "angle": "Break down an airline's unit economics (CASK vs RASK, aircraft leases, fuel share, the monopoly-like market share) and use the mass-cancellation crisis as the story of a decision and its consequence.",
+      "why_now": "The IndiGo disruptions led to a parliamentary panel review and airfares falling to a four-year low. The IndiGo story remains in the news.",
+      "demand": 4,
+      "competition_gap": 4,
+      "data_availability": 4,
+      "evergreen": 4,
+      "advertiser_value": 4,
+      "risk_notes": "Use only sourced facts from the annual report, DGCA data and the parliamentary panel. Do not allege wrongdoing. Do not give any stock view.",
+      "key_sources": [
+        "https://www.goindigo.in/information/investor-relations.html",
+        "https://www.dgca.gov.in/digigov-portal/?page=dummyPage&dpdgca=dgcaStatistics"
+      ]
+    },
+    {
+      "topic": "Why gold is making inflation look different: CPI 1.5% headline vs gold-driven core inflation",
+      "angle": "Show how the CPI basket works: gold has a 2.3% weight but drove about 17% of the rise in core CPI. Explain why 'mehngai kam hai' on paper doesn't match what families feel.",
+      "why_now": "There is a lot of search interest in gold prices and inflation, and the RBI is now raising rates and forecasting 5.3% inflation.",
+      "demand": 4,
+      "competition_gap": 4,
+      "data_availability": 5,
+      "evergreen": 3,
+      "advertiser_value": 4,
+      "risk_notes": "Do not predict gold prices or tell people to buy gold. Check the latest MoSPI CPI release and Crisil figures first.",
+      "key_sources": [
+        "https://www.mospi.gov.in/",
+        "https://www.outlookbusiness.com/explainers/explained-why-gold-prices-are-driving-a-wedge-in-indias-cooling-inflation-trend"
+      ]
+    },
+    {
+      "topic": "The Economics of running a kirana store versus a dark store: who earns more per square foot",
+      "angle": "Compare margins, rent, inventory days, credit and working capital for a kirana, a supermarket and a quick-commerce dark store, with numbers from published reports. This is a small business owner's view, and not a repeat of our quick-commerce video.",
+      "why_now": "Small business and 'dhandha' videos are the top outliers in the competitor list, and quick commerce keeps expanding into small-town retail.",
+      "demand": 5,
+      "competition_gap": 3,
+      "data_availability": 3,
+      "evergreen": 5,
+      "advertiser_value": 4,
+      "risk_notes": "Kirana margin figures vary by source, so cite ranges and label estimates. It partly overlaps with the quick-commerce video, so focus on the kirana owner's side.",
+      "key_sources": [
+        "https://www.dmart.in/investor-relations",
+        "https://www.mospi.gov.in/"
+      ]
+    },
+    {
+      "topic": "Masala business: how a ₹10 packet is priced, from farm to shelf, and who keeps the margin",
+      "angle": "Trace the price of one masala packet across farmer, mandi, processor, distributor, retailer and brand. Cover adulteration costs and FSSAI rules. It adds the full unit-economics story to a Short that got 644K views from a channel with only 7.5K subscribers.",
+      "why_now": "The masala business video was a top outlier (85x), and FSSAI and export quality checks on spices are in the news.",
+      "demand": 5,
+      "competition_gap": 4,
+      "data_availability": 3,
+      "evergreen": 5,
+      "advertiser_value": 3,
+      "risk_notes": "Do not name or accuse specific brands of adulteration. Use Spices Board and FSSAI data and company annual reports (for example Everest, MDH and Catch are private or have limited data, so check what is public).",
+      "key_sources": [
+        "https://www.indianspices.com/",
+        "https://www.fssai.gov.in/"
+      ]
+    },
+    {
+      "topic": "Why two salaries in a family still don't build wealth: the real cost of an urban Indian household",
+      "angle": "Make a monthly budget model for a double-income couple in a metro (rent, EMI, school fees, EMIs on gadgets, delivery apps) using NSSO/HCES and RBI household data. It answers a proven-demand topic with our own data-backed approach.",
+      "why_now": "The competitor video on this got 745K views, and year-end spending and the loan season are driving more interest.",
+      "demand": 4,
+      "competition_gap": 3,
+      "data_availability": 4,
+      "evergreen": 5,
+      "advertiser_value": 5,
+      "risk_notes": "Present it as general budgeting information and not financial advice. Check the HCES numbers.",
+      "key_sources": [
+        "https://www.mospi.gov.in/",
+        "https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=22896"
+      ]
+    },
+    {
+      "topic": "Big Bazaar vs D-Mart: two retailers, two decisions, two outcomes",
+      "angle": "A decision-and-consequence story. Compare debt, inventory, real-estate ownership and pricing strategy to explain why one scaled and the other collapsed. Use annual reports, NCLT and court filings.",
+      "why_now": "Both Big Bazaar (1.2M views) and D-Mart (3.6M views) stories got high views, but none of them did a head-to-head comparison.",
+      "demand": 4,
+      "competition_gap": 3,
+      "data_availability": 4,
+      "evergreen": 5,
+      "advertiser_value": 4,
+      "risk_notes": "Do not make allegations about the promoters. Stick to filings. It touches the D-Mart share price, so avoid any stock opinion.",
+      "key_sources": [
+        "https://www.dmart.in/investor-relations",
+        "https://www.bseindia.com/"
+      ]
+    },
+    {
+      "topic": "How a bus or a cab fleet owner earns: ₹8/km pricing, EMI, driver cost and utilisation, explained",
+      "angle": "Build a per-km P&L for an electric cab or bus fleet (Green SM/BluSmart-style models) using state tariffs and published fleet cost data. Show where the margin disappears and why some fleets fail.",
+      "why_now": "The Green SM model video got 1.48M views, bus business videos did well, and EV fleets are growing in cities.",
+      "demand": 4,
+      "competition_gap": 4,
+      "data_availability": 3,
+      "evergreen": 4,
+      "advertiser_value": 4,
+      "risk_notes": "Use only sourced or labelled estimates. Do not claim anything about specific companies' fraud or insolvency unless it is in court records.",
+      "key_sources": [
+        "https://www.mercomindia.com/",
+        "https://vahan.parivahan.gov.in/vahan4dashboard/"
+      ]
+    }
+  ]
+}

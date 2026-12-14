@@ -1,0 +1,158 @@
+{
+  "chosen": {
+    "topic": "How quick commerce (Blinkit, Zepto, Instamart) really makes money: dark stores, ad income and delivery unit economics",
+    "angle": "Break down one ₹500 order line by line, showing who gets what: platform, brand, rider and dark store. Use annual report numbers, not a 'Blinkit exposed' angle.",
+    "why_now": "The Blinkit expose video got 3M views. The 10-minute delivery promise was curbed in 2026. Gig-worker social security contributions of 1-2% of turnover are now in force.",
+    "demand": 5,
+    "competition_gap": 3,
+    "data_availability": 4,
+    "evergreen": 4,
+    "advertiser_value": 4,
+    "risk_notes": "Use reported figures from listed-company filings and attribute them. Avoid words like 'scam' or 'fooling'. Do not give any view on the share price.",
+    "key_sources": [
+      "https://www.storyboard18.com/how-it-works/indias-labour-reforms-zepto-swiggy-eternal-among-platforms-to-pay-1-2-of-turnover-for-gig-workers-welfare-84622.htm",
+      "https://www.business-standard.com/india-news/from-margins-to-mainstream-gig-workers-finally-get-formal-safety-net-125112200427_1.html"
+    ],
+    "score": 4.1,
+    "structure": "rise-and-fall timeline: founding, growth, the turning point, today"
+  },
+  "candidates": [
+    {
+      "topic": "How quick commerce (Blinkit, Zepto, Instamart) really makes money: dark stores, ad income and delivery unit economics",
+      "angle": "Break down one ₹500 order line by line, showing who gets what: platform, brand, rider and dark store. Use annual report numbers, not a 'Blinkit exposed' angle.",
+      "why_now": "The Blinkit expose video got 3M views. The 10-minute delivery promise was curbed in 2026. Gig-worker social security contributions of 1-2% of turnover are now in force.",
+      "demand": 5,
+      "competition_gap": 3,
+      "data_availability": 4,
+      "evergreen": 4,
+      "advertiser_value": 4,
+      "risk_notes": "Use reported figures from listed-company filings and attribute them. Avoid words like 'scam' or 'fooling'. Do not give any view on the share price.",
+      "key_sources": [
+        "https://www.storyboard18.com/how-it-works/indias-labour-reforms-zepto-swiggy-eternal-among-platforms-to-pay-1-2-of-turnover-for-gig-workers-welfare-84622.htm",
+        "https://www.business-standard.com/india-news/from-margins-to-mainstream-gig-workers-finally-get-formal-safety-net-125112200427_1.html"
+      ],
+      "score": 4.1,
+      "structure": "rise-and-fall timeline: founding, growth, the turning point, today"
+    },
+    {
+      "topic": "Wholesale business economics: how a 40 paise margin per unit becomes crores",
+      "angle": "Run a real kirana-to-distributor-to-wholesaler margin ladder with worked arithmetic on turnover, working capital and credit days.",
+      "why_now": "The Tulpul Cash wholesale video got 5M views on a 16K-subscriber channel, an outlier of 304.",
+      "demand": 5,
+      "competition_gap": 3,
+      "data_availability": 3,
+      "evergreen": 5,
+      "advertiser_value": 4,
+      "risk_notes": "Margins vary by category. Cite FMCG distributor margin reports and label the figures as illustrative.",
+      "key_sources": [
+        "https://www.mospi.gov.in",
+        "https://www.ibef.org/industry/fmcg"
+      ]
+    },
+    {
+      "topic": "How GST 2.0 (5% and 18% slabs) changed prices of everyday goods, and what stayed expensive",
+      "angle": "Compare before and after prices for a basket of 10 items, and show how much of the tax cut actually reached the buyer.",
+      "why_now": "GST 2.0 started on 22 Sep 2025. A year on, people are asking whether prices really fell, and RBI/CPI data now lets us check.",
+      "demand": 4,
+      "competition_gap": 4,
+      "data_availability": 5,
+      "evergreen": 3,
+      "advertiser_value": 4,
+      "risk_notes": "Policy explainer only. Stay neutral and avoid political framing. Check the slab for each item against the GST Council notifications.",
+      "key_sources": [
+        "https://www.pib.gov.in/FactsheetDetails.aspx?Id=150328",
+        "https://www.business-standard.com/amp/economy/news/gst-reforms-expected-to-lower-inflation-create-room-for-rate-cut-125090501378_1.html"
+      ]
+    },
+    {
+      "topic": "New labour codes explained: what changes in your in-hand salary, gratuity and PF",
+      "angle": "Show salary-slip examples at ₹30k, ₹60k and ₹1.2L CTC under the 50% wage definition rule.",
+      "why_now": "The four labour codes took effect on 21 Nov 2025. Young professionals are still confused about their take-home pay.",
+      "demand": 5,
+      "competition_gap": 4,
+      "data_availability": 5,
+      "evergreen": 4,
+      "advertiser_value": 5,
+      "risk_notes": "State rules can differ, so cite the latest notified rules. This is not tax or legal advice.",
+      "key_sources": [
+        "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/dec/doc2025129723601.pdf",
+        "https://www.outlookbusiness.com/economy-and-policy/labour-codes-drafted-for-2026-implementation-amid-renewed-gig-worker-protests"
+      ]
+    },
+    {
+      "topic": "The TVS family dispute: how a ₹1.8 lakh crore business group is structured (holding companies, family trusts, brand licence)",
+      "angle": "Teach how Indian family business groups work, using public filings and ignoring the gossip.",
+      "why_now": "The TVS family war video got 3.8M views in Nov 2026. People want to understand the structure behind the fight.",
+      "demand": 4,
+      "competition_gap": 3,
+      "data_availability": 3,
+      "evergreen": 3,
+      "advertiser_value": 4,
+      "risk_notes": "Defamation risk. Rely on court records and filings, avoid taking sides, and label anything unverified as an allegation.",
+      "key_sources": [
+        "https://www.tvsmotor.com/investors",
+        "https://www.mca.gov.in"
+      ]
+    },
+    {
+      "topic": "Why Toyota killed the Qualis, and how Indian car makers decide which models to launch and drop",
+      "angle": "Cover platform costs, emission norms and the SUV shift, using SIAM sales data to show what happens to a car model's life cycle.",
+      "why_now": "The Qualis video got 4.8M views, and there is a wave of EV and SUV launches.",
+      "demand": 4,
+      "competition_gap": 3,
+      "data_availability": 4,
+      "evergreen": 4,
+      "advertiser_value": 5,
+      "risk_notes": "Prefer SIAM and company data over forums. Do not recommend any car as a buy.",
+      "key_sources": [
+        "https://www.siam.in/statistics.aspx",
+        "https://www.toyotabharat.com"
+      ]
+    },
+    {
+      "topic": "Why Big Bazaar, Micromax and Patanjali fell: three Indian business failures compared on cash flow and debt",
+      "angle": "Use one common checklist (debt, working capital, product-market fit) and show the same warning signs in all three.",
+      "why_now": "Failure-story videos are performing, including Big Bazaar, Micromax and Patanjali. Compare them using insolvency and annual-report data.",
+      "demand": 4,
+      "competition_gap": 3,
+      "data_availability": 4,
+      "evergreen": 5,
+      "advertiser_value": 4,
+      "risk_notes": "Use court-admitted facts and NCLT orders. Avoid claims about individuals' intent.",
+      "key_sources": [
+        "https://www.ibbi.gov.in",
+        "https://www.bseindia.com"
+      ]
+    },
+    {
+      "topic": "The economics of a small business that runs on thin margins: masala, desi products and export of cow-dung or ash products",
+      "angle": "Check the viral claim that foreigners pay $20 for wood ash against APEDA/DGFT export data, and show real costs, shipping and margins.",
+      "why_now": "The 'Desi Raakh' video got 4.5M views, and so did several masala and small-business videos.",
+      "demand": 4,
+      "competition_gap": 4,
+      "data_availability": 3,
+      "evergreen": 4,
+      "advertiser_value": 3,
+      "risk_notes": "Many viral claims are exaggerated. Present them as fact-checks and avoid get-rich-quick framing.",
+      "key_sources": [
+        "https://apeda.gov.in",
+        "https://tradestat.commerce.gov.in"
+      ]
+    },
+    {
+      "topic": "Why D-Mart is cheap: the retail model of owning its stores, buying in bulk and paying vendors fast",
+      "angle": "Contrast D-Mart with a quick-commerce order, covering margins, inventory days and rent versus ownership, with no talk of the share price.",
+      "why_now": "The D-Mart video got 3.6M views and quick-commerce competition is rising in 2026.",
+      "demand": 4,
+      "competition_gap": 3,
+      "data_availability": 5,
+      "evergreen": 4,
+      "advertiser_value": 4,
+      "risk_notes": "The topic is close to the stock-tips line. Cover only the business model, not valuation or the share price.",
+      "key_sources": [
+        "https://www.dmartindia.com/investor-relations",
+        "https://www.bseindia.com"
+      ]
+    }
+  ]
+}

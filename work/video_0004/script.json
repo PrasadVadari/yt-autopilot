@@ -1,0 +1,492 @@
+{
+  "working_title": "Blinkit Ka Hisaab: ₹500 Order Par Bachte Hain Sirf ₹4.50 (Jul-Sep 2026)",
+  "summary": "Blinkit's own Q2 FY27 numbers (Jul-Sep 2026) show that a typical ₹500 order leaves the platform with only about ₹4.50 of adjusted EBITDA. We follow the timeline from founding to growth, the labour and 10-minute turning point, and today's thin-margin scale game, and we say plainly which line items the company does not disclose.",
+  "scenes": [
+    {
+      "id": 1,
+      "section": "Hook",
+      "narration": "पाँच सौ रुपये का एक ऑर्डर। दरवाज़े पर कुछ ही मिनट में। और इसमें से ब्लिंकिट के एडजस्टेड एबिटडा में बचते हैं सिर्फ़ साढ़े चार रुपये। बाक़ी पैसा आख़िर जाता कहाँ है? कंपनी के अपने आँकड़ों से समझते हैं।",
+      "visual": {
+        "type": "stat",
+        "value": "₹4.50",
+        "label": "Adj. EBITDA on ₹500 order, Jul-Sep 2026",
+        "trend": "none"
+      }
+    },
+    {
+      "id": 2,
+      "section": "Hook",
+      "narration": "यह ब्लिंकिट की पोल खोलने वाला वीडियो नहीं है। हम सिर्फ़ रिपोर्ट किए गए नंबर लेंगे। एक ऑर्डर, चार हिस्सेदार, और शुरुआत से आज तक की कहानी। हम कंपनी के बताए आँकड़े और बाहर के लोगों के अंदाज़े अलग-अलग रखेंगे, ताकि आपको पता रहे कि कौन सी बात पक्की है और कौन सी सिर्फ़ किसी की राय है।",
+      "visual": {
+        "type": "title",
+        "text": "₹500 Ka Order",
+        "subtitle": "Based on Eternal's Q2 FY27 numbers"
+      }
+    },
+    {
+      "id": 3,
+      "section": "Founding",
+      "narration": "ब्लिंकिट शुरू में ग्रोफ़र्स नाम की ग्रोसरी कंपनी थी। बाद में ज़ोमैटो ने इसे अपने साथ जोड़ लिया। वही ज़ोमैटो आज ईटरनल कहलाती है। यहीं से क्विक कॉमर्स की असली दौड़ तेज़ हुई।",
+      "visual": {
+        "type": "timeline",
+        "title": "The Blinkit story",
+        "items": [
+          {
+            "when": "Early days",
+            "what": "Grofers, a grocery startup"
+          },
+          {
+            "when": "Later",
+            "what": "Joins Zomato, now Eternal"
+          },
+          {
+            "when": "2025-26",
+            "what": "Scale, strikes, profit"
+          }
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "section": "Founding",
+      "narration": "क्विक कॉमर्स का दिल डार्क स्टोर है। यह ग्राहकों के पास बना छोटा गोदाम है। यहाँ दुकान की तरह ग्राहक नहीं आते। यह सिर्फ़ ऑर्डर पैक करने के लिए चलता है। इसी वजह से सामान जल्दी निकलता है, पर किराया, स्टाफ़ और बिजली जैसे ख़र्च हर स्टोर पर चलते ही रहते हैं।",
+      "visual": {
+        "type": "stock",
+        "query": "warehouse packing groceries",
+        "caption": "Dark store: a mini warehouse"
+      }
+    },
+    {
+      "id": 5,
+      "section": "Growth",
+      "narration": "अब पैमाना देखिए। सितंबर दो हज़ार छब्बीस तक ब्लिंकिट के दो हज़ार सात सौ इक्यावन स्टोर थे। लक्ष्य है मार्च दो हज़ार सत्ताईस तक साढ़े तीन हज़ार, और मार्च दो हज़ार अट्ठाईस तक क़रीब पाँच हज़ार। यानी कंपनी अगले डेढ़ साल में स्टोर लगभग दोगुने करना चाहती है।",
+      "visual": {
+        "type": "chart",
+        "kind": "bar",
+        "title": "Blinkit stores (targets for later dates)",
+        "labels": [
+          "Sep 2026",
+          "Mar 2027 target",
+          "Mar 2028 target"
+        ],
+        "values": [
+          2751,
+          3500,
+          5000
+        ],
+        "unit": "stores",
+        "highlight": 0
+      }
+    },
+    {
+      "id": 6,
+      "section": "Growth",
+      "narration": "जुलाई से सितंबर दो हज़ार छब्बीस की तिमाही में ब्लिंकिट का नेट ऑर्डर वैल्यू बीस हज़ार नौ सौ चालीस करोड़ रुपये रहा। यह पिछले साल से उनासी प्रतिशत ज़्यादा है।",
+      "visual": {
+        "type": "stat",
+        "value": "₹20,940 Cr",
+        "label": "Net order value, Jul-Sep 2026",
+        "trend": "up"
+      }
+    },
+    {
+      "id": 7,
+      "section": "Growth",
+      "narration": "इस तिमाही में क़रीब उनतालीस करोड़ नब्बे लाख ऑर्डर आए। हर महीने औसतन सैंतीस मिलियन ग्राहकों ने ऑर्डर किया। यानी हर दिन लाखों घरों में यही कहानी दोहराई जाती है।",
+      "visual": {
+        "type": "stat",
+        "value": "398.9 M",
+        "label": "Orders, Jul-Sep 2026",
+        "trend": "up"
+      }
+    },
+    {
+      "id": 8,
+      "section": "Growth",
+      "narration": "एक ऑर्डर की औसत क़ीमत पाँच सौ पच्चीस रुपये रही। इसीलिए हमने पाँच सौ का ऑर्डर लिया है। यह आम ऑर्डर के बहुत क़रीब है, कोई अजीब मिसाल नहीं।",
+      "visual": {
+        "type": "stat",
+        "value": "₹525",
+        "label": "Avg order value, Jul-Sep 2026",
+        "trend": "none"
+      }
+    },
+    {
+      "id": 9,
+      "section": "Growth",
+      "narration": "लेकिन इस रफ़्तार की क़ीमत थी। जुलाई से सितंबर दो हज़ार पच्चीस में ब्लिंकिट का एडजस्टेड एबिटडा घाटा एक सौ छप्पन करोड़ रुपये था। यानी बढ़ना महँगा पड़ रहा था। जब नए स्टोर खुलते हैं, तो ख़र्च पहले आता है और ऑर्डर बाद में जाकर भरते हैं।",
+      "visual": {
+        "type": "stat",
+        "value": "-₹156 Cr",
+        "label": "Adj. EBITDA, Jul-Sep 2025",
+        "trend": "down"
+      }
+    },
+    {
+      "id": 10,
+      "section": "Growth",
+      "narration": "एक बात और। अब ब्लिंकिट सामान की पूरी क़ीमत रेवेन्यू में दिखाती है, सिर्फ़ कमीशन नहीं। इसलिए उन्नीस हज़ार एक सौ बावन करोड़ का रेवेन्यू देखकर कमाई मत समझिए।",
+      "visual": {
+        "type": "stat",
+        "value": "₹19,152 Cr",
+        "label": "Revenue, Jul-Sep 2026 (gross basis)",
+        "trend": "up"
+      }
+    },
+    {
+      "id": 11,
+      "section": "Turning point",
+      "narration": "अब मोड़ आता है। एक सौ छप्पन करोड़ का घाटा अप्रैल-जून दो हज़ार छब्बीस में एक सौ दो करोड़ का मुनाफ़ा बना। जुलाई-सितंबर में यह एक सौ चौरासी करोड़ पहुँचा। ये एडजस्टेड आँकड़े हैं।",
+      "visual": {
+        "type": "chart",
+        "kind": "bar",
+        "title": "Blinkit adjusted EBITDA",
+        "labels": [
+          "Jul-Sep 2025",
+          "Apr-Jun 2026",
+          "Jul-Sep 2026"
+        ],
+        "values": [
+          -156,
+          102,
+          184
+        ],
+        "unit": "₹ Cr",
+        "highlight": 2
+      }
+    },
+    {
+      "id": 12,
+      "section": "Turning point",
+      "narration": "लेकिन सफ़र सीधा नहीं था। इक्कीस नवंबर दो हज़ार पच्चीस को नए श्रम क़ानून लागू हुए। साल के आख़िरी दिन डिलीवरी पार्टनर्स ने हड़ताल की। जनवरी दो हज़ार छब्बीस में दस मिनट वाला दावा हटा।",
+      "visual": {
+        "type": "timeline",
+        "title": "The turning point",
+        "items": [
+          {
+            "when": "21 Nov 2025",
+            "what": "Labour codes take effect"
+          },
+          {
+            "when": "31 Dec 2025",
+            "what": "Delivery partners strike"
+          },
+          {
+            "when": "Jan 2026",
+            "what": "10-minute claim dropped"
+          }
+        ]
+      }
+    },
+    {
+      "id": 13,
+      "section": "Turning point",
+      "narration": "सरकार के दबाव के बाद ब्लिंकिट ने विज्ञापन से दस मिनट वाली लाइन हटाई। ध्यान रहे, बदलाव मुख्य रूप से विज्ञापन में था। रिपोर्टों के मुताबिक़ डिलीवरी की रफ़्तार पर ज़्यादा असर की उम्मीद नहीं थी। यानी असली बदलाव नियमों और लागत की तरफ़ था, सिर्फ़ नारे की तरफ़ नहीं।",
+      "visual": {
+        "type": "quote",
+        "text": "Reports: the change was to advertising claims, not delivery itself.",
+        "by": "News reports, Jan 2026"
+      }
+    },
+    {
+      "id": 14,
+      "section": "Turning point",
+      "narration": "नए नियमों में एग्रीगेटर कंपनियों को सालाना टर्नओवर का एक से दो प्रतिशत गिग वर्कर्स की सामाजिक सुरक्षा में देना है। इसमें प्रॉविडेंट फ़ंड, बीमा और ईएसआईसी जैसे फ़ायदे शामिल हैं।",
+      "visual": {
+        "type": "stat",
+        "value": "1-2%",
+        "label": "Of turnover, gig worker fund",
+        "trend": "none"
+      }
+    },
+    {
+      "id": 15,
+      "section": "Turning point",
+      "narration": "एक शर्त भी है। यह योगदान गिग वर्कर्स को दी गई कुल रक़म के पाँच प्रतिशत से ज़्यादा नहीं हो सकता। फिर भी पतली मार्जिन वाली कंपनी के लिए यह नई लागत है।",
+      "visual": {
+        "type": "list",
+        "title": "How the gig-worker rule works",
+        "items": [
+          "1-2% of annual turnover",
+          "Capped at 5% of worker payouts",
+          "PF, ESIC, insurance access",
+          "In force from 21 Nov 2025"
+        ]
+      }
+    },
+    {
+      "id": 16,
+      "section": "The ₹500 order",
+      "narration": "अब पाँच सौ के ऑर्डर पर आइए। जुलाई-सितंबर दो हज़ार छब्बीस में एडजस्टेड मुनाफ़ा नेट ऑर्डर वैल्यू का शून्य दशमलव नौ प्रतिशत था। यानी हर पाँच सौ पर क़रीब साढ़े चार रुपये। ध्यान दीजिए, यह एडजस्टेड आँकड़ा है, यानी कंपनी की अपनी परिभाषा वाला, और यह ख़र्च निकलने के बाद का है।",
+      "visual": {
+        "type": "chart",
+        "kind": "hbar",
+        "title": "Adj. EBITDA on a ₹500 order",
+        "labels": [
+          "All Blinkit, Jul-Sep 2026",
+          "Mature cities (5%+ floor)"
+        ],
+        "values": [
+          4.5,
+          25
+        ],
+        "unit": "₹",
+        "highlight": 0
+      }
+    },
+    {
+      "id": 17,
+      "section": "The ₹500 order",
+      "narration": "बाक़ी साढ़े चार सौ से ज़्यादा रुपये चार जगह बँटते हैं: ब्रांड का सामान, रायडर, डार्क स्टोर का ख़र्च और प्लेटफ़ॉर्म की लागत। ईमानदारी से कहूँ, तो कंपनी इन चारों की अलग-अलग रक़म हर ऑर्डर पर नहीं बताती। इसलिए आगे की बातों को अंदाज़े की तरह समझिए, पक्का हिसाब नहीं।",
+      "visual": {
+        "type": "list",
+        "title": "Where the ₹500 goes",
+        "items": [
+          "Brand: product cost",
+          "Rider: delivery pay",
+          "Dark store: rent, staff",
+          "Platform: tech, ads, profit"
+        ]
+      }
+    },
+    {
+      "id": 18,
+      "section": "The ₹500 order",
+      "narration": "ब्रांड की तरफ़ से एक झलक मिलती है। एक ब्रांड संस्थापक के मुताबिक़ दस से पंद्रह प्रतिशत डिस्काउंट ब्रांड के हिस्से को दबाते हैं। भुगतान भी आमतौर पर तीस दिन में आता है।",
+      "visual": {
+        "type": "stat",
+        "value": "10-15%",
+        "label": "Discounts squeezing brands (founder claim)",
+        "trend": "none"
+      }
+    },
+    {
+      "id": 19,
+      "section": "The ered order",
+      "narration": "यहीं विज्ञापन की कमाई आती है। उसी संस्थापक के अनुमान से कुछ कैटेगरी में एक हज़ार व्यू के लिए आठ से दस हज़ार रुपये लगते हैं। ब्लिंकिट अपनी विज्ञापन कमाई अलग नहीं बताती।",
+      "visual": {
+        "type": "stat",
+        "value": "₹8-10K",
+        "label": "Est. ad cost per 1,000 views",
+        "trend": "none"
+      }
+    },
+    {
+      "id": 20,
+      "section": "The ₹500 order",
+      "narration": "अब डार्क स्टोर का हिसाब। जुलाई-सितंबर दो हज़ार छब्बीस में एक स्टोर पर रोज़ क़रीब नौ लाख रुपये का नेट ऑर्डर वैल्यू आया। हमारी गणना में, प्रति स्टोर तिमाही मुनाफ़ा सिर्फ़ क़रीब छह दशमलव सात लाख रुपये बैठता है। यानी स्टोर पर ऑर्डर बहुत हैं, पर हर ऑर्डर से बचत बहुत कम।",
+      "visual": {
+        "type": "stat",
+        "value": "₹9 lakh",
+        "label": "Daily NOV per store, Jul-Sep 2026",
+        "trend": "none"
+      }
+    },
+    {
+      "id": 21,
+      "section": "The ₹500 order",
+      "narration": "पुराने शहरों में तस्वीर बेहतर है। कंपनी के मुताबिक़ परिपक्व शहरों में एडजस्टेड मार्जिन पाँच प्रतिशत से ऊपर है। यानी वहाँ पाँच सौ के ऑर्डर पर पच्चीस रुपये से ज़्यादा बचते हैं।",
+      "visual": {
+        "type": "stat",
+        "value": "5%+",
+        "label": "Adj. margin, mature cities, Sep 2026",
+        "trend": "up"
+      }
+    },
+    {
+      "id": 22,
+      "section": "Today",
+      "narration": "मुक़ाबले में स्विगी इंस्टामार्ट की हालत अलग है। उसी तिमाही में इंस्टामार्ट का एडजस्टेड घाटा आठ सौ पचानवे करोड़ रुपये रहा, जबकि स्टोर बारह सौ चालीस थे। यानी एक ही बाज़ार में दोनों कंपनियों की स्थिति बहुत अलग है।",
+      "visual": {
+        "type": "compare",
+        "title": "Quick commerce, Jul-Sep 2026",
+        "left": {
+          "name": "Blinkit",
+          "points": [
+            "Adj. EBITDA +₹184 Cr",
+            "NOV ₹20,940 Cr",
+            "2,751 stores"
+          ]
+        },
+        "right": {
+          "name": "Instamart",
+          "points": [
+            "Adj. EBITDA -₹895 Cr",
+            "NOV ₹6,594 Cr",
+            "1,240 stores"
+          ]
+        }
+      }
+    },
+    {
+      "id": 23,
+      "section": "Today",
+      "narration": "पूरी कहानी एक नज़र में: ग्रोफ़र्स से शुरुआत, तेज़ विस्तार, फिर घाटा, फिर हड़ताल और नए नियम। अब पतले मुनाफ़े वाला बड़ा कारोबार। मुनाफ़ा आया, पर बहुत बारीक।",
+      "visual": {
+        "type": "timeline",
+        "title": "Rise, strain, scale",
+        "items": [
+          {
+            "when": "Founding",
+            "what": "Grofers becomes Blinkit"
+          },
+          {
+            "when": "2025",
+            "what": "Losses as stores multiply"
+          },
+          {
+            "when": "2026",
+            "what": "Rules, strikes, first profits"
+          }
+        ]
+      }
+    },
+    {
+      "id": 24,
+      "section": "Today",
+      "narration": "आगे का दांव साफ़ है। कंपनी मार्च दो हज़ार सत्ताईस तक साढ़े तीन हज़ार से ज़्यादा स्टोर चाहती है। ये लक्ष्य अक्टूबर दो हज़ार छब्बीस के नतीजों के वक़्त के हैं, आगे बदल सकते हैं। अगर योजना पूरी होती है, तो ब्लिंकिट और बड़ी होगी, पर मुनाफ़े की पतली परत बनाए रखना असली इम्तिहान रहेगा।",
+      "visual": {
+        "type": "stat",
+        "value": "3,500+",
+        "label": "Store target, Mar 2027 (as of Oct 2026)",
+        "trend": "up"
+      }
+    },
+    {
+      "id": 25,
+      "section": "Takeaway",
+      "narration": "दोस्त को बताने लायक़ बात यह है: क्विक कॉमर्स की कमाई एक ऑर्डर की मोटी मार्जिन से नहीं आती। यह करोड़ों ऑर्डर, भरे हुए स्टोर और ब्रांड्स के विज्ञापन पर चलने वाला पतला, बड़ा खेल है। इसलिए एक ऑर्डर की मार्जिन से ज़्यादा ज़रूरी यह है कि हर स्टोर रोज़ कितने ऑर्डर संभालता है।",
+      "visual": {
+        "type": "list",
+        "title": "What to remember",
+        "items": [
+          "Margin per order is tiny",
+          "Volume per store matters",
+          "Brands fund growth via ads",
+          "Gig rules add cost"
+        ]
+      }
+    },
+    {
+      "id": 26,
+      "section": "Takeaway",
+      "narration": "अगली बार पाँच सौ का ऑर्डर आए, तो याद रखिए कि उसमें कई हिस्सेदार हैं। ब्रांड, रायडर, स्टोर और प्लेटफ़ॉर्म। और सारे ख़र्च निकलने के बाद ब्लिंकिट के पास सिर्फ़ साढ़े चार रुपये बचते हैं।",
+      "visual": {
+        "type": "title",
+        "text": "Many Cuts, Thin Margin",
+        "subtitle": "About ₹4.50 adj. EBITDA left of ₹500"
+      }
+    },
+    {
+      "id": 27,
+      "section": "Outro",
+      "narration": "यह वीडियो सिर्फ़ जानकारी के लिए है, निवेश की सलाह नहीं है। किसी भी फ़ैसले से पहले अपना रिसर्च ज़रूर करें।",
+      "visual": {
+        "type": "title",
+        "text": "Not Investment Advice",
+        "subtitle": "For education only"
+      }
+    },
+    {
+      "id": 28,
+      "section": "Outro",
+      "narration": "अगर ऐसे बिज़नेस का हिसाब आसान भाषा में चाहिए, तो चैनल सब्सक्राइब कर लीजिए। अगले वीडियो में मिलते हैं, किसी और कंपनी का पैसा-पैसा खोलने के लिए।",
+      "visual": {
+        "type": "title",
+        "text": "Dhande Ki Baat",
+        "subtitle": "Business, simple Hinglish"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Storyboard18: Zepto, Swiggy, Eternal among platforms to pay 1-2% of turnover for gig workers' welfare",
+      "url": "https://www.storyboard18.com/how-it-works/indias-labour-reforms-zepto-swiggy-eternal-among-platforms-to-pay-1-2-of-turnover-for-gig-workers-welfare-84622.htm",
+      "used_for": "1-2% contribution, 5% cap, 21 Nov 2025 effective date, PF/ESIC benefits"
+    },
+    {
+      "title": "Kotak Neo: Eternal Q2 results, Blinkit adds stores",
+      "url": "https://www.kotakneo.com/news/stocks/eternal-q2-results-profit-rises-revenue-growth-blinkit-adds-stores/",
+      "used_for": "NOV, adjusted EBITDA, 2,751 stores, 3,500 and 5,000 store targets, results date 21 Oct 2026"
+    },
+    {
+      "title": "Multibagg: Eternal Q2 FY27",
+      "url": "https://www.multibagg.ai/market-pulse/articles/eternal-q2fy27-f940c7d5-5973-48a2-ba13-73cfc845335e",
+      "used_for": "Orders, AOV, NOV per store per day, mature-city margin above 5%, 0.9% margin, revenue accounting change"
+    },
+    {
+      "title": "Inc42: Eternal Q2 profit surges 92% YoY",
+      "url": "https://inc42.com/buzz/eternals-q2-profit-surges-92-yoy-to-₹125-cr/",
+      "used_for": "Revenue ₹19,152 Cr, adjusted EBITDA ₹184 Cr vs ₹156 Cr loss, 0.9% margin"
+    },
+    {
+      "title": "Inc42: Blinkit Q2 FY26 adjusted EBITDA loss",
+      "url": "https://inc42.com/buzz/blinkit-q2-fy26-adjusted-ebitda-loss-declines-4-qoq-to-inr-156-cr/",
+      "used_for": "Jul-Sep 2025 loss of ₹156 Cr"
+    },
+    {
+      "title": "ProductGrowth: Blinkit Q2 FY27 numbers and D2C brands",
+      "url": "https://productgrowth.in/insights/ecommerce/blinkit-q2-fy27-quick-commerce-d2c-unit-economics/",
+      "used_for": "Brand discounts 10-15% (founder claim), ad cost estimate, Instamart loss, NOV and stores, payment timing"
+    },
+    {
+      "title": "Entrepreneur India: India urges quick comm platforms to drop 10-minute delivery",
+      "url": "https://india.entrepreneur.com/en-in/technology/india-urges-quick-comm-platforms-to-drop-10-minute-delivery/501868",
+      "used_for": "Jan 2026 10-minute claim removal, strike on 31 Dec 2025, branding-only change"
+    }
+  ],
+  "shorts": [
+    {
+      "scene_ids": [
+        1,
+        2,
+        16,
+        17
+      ],
+      "hook_narration": "पाँच सौ के ऑर्डर पर ब्लिंकिट के पास कितना बचता है?",
+      "hook_text": "₹500 ORDER, ₹4.50 LEFT",
+      "hook_audio": {
+        "wav": "short_hook_1.wav",
+        "duration": 4.081,
+        "sentences": [
+          {
+            "text": "पाँच सौ के ऑर्डर पर ब्लिंकिट के पास कितना बचता है?",
+            "start": 0.0,
+            "end": 3.661
+          }
+        ]
+      }
+    },
+    {
+      "scene_ids": [
+        12,
+        13,
+        14,
+        15
+      ],
+      "hook_narration": "दस मिनट वाला दावा क्यों हटा? पूरी कहानी।",
+      "hook_text": "WHY 10-MINUTE CLAIM VANISHED",
+      "hook_audio": {
+        "wav": "short_hook_2.wav",
+        "duration": 4.158,
+        "sentences": [
+          {
+            "text": "दस मिनट वाला दावा क्यों हटा?",
+            "start": 0.0,
+            "end": 2.274
+          },
+          {
+            "text": "पूरी कहानी।",
+            "start": 2.638,
+            "end": 3.738
+          }
+        ]
+      }
+    }
+  ],
+  "thumbnail_idea": {
+    "text": "₹500 KA HISAAB",
+    "highlight": "₹500",
+    "visual_scene_id": 1
+  }
+}

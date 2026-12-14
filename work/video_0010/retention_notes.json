@@ -1,0 +1,11 @@
+{
+  "changes": [
+    "Scene 1 now opens with a 11-word sentence containing the number (छह पैसे per ₹100). It states the open question straight away, and scenes 1-3 total about 75 words.",
+    "Cut the warm-up from scenes 1-3. Scene 3 now promises the payoff by the end and gives an early surprise: Sunil got the full ₹100 and nothing was deducted.",
+    "Added Sunil's reactions, questions to the viewer and 'लेकिन' twists in scenes 2, 3, 4, 5, 8, 9, 10, 12, 13, 14, 16 and 17. This makes it a story about Sunil rather than a lecture.",
+    "Trimmed repetition, such as the repeated 'मुफ़्त ≠ बिना ख़र्च' point in scene 7.",
+    "Fixed the grammar in scene 11 ('96% लेन-देन पर असर नहीं').",
+    "Retimed board items in scenes 1 and 5 so numbers appear when they are spoken.",
+    "Facts, numbers, sources and the JSON schema are unchanged. The narration is Devanagari with numbers as words, and the open loop is planted in scene 1 and paid off in scene 17."
+  ]
+}

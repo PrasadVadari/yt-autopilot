@@ -1,0 +1,21 @@
+[
+  {
+    "file": "short_1/short.mp4",
+    "seconds": 44.67,
+    "scene_ids": [
+      1,
+      2
+    ],
+    "hook_text": "₹500 ORDER, ₹4.50 LEFT"
+  },
+  {
+    "file": "short_2/short.mp4",
+    "seconds": 56.7,
+    "scene_ids": [
+      12,
+      13,
+      14
+    ],
+    "hook_text": "WHY 10-MINUTE CLAIM VANISHED"
+  }
+]

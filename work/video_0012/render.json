@@ -1,0 +1,67 @@
+{
+  "final": "final.mp4",
+  "seconds": 283.7,
+  "captions": "captions_hi.srt",
+  "chapters": [
+    [
+      0.0,
+      "The Number"
+    ],
+    [
+      31.98,
+      "The Thermostat"
+    ],
+    [
+      64.33,
+      "How Rates Flow"
+    ],
+    [
+      80.41,
+      "The Hike"
+    ],
+    [
+      97.85,
+      "Neha's Loan"
+    ],
+    [
+      133.17,
+      "FD and Business Loan"
+    ],
+    [
+      170.78,
+      "Why RBI Acted"
+    ],
+    [
+      202.75,
+      "The Trade-off"
+    ],
+    [
+      235.6,
+      "The Payoff"
+    ],
+    [
+      253.52,
+      "Takeaway"
+    ]
+  ],
+  "scene_starts": [
+    0.0,
+    9.805,
+    23.605,
+    31.979,
+    47.292,
+    64.331,
+    80.408,
+    97.854,
+    117.623,
+    133.168,
+    151.863,
+    170.784,
+    187.517,
+    202.753,
+    220.408,
+    235.596,
+    253.519,
+    269.357
+  ]
+}

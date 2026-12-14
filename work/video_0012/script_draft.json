@@ -1,0 +1,844 @@
+{
+  "working_title": "Why RBI Hiked Repo Rate to 6% Even When Growth Is 7.5%: RBI's Thermostat Explained",
+  "summary": "On December 4, 2026 the RBI raised the repo rate by 50 bps to 6% even though it expects 7.5% growth in FY27, because CPI inflation hit 6.1% in October. Using a thermostat analogy and three ordinary people, the video shows how the hike reaches a ₹30 lakh home loan, an FD and a small business loan, with illustrative rupee examples.",
+  "open_loop": "Growth is 7.5% and the economy is doing well, so why did the RBI raise rates and risk slowing it down?",
+  "cast": [
+    {
+      "id": "neha",
+      "name": "नेहा",
+      "role": "home loan borrower",
+      "color": "blue",
+      "hat": false
+    },
+    {
+      "id": "suresh",
+      "name": "सुरेश",
+      "role": "FD holder, Neha's father",
+      "color": "green",
+      "hat": false
+    },
+    {
+      "id": "imran",
+      "name": "इमरान",
+      "role": "small shop owner",
+      "color": "orange",
+      "hat": true
+    }
+  ],
+  "scenes": [
+    {
+      "id": 1,
+      "section": "The Number",
+      "narration": "छह दशमलव एक प्रतिशत। अक्टूबर दो हज़ार छब्बीस में महँगाई इसी आँकड़े पर पहुँची। आरबीआई की ऊपरी सीमा छह प्रतिशत है, और वो टूट गई।",
+      "board": [
+        {
+          "at": 0,
+          "type": "counter",
+          "label": "CPI महँगाई (अक्टूबर 2026)",
+          "from": 0,
+          "to": 6.1,
+          "unit": "%",
+          "word": "छह"
+        },
+        {
+          "at": 1,
+          "type": "object",
+          "id": "cal",
+          "kind": "calendar",
+          "label": "अक्टूबर 2026",
+          "pos": "left",
+          "word": "अक्टूबर"
+        },
+        {
+          "at": 2,
+          "type": "text",
+          "text": "सीमा 6% टूटी",
+          "pos": "bottom",
+          "size": "big",
+          "color": "red",
+          "word": "टूट"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "section": "The Number",
+      "narration": "अब अजीब बात सुनिए। देश की ग्रोथ साढ़े सात प्रतिशत की रफ़्तार से चल रही है। फिर भी आरबीआई ने ब्याज दर बढ़ा दी। जब सब अच्छा है, तो ब्रेक क्यों?",
+      "board": [
+        {
+          "at": 1,
+          "type": "object",
+          "id": "ch",
+          "kind": "chart_up",
+          "label": "GDP ग्रोथ FY27 अनुमान",
+          "value": "7.5%",
+          "color": "green",
+          "pos": "left",
+          "word": "साढ़े"
+        },
+        {
+          "at": 2,
+          "type": "object",
+          "id": "bk",
+          "kind": "bank",
+          "label": "RBI",
+          "color": "blue",
+          "pos": "right",
+          "word": "आरबीआई"
+        },
+        {
+          "at": 2,
+          "type": "arrow",
+          "from": "bk",
+          "to": "ch",
+          "label": "रेट ऊपर?",
+          "word": "बढ़ा"
+        },
+        {
+          "at": 3,
+          "type": "text",
+          "text": "ग्रोथ अच्छी, फिर ब्रेक क्यों?",
+          "pos": "bottom",
+          "size": "big",
+          "word": "ब्रेक"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "section": "Neha's Loan",
+      "narration": "मिलिए नेहा से। नेहा ने तीस लाख रुपये का होम लोन लिया है, बीस साल के लिए। उसे लगता है, ग्रोथ अच्छी है तो रेट क्यों बढ़ेंगे? लेकिन चार दिसंबर को ख़बर आई।",
+      "board": [
+        {
+          "at": 0,
+          "type": "person",
+          "id": "n",
+          "who": "neha",
+          "mood": "neutral",
+          "pos": "left",
+          "word": "नेहा"
+        },
+        {
+          "at": 1,
+          "type": "object",
+          "id": "h",
+          "kind": "house",
+          "label": "होम लोन",
+          "value": "₹30 L",
+          "color": "blue",
+          "pos": "right",
+          "word": "तीस"
+        },
+        {
+          "at": 2,
+          "type": "bubble",
+          "who": "n",
+          "text": "ग्रोथ अच्छी है, रेट क्यों बढ़ेंगे?",
+          "word": "रेट"
+        },
+        {
+          "at": 3,
+          "type": "object",
+          "id": "c4",
+          "kind": "calendar",
+          "label": "4 दिसंबर 2026",
+          "pos": "center",
+          "word": "चार"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "section": "The Thermostat",
+      "narration": "इसे समझने के लिए घर का थर्मोस्टैट सोचिए। कमरा ज़्यादा गरम हो जाए, तो एसी तेज़ करते हैं। आरबीआई का रेट भी वही थर्मोस्टैट है। कमरे का तापमान है महँगाई।",
+      "board": [
+        {
+          "at": 0,
+          "type": "object",
+          "id": "th",
+          "kind": "clock",
+          "label": "थर्मोस्टैट = रेपो रेट",
+          "color": "blue",
+          "pos": "left",
+          "word": "थर्मोस्टैट"
+        },
+        {
+          "at": 1,
+          "type": "text",
+          "text": "कमरा गरम → AC तेज़",
+          "pos": "center",
+          "word": "गरम"
+        },
+        {
+          "at": 2,
+          "type": "arrow",
+          "from": "th",
+          "to": "bk2",
+          "label": "RBI",
+          "word": "आरबीआई"
+        },
+        {
+          "at": 2,
+          "type": "object",
+          "id": "bk2",
+          "kind": "bank",
+          "label": "RBI",
+          "color": "blue",
+          "pos": "right",
+          "word": "रेट"
+        },
+        {
+          "at": 3,
+          "type": "text",
+          "text": "तापमान = महँगाई",
+          "pos": "bottom",
+          "size": "big",
+          "color": "red",
+          "word": "महँगाई"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "section": "The Thermostat",
+      "narration": "सितंबर में महँगाई पाँच दशमलव पाँच प्रतिशत थी। अक्टूबर में छह दशमलव एक हो गई। ज़्यादातर असर खाने-पीने की चीज़ों का था। और कोर महँगाई भी धीरे-धीरे चढ़ रही थी।",
+      "board": [
+        {
+          "at": 0,
+          "type": "stack",
+          "id": "s1",
+          "label": "सितंबर 2026",
+          "value": 5.5,
+          "unit": "%",
+          "color": "orange",
+          "word": "पाँच"
+        },
+        {
+          "at": 1,
+          "type": "stack",
+          "id": "s2",
+          "label": "अक्टूबर 2026",
+          "value": 6.1,
+          "unit": "%",
+          "color": "red",
+          "word": "छह"
+        },
+        {
+          "at": 2,
+          "type": "object",
+          "id": "pl",
+          "kind": "plate",
+          "label": "खाने की चीज़ें",
+          "color": "orange",
+          "pos": "left",
+          "word": "खाने-पीने"
+        },
+        {
+          "at": 3,
+          "type": "text",
+          "text": "कोर महँगाई भी बढ़ी",
+          "pos": "bottom",
+          "word": "कोर"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "section": "How Rates Flow",
+      "narration": "रेपो रेट वो दर है, जिस पर आरबीआई बैंकों को उधार देता है। वो महँगा होगा, तो बैंक आपको भी महँगा देंगे। यानी रेट का असर ऊपर से नीचे बहता है।",
+      "board": [
+        {
+          "at": 0,
+          "type": "object",
+          "id": "rb",
+          "kind": "bank",
+          "label": "RBI",
+          "color": "blue",
+          "pos": "left",
+          "word": "आरबीआई"
+        },
+        {
+          "at": 0,
+          "type": "object",
+          "id": "bn",
+          "kind": "bank",
+          "label": "आपका बैंक",
+          "color": "green",
+          "pos": "center",
+          "word": "बैंकों"
+        },
+        {
+          "at": 0,
+          "type": "flow",
+          "from": "rb",
+          "to": "bn",
+          "label": "रेपो रेट",
+          "word": "उधार"
+        },
+        {
+          "at": 1,
+          "type": "person",
+          "id": "n",
+          "who": "neha",
+          "mood": "worried",
+          "pos": "right",
+          "word": "आपको"
+        },
+        {
+          "at": 2,
+          "type": "flow",
+          "from": "bn",
+          "to": "n",
+          "label": "ऊँचा ब्याज",
+          "word": "बहता"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "section": "The Hike",
+      "narration": "चार दिसंबर को आरबीआई ने रेपो रेट पचास बेसिस पॉइंट बढ़ाकर छह प्रतिशत कर दिया। यानी आधा प्रतिशत। पहले यह पाँच दशमलव पाँच प्रतिशत था।",
+      "board": [
+        {
+          "at": 0,
+          "type": "compare",
+          "left": {
+            "label": "पहले",
+            "value": 5.5
+          },
+          "right": {
+            "label": "4 दिसंबर 2026",
+            "value": 6
+          },
+          "unit": "%",
+          "word": "छह"
+        },
+        {
+          "at": 1,
+          "type": "text",
+          "text": "+0.50% = 50 bps",
+          "pos": "bottom",
+          "size": "big",
+          "word": "आधा"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "section": "Neha's Loan",
+      "narration": "अब नेहा की किस्त देखिए। मान लीजिए उसका लोन साढ़े आठ प्रतिशत पर है। तब किस्त करीब छब्बीस हज़ार पैंतीस रुपये थी। रेट नौ प्रतिशत हुआ, तो किस्त करीब छब्बीस हज़ार नौ सौ तिरानवे। यह सिर्फ़ उदाहरण है।",
+      "board": [
+        {
+          "at": 0,
+          "type": "person",
+          "id": "n",
+          "who": "neha",
+          "mood": "worried",
+          "pos": "left",
+          "word": "नेहा"
+        },
+        {
+          "at": 1,
+          "type": "object",
+          "id": "ln",
+          "kind": "document",
+          "label": "₹30 L, 20 साल, 8.5%",
+          "color": "blue",
+          "pos": "right",
+          "word": "साढ़े"
+        },
+        {
+          "at": 2,
+          "type": "stack",
+          "id": "e1",
+          "label": "EMI @8.5%",
+          "value": 26035,
+          "unit": "",
+          "color": "blue",
+          "word": "छब्बीस"
+        },
+        {
+          "at": 3,
+          "type": "stack",
+          "id": "e2",
+          "label": "EMI @9%",
+          "value": 26993,
+          "unit": "",
+          "color": "red",
+          "word": "नौ"
+        },
+        {
+          "at": 4,
+          "type": "text",
+          "text": "सिर्फ़ उदाहरण",
+          "pos": "bottom",
+          "word": "उदाहरण"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "section": "Neha's Loan",
+      "narration": "फ़र्क़ सिर्फ़ करीब नौ सौ साठ रुपये महीना है। लेकिन बीस साल में, अगर रेट वही रहे, यह करीब दो लाख तीस हज़ार रुपये ज़्यादा ब्याज बनता है। छोटी चीज़, लंबा बिल।",
+      "board": [
+        {
+          "at": 0,
+          "type": "flow",
+          "from": "n2",
+          "to": "bk3",
+          "label": "+₹960/महीना",
+          "word": "नौ"
+        },
+        {
+          "at": 0,
+          "type": "person",
+          "id": "n2",
+          "who": "neha",
+          "mood": "shocked",
+          "pos": "left",
+          "word": "फ़र्क़"
+        },
+        {
+          "at": 0,
+          "type": "object",
+          "id": "bk3",
+          "kind": "bank",
+          "label": "बैंक",
+          "color": "green",
+          "pos": "right",
+          "word": "फ़र्क़"
+        },
+        {
+          "at": 1,
+          "type": "counter",
+          "label": "ज़्यादा ब्याज",
+          "from": 0,
+          "to": 2.3,
+          "unit": "लाख ₹",
+          "years": [
+            2026,
+            2046
+          ],
+          "word": "दो"
+        },
+        {
+          "at": 2,
+          "type": "text",
+          "text": "छोटी चीज़, लंबा बिल",
+          "pos": "bottom",
+          "size": "big",
+          "word": "लंबा"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "section": "FD and Business Loan",
+      "narration": "नेहा के पापा सुरेश के पास पाँच लाख रुपये की एफ़डी है। अगर बैंक एफ़डी रेट आधा प्रतिशत बढ़ाए, तो साल में करीब ढाई हज़ार रुपये ज़्यादा मिलेंगे। पर बैंक बढ़ाएँ, यह ज़रूरी नहीं। और असर नई एफ़डी पर आता है।",
+      "board": [
+        {
+          "at": 0,
+          "type": "person",
+          "id": "s",
+          "who": "suresh",
+          "mood": "neutral",
+          "pos": "left",
+          "word": "सुरेश"
+        },
+        {
+          "at": 0,
+          "type": "object",
+          "id": "fd",
+          "kind": "money_bag",
+          "label": "FD",
+          "value": "₹5 L",
+          "color": "green",
+          "pos": "right",
+          "word": "पाँच"
+        },
+        {
+          "at": 1,
+          "type": "flow",
+          "from": "bk4",
+          "to": "s",
+          "label": "+₹2,500/साल",
+          "word": "ढाई"
+        },
+        {
+          "at": 1,
+          "type": "object",
+          "id": "bk4",
+          "kind": "bank",
+          "label": "बैंक",
+          "color": "blue",
+          "pos": "center",
+          "word": "बैंक"
+        },
+        {
+          "at": 2,
+          "type": "text",
+          "text": "बढ़ना ज़रूरी नहीं",
+          "pos": "bottom",
+          "word": "ज़रूरी"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "section": "FD and Business Loan",
+      "narration": "नेहा के पड़ोसी इमरान की दुकान है। उनका दस लाख का बिज़नेस लोन रेपो से जुड़ा है, मान लीजिए बारह प्रतिशत पर। आधा प्रतिशत बढ़ा, तो साल का करीब पाँच हज़ार रुपये ज़्यादा ब्याज।",
+      "board": [
+        {
+          "at": 0,
+          "type": "person",
+          "id": "i",
+          "who": "imran",
+          "mood": "worried",
+          "pos": "left",
+          "word": "इमरान"
+        },
+        {
+          "at": 0,
+          "type": "object",
+          "id": "sh",
+          "kind": "shop",
+          "label": "दुकान",
+          "color": "orange",
+          "pos": "right",
+          "word": "दुकान"
+        },
+        {
+          "at": 1,
+          "type": "object",
+          "id": "bl",
+          "kind": "document",
+          "label": "बिज़नेस लोन",
+          "value": "₹10 L @12%",
+          "color": "red",
+          "pos": "center",
+          "word": "दस"
+        },
+        {
+          "at": 2,
+          "type": "text",
+          "text": "+₹5,000 ब्याज/साल",
+          "pos": "bottom",
+          "size": "big",
+          "color": "red",
+          "word": "पाँच"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "section": "Why RBI Acted",
+      "narration": "अब आरबीआई का अंदाज़ा सुनिए। इस वित्त वर्ष में औसत महँगाई पाँच दशमलव तीन प्रतिशत रहेगी। लेकिन तीसरी तिमाही में छह दशमलव तीन, और चौथी में छह दशमलव एक। यानी आगे भी गरमी।",
+      "board": [
+        {
+          "at": 1,
+          "type": "stack",
+          "id": "f1",
+          "label": "FY27 औसत",
+          "value": 5.3,
+          "unit": "%",
+          "color": "orange",
+          "word": "पाँच"
+        },
+        {
+          "at": 2,
+          "type": "stack",
+          "id": "f2",
+          "label": "Q3 FY27",
+          "value": 6.3,
+          "unit": "%",
+          "color": "red",
+          "word": "तीसरी"
+        },
+        {
+          "at": 2,
+          "type": "stack",
+          "id": "f3",
+          "label": "Q4 FY27",
+          "value": 6.1,
+          "unit": "%",
+          "color": "red",
+          "word": "चौथी"
+        },
+        {
+          "at": 3,
+          "type": "text",
+          "text": "RBI अनुमान, दिसंबर 2026",
+          "pos": "bottom",
+          "word": "गरमी"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "section": "Why RBI Acted",
+      "narration": "तो आरबीआई रुका क्यों नहीं? क्योंकि महँगाई की उम्मीदें ऊँची हैं, एल निनो लंबा खिंच सकता है, और बैंक क्रेडिट तेज़ी से बढ़ रहा है। इंतज़ार करते, तो गरमी फैलती।",
+      "board": [
+        {
+          "at": 1,
+          "type": "text",
+          "text": "1. ऊँची उम्मीदें",
+          "pos": "top",
+          "word": "उम्मीदें"
+        },
+        {
+          "at": 1,
+          "type": "text",
+          "text": "2. एल निनो",
+          "pos": "center",
+          "word": "एल"
+        },
+        {
+          "at": 1,
+          "type": "text",
+          "text": "3. तेज़ क्रेडिट ग्रोथ",
+          "pos": "bottom",
+          "word": "क्रेडिट"
+        },
+        {
+          "at": 2,
+          "type": "object",
+          "id": "cl",
+          "kind": "clock",
+          "label": "इंतज़ार = जोखिम",
+          "color": "red",
+          "pos": "right",
+          "word": "इंतज़ार"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "section": "The Trade-off",
+      "narration": "यहीं असली ट्रेड-ऑफ़ है। रेट बढ़ाने से ग्रोथ धीमी पड़ सकती है। आरबीआई का अंदाज़ा है कि इस साल ग्रोथ साढ़े सात प्रतिशत रहेगी, पर चौथी तिमाही में सात दशमलव एक।",
+      "board": [
+        {
+          "at": 1,
+          "type": "object",
+          "id": "cu",
+          "kind": "chart_down",
+          "label": "रेट ↑ → ग्रोथ धीमी",
+          "color": "orange",
+          "pos": "left",
+          "word": "धीमी"
+        },
+        {
+          "at": 2,
+          "type": "stack",
+          "id": "g1",
+          "label": "FY27 ग्रोथ",
+          "value": 7.5,
+          "unit": "%",
+          "color": "green",
+          "word": "साढ़े"
+        },
+        {
+          "at": 2,
+          "type": "stack",
+          "id": "g2",
+          "label": "Q4 FY27",
+          "value": 7.1,
+          "unit": "%",
+          "color": "orange",
+          "word": "सात"
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "section": "The Trade-off",
+      "narration": "मज़े की बात, छह में से पाँच सदस्य पचास बेसिस पॉइंट चाहते थे। एक ने पच्चीस माँगे। यानी बहस यह थी कि कितना बढ़ाएँ, यह नहीं कि बढ़ाएँ या नहीं।",
+      "board": [
+        {
+          "at": 0,
+          "type": "stack",
+          "id": "v1",
+          "label": "50 bps के पक्ष में",
+          "value": 5,
+          "unit": "",
+          "color": "red",
+          "word": "पाँच"
+        },
+        {
+          "at": 1,
+          "type": "stack",
+          "id": "v2",
+          "label": "25 bps के पक्ष में",
+          "value": 1,
+          "unit": "",
+          "color": "orange",
+          "word": "एक"
+        },
+        {
+          "at": 2,
+          "type": "text",
+          "text": "बहस: कितना, न कि बढ़ाएँ या नहीं",
+          "pos": "bottom",
+          "word": "कितना"
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "section": "The Payoff",
+      "narration": "तो पहेली का जवाब। ग्रोथ मज़बूत थी, माँग तेज़ थी, और महँगाई छह के पार थी। ऐसे में आरबीआई ने थोड़ी ठंडक चुनी, ताकि आम आदमी की जेब पर महँगाई भारी न पड़े।",
+      "board": [
+        {
+          "at": 0,
+          "type": "object",
+          "id": "th2",
+          "kind": "clock",
+          "label": "थर्मोस्टैट: ठंडा करो",
+          "color": "blue",
+          "pos": "left",
+          "word": "पहेली"
+        },
+        {
+          "at": 1,
+          "type": "object",
+          "id": "gr",
+          "kind": "chart_up",
+          "label": "ग्रोथ 7.5%",
+          "color": "green",
+          "pos": "right",
+          "word": "ग्रोथ"
+        },
+        {
+          "at": 2,
+          "type": "text",
+          "text": "महँगाई 6.1% > सीमा 6%",
+          "pos": "center",
+          "color": "red",
+          "word": "छह"
+        },
+        {
+          "at": 3,
+          "type": "text",
+          "text": "थोड़ी ठंडक, भारी जेब से बचाव",
+          "pos": "bottom",
+          "size": "big",
+          "word": "ठंडक"
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "section": "Takeaway",
+      "narration": "आपके लिए एक काम। बैंक से पूछिए कि आपके लोन का रेट कब और कैसे रीसेट होता है। यह भी देखिए कि किस्त बढ़ी है या अवधि। यह निवेश सलाह नहीं, सिर्फ़ जानकारी है।",
+      "board": [
+        {
+          "at": 0,
+          "type": "person",
+          "id": "n",
+          "who": "neha",
+          "mood": "happy",
+          "pos": "left",
+          "word": "आपके"
+        },
+        {
+          "at": 1,
+          "type": "object",
+          "id": "dc",
+          "kind": "document",
+          "label": "लोन रीसेट नियम",
+          "color": "blue",
+          "pos": "right",
+          "word": "रीसेट"
+        },
+        {
+          "at": 2,
+          "type": "text",
+          "text": "किस्त बढ़ी या अवधि?",
+          "pos": "center",
+          "word": "किस्त"
+        },
+        {
+          "at": 3,
+          "type": "text",
+          "text": "निवेश सलाह नहीं",
+          "pos": "bottom",
+          "word": "सलाह"
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "section": "Takeaway",
+      "narration": "याद रखिए, रेट थर्मोस्टैट है। कमरा गरम हो, तो ठंडक की क़ीमत सबको चुकानी पड़ती है। चैनल सब्सक्राइब कर लीजिए, अगली बार फिर हिसाब समझाएँगे।",
+      "board": [
+        {
+          "at": 0,
+          "type": "object",
+          "id": "th3",
+          "kind": "clock",
+          "label": "रेट = थर्मोस्टैट",
+          "color": "blue",
+          "pos": "center",
+          "word": "थर्मोस्टैट"
+        },
+        {
+          "at": 1,
+          "type": "text",
+          "text": "ठंडक की क़ीमत सबको",
+          "pos": "bottom",
+          "size": "big",
+          "word": "क़ीमत"
+        },
+        {
+          "at": 2,
+          "type": "text",
+          "text": "सब्सक्राइब",
+          "pos": "top",
+          "color": "red",
+          "word": "सब्सक्राइब"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "RBI Press Release – Monetary Policy Statement, MPC Dec 2–4, 2026",
+      "url": "https://www.rbi.org.in/scripts/FS_PressRelease.aspx?prid=64116",
+      "used_for": "Repo rate 6% (+50 bps), SDF/MSF, stance, 5-1 vote, CPI projection 5.3% FY27 (Q3 6.3%, Q4 6.1%), GDP 7.5% FY27 (Q4 7.1%), October CPI 6.1% vs September 5.5%, reasons"
+    },
+    {
+      "title": "Goodreturns – RBI MPC Meeting December 2026",
+      "url": "https://www.goodreturns.in/news/rbi-mpc-meeting-december-2026-governor-sanjay-malhotra-repo-rate-hike-to-6-inflation-gdp-growth-1551401.html",
+      "used_for": "Cross-check of the 4% target and 2-6% tolerance band, and the decision date (article has internal inconsistencies, so no other figures were used)"
+    },
+    {
+      "title": "Illustrative calculations (own working)",
+      "url": "https://www.rbi.org.in/scripts/FS_PressRelease.aspx?prid=64116",
+      "used_for": "EMI examples (₹30 L, 20 years, 8.5% vs 9%), FD and business loan examples are hypothetical rates assumed by us, not actual bank rates"
+    }
+  ],
+  "shorts": [
+    {
+      "scene_ids": [
+        4,
+        5,
+        6
+      ],
+      "hook_narration": "आरबीआई का रेट एक थर्मोस्टैट है, और कमरा गरम है।",
+      "hook_text": "RBI'S THERMOSTAT EXPLAINED"
+    },
+    {
+      "scene_ids": [
+        7,
+        8,
+        9
+      ],
+      "hook_narration": "आधा प्रतिशत रेट, और तीस लाख के लोन पर दो लाख ज़्यादा।",
+      "hook_text": "0.5% HIKE, ₹2.3 LAKH MORE"
+    }
+  ],
+  "thumbnail_idea": {
+    "text": "RBI ka Thermostat",
+    "highlight": "Thermostat",
+    "doodle": "clock"
+  }
+}

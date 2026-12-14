@@ -1,0 +1,740 @@
+{
+  "working_title": "UPI Is Free For You: Who Really Pays, and What MDR Changes",
+  "summary": "We follow one ₹100 UPI payment at Sunil's kirana shop through the bank, the app and NPCI, and test four popular myths about 'free' UPI against data. Then we show what a 0.4% MDR on payments above ₹2,000 would do to a thin-margin shopkeeper.",
+  "open_loop": "A ₹100 UPI payment costs the system roughly 6 paise to run and the customer never pays it, so who does?",
+  "cast": [
+    {
+      "id": "sunil",
+      "name": "सुनील",
+      "role": "kirana shop owner",
+      "color": "orange",
+      "hat": false
+    },
+    {
+      "id": "ananya",
+      "name": "अनन्या",
+      "role": "college student customer",
+      "color": "teal",
+      "hat": false
+    }
+  ],
+  "scenes": [
+    {
+      "id": 1,
+      "section": "Hook",
+      "narration": "एक सौ रुपये का यूपीआई पेमेंट चलाने में क़रीब छह पैसे का ख़र्च आता है। यह एक व्यापारी संगठन का अनुमान है। और ये छह पैसे आपने कभी नहीं दिए। तो फिर किसने दिए?",
+      "board": [
+        {
+          "at": 0,
+          "type": "object",
+          "id": "n",
+          "kind": "notes",
+          "label": "UPI पेमेंट",
+          "value": "₹100",
+          "color": "green",
+          "pos": "left"
+        },
+        {
+          "at": 1,
+          "type": "counter",
+          "label": "चलाने का ख़र्च",
+          "from": 0,
+          "to": 6,
+          "unit": "पैसे"
+        },
+        {
+          "at": 2,
+          "type": "person",
+          "id": "a",
+          "who": "ananya",
+          "mood": "happy",
+          "pos": "right"
+        },
+        {
+          "at": 3,
+          "type": "text",
+          "text": "किसने दिए?",
+          "pos": "bottom",
+          "size": "big",
+          "color": "red"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "section": "Hook",
+      "narration": "मिलिए सुनील से। उनकी एक छोटी सी किराना दुकान है। आज अनन्या ने सौ रुपये का सामान लिया और फ़ोन से पेमेंट कर दिया। सुनील को पूरे सौ रुपये मिले, एक पैसा नहीं कटा।",
+      "board": [
+        {
+          "at": 0,
+          "type": "person",
+          "id": "s",
+          "who": "sunil",
+          "mood": "happy",
+          "pos": "left"
+        },
+        {
+          "at": 1,
+          "type": "object",
+          "id": "sh",
+          "kind": "shop",
+          "label": "सुनील किराना",
+          "color": "orange",
+          "pos": "center"
+        },
+        {
+          "at": 2,
+          "type": "person",
+          "id": "a",
+          "who": "ananya",
+          "mood": "happy",
+          "pos": "right"
+        },
+        {
+          "at": 3,
+          "type": "flow",
+          "from": "a",
+          "to": "s",
+          "label": "₹100"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "section": "Hook",
+      "narration": "सुनील सोचते हैं, यूपीआई तो मुफ़्त है। लेकिन मुफ़्त चीज़ चलाने में भी तो पैसा लगता है। सर्वर, बैंक, सिक्योरिटी, सब कुछ। तो बिल कौन भरता है? आज चार मिथक तोड़ते हैं।",
+      "board": [
+        {
+          "at": 0,
+          "type": "person",
+          "id": "s",
+          "who": "sunil",
+          "mood": "neutral",
+          "pos": "left"
+        },
+        {
+          "at": 0,
+          "type": "bubble",
+          "who": "s",
+          "text": "UPI तो फ्री है!"
+        },
+        {
+          "at": 1,
+          "type": "object",
+          "id": "p",
+          "kind": "phone",
+          "label": "फ्री?",
+          "color": "blue",
+          "pos": "right"
+        },
+        {
+          "at": 3,
+          "type": "text",
+          "text": "4 मिथक, डेटा से टेस्ट",
+          "pos": "bottom",
+          "size": "big"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "section": "Myth 1: No cost",
+      "narration": "पहला मिथक: यूपीआई का कोई ख़र्चा नहीं है। सच्चाई यह है कि व्यापारियों के एक फ़ेडरेशन के अनुसार, पूरा सिस्टम चलाने का ख़र्च क़रीब बीस हज़ार सात सौ करोड़ रुपये सालाना है।",
+      "board": [
+        {
+          "at": 0,
+          "type": "text",
+          "text": "मिथक 1: कोई ख़र्चा नहीं",
+          "pos": "top"
+        },
+        {
+          "at": 0,
+          "type": "cross",
+          "target": "t1"
+        },
+        {
+          "at": 1,
+          "type": "object",
+          "id": "b",
+          "kind": "building",
+          "label": "UPI सिस्टम",
+          "color": "blue",
+          "pos": "left"
+        },
+        {
+          "at": 1,
+          "type": "counter",
+          "label": "सालाना ख़र्च (AICPDF अनुमान)",
+          "from": 0,
+          "to": 20700,
+          "unit": "करोड़"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "section": "Myth 1: No cost",
+      "narration": "यह ख़र्च क़रीब तीन सौ अट्ठाईस लाख करोड़ रुपये के सालाना लेन-देन पर फैला है। यानी हर सौ रुपये पर लगभग छह पैसे। रक़म छोटी है, पर करोड़ों पेमेंट में यही बड़ा बिल बन जाती है।",
+      "board": [
+        {
+          "at": 0,
+          "type": "stack",
+          "id": "s1",
+          "label": "सालाना लेन-देन",
+          "value": 328,
+          "unit": "लाख Cr",
+          "color": "blue"
+        },
+        {
+          "at": 1,
+          "type": "compare",
+          "left": {
+            "label": "पेमेंट",
+            "value": 100
+          },
+          "right": {
+            "label": "ख़र्च (पैसे)",
+            "value": 6
+          },
+          "unit": ""
+        },
+        {
+          "at": 2,
+          "type": "text",
+          "text": "₹100 पर ~6 पैसे",
+          "pos": "bottom",
+          "size": "big"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "section": "Myth 1: No cost",
+      "narration": "अब सौ रुपये का सफ़र देखिए। अनन्या के बैंक से पैसा निकला, ऐप ने रिक्वेस्ट भेजी, एनपीसीआई ने दोनों बैंकों को जोड़ा, और पैसा सुनील के खाते में पहुँचा। हर पड़ाव पर सिस्टम का ख़र्च है।",
+      "board": [
+        {
+          "at": 0,
+          "type": "object",
+          "id": "bk",
+          "kind": "bank",
+          "label": "अनन्या का बैंक",
+          "color": "green",
+          "pos": "left"
+        },
+        {
+          "at": 1,
+          "type": "object",
+          "id": "ph",
+          "kind": "phone",
+          "label": "UPI ऐप",
+          "color": "blue",
+          "pos": "center"
+        },
+        {
+          "at": 2,
+          "type": "object",
+          "id": "np",
+          "kind": "government",
+          "label": "NPCI",
+          "color": "purple",
+          "pos": "right"
+        },
+        {
+          "at": 3,
+          "type": "flow",
+          "from": "bk",
+          "to": "np",
+          "label": "₹100"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "section": "Myth 1: No cost",
+      "narration": "तो इसे चलाता कौन है? बैंक और ऐप कंपनियाँ ख़र्च उठाती रही हैं। और सरकार भी बजट से पेमेंट सब्सिडी और प्रोत्साहन देती रही है। यानी मुफ़्त का मतलब ख़र्च-रहित नहीं है।",
+      "board": [
+        {
+          "at": 0,
+          "type": "object",
+          "id": "g",
+          "kind": "government",
+          "label": "सरकारी सब्सिडी",
+          "color": "purple",
+          "pos": "left"
+        },
+        {
+          "at": 1,
+          "type": "object",
+          "id": "bk",
+          "kind": "bank",
+          "label": "बैंक + ऐप",
+          "color": "green",
+          "pos": "right"
+        },
+        {
+          "at": 2,
+          "type": "arrow",
+          "from": "g",
+          "to": "bk",
+          "label": "सब्सिडी"
+        },
+        {
+          "at": 3,
+          "type": "text",
+          "text": "फ्री ≠ बिना ख़र्च",
+          "pos": "bottom",
+          "size": "big",
+          "color": "red"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "section": "Myth 2: Customer pays",
+      "narration": "दूसरा मिथक: एमडीआर आया तो ग्राहक की जेब से पैसे कटेंगे। एमडीआर यानी मर्चेंट डिस्काउंट रेट, दुकानदार से लिया जाने वाला शुल्क। रिपोर्टों के मुताबिक़ ग्राहकों से कोई एमडीआर नहीं लिया जाएगा।",
+      "board": [
+        {
+          "at": 0,
+          "type": "text",
+          "text": "मिथक 2: ग्राहक देगा",
+          "pos": "top"
+        },
+        {
+          "at": 1,
+          "type": "person",
+          "id": "s",
+          "who": "sunil",
+          "mood": "worried",
+          "pos": "left"
+        },
+        {
+          "at": 1,
+          "type": "text",
+          "text": "MDR = दुकानदार का शुल्क",
+          "pos": "center"
+        },
+        {
+          "at": 2,
+          "type": "person",
+          "id": "a",
+          "who": "ananya",
+          "mood": "happy",
+          "pos": "right"
+        },
+        {
+          "at": 2,
+          "type": "cross",
+          "target": "a"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "section": "Myth 2: Customer pays",
+      "narration": "और सुनील का सौ रुपये का पेमेंट? वो भी मुफ़्त रहेगा। अक्टूबर दो हज़ार छब्बीस की रिपोर्ट के मुताबिक़ दो हज़ार रुपये तक के पेमेंट और दोस्तों के बीच ट्रांसफ़र एमडीआर से बाहर हैं।",
+      "board": [
+        {
+          "at": 0,
+          "type": "object",
+          "id": "n",
+          "kind": "notes",
+          "label": "चाय-बिस्कुट",
+          "value": "₹100",
+          "color": "green",
+          "pos": "left"
+        },
+        {
+          "at": 1,
+          "type": "text",
+          "text": "₹2,000 तक: MDR ज़ीरो",
+          "pos": "center",
+          "size": "big",
+          "color": "green"
+        },
+        {
+          "at": 2,
+          "type": "object",
+          "id": "ph",
+          "kind": "phone",
+          "label": "P2P ट्रांसफ़र",
+          "color": "blue",
+          "pos": "right"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "section": "Myth 3: Everyone pays",
+      "narration": "तीसरा मिथक: एमडीआर सब पर लगेगा। रिपोर्ट के मुताबिक़ प्रस्ताव में दो हज़ार रुपये से ऊपर के चुनिंदा पेमेंट पर शून्य दशमलव चार प्रतिशत लगेगा, और अधिकतम तीन सौ रुपये प्रति लेन-देन।",
+      "board": [
+        {
+          "at": 0,
+          "type": "text",
+          "text": "मिथक 3: सब पर लगेगा",
+          "pos": "top"
+        },
+        {
+          "at": 1,
+          "type": "counter",
+          "label": "प्रस्तावित MDR (₹2,000 से ऊपर)",
+          "from": 0,
+          "to": 0.4,
+          "unit": "%"
+        },
+        {
+          "at": 2,
+          "type": "object",
+          "id": "c",
+          "kind": "coins",
+          "label": "अधिकतम",
+          "value": "₹300",
+          "color": "orange",
+          "pos": "right"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "section": "Myth 3: Everyone pays",
+      "narration": "सरकार ने सुप्रीम कोर्ट को बताया कि क़रीब छियानवे प्रतिशत व्यापारी लेन-देन पर असर नहीं पड़ेगा। यानी मार चार प्रतिशत पर है। चालीस लाख तक के टर्नओवर की छूट पर अभी विचार चल रहा है।",
+      "board": [
+        {
+          "at": 0,
+          "type": "stack",
+          "id": "s1",
+          "label": "असर नहीं",
+          "value": 96,
+          "unit": "%",
+          "color": "green"
+        },
+        {
+          "at": 1,
+          "type": "stack",
+          "id": "s2",
+          "label": "असर",
+          "value": 4,
+          "unit": "%",
+          "color": "red"
+        },
+        {
+          "at": 2,
+          "type": "text",
+          "text": "₹40 L छूट: विचाराधीन",
+          "pos": "bottom"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "section": "Myth 4: Too small to matter",
+      "narration": "चौथा मिथक: शून्य दशमलव चार प्रतिशत तो कुछ भी नहीं। चलिए जाँचते हैं। मान लीजिए सुनील को एक कैटरर से दस हज़ार रुपये का राशन ऑर्डर मिला, पेमेंट यूपीआई से।",
+      "board": [
+        {
+          "at": 0,
+          "type": "text",
+          "text": "मिथक 4: 0.4% तो कुछ नहीं",
+          "pos": "top"
+        },
+        {
+          "at": 1,
+          "type": "person",
+          "id": "s",
+          "who": "sunil",
+          "mood": "neutral",
+          "pos": "left"
+        },
+        {
+          "at": 2,
+          "type": "object",
+          "id": "bag",
+          "kind": "bag",
+          "label": "राशन ऑर्डर",
+          "value": "₹10,000",
+          "color": "orange",
+          "pos": "right"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "section": "Myth 4: Too small to matter",
+      "narration": "मान लीजिए मार्जिन दो प्रतिशत है, तो कमाई दो सौ रुपये। एमडीआर शून्य दशमलव चार प्रतिशत यानी चालीस रुपये। सोचिए, कमाई का पाँचवाँ हिस्सा सीधे कट गया। यह उदाहरण है, असली मार्जिन अलग होते हैं।",
+      "board": [
+        {
+          "at": 0,
+          "type": "stack",
+          "id": "s1",
+          "label": "कमाई (2% मान्य)",
+          "value": 200,
+          "unit": "₹",
+          "color": "green"
+        },
+        {
+          "at": 1,
+          "type": "stack",
+          "id": "s2",
+          "label": "MDR 0.4%",
+          "value": 40,
+          "unit": "₹",
+          "color": "red"
+        },
+        {
+          "at": 2,
+          "type": "counter",
+          "label": "कमाई का हिस्सा कटा",
+          "from": 0,
+          "to": 20,
+          "unit": "%"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "section": "Myth 4: Too small to matter",
+      "narration": "यही डर वितरकों का है। उनके संगठन एआईसीपीडीएफ़ का अनुमान है कि एफ़एमसीजी सप्लाई चेन पर सालाना सात से नौ हज़ार करोड़ रुपये का ख़र्च जुड़ सकता है। इसीलिए व्यापारी-से-व्यापारी पेमेंट बाहर रखने की माँग उठी है।",
+      "board": [
+        {
+          "at": 0,
+          "type": "object",
+          "id": "t",
+          "kind": "truck",
+          "label": "डिस्ट्रीब्यूटर",
+          "color": "brown",
+          "pos": "left"
+        },
+        {
+          "at": 1,
+          "type": "counter",
+          "label": "अनुमानित सालाना बोझ",
+          "from": 7000,
+          "to": 9000,
+          "unit": "करोड़"
+        },
+        {
+          "at": 2,
+          "type": "object",
+          "id": "sh",
+          "kind": "shop",
+          "label": "दुकान",
+          "color": "orange",
+          "pos": "right"
+        },
+        {
+          "at": 2,
+          "type": "arrow",
+          "from": "t",
+          "to": "sh",
+          "label": "B2B बाहर रखें"
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "section": "Where it stands",
+      "narration": "अभी स्थिति क्या है? तेरह अक्टूबर को एनपीसीआई की समिति ने एमडीआर दिवाली के बाद तक टाल दिया। नई तारीख़ पक्की नहीं है। एक रिपोर्ट एक जनवरी दो हज़ार सत्ताईस की बात करती है।",
+      "board": [
+        {
+          "at": 0,
+          "type": "object",
+          "id": "cal",
+          "kind": "calendar",
+          "label": "15 Oct 2026",
+          "color": "red",
+          "pos": "left"
+        },
+        {
+          "at": 1,
+          "type": "cross",
+          "target": "cal"
+        },
+        {
+          "at": 2,
+          "type": "text",
+          "text": "नई तारीख़: पक्की नहीं",
+          "pos": "center"
+        },
+        {
+          "at": 3,
+          "type": "text",
+          "text": "रिपोर्ट: 1 Jan 2027?",
+          "pos": "bottom",
+          "color": "red"
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "section": "Where it stands",
+      "narration": "उधर त्योहारी मौसम के बाद भी यूपीआई रिकॉर्ड पर है। नवंबर दो हज़ार छब्बीस में दो हज़ार चार सौ बहत्तर करोड़ लेन-देन हुए, यानी रोज़ क़रीब बयासी करोड़। कुल रक़म इकतीस लाख करोड़ रुपये से ऊपर रही।",
+      "board": [
+        {
+          "at": 0,
+          "type": "object",
+          "id": "p",
+          "kind": "phone",
+          "label": "UPI",
+          "color": "blue",
+          "pos": "left"
+        },
+        {
+          "at": 1,
+          "type": "counter",
+          "label": "लेन-देन, नवंबर 2026",
+          "from": 0,
+          "to": 2472,
+          "unit": "करोड़"
+        },
+        {
+          "at": 2,
+          "type": "counter",
+          "label": "कुल रक़म, नवंबर 2026",
+          "from": 0,
+          "to": 31.13,
+          "unit": "लाख Cr"
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "section": "Payoff",
+      "narration": "तो छह पैसे किसने दिए? अब तक बैंकों, ऐप कंपनियों और सरकारी मदद ने। एमडीआर का मतलब है कि इस बिल का एक हिस्सा अब बड़े पेमेंट पर दुकानदार के हिस्से से आएगा।",
+      "board": [
+        {
+          "at": 0,
+          "type": "person",
+          "id": "a",
+          "who": "ananya",
+          "mood": "happy",
+          "pos": "left"
+        },
+        {
+          "at": 1,
+          "type": "object",
+          "id": "bk",
+          "kind": "bank",
+          "label": "बैंक+ऐप+सरकार",
+          "color": "green",
+          "pos": "center"
+        },
+        {
+          "at": 2,
+          "type": "person",
+          "id": "s",
+          "who": "sunil",
+          "mood": "worried",
+          "pos": "right"
+        },
+        {
+          "at": 2,
+          "type": "arrow",
+          "from": "bk",
+          "to": "s",
+          "label": "MDR से हिस्सा"
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "section": "Takeaway",
+      "narration": "आपके लिए सीख: अगर दुकान चलाते हैं तो अपने मार्जिन को दो हज़ार रुपये से ऊपर वाले पेमेंट से मिलाकर अभी हिसाब लगा लीजिए। यह सिर्फ़ जानकारी है, निवेश सलाह नहीं।",
+      "board": [
+        {
+          "at": 0,
+          "type": "object",
+          "id": "d",
+          "kind": "document",
+          "label": "मेरा मार्जिन हिसाब",
+          "color": "blue",
+          "pos": "left"
+        },
+        {
+          "at": 1,
+          "type": "text",
+          "text": "₹2,000+ पेमेंट × 0.4%",
+          "pos": "center"
+        },
+        {
+          "at": 2,
+          "type": "person",
+          "id": "s",
+          "who": "sunil",
+          "mood": "neutral",
+          "pos": "right"
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "section": "Takeaway",
+      "narration": "तो यूपीआई आपके लिए मुफ़्त है, सिस्टम के लिए नहीं। जब कोई चीज़ मुफ़्त लगे, तो पूछिए, बिल किसके नाम है? ऐसे हिसाब आसान भाषा में चाहिए, तो चैनल सब्सक्राइब कर लीजिए।",
+      "board": [
+        {
+          "at": 0,
+          "type": "text",
+          "text": "फ्री आपके लिए, सिस्टम के लिए नहीं",
+          "pos": "center",
+          "size": "big"
+        },
+        {
+          "at": 1,
+          "type": "text",
+          "text": "बिल किसके नाम है?",
+          "pos": "bottom",
+          "color": "red"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Inc42: UPI MDR rollout may be deferred to January 2027 (8 Oct 2026)",
+      "url": "https://inc42.com/buzz/upi-mdr-rollout-may-be-deferred-to-january-2027-amid-pushback-by-retailers/",
+      "used_for": "0.4% MDR above ₹2,000, ₹300 cap, 96% unaffected, ₹40 lakh exemption under consideration, AICPDF ₹7,000-9,000 Cr estimate, possible Jan 1 2027 date"
+    },
+    {
+      "title": "StartupTalky: FMCG distributors seek zero-MDR policy (18 Sep 2026)",
+      "url": "https://startuptalky.com/news/fmcg-distributors-seek-zero-mdr/",
+      "used_for": "AICPDF estimate of ~₹20,700 Cr ecosystem cost on ~₹328 lakh crore annual value (~0.06%)"
+    },
+    {
+      "title": "Inc42: UPI transactions fall 2.9% MoM to 24.72 Bn in November (1 Dec 2026)",
+      "url": "https://inc42.com/buzz/upi-transactions-fall-2-9-mom-to-24-72-bn-in-november/",
+      "used_for": "November 2026 UPI volume 24.72 bn, value ₹31.13 lakh crore, daily average 824 mn"
+    },
+    {
+      "title": "Business Today: UPI MDR on select P2M transactions to be implemented after Diwali (13 Oct 2026)",
+      "url": "https://www.businesstoday.in/latest/economy/story/upi-mdr-on-select-person-to-merchant-transactions-to-be-implemented-after-diwali-561244-2026-10-13",
+      "used_for": "Deferral of MDR until after Diwali, announced 13 October 2026"
+    },
+    {
+      "title": "NPCI UPI product statistics",
+      "url": "https://www.npci.org.in/what-we-do/upi/product-statistics",
+      "used_for": "Starting source; page returned no figures when opened, so numbers were taken from news reports of NPCI data"
+    }
+  ],
+  "shorts": [
+    {
+      "scene_ids": [
+        4,
+        5,
+        6
+      ],
+      "hook_narration": "सौ रुपये के यूपीआई पेमेंट पर छह पैसे का ख़र्च, कौन भरता है?",
+      "hook_text": "UPI IS NOT FREE"
+    },
+    {
+      "scene_ids": [
+        12,
+        13,
+        14
+      ],
+      "hook_narration": "शून्य दशमलव चार प्रतिशत कुछ नहीं लगता? दुकानदार की कमाई देखिए।",
+      "hook_text": "0.4% EATS 20% PROFIT"
+    }
+  ],
+  "thumbnail_idea": {
+    "text": "UPI फ्री है?",
+    "highlight": "फ्री",
+    "doodle": "phone"
+  }
+}
