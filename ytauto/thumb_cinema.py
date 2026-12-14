@@ -263,11 +263,12 @@ def make_thumbnail_v2(cfg, wd, script: dict) -> Path | None:
     for p in parts:
         img.alpha_composite(p, (28, yy))
         yy += p.height + 6
-    sticker = str(tidea.get("sticker") or "").strip()
+    # 14 Dec (Prasad): no arrows, no extra price stickers - only the words and the picture
+    sticker = str(tidea.get("sticker") or "").strip() if cfg.get("thumbnail.allow_sticker", False) else ""
     if sticker:
         st = _sticker(cfg.fonts_dir, sticker, 78)
         img.alpha_composite(st, (24, min(H - st.height - 16, max(yy + 10, int(H * 0.66)))))
-    if tidea.get("arrow"):
+    if tidea.get("arrow") and cfg.get("thumbnail.allow_arrow", False):
         _arrow(img, (int(W * 0.56), min(H - 120, yy + 30)), (int(W * 0.44), int(H * 0.88)))
     out = wd / "thumbnail.jpg"
     img.convert("RGB").save(out, quality=92)

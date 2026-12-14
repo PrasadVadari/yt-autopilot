@@ -88,21 +88,20 @@ Film rules: cut like a film: vary the framing from shot to shot (wide, then medi
 same place for a few shots while the story is there, then move on; the first shot of the video is the most
 striking picture of the story. Numbers as digits only in overlays ({money}); overlay text short and in {words};
 bars/line data only from the research sources.
-THUMBNAIL (the click decides everything; study of thumbnails that won 0.6M-3M views on small channels):
-"thumbnail_idea" = {{"lines": [{{"text": "...", "style": "plain|box_red|box_yellow|brush|outline_yellow"}}, ...2-3
-lines, 3-9 words in total], "scene": "...", "sticker": "optional price tag text, e.g. $15/MO", "arrow": true|false,
-"text": "all lines joined", "highlight": "the punch word"}}.
-- WORDS make a curiosity gap the viewer cannot close without clicking: a specific small number + a contradiction
-  ("$1.50 HOT DOG / $5 BILLION PROFIT?"), a direct question about money ("WHO REALLY PAYS FOR YOUR $15 GYM?"), an
-  accusation or reveal ("THEY WANT YOU TO QUIT", "THE REAL GAME"), or an insider phrase ("NOBODY TELLS YOU THIS").
-  Never repeat the video title word for word; never more than 9 words; no clickbait the video does not pay off.
-- STYLES: mix 2-3 different styles, like the references: line 1 plain (white, black outline), the key phrase in
-  box_red or box_yellow or brush, the punch number/word as outline_yellow (drawn 30 % bigger).
+THUMBNAIL (the click decides everything; Prasad 14 Dec: the words must make sense and match the title):
+"thumbnail_idea" = {{"lines": [{{"text": "...", "style": "plain|box_red|box_yellow|brush|outline_yellow"}}, 2 lines,
+2-6 words in total], "scene": "...", "text": "all lines joined", "highlight": "the punch word"}}. No arrows, no
+stickers.
+- The words say the SAME idea as the title, in plain words a stranger understands in one second, and add the
+  curiosity the title leaves open. Title "How Gyms Make Money From People Who Never Show Up" -> "THEY WANT YOU /
+  TO SKIP THE GYM". Title "The Real Cost of Christmas in America" -> "THE REAL BILL / COMES IN JANUARY".
+- At most ONE number, and only if it is the hook and understandable alone ("$15 GYM, $1B PROFIT?"). Never a pile
+  of numbers ("10 YEARS / $10,180? / NOT $8,905" is senseless to a stranger). Never a detail of the script
+  that the title does not mention. No clickbait the video does not pay off.
+- STYLES: line 1 plain (white, black outline), line 2 box_red or box_yellow (or outline_yellow for one punch word).
 - "scene": English, 20-45 words: the host ACTING in the story's most striking moment with a strong facial
-  expression (shocked at a bill, eating, pointing, thinking with a hand on the chin, holding the product), the
-  story's main object big in the lower left, money props (stacks of cash, coins, a receipt) where they fit; no
-  written text in the picture. "arrow": true when an arrow to the object adds curiosity. "sticker": a price tag
-  when one price is the hook."""
+  expression (shocked at a bill, pointing at an empty gym, holding a gift), the story's main object big in the
+  lower left; no written text in the picture."""
 
 
 RETENTION_RULES = """RETENTION RULES (research 13 Dec 2026; YouTube pays for watch time, and the first 30 seconds decide

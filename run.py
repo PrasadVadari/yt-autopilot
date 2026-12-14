@@ -305,6 +305,17 @@ def cmd_cloud_remake(cfg) -> int:
         seo["title_options"] = [new_title] + [t for t in seo.get("title_options", []) if t != new_title]
         seo["title"] = new_title
         db.update_video(vid, title=new_title)
+    if os.environ.get("THUMB_TEXT") and "/" in os.environ["THUMB_TEXT"]:
+        # 14 Dec: new words for the cinema thumbnail, lines split by "/" ("THEY WANT YOU / TO SKIP THE GYM")
+        parts = [x.strip() for x in os.environ["THUMB_TEXT"].split("/") if x.strip()][:3]
+        styles = ["plain", "box_red", "outline_yellow"]
+        tidea = dict(script.get("thumbnail_idea") or {})
+        tidea["lines"] = [{"text": t, "style": styles[i]} for i, t in enumerate(parts)]
+        tidea.pop("arrow", None)
+        tidea.pop("sticker", None)
+        script["thumbnail_idea"] = tidea
+        write_json(wd / "script.json", script)
+        (wd / "art" / "thumb_v2.jpg").unlink(missing_ok=True)
     # new thumbnail first, so the package step keeps the saved SEO and does not ask Claude again
     wb.apply_theme(cfg.get("look.theme"))
     text = os.environ.get("THUMB_TEXT") or seo.get("thumbnail_text") or seo["title"]
