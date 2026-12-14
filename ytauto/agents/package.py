@@ -402,6 +402,28 @@ TITLE_RULES_EN = """TITLE RULES:
 """
 
 
+SMALL_WORDS = {"a", "an", "the", "and", "but", "or", "of", "in", "on", "at", "to", "for", "by", "vs"}
+
+
+def title_case(t: str) -> str:
+    words = str(t).strip().split()
+    out = []
+    for i, w in enumerate(words):
+        if w[:1].isalpha() and (i == 0 or w.lower() not in SMALL_WORDS):
+            w = w[0].upper() + w[1:]
+        out.append(w)
+    return " ".join(out)
+
+
+def queued_title(wd) -> str:
+    """Title for a topic picked by name in channel.topic_queue (topic.json score "queued"), else ''."""
+    t = read_json(Path(wd) / "topic.json", {}) or {}
+    ch = t.get("chosen") or {}
+    if str(ch.get("score")) == "queued" and str(ch.get("topic", "")).strip():
+        return title_case(ch["topic"])[:100]
+    return ""
+
+
 def seo_prompt_en(cfg, script: dict, chapters: list, learnings: dict) -> str:
     style = cfg.get("channel.title_style", "")
     return TITLE_RULES_EN + (f"CHANNEL TITLE STYLE: {style}\n" if style else "") + f"""You are the SEO agent for the English YouTube channel "{cfg.get('channel.name')}" ({cfg.get('channel.niche')}).
@@ -494,6 +516,10 @@ def run(cfg, db, claude, vid: int) -> dict:
     meta = claude.ask("seo", seo_prompt(cfg, script, chapters, learnings), max_turns=5)
     titles = meta.get("titles") or [script.get("working_title", "Untitled")]
     best = titles[min(int(meta.get("best", 0) or 0), len(titles) - 1)][:100]
+    queued = queued_title(wd)
+    if queued:  # 14 Dec: Prasad picked these topics by name - the video goes out under exactly that title
+        titles = [queued] + [t for t in titles if t != queued]
+        best = queued
     tags = list(dict.fromkeys([*meta.get("tags", []), *cfg.get("publishing.default_tags", [])]))
     while len(",".join(tags)) > 480:
         tags.pop()

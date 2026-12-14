@@ -299,6 +299,12 @@ def cmd_cloud_remake(cfg) -> int:
     # the media files are not kept between cloud runs: drop the step outputs so every media step really runs again
     for f in ("inspection.json", "voice.json", "visuals.json", "render.json", "shorts.json", "thumbnail.jpg"):
         (wd / f).unlink(missing_ok=True)
+    # 14 Dec: the title Prasad asked for (TITLE input), or the topic's own name for hand-picked topics
+    new_title = os.environ.get("TITLE", "").strip() or package.queued_title(wd)
+    if new_title and new_title != seo.get("title"):
+        seo["title_options"] = [new_title] + [t for t in seo.get("title_options", []) if t != new_title]
+        seo["title"] = new_title
+        db.update_video(vid, title=new_title)
     # new thumbnail first, so the package step keeps the saved SEO and does not ask Claude again
     wb.apply_theme(cfg.get("look.theme"))
     text = os.environ.get("THUMB_TEXT") or seo.get("thumbnail_text") or seo["title"]
@@ -313,6 +319,12 @@ def cmd_cloud_remake(cfg) -> int:
             thumb, credits = res
             db.kv_set("thumb_photos_used", sorted(used)[-500:])
             seo["thumbnail_photos"] = credits
+    if thumb is None and str(cfg.get("production.visual", "board")) == "cinema":
+        from ytauto.thumb_cinema import make_thumbnail_v2
+        try:
+            thumb = make_thumbnail_v2(cfg, wd, script)   # host acting in the scene + styled words (Cloudflare)
+        except Exception as e:
+            print("cinema thumbnail failed (using the simple one):", e)
     if thumb is None:
         thumb = package.make_bold_thumbnail(cfg, wd, text, hl, script)
     seo["thumbnail"] = thumb.name

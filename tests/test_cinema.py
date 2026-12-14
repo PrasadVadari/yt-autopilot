@@ -119,3 +119,15 @@ def test_guard_hours_per_channel():
     cfg = load_config(channel="money-behind-brands")
     assert float(cfg.get("limits.min_hours_between_videos")) == 18
     assert float(load_config(channel="dhande").get("limits.min_hours_between_videos", 30)) == 30
+
+
+def test_queued_topic_becomes_the_title(tmp_path):
+    import json
+    from ytauto.agents.package import queued_title, title_case
+    assert title_case("How gyms make money from people who never show up") == \
+        "How Gyms Make Money From People Who Never Show Up"
+    (tmp_path / "topic.json").write_text(json.dumps({"chosen": {"topic": "The real cost of Christmas in America",
+                                                                "score": "queued"}}))
+    assert queued_title(tmp_path) == "The Real Cost of Christmas in America"
+    (tmp_path / "topic.json").write_text(json.dumps({"chosen": {"topic": "x", "score": 8}}))
+    assert queued_title(tmp_path) == ""

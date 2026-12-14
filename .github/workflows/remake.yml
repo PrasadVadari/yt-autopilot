@@ -8,6 +8,7 @@ on:
       thumb_text: {description: "Thumbnail words (optional)", default: ""}
       thumb_highlight: {description: "Thumbnail key word (optional)", default: ""}
       thumb_photo: {description: "Thumbnail photo search (optional)", default: ""}
+      title: {description: "New title (optional; hand-picked topics use their own name)", default: ""}
 
 permissions:
   contents: write
@@ -24,6 +25,7 @@ jobs:
       YT_CHANNEL: ${{ inputs.channel }}
       VIDEO_ID: ${{ inputs.video_id }}
       THUMB_TEXT: ${{ inputs.thumb_text }}
+      TITLE: ${{ inputs.title }}
       THUMB_HIGHLIGHT: ${{ inputs.thumb_highlight }}
       THUMB_PHOTO: ${{ inputs.thumb_photo }}
       ALL_SECRETS: ${{ toJSON(secrets) }}
