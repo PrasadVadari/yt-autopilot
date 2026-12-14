@@ -125,6 +125,13 @@ jobs:
         env:
           CHATTERBOX_PYTHON: /tmp/cb/bin/python
         run: python run.py cloud-produce
+      - name: Preview for Claude's check (frames, thumbnail, 720p copy)
+        if: success() && steps.pre.outputs.go == 'true'
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          PREVIEW_BRANCH: review-previews-${{ matrix.channel }}
+        run: scripts/pilot_preview.sh
       - name: Save state
         if: always() && steps.pre.outputs.go == 'true'
         run: scripts/state.sh save "$YT_CHANNEL"

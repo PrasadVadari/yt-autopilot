@@ -3,7 +3,7 @@
 # "pilot-previews", so Claude can look at the result without downloading the video.
 set -euo pipefail
 ch="${YT_CHANNEL:-dhande}"; if [ "$ch" = "dhande" ]; then base=work; else base="work/$ch"; fi
-wd=$(ls -d "$base"/video_* | sort | tail -1)
+if [ -n "${VIDEO_ID:-}" ]; then wd="$base/video_$(printf %04d "$VIDEO_ID")"; else wd=$(ls -d "$base"/video_* | sort | tail -1); fi
 out=$(mktemp -d)
 dur=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$wd/final.mp4")
 for pct in 2 8 15 25 35 45 55 65 75 85 95; do
@@ -19,6 +19,7 @@ cp data/claude_usage.jsonl "$out/" 2>/dev/null || true
 cd "$out"
 git init -q
 br=pilot-previews; [ "$ch" = "dhande" ] || br="pilot-previews-$ch"   # parallel pilots must not overwrite each other
+[ -n "${PREVIEW_BRANCH:-}" ] && br="$PREVIEW_BRANCH"   # 14 Dec: real videos too, so Claude can check them
 git checkout -q -b "$br"
 git add -A
 git -c user.name="ytauto-bot" -c user.email="ytauto-bot@users.noreply.github.com" commit -q -m "pilot preview $(date -u +%FT%TZ)"

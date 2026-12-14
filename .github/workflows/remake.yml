@@ -42,6 +42,13 @@ jobs:
         run: scripts/state.sh restore "$YT_CHANNEL"
       - name: Remake video and open a new review
         run: python run.py cloud-remake
+      - name: Preview for Claude's check (frames, thumbnail, 720p copy)
+        if: success()
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          PREVIEW_BRANCH: review-previews-${{ inputs.channel }}
+        run: scripts/pilot_preview.sh
       - name: Save state
         if: always()
         run: scripts/state.sh save "$YT_CHANNEL"
