@@ -136,3 +136,16 @@ def test_split_by_words_fills_unmatched_sentence_from_neighbours(monkeypatch):
     pieces = wordtime.split_by_words(wav, sr, ["Gyms love January.", "Fifteen dollars monthly.", "Most members never come."])
     assert pieces is not None and len(pieces) == 3
     assert 2000 <= len(pieces[1]) <= 2600          # the middle sentence gets the time between its neighbours
+
+
+def test_heard_ratio(monkeypatch):
+    import numpy as np
+    from types import SimpleNamespace as NS
+    from ytauto import wordtime
+
+    class M:
+        def transcribe(self, *a, **k):
+            return [NS(text="gyms love january gyms love january"), NS(text="most members never come")], None
+    monkeypatch.setattr(wordtime, "_model", lambda name: M())
+    r = wordtime.heard_ratio(np.zeros(1000, np.float32), 16000, ["Gyms love January.", "Most members never come."])
+    assert round(r, 2) == 1.43          # 10 heard / 7 written -> a repeated passage

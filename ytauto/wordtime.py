@@ -124,6 +124,25 @@ def find_word_time(words: list[dict], target: str, near: float, window: tuple[fl
     return min(cands, key=lambda s: abs(s - near))
 
 
+def heard_ratio(wav, sr: int, parts: list[str], lang: str = "en", model: str = "base.en") -> float:
+    """How many words whisper hears in a recording, divided by the words of its text. Around 1.0 is normal;
+    well above 1 means the voice repeated a passage (14 Dec: Gemini read two passages twice). 1.0 on failure."""
+    import numpy as np
+    try:
+        a = np.asarray(wav, dtype=np.float32)
+        if sr != 16000:
+            m = int(round(len(a) * 16000 / sr))
+            a = np.interp(np.linspace(0, len(a) - 1, m), np.arange(len(a)), a).astype(np.float32)
+        segs, _ = _model(model).transcribe(a, language=lang, word_timestamps=False, beam_size=1,
+                                           vad_filter=False, condition_on_previous_text=False)
+        heard = sum(len(seg.text.split()) for seg in segs)
+        want = sum(len(str(p).split()) for p in parts) or 1
+        return heard / want
+    except Exception as e:
+        log.warning("heard_ratio failed: %s", e)
+        return 1.0
+
+
 def split_by_words(wav, sr: int, parts: list[str], lang: str = "en", model: str = "base.en"):
     """Cut one recording of several sentences exactly between them, using whisper's word times: the last word of
     sentence k and the first word of sentence k+1 are found in the transcript and the cut goes in the gap between
