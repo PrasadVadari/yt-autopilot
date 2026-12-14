@@ -44,12 +44,13 @@ def _camera(move: str, q: float) -> tuple[float, float, float]:
     if move == "push-in-left":
         return 1.0 + 0.12 * e, -0.5 * e, -0.2 * e
     # close-ups of a picture already seen (a film cut to a detail): different part, slow drift
+    # (kept in the upper part of the picture: that is where faces are; 14 Dec test cut heads off at -0.15)
     if move == "close-left":
-        return 1.45 + 0.08 * e, -0.65 + 0.15 * e, -0.15
+        return 1.4 + 0.08 * e, -0.65 + 0.15 * e, -0.7
     if move == "close-right":
-        return 1.45 + 0.08 * e, 0.65 - 0.15 * e, -0.15
+        return 1.4 + 0.08 * e, 0.65 - 0.15 * e, -0.7
     if move == "close-center":
-        return 1.55 + 0.1 * e, 0.0, -0.3 + 0.2 * e
+        return 1.45 + 0.08 * e, 0.0, -0.8 + 0.15 * e
     return 1.0 + 0.12 * e, 0.0, 0.0                       # push-in
 
 
