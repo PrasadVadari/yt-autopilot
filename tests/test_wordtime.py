@@ -116,3 +116,23 @@ def test_inspector_catches_repeated_audio(tmp_path, monkeypatch):
             probs.append("repeated")
     assert probs == ["repeated"]
     assert "part of the audio is repeated" in open(inspector.__file__).read()
+
+
+def test_split_by_words_fills_unmatched_sentence_from_neighbours(monkeypatch):
+    import numpy as np
+    from types import SimpleNamespace as NS
+    from ytauto import wordtime
+    sr = 1000
+    wav = np.ones(9 * sr, dtype=np.float32)
+    spoken = [("Gyms", 0.0, 0.4), ("love", 0.4, 0.8), ("January.", 0.8, 1.4),
+              ("$15", 2.0, 2.6), ("a", 2.6, 2.7), ("month.", 2.7, 3.2),            # script: "Fifteen dollars monthly."
+              ("Most", 4.0, 4.3), ("members", 4.3, 4.8), ("never", 4.8, 5.1), ("come.", 5.1, 5.6)]
+    seg = NS(words=[NS(word=w, start=s, end=e) for w, s, e in spoken])
+
+    class M:
+        def transcribe(self, *a, **k):
+            return [seg], None
+    monkeypatch.setattr(wordtime, "_model", lambda name: M())
+    pieces = wordtime.split_by_words(wav, sr, ["Gyms love January.", "Fifteen dollars monthly.", "Most members never come."])
+    assert pieces is not None and len(pieces) == 3
+    assert 2000 <= len(pieces[1]) <= 2600          # the middle sentence gets the time between its neighbours

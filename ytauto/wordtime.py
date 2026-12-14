@@ -169,8 +169,12 @@ def split_by_words(wav, sr: int, parts: list[str], lang: str = "en", model: str 
         if not idx:
             return None
         if not hit or len(hit) < max(1, len(idx) // 2):
-            log.warning("split_by_words: sentence %d: only %d of %d words heard", k, len(hit), len(idx))
-            return None
+            # 14 Dec: numbers written as words in the script ("fifteen dollars") and as digits by whisper ("$15")
+            # do not match; such a sentence takes the time between its neighbours instead (filled in below)
+            log.info("split_by_words: sentence %d: only %d of %d words matched - using its neighbours", k,
+                     len(hit), len(idx))
+            spans.append(None)
+            continue
         s0 = got[match[hit[0]]][1]
         e0 = got[match[hit[-1]]][2]
         # missing edge words: widen by a typical word length per missing word
@@ -178,6 +182,26 @@ def split_by_words(wav, sr: int, parts: list[str], lang: str = "en", model: str 
         e0 += 0.32 * (idx[-1] - hit[-1])
         spans.append([s0, e0])
     total = len(wav) / sr
+    k = 0
+    while k < n:
+        if spans[k] is not None:
+            k += 1
+            continue
+        j = k
+        while j < n and spans[j] is None:
+            j += 1
+        lo = spans[k - 1][1] + 0.05 if k > 0 else 0.0
+        hi = spans[j][0] - 0.05 if j < n else total
+        chars = [max(1, len(parts[m])) for m in range(k, j)]
+        if hi - lo < 0.35 * (j - k):
+            log.warning("split_by_words: no room for sentences %d-%d (audio may be missing)", k, j - 1)
+            return None
+        t = lo
+        for m, c in zip(range(k, j), chars):
+            d = (hi - lo) * c / sum(chars)
+            spans[m] = [t, t + d]
+            t += d
+        k = j
     bounds = []
     for k, (s0, e0) in enumerate(spans):
         lo = max(0.0, s0 - 0.12, bounds[-1][1] if bounds else 0.0)
