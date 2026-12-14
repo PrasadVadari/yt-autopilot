@@ -274,26 +274,57 @@ def make_shots(cfg, script: dict, wd: Path, log=None, attach_only: bool = False)
                 fail(e)
         cast[str(c["id"])] = (str(c.get("name_en") or c.get("id")).capitalize(), look, cp if cp.exists() else None)
 
+    # 14 Dec: the budget ran out two thirds into the video and the rest had no pictures at all. Now: count the
+    # pictures we can afford FIRST, give every scene its first picture, spread the rest evenly over the video,
+    # and let every other beat reuse the last picture (the cinema engine shows it as a close-up, like a film cut)
+    cands = []                                  # (scene, beat index, beat)
     for sc in script.get("scenes", []):
         for i, b in enumerate(sc.get("beats") or []):
             if not isinstance(b, dict) or not str(b.get("scene") or "").strip():
                 continue
             if i > 0 and str(b.get("type")) in OVERLAY_TYPES and not b.get("new_picture"):
-                continue  # numbers/charts sit on the previous picture (dimmed): saves a third of the pictures
-            out = out_dir / f"s{int(sc['id']):03d}_{i:02d}.jpg"
-            if out.exists():
-                b["img"] = str(out.resolve())
-                rep["reused"] += 1
-                continue
-            if stop:
-                continue
-            prompt, refs = shot_prompt(b, desc, nref, cast)
-            try:
-                generate(prompt, out, w=w, h=h, seed=int(sc["id"]) * 100 + i, refs=refs,
-                         budget=budget, cache_dir=out_dir / "cache")
-                b["img"] = str(out.resolve())
-                rep["made"] += 1
-            except ArtUnavailable as e:
-                fail(e)
+                continue  # numbers/charts sit on the previous picture (dimmed)
+            cands.append((sc, i, b))
+    each = cost(KLEIN, w, h, 1)
+    affordable = len(cands) if stop else max(0, int(budget.left() // each))
+    firsts = [k for k, (sc, i, b) in enumerate(cands) if k == 0 or cands[k - 1][0] is not sc]
+    if affordable >= len(cands):
+        chosen = set(range(len(cands)))
+    else:
+        chosen = set(firsts[:affordable])
+        rest = [k for k in range(len(cands)) if k not in chosen]
+        extra = affordable - len(chosen)
+        if extra > 0 and rest:
+            step = len(rest) / extra
+            chosen |= {rest[min(len(rest) - 1, int(j * step + step / 2))] for j in range(extra)}
+        log and log.info("art: %d pictures affordable for %d shots - spread evenly over the video",
+                         affordable, len(cands))
+    rep["planned"] = len(chosen)
+    for k, (sc, i, b) in enumerate(cands):
+        out = out_dir / f"s{int(sc['id']):03d}_{i:02d}.jpg"
+        if out.exists():
+            b["img"] = str(out.resolve())
+            rep["reused"] += 1
+            continue
+        if stop or k not in chosen:
+            continue
+        prompt, refs = shot_prompt(b, desc, nref, cast)
+        try:
+            generate(prompt, out, w=w, h=h, seed=int(sc["id"]) * 100 + i, refs=refs,
+                     budget=budget, cache_dir=out_dir / "cache")
+            b["img"] = str(out.resolve())
+            rep["made"] += 1
+        except ArtUnavailable as e:
+            fail(e)
+    # every beat gets a picture: the last one made before it (or the first one of the video)
+    all_beats = [b for sc in script.get("scenes", []) for b in (sc.get("beats") or []) if isinstance(b, dict)]
+    first = next((b["img"] for b in all_beats if b.get("img")), None)
+    last = first
+    for b in all_beats:
+        if b.get("img"):
+            last = b["img"]
+        elif last:
+            b["img"] = last
+            b["reuse"] = True
     rep["neurons"] = budget._load()["used"]
     return rep

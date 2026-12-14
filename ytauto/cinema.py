@@ -20,6 +20,7 @@ from . import motion
 
 OVERLAY_TYPES = {"number", "bars", "line", "versus", "list", "stamp"}
 MOVES = ("push-in", "pan-right", "pull-out", "pan-left", "rise", "push-in-left")
+CLOSE = ("close-left", "close-right", "close-center")
 XFADE = 0.5          # dissolve between shots, seconds
 OVER = 1.16          # picture is drawn this much larger than the frame so the camera can move inside it
 
@@ -42,6 +43,13 @@ def _camera(move: str, q: float) -> tuple[float, float, float]:
         return 1.06, 0.0, 0.8 - 1.6 * e
     if move == "push-in-left":
         return 1.0 + 0.12 * e, -0.5 * e, -0.2 * e
+    # close-ups of a picture already seen (a film cut to a detail): different part, slow drift
+    if move == "close-left":
+        return 1.45 + 0.08 * e, -0.65 + 0.15 * e, -0.15
+    if move == "close-right":
+        return 1.45 + 0.08 * e, 0.65 - 0.15 * e, -0.15
+    if move == "close-center":
+        return 1.55 + 0.1 * e, 0.0, -0.3 + 0.2 * e
     return 1.0 + 0.12 * e, 0.0, 0.0                       # push-in
 
 
@@ -73,6 +81,9 @@ class CinemaScene:
             mv = str(b.ev.get("camera") or "")
             if mv not in MOVES:
                 mv = MOVES[(i + seed) % len(MOVES)]
+            if self.shots and img is not None and img == self.shots[-1].img and b.type not in OVERLAY_TYPES:
+                # same picture again: cut to a close-up of another part, so it reads as a new shot
+                mv = CLOSE[(i + seed) % len(CLOSE)]
             ov = b if b.type in OVERLAY_TYPES else None
             s = Shot(img, b.t0, mv, b.ev if ov else None)
             s.beat = ov

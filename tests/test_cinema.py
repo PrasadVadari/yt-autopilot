@@ -64,7 +64,8 @@ def test_make_shots_attach_only(tmp_path, monkeypatch):
     Image.new("RGB", (10, 10)).save(tmp_path / "art" / "s001_00.jpg")
     script = {"scenes": [{"id": 1, "beats": [{"at": 0, "scene": "a b c"}, {"at": 1, "scene": "d e f"}]}]}
     rep = aiart.make_shots(cfg, script, tmp_path, attach_only=True)
-    assert rep["reused"] == 1 and "img" in script["scenes"][0]["beats"][0] and "img" not in script["scenes"][0]["beats"][1]
+    b0, b1 = script["scenes"][0]["beats"]
+    assert rep["reused"] == 1 and "img" in b0 and b1.get("reuse") and b1["img"] == b0["img"]   # reuses, no new art
 
 
 def test_cinema_thumbnail(tmp_path):
@@ -131,3 +132,25 @@ def test_queued_topic_becomes_the_title(tmp_path):
     assert queued_title(tmp_path) == "The Real Cost of Christmas in America"
     (tmp_path / "topic.json").write_text(json.dumps({"chosen": {"topic": "x", "score": 8}}))
     assert queued_title(tmp_path) == ""
+
+
+def test_make_shots_spreads_a_small_budget_over_every_scene(tmp_path, monkeypatch):
+    monkeypatch.setenv("CLOUDFLARE_ACCOUNT_ID", "a")
+    monkeypatch.setenv("CLOUDFLARE_API_TOKEN", "t")
+    made = []
+
+    def fake_generate(prompt, out, **kw):
+        Path(out).parent.mkdir(parents=True, exist_ok=True)
+        Image.new("RGB", (10, 10)).save(out)
+        made.append(Path(out).name)
+        return out
+    monkeypatch.setattr(aiart, "generate", fake_generate)
+    cfg = load_config(channel="money-behind-brands").with_overrides(
+        {"art.max_neurons_per_video": aiart.cost(aiart.KLEIN, 1024, 512, 1) * 6 + 1})
+    script = {"scenes": [{"id": s, "beats": [{"at": k, "type": "scene", "scene": f"shot {s}-{k} of a busy place"}
+                                              for k in range(5)]} for s in range(1, 5)]}
+    rep = aiart.make_shots(cfg, script, tmp_path)
+    assert rep["planned"] == 6 and len(made) == 6
+    assert {m[:4] for m in made} == {"s001", "s002", "s003", "s004"}     # every scene has its own first picture
+    beats = [b for sc in script["scenes"] for b in sc["beats"]]
+    assert all(b.get("img") for b in beats)                             # nobody left without a picture
