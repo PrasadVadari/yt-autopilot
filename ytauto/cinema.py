@@ -71,6 +71,14 @@ class CinemaScene:
         # the motion scene gives us beat timing (sentence + word), merging and the overlay drawing code
         self.ms = motion.MotionScene(fonts_dir, theme_name, beats, sent_times, duration, sent_texts, size, seed, title,
                                      words)
+        # 14 Dec (Prasad: full-screen numbers look weird in the story): numbers and charts are drawn small, on a
+        # glass card in a corner, while the picture keeps playing. The same beats drawn on a small canvas:
+        # a single number gets a small card, a chart / list / comparison a bigger one
+        self.card_sizes = {
+            "small": (int(self.w * (0.30 if not self.vertical else 0.80)), int(self.h * (0.24 if not self.vertical else 0.16))),
+            "big": (int(self.w * (0.42 if not self.vertical else 0.86)), int(self.h * (0.40 if not self.vertical else 0.24)))}
+        self.card_ms = {k: motion.MotionScene(fonts_dir, theme_name, beats, sent_times, duration, sent_texts, sz,
+                                              seed, title, words) for k, sz in self.card_sizes.items()}
         self.shots: list[Shot] = []
         last_img = None
         for i, b in enumerate(self.ms.beats):
@@ -88,6 +96,12 @@ class CinemaScene:
             ov = b if b.type in OVERLAY_TYPES else None
             s = Shot(img, b.t0, mv, b.ev if ov else None)
             s.beat = ov
+            kind = "small" if b.type in ("number", "stamp") else "big"
+            cms = self.card_ms[kind]
+            s.card_beat = cms.beats[i] if ov is not None and i < len(cms.beats) else None
+            s.card_size = self.card_sizes[kind]
+            # lower left first, then upper left: faces are usually in the middle or on the right
+            s.card_side = ("bottom-left", "top-left")[sum(1 for x in self.shots if x.beat is not None) % 2]
             self.shots.append(s)
         # shots before the first picture borrow it (never an empty screen)
         first = next((s.img for s in self.shots if s.img is not None), None)
@@ -147,6 +161,24 @@ class CinemaScene:
         m = np.float32([[sx, 0, -(cx - cw / 2) * sx], [0, sx, -(cy - ch / 2) * sx]])
         return cv2.warpAffine(src, m, (self.w, self.h), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
 
+    def _card(self, s: Shot, lt: float) -> Image.Image:
+        """Glass card: dark translucent rounded box, thin light border, soft shadow; the beat drawn inside."""
+        cw, ch = getattr(s, "card_size", self.card_sizes["big"])
+        pad = max(10, cw // 40)
+        card = Image.new("RGBA", (cw + 2 * pad, ch + 2 * pad), (0, 0, 0, 0))
+        from PIL import ImageDraw, ImageFilter
+        sh = Image.new("RGBA", card.size, (0, 0, 0, 0))
+        ImageDraw.Draw(sh).rounded_rectangle([pad, pad + 6, cw + pad, ch + pad + 6], radius=ch // 9,
+                                             fill=(0, 0, 0, 120))
+        card.alpha_composite(sh.filter(ImageFilter.GaussianBlur(pad // 2 + 2)))
+        ImageDraw.Draw(card).rounded_rectangle([pad, pad, cw + pad, ch + pad], radius=ch // 9,
+                                               fill=(14, 16, 22, 205), outline=(255, 255, 255, 70), width=2)
+        inner = Image.new("RGBA", (cw, ch), (0, 0, 0, 0))
+        b = s.card_beat if s.card_beat is not None else s.beat
+        b.draw(inner, lt)
+        card.alpha_composite(inner, (pad, pad))
+        return card
+
     def _with_overlay(self, frame: np.ndarray, s: Shot, t: float) -> np.ndarray:
         if s.beat is None:
             return frame
@@ -154,12 +186,21 @@ class CinemaScene:
         lt = t - max(s.t0, float(getattr(s.beat, "spoken", s.t0)))
         if lt < 0:
             return frame
-        dim = 0.42 + 0.58 * (1 - _ease(min(1.0, lt / 0.35)))
-        frame = cv2.convertScaleAbs(frame, alpha=dim)
-        layer = Image.new("RGBA", (self.w, self.h), (0, 0, 0, 0))
-        s.beat.draw(layer, lt)
+        e = _ease(min(1.0, lt / 0.35))
+        frame = cv2.convertScaleAbs(frame, alpha=1.0 - 0.18 * e)        # the picture stays visible
+        card = self._card(s, lt)
+        a = card.split()[3].point(lambda v: int(v * e))
+        card.putalpha(a)
+        m = int(self.w * 0.035)
+        if self.vertical:
+            x, y = (self.w - card.width) // 2, int(self.h * 0.70)
+        elif getattr(s, "card_side", "bottom-left") == "bottom-left":
+            x, y = m, self.h - card.height - m
+        else:
+            x, y = m, m
+        y += int((1 - e) * 30)                                              # slides up a little as it appears
         base = Image.fromarray(frame).convert("RGBA")
-        base.alpha_composite(layer)
+        base.alpha_composite(card, (max(0, x), max(0, y)))
         return np.asarray(base.convert("RGB"))
 
     def frame_array(self, t: float) -> np.ndarray:

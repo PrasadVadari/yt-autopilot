@@ -202,6 +202,14 @@ def check_script(cfg, script: dict, previous: list[str]) -> list[str]:
                 p.append(f"scene {sid}: chart values must be numbers")
     if n and stock / n > cfg.get("stock.max_stock_share", 0.45) + 1e-9:
         p.append(f"{stock}/{n} scenes are stock footage; max share is {cfg.get('stock.max_stock_share')}")
+    if str(cfg.get("production.visual", "board")) == "cinema":
+        # 14 Dec (Prasad): numbers and charts only for the key moments, never all over the story
+        from .motion_prompt import OVERLAY_TYPES
+        n_ov = sum(1 for sc in scenes for b in (sc.get("beats") or [])
+                   if isinstance(b, dict) and b.get("type") in OVERLAY_TYPES)
+        if n_ov > 8:
+            p.append(f"{n_ov} number/chart overlays - at most 8 per video: keep only THE key number of a moment, "
+                     "turn the others into picture shots (type scene)")
     low = text.lower()
     for phrase in cfg.get("quality.banned_phrases", []):
         if phrase.lower() in low:

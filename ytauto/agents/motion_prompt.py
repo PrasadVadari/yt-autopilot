@@ -71,8 +71,11 @@ EVERY "scene" beat has these fields:
           each person then keeps the same face in every shot. A shot shows at most 3 people from the cast + narrator.
   "camera": one of push-in, pull-out, pan-left, pan-right, rise, push-in-left (push-in for tension or a reveal,
             pan for places and crowds, pull-out to show the big picture). Vary it.
-"type" = "scene" (picture only) or an overlay drawn over the dimmed picture when a number or a comparison is
-spoken (about 1 beat in 3, never two overlays in a row):
+"type" = "scene" (picture only) or an overlay: a small glass card in a corner while the picture keeps playing.
+OVERLAYS ARE RARE (Prasad 14 Dec: too many numbers and charts ruin the story): only for THE number of a moment -
+the twist, the total, the surprising comparison - never for every number spoken. At most one overlay per
+scene and at most 8 in the whole video; most scenes have none (the narration already says the number). Never
+two overlays in a row. A stamp at most once per video.
 - number:   {{"type":"number","value":65854,"from":0,"prefix":"$ or ₹ or \"\"","suffix":"% or \"\"","unit":"K|M|B|लाख|करोड़|\"\"","label":"what the number is, max 6 words"}}
 - bars:     {{"type":"bars","title":"max 6 words","prefix":"","suffix":"","items":[{{"label":"max 2 words","value":19800}}, ...2-5 items]}}
 - line:     {{"type":"line","label":"what changes over time","prefix":"","suffix":"","points":[3-8 numbers],"labels":["2019", ...same count]}}

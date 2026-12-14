@@ -169,3 +169,16 @@ def test_skip_nights_blocks_production(monkeypatch):
     monkeypatch.setattr(cmod, "is_paused", lambda db, check_global=True: False)
     cfg = load_config(channel="receipt-math").with_overrides({"limits.skip_nights": ["2026-12-15"]})
     assert "kept free" in cloud.produce_blocker(cfg, db=None)
+
+
+def test_numbers_are_small_cards_and_rare(tmp_path):
+    from ytauto.agents.quality import check_script
+    cfg = load_config(channel="money-behind-brands")
+    a, _, _ = _imgs(tmp_path)
+    beats = [{"at": 0, "type": "scene", "img": a}, {"at": 1, "type": "number", "value": 15, "prefix": "$", "img": a}]
+    sc = cinema.CinemaScene(cfg.fonts_dir, "kraft", beats, [(0, 3), (3.2, 6)], 6.5, ["a", "b"])
+    f = sc.frame_array(5.0)
+    assert f[540, 1700][0] > 180          # the red picture stays bright on the right (no full-screen dim)
+    script = {"scenes": [{"id": i, "narration": "x " * 60, "beats": [{"at": 0, "type": "number", "value": 1}]}
+                         for i in range(1, 11)]}
+    assert any("overlays - at most 8" in p for p in check_script(cfg, script, []))
