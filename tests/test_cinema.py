@@ -182,3 +182,10 @@ def test_numbers_are_small_cards_and_rare(tmp_path):
     script = {"scenes": [{"id": i, "narration": "x " * 60, "beats": [{"at": 0, "type": "number", "value": 1}]}
                          for i in range(1, 11)]}
     assert any("overlays - at most 8" in p for p in check_script(cfg, script, []))
+
+
+def test_thin_overlays_keeps_eight_spread_out():
+    script = {"scenes": [{"id": i, "beats": [{"type": "number", "value": i}, {"type": "scene"}]} for i in range(20)]}
+    assert aiart.thin_overlays(script, 8) == 12
+    kept = [sc["id"] for sc in script["scenes"] if sc["beats"][0]["type"] == "number"]
+    assert len(kept) == 8 and kept[0] < 3 and kept[-1] > 16

@@ -222,6 +222,23 @@ def shot_prompt(beat: dict, desc: str, narrator_ref: Path | None = None,
     return f"{scene}. {'; '.join(people)}. {keep}".strip(), refs
 
 
+def thin_overlays(script: dict, keep: int = 8) -> int:
+    """At most `keep` number/chart overlays in a video, spread over it; the others become picture shots (their
+    picture or a close-up). For scripts written before the 14 Dec rule. Returns how many were turned off."""
+    ov = [b for sc in script.get("scenes", []) for b in (sc.get("beats") or [])
+          if isinstance(b, dict) and b.get("type") in OVERLAY_TYPES]
+    if len(ov) <= keep:
+        return 0
+    step = len(ov) / keep
+    kept = {id(ov[int(j * step + step / 2)]) for j in range(keep)}
+    off = 0
+    for b in ov:
+        if id(b) not in kept:
+            b["type"] = "scene"
+            off += 1
+    return off
+
+
 def make_shots(cfg, script: dict, wd: Path, log=None, attach_only: bool = False) -> dict:
     """Draw a picture for every beat that has a "scene" description; writes beat["img"] (absolute path) into the
     script dict in place. First draws a reference sheet for each story person in script["cast"] that has a "look",
@@ -238,6 +255,7 @@ def make_shots(cfg, script: dict, wd: Path, log=None, attach_only: bool = False)
     budget = Budget(Path(wd) / "aiart_budget.json", limit=min(SAFETY, per_video))
     out_dir = Path(wd) / "art"
     rep = {"made": 0, "reused": 0, "failed": 0, "cast": 0, "error": None}
+    thin_overlays(script, int(cfg.get("art.max_overlays", 8)))
     stop = attach_only or not enabled()
     if stop and not attach_only:
         rep["error"] = "no Cloudflare keys"
