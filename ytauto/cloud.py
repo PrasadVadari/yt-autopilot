@@ -391,6 +391,9 @@ def produce_blocker(cfg, db, force: bool = False) -> str | None:
         return "automation paused from mobile (comment `resume` / `resume all` on the status issue)"
     if force:
         return None
+    night = (datetime.now(timezone.utc).astimezone(ZoneInfo("Asia/Kolkata")) - timedelta(hours=6)).date().isoformat()
+    if night in [str(x) for x in (cfg.get("limits.skip_nights", []) or [])]:
+        return f"night {night} is kept free on purpose (limits.skip_nights: remakes or art budget)"
     cap = int(cfg.get("limits.max_long_videos_per_week", 2))
     if videos_this_week(db) >= cap:
         return f"weekly limit reached ({cap} long videos in 7 days) - protects Claude usage for office work"

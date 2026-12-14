@@ -100,9 +100,9 @@ production:
   - Fri
   - Sat
   - Sun
-  target_minutes:                  # 13 Dec: 9-11 min (watch hours; Grey Finances hit was 16 min)
-  - 9
-  - 11
+  target_minutes:                  # 14 Dec Prasad: 6-7 min so EVERY sentence gets its own AI picture
+  - 6
+  - 7
 publishing:
   timezone: America/New_York
   long_video_days:                 # every day, 12:00 New York
@@ -131,8 +131,8 @@ look:
 quality:
   min_scenes: 14
   max_scenes: 28
-  min_words: 1350
-  max_words: 1650
+  min_words: 1000                  # ~95 shots -> ~65 new pictures (2 videos share the free 130/day)
+  max_words: 1150
   banned_phrases:
   - buy now
   - guaranteed returns
@@ -141,6 +141,7 @@ quality:
   - can't lose
 limits:
   max_long_videos_per_week: 7     # 13 Dec: one a day while we focus on 2 channels
+  skip_nights: ['2026-12-15']      # 15 Dec night = remake of the first two videos (art budget)
   min_hours_between_videos: 18    # a video every night (24 h apart); 30 h would skip every second night
 
 # Cinema engine (13 Dec): narrator character chosen by Prasad; picture of it in assets/characters/money-behind-brands.jpg

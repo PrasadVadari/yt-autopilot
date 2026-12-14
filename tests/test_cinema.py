@@ -154,3 +154,18 @@ def test_make_shots_spreads_a_small_budget_over_every_scene(tmp_path, monkeypatc
     assert {m[:4] for m in made} == {"s001", "s002", "s003", "s004"}     # every scene has its own first picture
     beats = [b for sc in script["scenes"] for b in sc["beats"]]
     assert all(b.get("img") for b in beats)                             # nobody left without a picture
+
+
+def test_skip_nights_blocks_production(monkeypatch):
+    from datetime import datetime, timezone
+    from ytauto import cloud
+    import ytauto.cloud as cmod
+
+    class FakeDT(datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return datetime(2026, 12, 15, 16, 40, tzinfo=timezone.utc)      # Tue 22:10 IST
+    monkeypatch.setattr(cmod, "datetime", FakeDT)
+    monkeypatch.setattr(cmod, "is_paused", lambda db, check_global=True: False)
+    cfg = load_config(channel="receipt-math").with_overrides({"limits.skip_nights": ["2026-12-15"]})
+    assert "kept free" in cloud.produce_blocker(cfg, db=None)

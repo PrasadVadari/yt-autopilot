@@ -244,10 +244,12 @@ def test_alarm_and_missed_night(tmp_path, monkeypatch):
     monkeypatch.setattr(cloud, "owner", lambda: "owner")
     assert "login" in cloud.explain_error(Exception("invalid_grant: Token has been expired or revoked."))
     assert cloud.raise_alarm(cfg, "test", "body") == 42
-    now = datetime(2026, 12, 16, 2, 30, tzinfo=timezone.utc)  # Wed 08:00 IST
+    # a week after "today" in these tests: the video made by _setup (real now) must not count for that Monday
+    now = datetime(2027, 1, 6, 2, 30, tzinfo=timezone.utc)  # Wed 08:00 IST
     cfg = cfg.with_overrides({"active": True})  # the default channel (dhande) may be paused in channels/*.yaml
+    monkeypatch.setattr(cloud, "globally_paused", lambda fail_safe=True: False)  # no live GitHub call in tests
     msgs = cloud.check_missed_nights(cfg, db, {"days": ["Mon"]}, now=now)
-    assert msgs and "2026-12-14" in msgs[0]
+    assert msgs and "2027-01-04" in msgs[0]
     assert cloud.check_missed_nights(cfg, db, {"days": ["Mon"]}, now=now) == []  # only once per night
 
 
