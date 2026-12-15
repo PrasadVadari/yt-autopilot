@@ -1,0 +1,32 @@
+name: Modal moving-clip test
+# LTX-Video image-to-video on Modal's free credit (L4, max 40 min). Result -> branch modal-test.
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -q modal
+      - name: Pictures
+        run: |
+          mkdir -p /tmp/pics
+          git fetch -q --depth 1 origin depth-demo
+          for i in 0 2 3 4; do git show origin/depth-demo:pic$i.jpg > /tmp/pics/pic$i.jpg; done
+      - name: Make clips on Modal
+        env:
+          MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
+          MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
+        run: modal run scripts/modal_ltx.py --spec scripts/modal_test_spec.json --outdir modal-test
+      - name: Push result
+        if: always()
+        run: |
+          [ -d modal-test ] || exit 0
+          cd modal-test && git init -q && git checkout -q -b modal-test && git add -A
+          git -c user.name=bot -c user.email=bot@example.com commit -qm "modal test $(date -u +%FT%TZ)"
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" modal-test

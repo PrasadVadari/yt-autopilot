@@ -15,3 +15,4 @@ __pycache__/
 # Claude usage log (written by every run, also by tests)
 data/*.jsonl
 assets/icons/tabler/outline/
+modal-test/

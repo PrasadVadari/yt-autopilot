@@ -1,0 +1,6 @@
+[
+ {"name": "margo_gym", "image": "/tmp/pics/pic0.jpg", "prompt": "A cartoon woman with a black bob haircut in a green blazer stands in a bright gym and talks to the camera, she blinks, moves her head and gestures with one hand, treadmills behind her, the camera slowly pushes in. Flat 2D cartoon illustration, clean outlines, consistent face."},
+ {"name": "street", "image": "/tmp/pics/pic2.jpg", "prompt": "A cartoon winter shopping street at dusk, crowds of shoppers carrying shopping bags walk along the sidewalk, snow falls gently, street lamps glow, the camera slowly moves forward down the street. Flat 2D cartoon illustration."},
+ {"name": "calendars", "image": "/tmp/pics/pic3.jpg", "prompt": "A cartoon woman with curly red hair and round glasses in a mustard cardigan walks past a wall of calendars, she looks surprised and turns her head toward the calendars, the camera tracks sideways with her. Flat 2D cartoon illustration, consistent face."},
+ {"name": "couch", "image": "/tmp/pics/pic4.jpg", "prompt": "A cartoon woman with curly red hair and round glasses sits on a sofa holding a coffee mug, she lifts the mug, takes a sip and smiles, Christmas tree lights twinkle beside her, the camera slowly pushes in. Flat 2D cartoon illustration, consistent face."}
+]
