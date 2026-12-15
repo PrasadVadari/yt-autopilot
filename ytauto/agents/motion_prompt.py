@@ -45,7 +45,7 @@ must match what is said at that moment; never logos or brand marks (a company is
 building-store or building-skyscraper with its name as the label)."""
 
 
-def shots_doc(lang: str) -> str:
+def shots_doc(lang: str, max_pictures: int = 60) -> str:
     """Cinema engine (Prasad 13 Dec): the screen is a film of AI cartoon illustrations that follows the story."""
     money = "₹40,000 / ₹1.2 करोड़" if lang != "en" else "$40,000 / $1.2M"
     words = "Hindi (Devanagari) or Roman Hinglish" if lang != "en" else "English"
@@ -53,8 +53,11 @@ def shots_doc(lang: str) -> str:
     return f"""BEATS = SHOTS. The video is a film of clean cartoon illustrations (like the top faceless finance channels):
 the picture follows the story in real time, sentence by sentence, and the camera always moves. A picture that
 does not match the words loses the viewer, so every shot shows exactly what is being said at that moment.
-EVERY sentence gets a shot; a sentence longer than ~12 words gets a second shot at a later word. Each scene: as
-many beats as sentences or more.
+EVERY sentence gets a beat. PICTURE BUDGET: the free plan draws about {max_pictures} pictures per video, so at
+most {max_pictures} beats in the WHOLE video may be new pictures. Plan them like a film editor: a new picture when
+the story moves (new place, new person, new idea); when a sentence continues the same moment, give its beat
+"keep": true (the same picture stays, the camera keeps moving slowly; no "scene"/"char"/"cast" needed). Never more
+than 3 "keep" beats in a row. Count your new pictures before you answer.
 "at" = index of the narration sentence (0 = first sentence of the scene) when the shot starts.
 "word" = the exact word or number of that sentence at which it starts (for every shot after the first of a scene).
 EVERY "scene" beat has these fields:
@@ -144,7 +147,7 @@ def motionize(prompt: str, lang: str, cinema: bool = False) -> str:
         p = head + (shots_doc(lang) if cinema else beats_doc(lang)) + "\n\n" + RETENTION_RULES
     p = re.sub(r"- Board: draw what is said, when it is said\.[^\n]*\n[^\n]*\n?",
                "- Visuals: every sentence gets a beat that shows exactly what is said at that moment; a number appears "
-               "as a big number or chart when it is spoken; change the picture every 3-5 seconds.\n", p)
+               "as a small card when it is spoken; a new picture when the story moves (picture budget, see BEATS).\n", p)
     p = re.sub(r"Scene 1 board: something big appears at \"at\": 0[^\n]*\n[^\n]*\n",
                "Scene 1 beats: a big number or a punchy headline at \"at\": 0; no empty first second.\n", p)
     p = re.sub(r"4\. Board: every sentence brings something new;[^\n]*\n[^\n]*\n",
@@ -159,6 +162,37 @@ def motionize(prompt: str, lang: str, cinema: bool = False) -> str:
           .replace("Board text (labels, bubbles, text)", "Screen text (beats)")
           .replace("Board numbers must match", "Screen numbers must match"))
     return p
+
+
+def new_picture_beats(script: dict) -> int:
+    """Beats that need a NEW picture: scene beats without keep, and the first beat of every scene."""
+    n = 0
+    for sc in script.get("scenes", []):
+        for i, b in enumerate(sc.get("beats") or []):
+            if not isinstance(b, dict):
+                continue
+            if i == 0 or (b.get("type") == "scene" and not b.get("keep")):
+                n += 1
+    return n
+
+
+def check_pictures(script: dict, max_pictures: int) -> list[str]:
+    n = new_picture_beats(script)
+    if n > max_pictures + 4:
+        return [f"video: {n} new pictures but only about {max_pictures} can be drawn - give "
+                f"{n - max_pictures} beats that continue the same moment \"keep\": true (15 Dec: a picture shown "
+                f"twice looked like a cropped repeat)"]
+    return []
+
+
+def max_pictures(cfg) -> int:
+    """Pictures one video can afford: its neuron share / the cost of one picture (with a small reserve)."""
+    try:
+        from ..aiart import KLEIN, cost
+        per = float(cfg.get("art.max_neurons_per_video", 4800)) if cfg is not None else 4800.0
+        return max(20, int(per // cost(KLEIN, 1024, 512, 1)) - 4)
+    except Exception:
+        return 60
 
 
 def check_beats(sc: dict, nsent: int, cinema: bool = False) -> list[str]:
@@ -183,7 +217,7 @@ def check_beats(sc: dict, nsent: int, cinema: bool = False) -> list[str]:
         if cinema:
             if t not in OVERLAY_TYPES | {"scene"}:
                 p.append(f"scene {sid} beat {i}: type must be scene or one of {sorted(OVERLAY_TYPES)}")
-            if t == "scene" and len(str(b.get("scene") or "").split()) < 8:
+            if t == "scene" and not b.get("keep") and len(str(b.get("scene") or "").split()) < 8:
                 p.append(f"scene {sid} beat {i}: 'scene' must describe the picture in 15-45 English words")
         if t == "number":
             try:

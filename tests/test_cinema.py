@@ -203,3 +203,31 @@ def test_probe_reports_used_up(monkeypatch):
             return R()
     ok, msg = aiart.probe(session=S())
     assert not ok and "used up" in msg
+
+
+def test_same_picture_is_one_continuous_shot_not_a_cropped_repeat(tmp_path):
+    # 15 Dec (Prasad): a picture shown full and then cropped looked like a repeat
+    cfg = load_config(channel="dhande")
+    a, b, _ = _imgs(tmp_path)
+    beats = [{"at": 0, "type": "scene", "img": a}, {"at": 1, "type": "scene", "keep": True},
+             {"at": 2, "type": "scene", "img": b}]
+    sc = cinema.CinemaScene(cfg.fonts_dir, "paper", beats, [(0, 3), (3.2, 6), (6.2, 9)], 9.5, ["a", "b", "c"])
+    s0, s1 = sc.shots[0], sc.shots[1]
+    assert s0.img == s1.img and (s0.g0, s0.g1, s0.move) == (s1.g0, s1.g1, s1.move)
+    assert all(s.move not in cinema.CLOSE for s in sc.shots)
+    # the camera does not jump where the 2nd sentence starts
+    import numpy as np
+    d = np.abs(sc.frame_array(s1.t0 - 0.02).astype(int) - sc.frame_array(s1.t0 + 0.02).astype(int)).mean()
+    assert d < 3
+
+
+def test_picture_budget_rule_and_keep(tmp_path):
+    from ytauto.agents.motion_prompt import check_pictures, new_picture_beats
+    assert "keep" in shots_doc("en") and "60 pictures" in shots_doc("en")
+    sc = {"id": 1, "beats": [{"at": 0, "type": "scene", "scene": "a woman at a shop counter paying with a card"}]
+          + [{"at": i, "type": "scene", "keep": True} for i in range(1, 4)]}
+    assert check_beats(sc, 4, cinema=True) == []                 # keep beats need no picture description
+    many = {"scenes": [{"id": k, "beats": [{"at": 0, "type": "scene"}, {"at": 1, "type": "scene"}]}
+                       for k in range(40)]}
+    assert new_picture_beats(many) == 80 and check_pictures(many, 60)
+    assert new_picture_beats({"scenes": [sc]}) == 1

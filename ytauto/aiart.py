@@ -318,6 +318,8 @@ def make_shots(cfg, script: dict, wd: Path, log=None, attach_only: bool = False)
                 continue
             if i > 0 and str(b.get("type")) in OVERLAY_TYPES and not b.get("new_picture"):
                 continue  # numbers/charts sit on the previous picture (dimmed)
+            if i > 0 and b.get("keep"):
+                continue  # the writer chose: same moment, the picture stays
             cands.append((sc, i, b))
     each = cost(KLEIN, w, h, 1)
     affordable = len(cands) if stop else max(0, int(budget.left() // each))

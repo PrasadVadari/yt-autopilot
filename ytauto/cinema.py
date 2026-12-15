@@ -90,9 +90,6 @@ class CinemaScene:
             mv = str(b.ev.get("camera") or "")
             if mv not in MOVES:
                 mv = MOVES[(i + seed) % len(MOVES)]
-            if self.shots and img is not None and img == self.shots[-1].img and b.type not in OVERLAY_TYPES:
-                # same picture again: cut to a close-up of another part, so it reads as a new shot
-                mv = CLOSE[(i + seed) % len(CLOSE)]
             ov = b if b.type in OVERLAY_TYPES else None
             s = Shot(img, b.t0, mv, b.ev if ov else None)
             s.beat = ov
@@ -112,6 +109,19 @@ class CinemaScene:
             a.t1 = b.t0
         if self.shots:
             self.shots[-1].t1 = self.duration
+        # shots in a row with the same picture: one camera move over all of them (no cut, no cropped repeat);
+        # a long hold pans across the picture so it keeps moving
+        k = 0
+        while k < len(self.shots):
+            j = k
+            while j + 1 < len(self.shots) and self.shots[j + 1].img == self.shots[k].img:
+                j += 1
+            g0, g1, mv = self.shots[k].t0, self.shots[j].t1, self.shots[k].move
+            if g1 - g0 > 9 and mv not in ("pan-left", "pan-right"):
+                mv = ("pan-right", "pan-left")[(k + seed) % 2]
+            for s in self.shots[k:j + 1]:
+                s.g0, s.g1, s.move = g0, g1, mv
+            k = j + 1
         self.has_art = first is not None
         self._cache: dict[str, np.ndarray] = {}
 
@@ -150,8 +160,9 @@ class CinemaScene:
 
     def _shot_frame(self, s: Shot, t: float) -> np.ndarray:
         src = self._prepared(s.img)
-        span = max(0.5, s.t1 - s.t0 + XFADE)
-        q = (t - s.t0 + XFADE / 2) / span
+        g0, g1 = getattr(s, "g0", s.t0), getattr(s, "g1", s.t1)
+        span = max(0.5, g1 - g0 + XFADE)
+        q = (t - g0 + XFADE / 2) / span
         z, ox, oy = _camera(s.move, q)
         H, W = src.shape[:2]
         cw, ch = W / OVER / z, H / OVER / z               # source window that maps to the output frame
