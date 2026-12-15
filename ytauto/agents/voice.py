@@ -65,7 +65,7 @@ class Voice:
         self.speed = float(cfg.get("voice.speed", 0.95))
         self.q_speed = float(cfg.get("voice.question_speed", 1.0))
         self.sent_pause = int(cfg.get("voice.sentence_pause_ms", 260)) / 1000
-        self.scene_pause = int(cfg.get("voice.scene_pause_ms", 420)) / 1000
+        self.scene_pause = int(cfg.get("voice.scene_pause_ms", 600)) / 1000   # 15 Dec: a calm breath between parts
         self.lexicon = cfg.get("voice.lexicon", {}) or {}
         self.mock = bool(cfg.get("voice.mock", False))
         from ..lang import lang
@@ -219,6 +219,7 @@ class Voice:
             cur.append(x)
         if cur:
             chunks.append(cur)
+        takes = []                       # (piece files, words per second) per Gemini request
         try:
             for ci, chunk in enumerate(chunks):
                 if ci:
@@ -250,10 +251,16 @@ class Voice:
                     log.info("gemini chunk %d: cut by %s", ci, "word times" if pieces else "pauses (fallback)")
                 if pieces is None:
                     pieces = split_by_longest_pauses(audio, SR, chunk)
+                paths, secs = [], 0.0
                 for k, (sent, piece) in enumerate(zip(chunk, pieces)):
                     path = cache_dir / f"g{ci:02d}_{k:03d}.wav"
-                    sf.write(path, _trim(piece), SR, subtype="PCM_16")
+                    piece = _trim(piece)
+                    sf.write(path, piece, SR, subtype="PCM_16")
                     self.cache[sent] = path
+                    paths.append(path)
+                    secs += len(piece) / SR
+                takes.append((paths, sum(len(x.split()) for x in chunk) / max(secs, 0.1)))
+            even_pace(takes, log)
             log.info("gemini voice %s: %d sentences in %d requests", self.gemini_voice, len(sents), len(chunks))
             return {"engine": "gemini", "voice": self.gemini_voice, "requests": len(chunks), "sentences": len(sents)}
         except Exception as e:
@@ -410,6 +417,37 @@ def split_at_pauses(wav: np.ndarray, sr: int, parts: list[str]) -> list[np.ndarr
         pieces.append(_trim(wav[prev:c].astype(np.float32), 0.005) if c > prev else np.zeros(int(0.2 * sr), np.float32))
         prev = c
     return pieces
+
+
+def pace_factors(rates: list[float], lo: float = 0.88, hi: float = 1.12) -> list[float]:
+    """Speed factor per Gemini take so every take speaks at the median pace (>1 = faster). Small gaps stay as they
+    are; big corrections are capped so the voice never sounds stretched."""
+    if len(rates) < 2:
+        return [1.0] * len(rates)
+    target = float(np.median(rates))
+    out = []
+    for r in rates:
+        f = target / r if r > 0 else 1.0
+        out.append(1.0 if abs(f - 1) < 0.04 else min(hi, max(lo, f)))
+    return out
+
+
+def even_pace(takes, log_=None) -> list[float]:
+    """15 Dec (Prasad: the joins between parts don't feel smooth): each Gemini request is a separate take, and one
+    take spoke 4.0 words/s while the next spoke 2.9. Time-stretch every take (pitch kept, ffmpeg atempo) to one pace."""
+    import subprocess
+    fs = pace_factors([r for _, r in takes])
+    for (paths, rate), f in zip(takes, fs):
+        if f == 1.0:
+            continue
+        for p in paths:
+            tmp = p.with_name(p.stem + "_pace.wav")
+            r = subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(p), "-filter:a", f"atempo={f:.3f}",
+                                "-ar", str(SR), "-ac", "1", str(tmp)], capture_output=True)
+            if r.returncode == 0 and tmp.exists():
+                tmp.replace(p)
+        (log_ or log).info("voice pace: take at %.2f words/s sped by x%.2f", rate, f)
+    return fs
 
 
 def _trim(a: np.ndarray, thresh: float = 0.01) -> np.ndarray:

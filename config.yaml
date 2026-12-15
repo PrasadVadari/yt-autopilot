@@ -60,7 +60,7 @@ voice:
   question_speed: 1.05
   sentence_pause_ms: 260
   comma_pause_ms: 120
-  scene_pause_ms: 420
+  scene_pause_ms: 600          # 15 Dec: a calm breath between parts (joins felt rushed)
   # Fix pronunciation: written word -> what is spoken
   lexicon:
     "AI": "एआई"

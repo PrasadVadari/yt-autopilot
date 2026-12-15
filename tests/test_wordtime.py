@@ -149,3 +149,12 @@ def test_heard_ratio(monkeypatch):
     monkeypatch.setattr(wordtime, "_model", lambda name: M())
     r = wordtime.heard_ratio(np.zeros(1000, np.float32), 16000, ["Gyms love January.", "Most members never come."])
     assert round(r, 2) == 1.43          # 10 heard / 7 written -> a repeated passage
+
+
+def test_gemini_takes_are_evened_to_one_pace():
+    from ytauto.agents.voice import pace_factors
+    f = pace_factors([2.96, 3.80, 3.2, 3.1])          # 15 Dec Christmas: one take much faster than the others
+    assert f[0] == 1.0 or f[0] > 1                     # slow take sped up a little (or left)
+    assert f[1] < 0.9 and f[1] >= 0.88                 # the fast take slowed down, capped
+    assert f[2] == 1.0 and f[3] == 1.0                 # takes near the middle are not touched
+    assert pace_factors([3.0]) == [1.0]
