@@ -168,3 +168,21 @@ class _B:
 
     def add(self, n):
         self._used += n
+
+
+def test_depth_gives_up_after_one_failed_download(tmp_path, monkeypatch):
+    from ytauto import depth
+    calls = {"n": 0}
+
+    def boom(*a, **k):
+        calls["n"] += 1
+        raise OSError("no network")
+    import requests
+    monkeypatch.setattr(depth, "MODEL", tmp_path / "m.onnx")
+    monkeypatch.setattr(depth, "_sess", None)
+    monkeypatch.setattr(depth, "_broken", "")
+    monkeypatch.setattr(requests, "get", boom)
+    for i in range(5):
+        p = Path(_img(tmp_path, f"p{i}.jpg", "red"))
+        assert depth.estimate(p) is None
+    assert calls["n"] == 1

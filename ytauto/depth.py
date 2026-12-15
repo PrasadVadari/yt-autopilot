@@ -17,21 +17,28 @@ URL = "https://huggingface.co/onnx-community/depth-anything-v2-small/resolve/mai
 MODEL = Path("models/depth_anything_v2_small.onnx")
 SIZE = 518                                   # model input (multiple of 14)
 _sess = None
+_broken = ""          # 16 Dec: one failed download = no depth for the whole run (never retry 100 times)
 
 
 def _session():
-    global _sess
+    global _sess, _broken
+    if _broken:
+        raise RuntimeError(f"depth model unavailable: {_broken}")
     if _sess is None:
-        import onnxruntime as ort
-        if not MODEL.exists():
-            import requests
-            MODEL.parent.mkdir(parents=True, exist_ok=True)
-            r = requests.get(URL, timeout=300)
-            r.raise_for_status()
-            tmp = MODEL.with_suffix(".part")
-            tmp.write_bytes(r.content)
-            tmp.rename(MODEL)
-        _sess = ort.InferenceSession(str(MODEL), providers=["CPUExecutionProvider"])
+        try:
+            import onnxruntime as ort
+            if not MODEL.exists():
+                import requests
+                MODEL.parent.mkdir(parents=True, exist_ok=True)
+                r = requests.get(URL, timeout=(20, 180))
+                r.raise_for_status()
+                tmp = MODEL.with_suffix(".part")
+                tmp.write_bytes(r.content)
+                tmp.rename(MODEL)
+            _sess = ort.InferenceSession(str(MODEL), providers=["CPUExecutionProvider"])
+        except Exception as e:
+            _broken = str(e)[:200]
+            raise
     return _sess
 
 
