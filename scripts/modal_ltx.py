@@ -1,5 +1,5 @@
 """Test (15 Dec, Prasad): can a free open model turn our AI pictures into short MOVING clips?
-Runs LTX-Video image-to-video on a Modal L4 GPU (free $1 credit). Hard cap: 40 min GPU (~$0.53)."""
+Runs LTX-Video image-to-video on a Modal T4 GPU (L4 needs a card) (free $1 credit). Hard cap: 40 min GPU (~$0.53)."""
 import io
 import json
 import pathlib
@@ -16,15 +16,16 @@ image = (modal.Image.debian_slim(python_version="3.11")
 NEG = "worst quality, inconsistent motion, blurry, jittery, distorted, deformed face, extra fingers, text"
 
 
-@app.function(gpu="L4", image=image, volumes={"/cache": cache}, timeout=2400)
+@app.function(gpu="T4", image=image, volumes={"/cache": cache}, timeout=2400)
 def make(jobs: list, steps: int = 40, frames: int = 97):
     import torch
     from diffusers import LTXImageToVideoPipeline
     from diffusers.utils import export_to_video
     from PIL import Image
     t = time.time()
-    pipe = LTXImageToVideoPipeline.from_pretrained("Lightricks/LTX-Video", torch_dtype=torch.bfloat16)
-    pipe.to("cuda")
+    pipe = LTXImageToVideoPipeline.from_pretrained("Lightricks/LTX-Video", torch_dtype=torch.float16)
+    pipe.enable_model_cpu_offload()   # T4 has 16 GB
+    pipe.vae.enable_tiling()
     cache.commit()
     load = time.time() - t
     out = []
