@@ -161,7 +161,8 @@ def fmt_num(v: float, prefix: str = "", suffix: str = "") -> str:
     if abs(v) >= 100 or float(v).is_integer():
         s = f"{int(round(v)):,}"
     elif abs(v) >= 10:
-        s = f"{v:,.1f}"
+        # 16 Dec: the voice says "twenty-two point three six" -> the card must say 22.36, not 22.4
+        s = f"{v:,.2f}".rstrip("0").rstrip(".")
     else:
         s = f"{v:,.2f}".rstrip("0").rstrip(".")
     return f"{prefix}{s}{suffix}"
@@ -316,16 +317,31 @@ class Beat:
         final = fmt_num(v1, str(self.ev.get("prefix", "")), str(self.ev.get("suffix", "")))
         unit = str(self.ev.get("unit", "")).strip()
         sep = "" if unit.upper() in ("K", "M", "B", "T", "%") else " "
+        card = not self.vertical and self.H < 600     # 16 Dec: drawn inside a small glass card in a corner
         size = fit_size(fd, final + (sep + unit if unit else ""), int(self.W * 0.86),
-                        int(self.H * (0.30 if not self.vertical else 0.14)))
+                        int(self.H * (0.40 if card else 0.30 if not self.vertical else 0.14)))
         img = text_img(fd, s + (sep + unit if unit else ""), size, acc)
         pop = 1 + 0.06 * math.sin(math.pi * clamp((lt - 1.1) / 0.25))  # small punch when it lands
-        cy = self.H * 0.5
+        cy = self.H * (0.40 if card else 0.5)
         paste(canvas, img, self.W / 2, cy, scale=(0.7 + 0.3 * ease_back(lt / 0.4)) * pop, alpha=clamp(lt / 0.2))
         label = str(self.ev.get("label", ""))
         if label:
-            ls = fit_size(fd, label, int(self.W * 0.8), int(self.H * (0.06 if not self.vertical else 0.035)), "b")
-            li = text_img(fd, label, ls, WHITE, "b")
+            # 16 Dec: the label was ~15 px inside a card (unreadable on a phone); big enough to read now, and a
+            # long label wraps to two lines instead of running out of the card
+            maxw = int(self.W * 0.88)
+            ls = fit_size(fd, label, maxw, int(self.H * (0.13 if card else 0.06 if not self.vertical else 0.035)), "b",
+                          min_size=12 if card else 28)
+            if card and (text_img(fd, label, ls, WHITE, "b").width > maxw or ls < int(self.H * 0.10)):
+                ls = max(12, int(self.H * 0.095))
+                lines = [" ".join(x) for x in wrap(fd, label.split(), ls, maxw, "b")][:2]
+                parts = [text_img(fd, t, ls, WHITE, "b") for t in lines]
+                li = Image.new("RGBA", (max(x.width for x in parts), sum(x.height for x in parts)), (0, 0, 0, 0))
+                yy = 0
+                for x in parts:
+                    li.alpha_composite(x, ((li.width - x.width) // 2, yy))
+                    yy += x.height
+            else:
+                li = text_img(fd, label, ls, WHITE, "b")
             ql = ease_out((lt - 0.4) / 0.4)
             paste(canvas, li, self.W / 2, cy + img.height / 2 + li.height * 0.9 + 20 * (1 - ql), alpha=ql)
 
@@ -579,6 +595,19 @@ class MotionScene:
             self.beats.append(bt)
         self.beats.sort(key=lambda b: b.t0)
         self.beats[0].t0 = 0.0  # never an empty screen
+        # 16 Dec fast hook: a hook cut too close to its neighbour would be merged away below; move it to the
+        # middle of the free time around it instead (only when both sides then get >= 1.3 s)
+        for k in range(1, len(self.beats)):
+            b = self.beats[k]
+            if not b.ev.get("hook"):
+                continue
+            prev_t = self.beats[k - 1].t0
+            next_t = self.beats[k + 1].t0 if k + 1 < len(self.beats) else self.duration
+            if b.t0 - prev_t < 1.3 or next_t - b.t0 < 1.3:
+                mid = (prev_t + next_t) / 2
+                if mid - prev_t >= 1.3 and next_t - mid >= 1.3:
+                    b.t0 = b.spoken = mid
+        self.beats.sort(key=lambda b: b.t0)
         # a beat shorter than 1.2 s is merged away (too fast to read)
         kept = [self.beats[0]]
         for b in self.beats[1:]:

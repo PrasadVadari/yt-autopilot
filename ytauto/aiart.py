@@ -258,7 +258,7 @@ def thin_overlays(script: dict, keep: int = 8) -> int:
     """At most `keep` number/chart overlays in a video, spread over it; the others become picture shots (their
     picture or a close-up). For scripts written before the 14 Dec rule. Returns how many were turned off."""
     ov = [b for sc in script.get("scenes", []) for b in (sc.get("beats") or [])
-          if isinstance(b, dict) and b.get("type") in OVERLAY_TYPES]
+          if isinstance(b, dict) and b.get("type") in OVERLAY_TYPES and not b.get("tally")]  # running total stays
     if len(ov) <= keep:
         return 0
     step = len(ov) / keep
@@ -269,6 +269,84 @@ def thin_overlays(script: dict, keep: int = 8) -> int:
             b["type"] = "scene"
             off += 1
     return off
+
+
+REACT_PROMPTS = {
+    "shock": "eyes wide and mouth open in shock, both hands raised at shoulder height with open palms",
+    "laugh": "laughing out loud with eyes squeezed shut, both hands resting on her stomach",
+    "eyebrow": "one eyebrow raised with a knowing, skeptical smirk, arms relaxed at her sides",
+    "facepalm": "one hand covering her eyes in disbelief, the other arm relaxed at her side, slight wince",
+    "thinking": "thinking hard, one finger tapping her chin, the other arm folded under it, eyes looking up",
+    "nod": "a warm satisfied smile and a small nod, both hands relaxed at her sides",
+}
+REACT_KINDS = tuple(REACT_PROMPTS)
+
+
+def reaction_prompt(kind: str, desc: str) -> str:
+    return (f"Medium close-up, upper body, of the host reacting straight to the camera: {REACT_PROMPTS[kind]}. The "
+            f"host is the person in image 0 ({desc}). Keep her face, hair and outfit exactly as in image 0. "
+            f"Background: a softly blurred warm room, the face in the right half of the frame. {CLEAN}")
+MAX_TALLY = 6
+MAX_REACT = 6
+
+
+def reactions_dir(cfg) -> Path:
+    return Path(__file__).resolve().parent.parent / "assets" / "reactions" / cfg.channel_id
+
+
+def reaction_path(cfg, kind: str, art_dir: Path | None = None) -> Path | None:
+    """The channel's saved reaction picture, else one made earlier in this video's run."""
+    for p in (reactions_dir(cfg) / f"{kind}.jpg", Path(art_dir) / f"react_{kind}.jpg" if art_dir else None):
+        if p is not None and p.exists():
+            return p
+    return None
+
+
+def wanted_reactions(script: dict) -> list[str]:
+    ks = []
+    for sc in script.get("scenes", []):
+        for b in sc.get("beats") or []:
+            k = str(b.get("react") or "").strip().lower() if isinstance(b, dict) else ""
+            if k in REACT_KINDS and k not in ks:
+                ks.append(k)
+    return ks
+
+
+def prepare_beats(cfg, script: dict, art_dir: Path | None = None) -> dict:
+    """16 Dec story devices (Prasad: hold the viewer). Safe on any script, old or new, and idempotent:
+    - running total: number beats with "tally": true count up from the previous total, all under one label
+      (max 6; extra ones become normal cards)
+    - reactions: a beat with "react": "shock" gets the host's reaction picture (assets/reactions/<channel>/),
+      max 6 per video; unknown kinds or missing pictures are simply dropped."""
+    beats = [b for sc in script.get("scenes", []) for b in (sc.get("beats") or []) if isinstance(b, dict)]
+    rep = {"tally": 0, "react": 0}
+    prev, label = None, ""
+    for b in beats:
+        if not b.get("tally"):
+            continue
+        if b.get("type") != "number" or rep["tally"] >= MAX_TALLY:
+            b.pop("tally", None)
+            continue
+        label = label or str(b.get("label") or "RUNNING TOTAL").upper()[:24]
+        b["label"] = label
+        if prev is not None and "from" not in b:
+            b["from"] = prev
+        try:
+            prev = float(str(b.get("value")).replace(",", "").replace("$", ""))
+        except ValueError:
+            pass
+        rep["tally"] += 1
+    for b in beats:
+        k = str(b.get("react") or "").strip().lower()
+        if not k:
+            continue
+        p = reaction_path(cfg, k, art_dir) if k in REACT_KINDS else None
+        if p is not None and rep["react"] < MAX_REACT and b.get("type") in OVERLAY_TYPES:
+            b["react_img"] = str(p)
+            rep["react"] += 1
+        else:
+            b.pop("react_img", None)
+    return rep
 
 
 def make_shots(cfg, script: dict, wd: Path, log=None, attach_only: bool = False) -> dict:
@@ -324,6 +402,25 @@ def make_shots(cfg, script: dict, wd: Path, log=None, attach_only: bool = False)
                 fail(e)
         cast[str(c["id"])] = (str(c.get("name_en") or c.get("id")).capitalize(), look, cp if cp.exists() else None)
 
+    # 16 Dec: host reaction pictures this script asks for and the channel does not have yet
+    from . import picture_check as _pc
+    for k in wanted_reactions(script):
+        if stop or nref is None or reaction_path(cfg, k, out_dir) is not None:
+            continue
+        rp = out_dir / f"react_{k}.jpg"
+        try:
+            for attempt in range(2):
+                generate(reaction_prompt(k, desc), rp, w=w, h=h, seed=11 + attempt * 1000, refs=[nref],
+                         budget=budget, cache_dir=out_dir / "cache")
+                res = _pc.check(rp) if _pc.enabled() else None
+                if res is None or res["ok"]:
+                    break
+                log and log.info("art: reaction %s flagged %s - redrawing", k, res["problems"])
+            rep["reactions_made"] = rep.get("reactions_made", 0) + 1
+        except ArtUnavailable as e:
+            fail(e)
+    rep.update(prepare_beats(cfg, script, out_dir))
+
     # 14 Dec: the budget ran out two thirds into the video and the rest had no pictures at all. Now: count the
     # pictures we can afford FIRST, give every scene its first picture, spread the rest evenly over the video,
     # and let every other beat reuse the last picture (the cinema engine shows it as a close-up, like a film cut)
@@ -346,10 +443,13 @@ def make_shots(cfg, script: dict, wd: Path, log=None, attach_only: bool = False)
         affordable = max(0, affordable - reserve)
     rep["checked"] = rep["redrawn"] = rep["still_bad"] = 0
     firsts = [k for k, (sc, i, b) in enumerate(cands) if k == 0 or cands[k - 1][0] is not sc]
+    # 16 Dec fast hook: the hook's quick cuts always get their pictures first
+    hooks = [k for k, (sc, i, b) in enumerate(cands) if b.get("hook")]
     if affordable >= len(cands):
         chosen = set(range(len(cands)))
     else:
-        chosen = set(firsts[:affordable])
+        chosen = set(hooks[:affordable])
+        chosen |= set([k for k in firsts if k not in chosen][:max(0, affordable - len(chosen))])
         rest = [k for k in range(len(cands)) if k not in chosen]
         extra = affordable - len(chosen)
         if extra > 0 and rest:

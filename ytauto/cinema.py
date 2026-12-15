@@ -65,6 +65,12 @@ class Shot:
         self.img, self.t0, self.t1, self.move, self.overlay = img, t0, t0, move, overlay
         self.src = None                                   # prepared numpy picture (lazy)
         self.beat = None
+        self.kind = ""                                    # "", "reaction" or "return" (back after a reaction)
+
+
+REACT_AFTER = 1.5     # the number card is on screen this long before the host's reaction cuts in
+REACT_LEN = 1.5       # how long the reaction face stays
+REACT_MIN = 0.9
 
 
 class CinemaScene:
@@ -99,12 +105,20 @@ class CinemaScene:
             ov = b if b.type in OVERLAY_TYPES else None
             s = Shot(img, b.t0, mv, b.ev if ov else None)
             s.beat = ov
+            s.hook = bool(b.ev.get("hook")) and i > 0
             kind = "small" if b.type in ("number", "stamp") else "big"
             cms = self.card_ms[kind]
             s.card_beat = cms.beats[i] if ov is not None and i < len(cms.beats) else None
             s.card_size = self.card_sizes[kind]
-            # lower left first, then upper left: faces are usually in the middle or on the right
-            s.card_side = ("bottom-left", "top-left")[sum(1 for x in self.shots if x.beat is not None) % 2]
+            # lower left first, then upper left: faces are usually in the middle or on the right.
+            # 16 Dec: the running total always sits in the same place (top left), so viewers learn to watch it;
+            # the other cards then stay bottom left
+            if ov is not None and b.ev.get("tally"):
+                s.card_side = "top-left"
+            elif self._has_tally(beats):
+                s.card_side = "bottom-left"
+            else:
+                s.card_side = ("bottom-left", "top-left")[sum(1 for x in self.shots if x.beat is not None) % 2]
             self.shots.append(s)
         # shots before the first picture borrow it (never an empty screen)
         first = next((s.img for s in self.shots if s.img is not None), None)
@@ -115,6 +129,7 @@ class CinemaScene:
             a.t1 = b.t0
         if self.shots:
             self.shots[-1].t1 = self.duration
+        self._insert_reactions()
         # shots in a row with the same picture: one camera move over all of them (no cut, no cropped repeat);
         # a long hold pans across the picture so it keeps moving
         k = 0
@@ -133,6 +148,49 @@ class CinemaScene:
         self._depth: dict[str, np.ndarray | None] = {}
         hw, hh = self.w // 2, self.h // 2                 # parallax maps are built at half size, then scaled up
         self._grid = np.meshgrid(np.arange(hw, dtype=np.float32) * 2 + 0.5, np.arange(hh, dtype=np.float32) * 2 + 0.5)
+
+    @staticmethod
+    def _has_tally(beats) -> bool:
+        return any(isinstance(b, dict) and b.get("tally") and b.get("type") == "number" for b in beats or [])
+
+    def _insert_reactions(self) -> None:
+        """16 Dec (Prasad: hold the viewer, not only camera moves): after a big number the host's face reacts for
+        ~1.5 s (shock, laugh, raised eyebrow...), like a friend reacting, then the story picture comes back.
+        The number card stays on screen through the cut. Needs beat["react_img"] (set by aiart.prepare_beats).
+        The room for it runs until the picture really changes (shots that only continue the same picture count)."""
+        shots, out, i = self.shots, [], 0
+        while i < len(shots):
+            s = shots[i]
+            ev = s.beat.ev if s.beat is not None else {}
+            rimg = ev.get("react_img")
+            rimg = Path(rimg) if rimg and Path(rimg).exists() else None
+            j = i + 1
+            while j < len(shots) and shots[j].img == s.img and shots[j].beat is None:
+                j += 1                                     # same picture continues (keep beats)
+            room_end = shots[j].t0 if j < len(shots) else self.duration
+            card_t0 = max(s.t0, float(getattr(s.beat, "spoken", s.t0))) if s.beat is not None else s.t0
+            tr = card_t0 + REACT_AFTER
+            if rimg is None or s.img is None or room_end - tr < REACT_MIN:
+                out.append(s)                              # no reaction (or no room: never squeeze it)
+                i += 1
+                continue
+            end = min(room_end, tr + REACT_LEN)
+            if room_end - end < 1.0:
+                end = room_end                             # a tiny return shot would flicker: stay on the face
+            s.card_t0, s.t1 = card_t0, tr
+            r = Shot(rimg, tr, "push-in", s.overlay)
+            r.kind, r.t1, r.card_t0 = "reaction", end, card_t0
+            for k in ("beat", "card_beat", "card_size", "card_side"):
+                setattr(r, k, getattr(s, k, None))
+            out += [s, r]
+            if end < room_end:                             # back to the story picture, card still on
+                back = Shot(s.img, end, "pull-out", s.overlay)
+                back.kind, back.t1, back.card_t0 = "return", room_end, card_t0
+                for k in ("beat", "card_beat", "card_size", "card_side"):
+                    setattr(back, k, getattr(s, k, None))
+                out.append(back)
+            i = j                                          # the continuation shots are covered by r / back
+        self.shots = out
 
     # ---- pictures
     def _prepared(self, path: Path) -> np.ndarray:
@@ -229,11 +287,12 @@ class CinemaScene:
         if s.beat is None:
             return frame
         # the overlay (number, chart) starts exactly when its word is spoken, even if the shot started earlier
-        lt = t - max(s.t0, float(getattr(s.beat, "spoken", s.t0)))
+        lt = t - float(getattr(s, "card_t0", None) or max(s.t0, float(getattr(s.beat, "spoken", s.t0))))
         if lt < 0:
             return frame
         e = _ease(min(1.0, lt / 0.35))
-        frame = cv2.convertScaleAbs(frame, alpha=1.0 - 0.18 * e)        # the picture stays visible
+        if s.kind != "reaction":
+            frame = cv2.convertScaleAbs(frame, alpha=1.0 - 0.18 * e)    # the picture stays visible
         card = self._card(s, lt)
         a = card.split()[3].point(lambda v: int(v * e))
         card.putalpha(a)
@@ -276,11 +335,19 @@ class CinemaScene:
         return Image.fromarray(self.frame_array(t))
 
     def sfx_events(self) -> list[dict]:
-        out = []
+        out, seen = [], set()
         for s in self.shots:
-            if s.beat is not None:
-                out += [e for e in s.beat.sfx() if e["kind"] != "swish" and e["t"] < self.duration - 0.2]
-        return out
+            if s.kind == "reaction":
+                out.append({"t": round(s.t0, 3), "kind": "react"})
+            elif s.beat is None and s.overlay is None and getattr(s, "hook", False):
+                out.append({"t": round(s.t0, 3), "kind": "swish"})   # fast hook cuts: a soft swish each
+            if s.beat is not None and id(s.beat) not in seen:
+                seen.add(id(s.beat))                                   # a card split by a reaction sounds once
+                evs = [e for e in s.beat.sfx() if e["kind"] != "swish" and e["t"] < self.duration - 0.2]
+                if s.beat.ev.get("tally"):
+                    evs = [dict(e, kind="chaching") if e["kind"] == "ding" else e for e in evs]
+                out += evs
+        return sorted(out, key=lambda e: e["t"])
 
 
 def render_scene_clip(fonts_dir, theme_name: str, beats: list[dict], sent_times: list[tuple], duration: float,

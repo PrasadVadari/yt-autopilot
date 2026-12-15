@@ -91,6 +91,20 @@ two overlays in a row. A stamp at most once per video.
 - stamp:    {{"type":"stamp","text":"1-2 words (LOSS, MYTH, TRAP, ₹0, 10x)","sub":"optional, max 7 words"}}
 (an overlay beat needs no scene/char: the previous shot's picture stays behind it, dimmed, with a new camera
 move; so overlays also save pictures.) Icons are Tabler names, e.g. {ICON_HINTS}.
+STORY DEVICES (Prasad 16 Dec: the video must HOLD the viewer, not only move the camera):
+- FAST HOOK: in the FIRST scene (the first ~30 seconds) every sentence gets TWO picture beats: the normal one,
+  plus a second {{"type":"scene","at":<same sentence>,"word":"<a word from the middle of that sentence>",
+  "hook":true,"scene":"...","camera":"..."}} with its own new picture, so the picture changes every ~1.5-2 s.
+  Hook beats are never "keep" beats.
+- RUNNING TOTAL: pick ONE number that grows through the story (her bill, the money lost, the total cost) and
+  show it 3-5 times as it grows: {{"type":"number","tally":true,"label":"one fixed label, max 3 words",
+  "value":<the new total>,"prefix":"$","word":"<the spoken word of that total>"}}. Same label every time; it sits
+  in its own corner and counts up from the last total. Running-total beats do not count toward the 8 overlays,
+  but never two overlays in a row.
+- HOST REACTIONS: on the 3-5 biggest surprises add "react": "shock|laugh|eyebrow|facepalm|thinking|nod" to that
+  number/stamp beat (or running-total beat): about 1.5 s after the card appears, the host's face reacts for
+  ~1.5 s, then the story picture returns. Pick the reaction that fits (shock for a scary total, laugh for an
+  absurd fact, eyebrow for a hidden trick, facepalm for a costly mistake). Max 6 per video.
 Film rules: cut like a film: vary the framing from shot to shot (wide, then medium, then close-up); stay in the
 same place for a few shots while the story is there, then move on; the first shot of the video is the most
 striking picture of the story. Numbers as digits only in overlays ({money}); overlay text short and in {words};
@@ -234,6 +248,11 @@ def check_beats(sc: dict, nsent: int, cinema: bool = False) -> list[str]:
                 float(str(b.get("value")).replace(",", ""))
             except (TypeError, ValueError):
                 p.append(f"scene {sid} beat {i}: number value must be a number")
+        if b.get("tally") and t != "number":
+            p.append(f"scene {sid} beat {i}: a running total (tally) must be a number beat")
+        if b.get("react") and str(b.get("react")).lower() not in (
+                "shock", "laugh", "eyebrow", "facepalm", "thinking", "nod"):
+            p.append(f"scene {sid} beat {i}: react must be shock|laugh|eyebrow|facepalm|thinking|nod")
         if t == "bars" and not (2 <= len(b.get("items") or []) <= 5):
             p.append(f"scene {sid} beat {i}: bars need 2-5 items")
         if t == "line" and len(b.get("points") or []) < 3:

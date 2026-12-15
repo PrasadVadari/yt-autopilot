@@ -209,7 +209,7 @@ def check_script(cfg, script: dict, previous: list[str]) -> list[str]:
         # 14 Dec (Prasad): numbers and charts only for the key moments, never all over the story
         from .motion_prompt import OVERLAY_TYPES
         n_ov = sum(1 for sc in scenes for b in (sc.get("beats") or [])
-                   if isinstance(b, dict) and b.get("type") in OVERLAY_TYPES)
+                   if isinstance(b, dict) and b.get("type") in OVERLAY_TYPES and not b.get("tally"))
         if n_ov > 8:
             p.append(f"{n_ov} number/chart overlays - at most 8 per video: keep only THE key number of a moment, "
                      "turn the others into picture shots (type scene)")

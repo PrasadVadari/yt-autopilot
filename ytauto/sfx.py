@@ -67,6 +67,25 @@ def make(kind: str, seed: int = 0) -> np.ndarray:
             out[i] = acc
         out *= np.hanning(n)
         return 0.32 * out / (np.abs(out).max() + 1e-6)
+    if kind == "chaching":
+        # 16 Dec: the running total ticks up = a small cash register: two bright pings + a short bell-like ring
+        n = int(0.55 * SR)
+        t = np.arange(n) / SR
+        x = np.zeros(n, dtype=np.float64)
+        for t0, f in ((0.0, 2093), (0.07, 2637)):
+            m = t >= t0
+            tt = t[m] - t0
+            x[m] += np.sin(2 * np.pi * f * tt) * np.exp(-tt / 0.06)
+        ring = (np.sin(2 * np.pi * 1568 * t) + 0.4 * np.sin(2 * np.pi * 3136 * t)) * _env(n, 0.01, 0.22)
+        x = 0.6 * x + 0.5 * ring
+        return (0.24 * x / (np.abs(x).max() + 1e-6)).astype(np.float32)
+    if kind == "react":
+        # a soft low "bloop" under the host's reaction face (not a cartoon boing)
+        n = int(0.16 * SR)
+        t = np.arange(n) / SR
+        f = 320 + 260 * t / t[-1]
+        x = np.sin(2 * np.pi * np.cumsum(f) / SR) * _env(n, 0.004, 0.05)
+        return (0.30 * x).astype(np.float32)
     return np.zeros(1, dtype=np.float32)
 
 

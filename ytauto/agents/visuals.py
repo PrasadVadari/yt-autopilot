@@ -639,8 +639,9 @@ def run_whiteboard(cfg, script: dict, voice: dict, wd: Path, out: Path) -> dict:
         art_rep = aiart.make_shots(cfg, script, wd, log)
         if cfg.get("art.parallax", True):
             from ytauto import depth
-            art_rep["depth"] = depth.estimate_all([b.get("img") for sc in script.get("scenes", [])
-                                                   for b in (sc.get("beats") or []) if isinstance(b, dict)], log)
+            art_rep["depth"] = depth.estimate_all([p for sc in script.get("scenes", [])
+                                                   for b in (sc.get("beats") or []) if isinstance(b, dict)
+                                                   for p in (b.get("img"), b.get("react_img"))], log)
         log.info("art: %s", art_rep)
     for sc in script["scenes"]:
         sid = sc["id"]

@@ -1,0 +1,170 @@
+"""16 Dec (Prasad: hold the viewer): fast hook, running total, host reactions, sounds."""
+from pathlib import Path
+
+import numpy as np
+from PIL import Image
+
+from ytauto import aiart, cinema, sfx
+from ytauto.agents.motion_prompt import check_beats, shots_doc
+from ytauto.config import load_config
+
+
+def _img(tmp_path, name, color):
+    p = tmp_path / name
+    Image.new("RGB", (1024, 512), color).save(p)
+    return str(p)
+
+
+def test_running_total_counts_up_under_one_label_and_is_not_thinned():
+    cfg = load_config(channel="receipt-math")
+    beats = [{"at": 0, "type": "number", "tally": True, "value": 890, "label": "Maya's bill"},
+             {"at": 1, "type": "number", "value": 4.2, "suffix": "%"},
+             {"at": 2, "type": "number", "tally": True, "value": 1018, "label": "other label"},
+             {"at": 3, "type": "scene", "tally": True, "scene": "x"}]
+    script = {"scenes": [{"id": 1, "beats": beats}]}
+    rep = aiart.prepare_beats(cfg, script)
+    assert rep["tally"] == 2
+    assert beats[2]["from"] == 890 and beats[2]["label"] == "MAYA'S BILL" and beats[0]["label"] == "MAYA'S BILL"
+    assert "tally" not in beats[3]                                    # a tally must be a number
+    many = {"scenes": [{"id": 1, "beats": [{"type": "number", "value": i} for i in range(12)]
+                        + [{"type": "number", "value": 99, "tally": True}]}]}
+    aiart.thin_overlays(many, 8)
+    assert many["scenes"][0]["beats"][-1]["type"] == "number"           # running total survives thinning
+
+
+def test_reaction_attached_only_when_picture_exists(tmp_path, monkeypatch):
+    cfg = load_config(channel="receipt-math")
+    monkeypatch.setattr(aiart, "reactions_dir", lambda c: tmp_path)
+    _img(tmp_path, "shock.jpg", "white")
+    beats = [{"type": "number", "value": 1, "react": "shock"}, {"type": "number", "value": 2, "react": "laugh"},
+             {"type": "number", "value": 3, "react": "dance"}]
+    rep = aiart.prepare_beats(cfg, {"scenes": [{"id": 1, "beats": beats}]})
+    assert rep["react"] == 1 and beats[0]["react_img"].endswith("shock.jpg")
+    assert "react_img" not in beats[1] and "react_img" not in beats[2]
+    assert aiart.wanted_reactions({"scenes": [{"beats": beats}]}) == ["shock", "laugh"]
+    art = tmp_path / "art"
+    art.mkdir()
+    _img(art, "react_laugh.jpg", "white")                               # made earlier in this run
+    aiart.prepare_beats(cfg, {"scenes": [{"id": 1, "beats": beats}]}, art)
+    assert beats[1]["react_img"].endswith("react_laugh.jpg")
+
+
+def test_reaction_cut_keeps_the_card_and_comes_back(tmp_path):
+    cfg = load_config(channel="dhande")
+    a, b, r = _img(tmp_path, "a.jpg", "red"), _img(tmp_path, "b.jpg", "blue"), _img(tmp_path, "r.jpg", "white")
+    beats = [{"at": 0, "type": "scene", "img": a},
+             {"at": 1, "type": "number", "value": 890, "prefix": "$", "react": "shock", "react_img": r},
+             {"at": 2, "type": "scene", "img": b}]
+    sc = cinema.CinemaScene(cfg.fonts_dir, "paper", beats, [(0, 3), (3.2, 9), (9.2, 12)], 12.5, ["a", "b", "c"])
+    kinds = [(s.kind, Path(s.img).name) for s in sc.shots]
+    assert kinds == [("", "a.jpg"), ("", "a.jpg"), ("reaction", "r.jpg"), ("return", "a.jpg"), ("", "b.jpg")]
+    card, react, back = sc.shots[1], sc.shots[2], sc.shots[3]
+    assert abs(react.t0 - (card.card_t0 + cinema.REACT_AFTER)) < 1e-6 and react.t1 - react.t0 <= cinema.REACT_LEN + 1e-6
+    f = sc.frame_array(react.t0 + 0.6)
+    assert f[540, 1500].mean() > 200                                    # the white reaction face is on screen
+    assert f[1000, 200].mean() < 200                                    # and the card is still drawn (dark glass)
+    ev = sc.sfx_events()
+    assert [e["kind"] for e in ev].count("react") == 1
+    assert [e["kind"] for e in ev].count("ding") == 1                   # the card sounds once, not 3 times
+
+
+def test_no_reaction_when_the_shot_is_too_short(tmp_path):
+    cfg = load_config(channel="dhande")
+    a, b, r = _img(tmp_path, "a.jpg", "red"), _img(tmp_path, "b.jpg", "blue"), _img(tmp_path, "r.jpg", "white")
+    beats = [{"at": 0, "type": "scene", "img": a},
+             {"at": 1, "type": "number", "value": 5, "react": "shock", "react_img": r},
+             {"at": 2, "type": "scene", "img": b}]
+    sc = cinema.CinemaScene(cfg.fonts_dir, "paper", beats, [(0, 3), (3.2, 5.0), (5.2, 8)], 8.5, ["a", "b", "c"])
+    assert all(s.kind == "" for s in sc.shots)
+
+
+def test_tally_sits_top_left_and_rings_the_register(tmp_path):
+    cfg = load_config(channel="dhande")
+    a = _img(tmp_path, "a.jpg", "red")
+    beats = [{"at": 0, "type": "scene", "img": a}, {"at": 1, "type": "number", "value": 890, "tally": True,
+                                                    "label": "MAYA'S BILL"},
+             {"at": 2, "type": "number", "value": 4}]
+    sc = cinema.CinemaScene(cfg.fonts_dir, "paper", beats, [(0, 3), (3.2, 6), (6.2, 9)], 9.5, ["a", "b", "c"])
+    sides = [s.card_side for s in sc.shots if s.beat is not None]
+    assert sides == ["top-left", "bottom-left"]
+    kinds = [e["kind"] for e in sc.sfx_events()]
+    assert "chaching" in kinds and kinds.count("ding") == 1
+    for k in ("chaching", "react"):
+        x = sfx.make(k)
+        assert 0.05 < np.abs(x).max() <= 0.35                              # quiet, under the voice
+
+
+def test_hook_pictures_are_drawn_first_and_rules_are_in_the_prompt(tmp_path):
+    d = shots_doc("en", 110)
+    assert "FAST HOOK" in d and "RUNNING TOTAL" in d and "HOST REACTIONS" in d
+    sc = {"id": 1, "beats": [{"at": 0, "type": "number", "value": 5, "tally": True},
+                             {"at": 0, "type": "number", "value": 5, "react": "dance"}]}
+    probs = check_beats(sc, 1, cinema=True)
+    assert any("react must be" in p for p in probs)
+
+
+def test_reaction_uses_the_time_the_same_picture_keeps_going(tmp_path):
+    cfg = load_config(channel="dhande")
+    a, b, r = _img(tmp_path, "a.jpg", "red"), _img(tmp_path, "b.jpg", "blue"), _img(tmp_path, "r.jpg", "white")
+    beats = [{"at": 0, "type": "scene", "img": a},
+             {"at": 1, "type": "number", "value": 5, "react": "shock", "react_img": r},
+             {"at": 2, "type": "scene", "keep": True},
+             {"at": 3, "type": "scene", "img": b}]
+    sc = cinema.CinemaScene(cfg.fonts_dir, "paper", beats, [(0, 3), (3.2, 5.0), (5.2, 9), (9.2, 12)], 12.5,
+                            ["a", "b", "c", "d"])
+    r_shot = [s for s in sc.shots if s.kind == "reaction"][0]
+    assert abs((r_shot.t1 - r_shot.t0) - cinema.REACT_LEN) < 1e-6         # full length, not squeezed to 0.9 s
+    assert [s.kind for s in sc.shots][-2:] == ["return", ""]
+
+
+def test_make_shots_plans_hook_first_makes_reactions_once_and_redraws_flagged(tmp_path, monkeypatch):
+    from ytauto import picture_check
+    cfg = load_config(channel="receipt-math")
+    made = []
+
+    def fake_generate(prompt, out, **k):
+        out = Path(out)
+        out.parent.mkdir(parents=True, exist_ok=True)
+        Image.new("RGB", (64, 32), "white").save(out)
+        made.append((out.name, prompt))
+        k["budget"].add(aiart.cost(aiart.KLEIN, 1024, 512, 1)) if hasattr(k.get("budget"), "add") else None
+        return out
+    monkeypatch.setattr(aiart, "enabled", lambda: True)
+    monkeypatch.setattr(aiart, "generate", fake_generate)
+    monkeypatch.setattr(aiart, "reactions_dir", lambda c: tmp_path / "none")
+    monkeypatch.setattr(picture_check, "enabled", lambda: True)
+    calls = {"n": 0}
+
+    def fake_check(p, **k):
+        calls["n"] += 1
+        bad = Path(p).name == "s002_00.jpg"                              # first look at this one: third hand
+        return {"ok": not bad, "problems": ["extra_limbs"] if bad else [], "raw": {}, "model": "x"}
+    monkeypatch.setattr(picture_check, "check", fake_check)
+    beats1 = [{"at": i, "type": "scene", "scene": f"normal shot number {i} of the story in a room"} for i in range(6)]
+    beats1 += [{"at": i, "type": "scene", "hook": True, "word": "x", "scene": f"hook shot {i} quick cut in a room"}
+               for i in range(6)]
+    beats2 = [{"at": 0, "type": "scene", "scene": "second scene first picture in a kitchen with a woman"},
+              {"at": 1, "type": "number", "value": 890, "tally": True, "react": "shock"}]
+    script = {"scenes": [{"id": 1, "beats": beats1}, {"id": 2, "beats": beats2}]}
+    # budget for only 9 pictures: the 6 hook cuts + scene firsts must win
+    monkeypatch.setattr(aiart, "Budget", lambda path, limit: _B(9 * aiart.cost(aiart.KLEIN, 1024, 512, 1) + 1))
+    rep = aiart.make_shots(cfg, script, tmp_path)
+    names = [n for n, _ in made]
+    assert "react_shock.jpg" in names and names.count("react_shock.jpg") == 1
+    assert all(b.get("img") for b in beats1 if b.get("hook"))         # every hook cut got its own picture
+    assert beats2[0].get("img") and beats2[1]["react_img"].endswith("react_shock.jpg")
+    assert rep["redrawn"] == 1 and any(n == "s002_00_v2.jpg" for n in names)
+
+
+class _B:
+    def __init__(self, left):
+        self._left, self._used = left, 0.0
+
+    def left(self):
+        return self._left - self._used
+
+    def _load(self):
+        return {"used": self._used}
+
+    def add(self, n):
+        self._used += n

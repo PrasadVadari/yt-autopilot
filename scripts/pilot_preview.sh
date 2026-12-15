@@ -12,6 +12,7 @@ for pct in 2 8 15 25 35 45 55 65 75 85 95; do
 done
 cp "$wd/thumbnail.jpg" "$wd/script.json" "$wd/seo.json" "$wd/pilot_report.json" "$out/" 2>/dev/null || true
 cp "$wd/voice.json" "$wd/inspection.json" "$out/" 2>/dev/null || true
+cp "$wd"/art/react_*.jpg "$out/" 2>/dev/null || true   # 16 Dec: new host reaction pictures, kept for later videos
 # a small copy of the whole video to watch (720p)
 ffmpeg -loglevel error -y -i "$wd/final.mp4" -vf scale=1280:-2 -c:v libx264 -preset veryfast -crf 30 \
   -c:a aac -b:a 96k -movflags +faststart "$out/preview.mp4" || true
