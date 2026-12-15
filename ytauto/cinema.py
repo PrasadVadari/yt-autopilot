@@ -22,6 +22,12 @@ OVERLAY_TYPES = {"number", "bars", "line", "versus", "list", "stamp"}
 MOVES = ("push-in", "pan-right", "pull-out", "pan-left", "rise", "push-in-left")
 CLOSE = ("close-left", "close-right", "close-center")
 XFADE = 0.5          # dissolve between shots, seconds
+# 2.5D camera (15 Dec): needs <picture>_depth.png from ytauto/depth.py; per move: (sideways, zoom, up/down) strength
+PARALLAX = True
+PAR_SHIFT = 0.045    # near vs far shift over a whole shot, share of the view width
+PAR_ZOOM = -0.10     # push-in: near things grow up to 10% more than far things (negative = magnify near)
+PAR_MOVES = {"pan-right": (1.0, 0.0, 0.0), "pan-left": (-1.0, 0.0, 0.0), "push-in": (0.35, 1.0, 0.0),
+             "push-in-left": (-0.6, 0.8, 0.0), "pull-out": (0.35, -1.0, 0.0), "rise": (0.0, 0.0, -1.0)}
 OVER = 1.16          # picture is drawn this much larger than the frame so the camera can move inside it
 
 
@@ -124,6 +130,9 @@ class CinemaScene:
             k = j + 1
         self.has_art = first is not None
         self._cache: dict[str, np.ndarray] = {}
+        self._depth: dict[str, np.ndarray | None] = {}
+        hw, hh = self.w // 2, self.h // 2                 # parallax maps are built at half size, then scaled up
+        self._grid = np.meshgrid(np.arange(hw, dtype=np.float32) * 2 + 0.5, np.arange(hh, dtype=np.float32) * 2 + 0.5)
 
     # ---- pictures
     def _prepared(self, path: Path) -> np.ndarray:
@@ -142,6 +151,13 @@ class CinemaScene:
                 im = cv2.addWeighted(im, 1.35, blur, -0.35, 0)
             y, x = (im.shape[0] - H) // 2, (im.shape[1] - W) // 2
             self._cache[key] = np.ascontiguousarray(im[y:y + H, x:x + W])
+            self._depth[key] = None
+            dp = path.with_name(path.stem + "_depth.png")
+            if PARALLAX and not self.vertical and dp.exists():
+                d = cv2.imread(str(dp), cv2.IMREAD_GRAYSCALE)
+                if d is not None:
+                    d = cv2.resize(d, (im.shape[1], im.shape[0]), interpolation=cv2.INTER_LINEAR)
+                    self._depth[key] = np.ascontiguousarray(d[y:y + H, x:x + W]).astype(np.float32) / 255.0 - 0.5
         return self._cache[key]
 
     def _vertical_canvas(self, im: np.ndarray) -> np.ndarray:
@@ -169,8 +185,27 @@ class CinemaScene:
         cx = W / 2 + ox * (W - cw) / 2
         cy = H / 2 + oy * (H - ch) / 2
         sx = self.w / cw
+        dep = self._depth.get(str(s.img))
+        if dep is not None:
+            return self._parallax(src, dep, s.move, q, cx, cy, cw, sx)
         m = np.float32([[sx, 0, -(cx - cw / 2) * sx], [0, sx, -(cy - ch / 2) * sx]])
         return cv2.warpAffine(src, m, (self.w, self.h), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+
+    def _parallax(self, src, dep, move, q, cx, cy, cw, sx) -> np.ndarray:
+        """2.5D: near things (people) shift / grow a little more than far things while the camera moves."""
+        lat, zk, vert = PAR_MOVES.get(move, (0.3, 0.0, 0.0))
+        e = _ease(q) - 0.5
+        ch = self.h / sx
+        U, V = self._grid
+        X0 = (cx - cw / 2) + U / sx
+        Y0 = (cy - ch / 2) + V / sx
+        D = cv2.remap(dep, X0, Y0, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+        k = zk * (e + 0.5) * PAR_ZOOM
+        X = X0 + D * (lat * e * PAR_SHIFT * cw + k * (X0 - cx))
+        Y = Y0 + D * (vert * e * PAR_SHIFT * ch + k * (Y0 - cy))
+        X = cv2.resize(X, (self.w, self.h), interpolation=cv2.INTER_LINEAR)
+        Y = cv2.resize(Y, (self.w, self.h), interpolation=cv2.INTER_LINEAR)
+        return cv2.remap(src, X, Y, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
 
     def _card(self, s: Shot, lt: float) -> Image.Image:
         """Glass card: dark translucent rounded box, thin light border, soft shadow; the beat drawn inside."""

@@ -1,0 +1,27 @@
+name: Depth demo
+# 2.5D camera test on real pictures (frames from the review previews). Result -> branch depth-demo.
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+        with:
+          full: "false"
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+      - name: Pictures
+        run: |
+          mkdir -p /tmp/pics
+          git fetch -q --depth 1 origin review-previews-receipt-math review-previews-money-behind-brands
+          for f in frame_25 frame_75 frame_95; do git show origin/review-previews-receipt-math:$f.jpg > /tmp/pics/rm_$f.jpg; done
+          for f in frame_02 frame_55; do git show origin/review-previews-money-behind-brands:$f.jpg > /tmp/pics/mbb_$f.jpg; done
+      - run: python scripts/depth_demo.py /tmp/pics/*.jpg
+      - name: Push result
+        run: |
+          cd depth-demo && git init -q && git checkout -q -b depth-demo && git add -A
+          git -c user.name=bot -c user.email=bot@example.com commit -qm "depth demo $(date -u +%FT%TZ)"
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" depth-demo
