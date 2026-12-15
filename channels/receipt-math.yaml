@@ -134,7 +134,7 @@ quality:
   - can't lose
 limits:
   max_long_videos_per_week: 7     # 13 Dec: one a day while we focus on 2 channels
-  skip_nights: ['2026-12-15', '2026-12-16']   # remakes: 15 Dec first two videos, 16 Dec the two made without pictures
+  skip_nights: ['2026-12-15', '2026-12-16', '2026-12-17']   # remakes use the free pictures: 16 Dec Christmas+Gym, 17 Dec China EV+$100K
   min_hours_between_videos: 18    # a video every night (24 h apart); 30 h would skip every second night
 
 # Cinema engine (13 Dec): narrator character chosen by Prasad; picture of it in assets/characters/receipt-math.jpg
