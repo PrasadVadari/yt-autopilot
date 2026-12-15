@@ -85,14 +85,11 @@ auth:
 production:
   style: v3
   shorts_per_video: 1              # 2 channels a night: 2 long + 2 Shorts fit YouTube's 10,000 API units
-  days:                            # 13 Dec 18:47: Prasad wants videos as fast as possible -> every night
-  - Mon
-  - Tue
-  - Wed
-  - Thu
-  - Fri
-  - Sat
+  days:                            # 15 Dec Prasad: ONE video a day (channels take turns) -> ~120 pictures, every sentence its own
   - Sun
+  - Tue
+  - Thu
+  - Sat
   target_minutes:                  # 14 Dec Prasad: 6-7 min so EVERY sentence gets its own AI picture
   - 6
   - 7
@@ -124,7 +121,7 @@ look:
 quality:
   min_scenes: 14
   max_scenes: 28
-  min_words: 1000                  # ~95 shots -> ~65 new pictures (2 videos share the free 130/day)
+  min_words: 1000                  # ~90 sentences -> every sentence its own picture (one video a day)
   max_words: 1150
   banned_phrases:
   - buy now
@@ -133,12 +130,12 @@ quality:
   - 'financial advice:'
   - can't lose
 limits:
-  max_long_videos_per_week: 7     # 13 Dec: one a day while we focus on 2 channels
-  skip_nights: ['2026-12-15', '2026-12-16', '2026-12-17']   # remakes use the free pictures: 16 Dec Christmas+Gym, 17 Dec China EV+$100K
+  max_long_videos_per_week: 4     # 15 Dec: channels take turns, one video a day in total
+  skip_nights: ['2026-12-15', '2026-12-16', '2026-12-17', '2026-12-18', '2026-12-19']   # afternoon remakes use the pictures: 16 Christmas, 17 Gym, 18 $100K, 19 China EV
   min_hours_between_videos: 18    # a video every night (24 h apart); 30 h would skip every second night
 
 # Cinema engine (13 Dec): narrator character chosen by Prasad; picture of it in assets/characters/receipt-math.jpg
 art:
   character_desc: "a cheerful American woman around 30, curly auburn hair in a ponytail, round glasses, mustard yellow cardigan over a white t-shirt, dark jeans"
   character_ref: assets/characters/receipt-math.jpg
-  max_neurons_per_video: 4800       # both focus channels share each night's free 10,000
+  max_neurons_per_video: 9000       # 15 Dec: one video a day gets the whole free 10,000 (~116 pictures)

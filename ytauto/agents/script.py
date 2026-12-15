@@ -353,7 +353,9 @@ def run(cfg, db, claude, vid: int) -> dict:
     motion = is_motion(cfg) and is_v3(cfg)
     lang = "en" if english else "hi"
     cine = is_cinema(cfg)
-    mz = (lambda x: motionize(x, lang, cine)) if motion else (lambda x: x)
+    from .motion_prompt import max_pictures
+    mpics = max_pictures(cfg)
+    mz = (lambda x: motionize(x, lang, cine, mpics)) if motion else (lambda x: x)
     draft = claude.ask("script", mz(prompt), tools=["WebSearch", "WebFetch"], max_turns=60)
     write_json(wd / "script_draft.json", draft)
     reviewed = claude.ask("critic", mz(critic_prompt_en(draft) if english else critic_prompt(draft, is_v3(cfg))),

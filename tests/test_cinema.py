@@ -231,3 +231,14 @@ def test_picture_budget_rule_and_keep(tmp_path):
                        for k in range(40)]}
     assert new_picture_beats(many) == 80 and check_pictures(many, 60)
     assert new_picture_beats({"scenes": [sc]}) == 1
+
+
+def test_one_video_a_day_gets_the_whole_picture_budget():
+    from ytauto.agents.motion_prompt import max_pictures
+    for ch in ("money-behind-brands", "receipt-math"):
+        cfg = load_config(channel=ch)
+        assert max_pictures(cfg) >= 110
+    assert "116 pictures" in motionize("x BOARD = what the pen y", "en", True, 116)
+    a = load_config(channel="money-behind-brands").get("production.days")
+    b = load_config(channel="receipt-math").get("production.days")
+    assert not set(a) & set(b) and len(set(a) | set(b)) == 7     # the two channels take turns, a video every day

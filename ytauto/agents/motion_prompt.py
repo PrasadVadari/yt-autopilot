@@ -136,7 +136,7 @@ def is_cinema(cfg) -> bool:
     return str(cfg.get("production.visual", "board")) == "cinema"
 
 
-def motionize(prompt: str, lang: str, cinema: bool = False) -> str:
+def motionize(prompt: str, lang: str, cinema: bool = False, max_pics: int = 60) -> str:
     """Turns a v3 (whiteboard) script / critic / retention prompt into the motion-infographic (or cinema) version."""
     p = prompt
     p = p.replace('"board": [ {"at": 0, "type": "...", ...}, ... ]',
@@ -144,7 +144,7 @@ def motionize(prompt: str, lang: str, cinema: bool = False) -> str:
     if "BOARD = what the pen" in p:
         head, _, tail = p.partition("BOARD = what the pen")
         # the board documentation runs to the end of the schema doc (end of the prompt)
-        p = head + (shots_doc(lang) if cinema else beats_doc(lang)) + "\n\n" + RETENTION_RULES
+        p = head + (shots_doc(lang, max_pics) if cinema else beats_doc(lang)) + "\n\n" + RETENTION_RULES
     p = re.sub(r"- Board: draw what is said, when it is said\.[^\n]*\n[^\n]*\n?",
                "- Visuals: every sentence gets a beat that shows exactly what is said at that moment; a number appears "
                "as a small card when it is spoken; a new picture when the story moves (picture budget, see BEATS).\n", p)
