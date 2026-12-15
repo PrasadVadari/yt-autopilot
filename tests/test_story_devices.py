@@ -186,3 +186,22 @@ def test_depth_gives_up_after_one_failed_download(tmp_path, monkeypatch):
         p = Path(_img(tmp_path, f"p{i}.jpg", "red"))
         assert depth.estimate(p) is None
     assert calls["n"] == 1
+
+
+def test_a_card_right_after_a_picture_is_never_dropped_and_stays_readable(tmp_path):
+    # 16 Dec: the $1,018 running total came 0.7 s after the scene's first picture and was merged away
+    cfg = load_config(channel="dhande")
+    a, b = _img(tmp_path, "a.jpg", "red"), _img(tmp_path, "b.jpg", "blue")
+    beats = [{"at": 0, "type": "scene", "img": a},
+             {"at": 0, "type": "number", "value": 1018, "tally": True, "word": "thousand"},
+             {"at": 1, "type": "scene", "img": b}]
+    words = [{"w": "She", "s": 0.0, "e": 0.2}, {"w": "$1", "s": 0.6, "e": 0.8}, {"w": ",018", "s": 0.8, "e": 1.0},
+             {"w": "Next", "s": 2.2, "e": 2.5}]
+    sc = cinema.CinemaScene(cfg.fonts_dir, "paper", beats, [(0, 2.0), (2.2, 8)], 8.5, ["She paid 1018.", "Next."],
+                            words=words)
+    cards = [s for s in sc.shots if s.beat is not None]
+    assert cards and abs(cards[0].t0 - 1.2) < 1e-6                     # moved, not dropped
+    held = [s for s in cards if getattr(s, "held", False)]
+    assert held and abs(held[0].card_until - (cards[0].card_t0 + cinema.CARD_MIN)) < 1e-6
+    f_on, f_off = sc.frame_array(cards[0].card_t0 + 2.5), sc.frame_array(cards[0].card_t0 + cinema.CARD_MIN + 1.0)
+    assert f_on[1000, 150].mean() < 100 and f_off[1000, 150, 2] > 200  # card over blue, then gone (blue again)

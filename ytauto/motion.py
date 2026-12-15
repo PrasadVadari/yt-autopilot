@@ -610,8 +610,19 @@ class MotionScene:
         self.beats.sort(key=lambda b: b.t0)
         # a beat shorter than 1.2 s is merged away (too fast to read)
         kept = [self.beats[0]]
+        cards = ("number", "bars", "line", "versus", "list", "stamp")
         for b in self.beats[1:]:
-            if b.t0 - kept[-1].t0 >= 1.2:
+            # after a card the picture may change sooner (the card stays on screen over it, see cinema)
+            gap = 0.9 if kept[-1].type in cards and b.type not in cards else 1.2
+            if b.t0 - kept[-1].t0 >= gap:
+                kept.append(b)
+            elif b.type in ("number", "bars", "line", "versus", "list", "stamp") \
+                    and kept[-1].type not in ("number", "bars", "line", "versus", "list", "stamp") \
+                    and kept[-1].t0 + 1.2 < self.duration - 1.0:
+                # 16 Dec: a number card right after a picture used to be merged away (the $1,018 running total
+                # vanished). A card is never dropped: it comes 1.2 s after the picture instead
+                b.t0 = kept[-1].t0 + 1.2
+                b.spoken = max(float(getattr(b, "spoken", b.t0)), b.t0)
                 kept.append(b)
         self.beats = kept
         for a, b in zip(self.beats, self.beats[1:]):

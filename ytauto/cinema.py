@@ -71,6 +71,7 @@ class Shot:
 REACT_AFTER = 1.5     # the number card is on screen this long before the host's reaction cuts in
 REACT_LEN = 1.5       # how long the reaction face stays
 REACT_MIN = 0.9
+CARD_MIN = 3.0        # a number card stays at least this long (over the next picture too)
 
 
 class CinemaScene:
@@ -129,6 +130,7 @@ class CinemaScene:
             a.t1 = b.t0
         if self.shots:
             self.shots[-1].t1 = self.duration
+        self._hold_cards()
         self._insert_reactions()
         # shots in a row with the same picture: one camera move over all of them (no cut, no cropped repeat);
         # a long hold pans across the picture so it keeps moving
@@ -153,6 +155,22 @@ class CinemaScene:
     def _has_tally(beats) -> bool:
         return any(isinstance(b, dict) and b.get("tally") and b.get("type") == "number" for b in beats or [])
 
+    def _hold_cards(self) -> None:
+        """16 Dec: a card cut off by the next picture after 1.7 s can't be read. Keep it on screen for at least
+        CARD_MIN seconds, over the next picture(s) too, unless another card comes first."""
+        for i, s in enumerate(self.shots):
+            if s.beat is None or getattr(s, "card_t0", None) is not None:
+                continue
+            card_t0 = max(s.t0, float(getattr(s.beat, "spoken", s.t0)))
+            s.card_t0 = card_t0
+            for nxt in self.shots[i + 1:]:
+                if nxt.t0 >= card_t0 + CARD_MIN or nxt.beat is not None:
+                    break
+                nxt.beat, nxt.overlay, nxt.card_t0, nxt.held = s.beat, s.overlay, card_t0, True
+                nxt.card_until = max(card_t0 + CARD_MIN, s.t1)   # then it fades away on the new picture
+                for k in ("card_beat", "card_size", "card_side"):
+                    setattr(nxt, k, getattr(s, k, None))
+
     def _insert_reactions(self) -> None:
         """16 Dec (Prasad: hold the viewer, not only camera moves): after a big number the host's face reacts for
         ~1.5 s (shock, laugh, raised eyebrow...), like a friend reacting, then the story picture comes back.
@@ -161,11 +179,11 @@ class CinemaScene:
         shots, out, i = self.shots, [], 0
         while i < len(shots):
             s = shots[i]
-            ev = s.beat.ev if s.beat is not None else {}
+            ev = s.beat.ev if s.beat is not None and not getattr(s, "held", False) else {}
             rimg = ev.get("react_img")
             rimg = Path(rimg) if rimg and Path(rimg).exists() else None
             j = i + 1
-            while j < len(shots) and shots[j].img == s.img and shots[j].beat is None:
+            while j < len(shots) and shots[j].img == s.img and (shots[j].beat is None or getattr(shots[j], "held", False)):
                 j += 1                                     # same picture continues (keep beats)
             room_end = shots[j].t0 if j < len(shots) else self.duration
             card_t0 = max(s.t0, float(getattr(s.beat, "spoken", s.t0))) if s.beat is not None else s.t0
@@ -291,6 +309,11 @@ class CinemaScene:
         if lt < 0:
             return frame
         e = _ease(min(1.0, lt / 0.35))
+        until = getattr(s, "card_until", None)
+        if until is not None:                              # a held card fades out after its minimum time
+            e *= _ease(min(1.0, max(0.0, (until + 0.35 - t) / 0.35)))
+            if e <= 0.001:
+                return frame
         if s.kind != "reaction":
             frame = cv2.convertScaleAbs(frame, alpha=1.0 - 0.18 * e)    # the picture stays visible
         card = self._card(s, lt)
