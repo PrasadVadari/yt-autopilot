@@ -189,3 +189,17 @@ def test_thin_overlays_keeps_eight_spread_out():
     assert aiart.thin_overlays(script, 8) == 12
     kept = [sc["id"] for sc in script["scenes"] if sc["beats"][0]["type"] == "number"]
     assert len(kept) == 8 and kept[0] < 3 and kept[-1] > 16
+
+
+def test_probe_reports_used_up(monkeypatch):
+    monkeypatch.setenv("CLOUDFLARE_ACCOUNT_ID", "a")
+    monkeypatch.setenv("CLOUDFLARE_API_TOKEN", "t")
+
+    class R:
+        status_code, text = 429, "you have used up your daily free allocation"
+
+    class S:
+        def post(self, *a, **k):
+            return R()
+    ok, msg = aiart.probe(session=S())
+    assert not ok and "used up" in msg

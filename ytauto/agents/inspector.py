@@ -353,6 +353,15 @@ def run(cfg, db, vid: int) -> dict:
     p, info = check_narration(wd / "narration.wav")
     problems += [f"voice: {x}" for x in p]
     checks["narration"] = info
+    # 15 Dec: a cinema video must really have its AI pictures (two videos passed with none)
+    if str(cfg.get("production.visual", "board")) == "cinema":
+        art = (read_json(wd / "visuals.json", {}) or {}).get("art") or {}
+        have = int(art.get("made", 0) or 0) + int(art.get("reused", 0) or 0)
+        want = int(art.get("planned", 0) or 0)
+        if have == 0:
+            problems.append("video: no AI pictures at all (Cloudflare refused) - remake when pictures are available")
+        elif want and have < 0.7 * want:
+            problems.append(f"video: only {have} of {want} planned AI pictures were made")
     # 13 Dec: whisper heard each scene - far more words than the script means repeated audio, far fewer
     # means missing audio (Gemini can repeat or drop a passage)
     for sc_v, sc_s in zip(voice.get("scenes") or [], script.get("scenes") or []):

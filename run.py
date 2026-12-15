@@ -181,6 +181,13 @@ def cmd_cloud_precheck(cfg) -> int:
     from ytauto import cloud
     from ytauto.db import DB
     blocker = cloud.produce_blocker(cfg, DB(cfg.data_dir / "ytauto.db"), force=_forced())
+    if not blocker and str(cfg.get("production.visual", "board")) == "cinema":
+        # 15 Dec: two videos were made at 00:10 while Cloudflare was used up -> no AI pictures at all. A cinema
+        # video is only made when pictures can be drawn; the next try (or night) makes it instead.
+        from ytauto import aiart
+        ok, msg = aiart.probe()
+        if not ok:
+            blocker = msg
     print("precheck:", f"skip ({blocker})" if blocker else "go")
     out = os.environ.get("GITHUB_OUTPUT")
     if out:

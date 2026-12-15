@@ -222,6 +222,22 @@ def shot_prompt(beat: dict, desc: str, narrator_ref: Path | None = None,
     return f"{scene}. {'; '.join(people)}. {keep}".strip(), refs
 
 
+def probe(session=None) -> tuple[bool, str]:
+    """Is the free Cloudflare allowance open right now? One tiny 1-step picture (~30 neurons).
+    (False, message) only when Cloudflare itself refuses; network trouble counts as open."""
+    if not enabled():
+        return False, "no Cloudflare keys"
+    url = API.format(acc=os.environ["CLOUDFLARE_ACCOUNT_ID"], model=SCHNELL)
+    try:
+        r = (session or requests).post(url, headers={"Authorization": f"Bearer {os.environ['CLOUDFLARE_API_TOKEN']}"},
+                                       json={"prompt": "a small red apple", "steps": 1}, timeout=60)
+    except requests.RequestException as e:
+        return True, f"probe failed ({e}); assuming open"
+    if r.status_code == 429 or (r.status_code >= 400 and "allocation" in r.text):
+        return False, "Cloudflare free pictures used up for now (rolling 24 h)"
+    return True, "ok"
+
+
 def thin_overlays(script: dict, keep: int = 8) -> int:
     """At most `keep` number/chart overlays in a video, spread over it; the others become picture shots (their
     picture or a close-up). For scripts written before the 14 Dec rule. Returns how many were turned off."""
