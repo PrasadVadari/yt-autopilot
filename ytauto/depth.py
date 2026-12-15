@@ -62,6 +62,11 @@ def estimate(img: Path) -> Path | None:
         raw = s.run(None, {s.get_inputs()[0].name: x})[0].reshape(SIZE, SIZE)
         d = normalize(raw)
         d = cv2.resize(d, (im.shape[1], im.shape[0]), interpolation=cv2.INTER_CUBIC)
+        # 15 Dec test: hard edges made people's outlines smear. Grow the near areas a little and soften them,
+        # so the stretch happens in the plain background just outside the person, not on the person
+        w = im.shape[1]
+        k = max(3, int(w * 0.02)) | 1
+        d = cv2.GaussianBlur(cv2.dilate(d, np.ones((k, k), np.uint8)), (0, 0), max(1.0, w * 0.009))
         cv2.imwrite(str(out), np.clip(d * 255, 0, 255).astype(np.uint8))
         return out
     except Exception as e:  # never stop a video for this

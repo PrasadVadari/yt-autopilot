@@ -24,8 +24,8 @@ CLOSE = ("close-left", "close-right", "close-center")
 XFADE = 0.5          # dissolve between shots, seconds
 # 2.5D camera (15 Dec): needs <picture>_depth.png from ytauto/depth.py; per move: (sideways, zoom, up/down) strength
 PARALLAX = True
-PAR_SHIFT = 0.045    # near vs far shift over a whole shot, share of the view width
-PAR_ZOOM = -0.10     # push-in: near things grow up to 10% more than far things (negative = magnify near)
+PAR_SHIFT = 0.022    # near vs far shift over a whole shot, share of the view width
+PAR_ZOOM = -0.06     # push-in: near things grow up to 6% more than far things (negative = magnify near)
 PAR_MOVES = {"pan-right": (1.0, 0.0, 0.0), "pan-left": (-1.0, 0.0, 0.0), "push-in": (0.35, 1.0, 0.0),
              "push-in-left": (-0.6, 0.8, 0.0), "pull-out": (0.35, -1.0, 0.0), "rise": (0.0, 0.0, -1.0)}
 OVER = 1.16          # picture is drawn this much larger than the frame so the camera can move inside it

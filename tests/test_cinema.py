@@ -242,3 +242,21 @@ def test_one_video_a_day_gets_the_whole_picture_budget():
     a = load_config(channel="money-behind-brands").get("production.days")
     b = load_config(channel="receipt-math").get("production.days")
     assert not set(a) & set(b) and len(set(a) | set(b)) == 7     # the two channels take turns, a video every day
+
+
+def test_parallax_uses_depth_and_moves_near_things_more(tmp_path):
+    import numpy as np
+    cfg = load_config(channel="dhande")
+    a, _, _ = _imgs(tmp_path)
+    im = np.zeros((512, 1024, 3), np.uint8)
+    im[:, ::40] = 255                                            # stripes to see movement
+    import cv2
+    cv2.imwrite(a, im)
+    dep = np.zeros((512, 1024), np.uint8)
+    dep[:, 512:] = 255                                           # right half is "near"
+    cv2.imwrite(str(Path(a).with_name(Path(a).stem + "_depth.png")), dep)
+    sc = cinema.CinemaScene(cfg.fonts_dir, "paper", [{"at": 0, "type": "scene", "img": a, "camera": "pan-right"}],
+                            [(0, 4)], 4.0, ["a"])
+    f0, f1 = sc.frame_array(0.2), sc.frame_array(3.8)
+    assert sc._depth.get(str(Path(a))) is not None and f0.shape == (1080, 1920, 3)
+    assert np.abs(f0.astype(int) - f1.astype(int)).mean() > 1
