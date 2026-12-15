@@ -54,7 +54,7 @@ def test_shot_prompts_and_checks():
                                      "a man", nar, cast)
     assert refs == [nar, Path("/x/neha.jpg")] and "the host explains" in prompt
     assert "image 0 (a man)" in prompt and "Neha is the person in image 1" in prompt
-    assert aiart.shot_prompt({"scene": "a busy port"}, "a man", nar, cast) == ("a busy port", [])
+    assert aiart.shot_prompt({"scene": "a busy port"}, "a man", nar, cast) == (f"a busy port. {aiart.CLEAN}", [])
 
 
 def test_make_shots_attach_only(tmp_path, monkeypatch):
@@ -260,3 +260,38 @@ def test_parallax_uses_depth_and_moves_near_things_more(tmp_path):
     f0, f1 = sc.frame_array(0.2), sc.frame_array(3.8)
     assert sc._depth.get(str(Path(a))) is not None and f0.shape == (1080, 1920, 3)
     assert np.abs(f0.astype(int) - f1.astype(int)).mean() > 1
+
+
+def test_pictures_never_ask_for_written_words_and_flagged_ones_are_redrawn(tmp_path, monkeypatch):
+    # 15 Dec (Prasad): gibberish text on a phone, a host with three hands
+    s = aiart.clean_scene('A phone screen showing a bill labeled "Monthly payment", the host shrugs')
+    assert "Monthly" not in s and "shrugs" in s
+    p, _ = aiart.shot_prompt({"scene": "a phone on a desk"}, "", None, None)
+    assert "two hands" in p and "No text" in p
+    from ytauto import picture_check
+
+    class R:
+        status_code = 200
+
+        def __init__(self, raw):
+            self.raw = raw
+
+        def json(self):
+            import json
+            return {"candidates": [{"content": {"parts": [{"text": json.dumps(self.raw)}]}}]}
+
+    class S:
+        def __init__(self, raws):
+            self.raws = list(raws)
+
+        def post(self, *a, **k):
+            return R(self.raws.pop(0))
+    monkeypatch.setenv("GEMINI_API_KEY", "x")
+    img = tmp_path / "a.jpg"
+    img.write_bytes(b"\xff\xd8fake")
+    bad = picture_check.check(img, session=S([{"extra_limbs": True, "bad_hands": False, "gibberish_text": True}]),
+                              pause=0)
+    assert bad["ok"] is False and set(bad["problems"]) == {"extra_limbs", "gibberish_text"}
+    good = picture_check.check(img, session=S([{"extra_limbs": False, "bad_hands": False, "gibberish_text": False}]),
+                               pause=0)
+    assert good["ok"] is True

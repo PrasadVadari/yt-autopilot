@@ -66,6 +66,10 @@ EVERY "scene" beat has these fields:
            to your research: the real kind of place and the right objects (a bank branch counter, a shipping port
            with containers, a rocket on a launch pad, a supermarket shelf). Set in {place}.
            NEVER: written text, signs with words, logos, brand names, real or famous people, flags of real parties.
+           Screens, papers, bills and calendars: seen from the side or from far, or showing only a simple icon or
+           plain chart, never "a screen showing <words>" (15 Dec: the picture model writes gibberish).
+           Hands: ONE clear action and say what both hands do (she shrugs with both palms up; he holds the bill with
+           both hands). Never two different hand actions at once (15 Dec: a host with three hands).
   "char": true when the channel's narrator character is in the shot (about half the shots: explaining, pointing,
           reacting, walking through the place). Write their action and facial expression in "scene" as "the
           narrator ..." (the narrator looks shocked at a long bill). false for places, objects or other people.
@@ -124,6 +128,12 @@ whether a video is shown to more people):
 - The end pays off the opening loop with a callback to the first example, then one short line of value for the
   viewer; the subscribe line is one sentence at the very end.
 - Never repeat the same point twice; never pad; every sentence must move the story.
+- SCENE JOINS (15 Dec, Prasad: the end of one part and the start of the next did not flow): read the last sentence
+  of each scene and the first sentence of the next one aloud together. The first sentence must pick up exactly
+  where the last one stopped (answer its question, continue its person or its number), like one paragraph. A tease
+  at the end of a scene ("hang on, she hasn't left the house yet") is only allowed when the very next sentence pays
+  it off. Never start the next scene with an unrelated new fact, and never repeat the same phrase across a join
+  ("Let's start with the receipt." / "Let's add it up like a receipt.").
 - Vary the structure from video to video (list, story, investigation, myth-busting, then vs now); a channel that
   looks templated loses monetization ("inauthentic content")."""
 

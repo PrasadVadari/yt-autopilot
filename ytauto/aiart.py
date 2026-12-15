@@ -192,11 +192,27 @@ def scene_with_character(scene: str, desc: str) -> str:
             "and outfit (add nothing they do not wear in image 0), but give them a new pose and facial expression that fit this scene, not arms crossed")
 
 
+CLEAN = ("No text, letters, words or numbers anywhere in the picture: phone and laptop screens, papers, signs, "
+         "labels and calendars are blank or show only simple shapes, icons or a plain chart. Every person has exactly "
+         "two arms and two hands with five fingers each, both clearly attached to their own body.")
+STRICT = ("Simple clear pose: hands relaxed at the sides, in the pockets or holding ONE object with both hands. "
+          "Screens and papers seen from the side, not readable.")
+
+
+def clean_scene(scene: str) -> str:
+    """Quoted words in a description make the model try to WRITE them (gibberish). Drop them."""
+    import re
+    s = re.sub(r'"[^"]*"|\u201c[^\u201d]*\u201d', "", scene)
+    s = re.sub(r"\b(that|which)\s+(reads|says|shows the words?)\b[^.,;]*", "", s, flags=re.I)
+    s = re.sub(r"\b(labeled|labelled|titled|captioned|reading)\b[^.,;]*", "", s, flags=re.I)
+    return re.sub(r"\s+,", ",", re.sub(r"\s{2,}", " ", s)).strip()
+
+
 def shot_prompt(beat: dict, desc: str, narrator_ref: Path | None = None,
                 cast: dict | None = None) -> tuple[str, list]:
     """Picture prompt + reference images for one beat. The narrator (beat "char") and story people (beat "cast":
     ids from script["cast"], each with an English "look") keep their faces through the reference pictures."""
-    scene = str(beat.get("scene") or "").strip()
+    scene = clean_scene(str(beat.get("scene") or "").strip())
     people, refs = [], []
     if beat.get("char") and desc:
         scene = scene.replace("The narrator", "The host").replace("the narrator", "the host")
@@ -216,10 +232,10 @@ def shot_prompt(beat: dict, desc: str, narrator_ref: Path | None = None,
         else:
             people.append(f"{name} is {look}")
     if not people:
-        return scene, []
+        return f"{scene}. {CLEAN}", []
     keep = ("Keep each person's face, hair and outfit exactly as in their image (add nothing they do not wear), "
             "but give them a new pose and facial expression that fit this scene, not arms crossed") if refs else ""
-    return f"{scene}. {'; '.join(people)}. {keep}".strip(), refs
+    return f"{scene}. {'; '.join(people)}. {keep}. {CLEAN}".replace("..", ".").strip(), refs
 
 
 def probe(session=None) -> tuple[bool, str]:
@@ -323,6 +339,12 @@ def make_shots(cfg, script: dict, wd: Path, log=None, attach_only: bool = False)
             cands.append((sc, i, b))
     each = cost(KLEIN, w, h, 1)
     affordable = len(cands) if stop else max(0, int(budget.left() // each))
+    from . import picture_check
+    checking = not stop and bool(cfg.get("art.check_pictures", True)) and picture_check.enabled()
+    reserve = min(10, affordable // 10) if checking else 0    # redraws for pictures with a 3rd hand / gibberish
+    if affordable < len(cands) + reserve:
+        affordable = max(0, affordable - reserve)
+    rep["checked"] = rep["redrawn"] = rep["still_bad"] = 0
     firsts = [k for k, (sc, i, b) in enumerate(cands) if k == 0 or cands[k - 1][0] is not sc]
     if affordable >= len(cands):
         chosen = set(range(len(cands)))
@@ -350,6 +372,25 @@ def make_shots(cfg, script: dict, wd: Path, log=None, attach_only: bool = False)
                      budget=budget, cache_dir=out_dir / "cache")
             b["img"] = str(out.resolve())
             rep["made"] += 1
+            if checking:
+                res = picture_check.check(out)
+                if res is not None:
+                    rep["checked"] += 1
+                    if not res["ok"]:
+                        log and log.info("art: %s flagged %s (%s) - redrawing", out.name, res["problems"],
+                                         res["raw"].get("notes", ""))
+                        alt = out.with_name(out.stem + "_v2.jpg")
+                        try:
+                            generate(f"{prompt} {STRICT}", alt, w=w, h=h, seed=int(sc["id"]) * 100 + i + 1000,
+                                     refs=refs, budget=budget, cache_dir=out_dir / "cache")
+                            rep["redrawn"] += 1
+                            res2 = picture_check.check(alt)
+                            if res2 is None or res2["ok"] or len(res2["problems"]) < len(res["problems"]):
+                                alt.replace(out)
+                            if res2 is not None and not res2["ok"]:
+                                rep["still_bad"] += 1
+                        except ArtUnavailable as e:
+                            log and log.warning("art: redraw failed: %s", e)
         except ArtUnavailable as e:
             fail(e)
     # every beat gets a picture: the last one made before it (or the first one of the video)
