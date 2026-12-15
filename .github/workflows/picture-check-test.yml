@@ -1,0 +1,15 @@
+name: Picture check test
+on: workflow_dispatch
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q requests
+      - run: |
+          mkdir -p /tmp/s && git fetch -q --depth 1 origin check-samples
+          for f in $(git ls-tree --name-only origin/check-samples); do git show origin/check-samples:$f > /tmp/s/$f; done
+      - env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python scripts/picture_check_test.py /tmp/s
