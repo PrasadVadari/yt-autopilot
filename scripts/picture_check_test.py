@@ -5,6 +5,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from ytauto import picture_check  # noqa: E402
+import logging  # noqa: E402
+logging.basicConfig(level=logging.INFO)
 
 for p in sorted(Path(sys.argv[1]).glob("*.jpg")):
     r = picture_check.check(p)

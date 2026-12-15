@@ -45,26 +45,30 @@ def check(img: Path, session=None, pause: float = 4.0) -> dict | None:
     for m in MODELS:
         if m in _dead:
             continue
-        for attempt in range(2):
+        for attempt in range(4):
             try:
                 r = (session or requests).post(URL.format(m=m), params={"key": key}, json=body, timeout=60)
             except requests.RequestException as e:
                 log.warning("picture check %s: %s", m, e)
-                break
-            if r.status_code == 429 and attempt == 0:
-                time.sleep(20)
+                time.sleep(5)
+                continue
+            if r.status_code in (429, 500, 502, 503, 504) and attempt < 3:
+                log.info("picture check: %s busy (%s), waiting", m, r.status_code)
+                time.sleep(15 * (attempt + 1))   # free tier: per-minute limit / overloaded
                 continue
             if r.status_code in (400, 403, 404, 429):
                 _dead.add(m)               # not free for this key / used up today: try the next model
-                log.info("picture check: %s unavailable (%s)", m, r.status_code)
+                log.info("picture check: %s unavailable (%s) %s", m, r.status_code, r.text[:160])
                 break
             if r.status_code != 200:
+                log.info("picture check: %s answered %s %s", m, r.status_code, r.text[:160])
                 break
             try:
                 txt = r.json()["candidates"][0]["content"]["parts"][0]["text"]
                 raw = json.loads(txt[txt.index("{"):txt.rindex("}") + 1])
-            except Exception:
-                break
+            except Exception as e:
+                log.info("picture check: %s unreadable answer (%s)", m, e)
+                continue
             time.sleep(pause)              # free tier: few requests per minute
             probs = [k for k in ("extra_limbs", "bad_hands", "gibberish_text") if raw.get(k) is True]
             return {"ok": not probs, "problems": probs, "raw": raw, "model": m}
