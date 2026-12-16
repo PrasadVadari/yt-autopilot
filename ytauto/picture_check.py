@@ -24,8 +24,10 @@ Answer ONLY this JSON:
 - extra_limbs: any person has more than two arms or more than two hands, a third hand anywhere, an arm or hand that
   belongs to nobody, or a missing arm that should be visible.
 - bad_hands: a clearly deformed hand (merged or extra fingers, twisted wrist) that a viewer would notice.
-- gibberish_text: ANY visible writing (phone or laptop screens, papers, signs, labels, calendars, receipts) that is not
-  clean, correctly spelled English. Misspelled or made-up words = true. No writing at all = false."""
+- gibberish_text: LARGE, in-focus writing that a viewer would try to read (the screen, sign, tag or paper the shot
+  is about) and that is misspelled, made-up or garbled. Ignore tiny markings on banknotes and cards, blurred or
+  distant background signs, scribble lines that are clearly not meant as words, and simple symbols ($, %, ?).
+  No writing at all = false."""
 
 _dead: set[str] = set()
 

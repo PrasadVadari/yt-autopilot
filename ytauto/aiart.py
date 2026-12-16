@@ -349,6 +349,15 @@ def prepare_beats(cfg, script: dict, art_dir: Path | None = None) -> dict:
     return rep
 
 
+def generation_order(chosen, hooks, firsts) -> list[int]:
+    """16 Dec: when Cloudflare ran out at 17:01, the last 1.5 minutes had ONE picture (the pictures were drawn in
+    story order). Draw hook cuts and each scene's first picture first, then the rest interleaved (every 4th, ...),
+    so a shortage leaves small gaps spread over the video instead of a dead ending."""
+    head = sorted(k for k in chosen if k in set(hooks) | set(firsts))
+    rest = sorted(k for k in chosen if k not in set(head))
+    return head + rest[0::4] + rest[2::4] + rest[1::4] + rest[3::4]
+
+
 def make_shots(cfg, script: dict, wd: Path, log=None, attach_only: bool = False) -> dict:
     """Draw a picture for every beat that has a "scene" description; writes beat["img"] (absolute path) into the
     script dict in place. First draws a reference sheet for each story person in script["cast"] that has a "look",
@@ -458,13 +467,16 @@ def make_shots(cfg, script: dict, wd: Path, log=None, attach_only: bool = False)
         log and log.info("art: %d pictures affordable for %d shots - spread evenly over the video",
                          affordable, len(cands))
     rep["planned"] = len(chosen)
-    for k, (sc, i, b) in enumerate(cands):
+    for k, (sc, i, b) in enumerate(cands):                 # pictures already on disk (a re-run)
         out = out_dir / f"s{int(sc['id']):03d}_{i:02d}.jpg"
         if out.exists():
             b["img"] = str(out.resolve())
             rep["reused"] += 1
-            continue
-        if stop or k not in chosen:
+    redraws_left = reserve if affordable < len(cands) else min(10, max(0, int(budget.left() // each) - len(chosen)))
+    for k in generation_order(chosen, hooks, firsts):
+        sc, i, b = cands[k]
+        out = out_dir / f"s{int(sc['id']):03d}_{i:02d}.jpg"
+        if stop or b.get("img"):
             continue
         prompt, refs = shot_prompt(b, desc, nref, cast)
         try:
@@ -476,7 +488,11 @@ def make_shots(cfg, script: dict, wd: Path, log=None, attach_only: bool = False)
                 res = picture_check.check(out)
                 if res is not None:
                     rep["checked"] += 1
-                    if not res["ok"]:
+                    if not res["ok"] and redraws_left <= 0:
+                        rep["still_bad"] += 1
+                        log and log.info("art: %s flagged %s but no redraws left", out.name, res["problems"])
+                    elif not res["ok"]:
+                        redraws_left -= 1
                         log and log.info("art: %s flagged %s (%s) - redrawing", out.name, res["problems"],
                                          res["raw"].get("notes", ""))
                         alt = out.with_name(out.stem + "_v2.jpg")

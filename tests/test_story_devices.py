@@ -153,7 +153,25 @@ def test_make_shots_plans_hook_first_makes_reactions_once_and_redraws_flagged(tm
     assert "react_shock.jpg" in names and names.count("react_shock.jpg") == 1
     assert all(b.get("img") for b in beats1 if b.get("hook"))         # every hook cut got its own picture
     assert beats2[0].get("img") and beats2[1]["react_img"].endswith("react_shock.jpg")
-    assert rep["redrawn"] == 1 and any(n == "s002_00_v2.jpg" for n in names)
+    # budget too small for every shot: pictures first, no redraws (16 Dec: 27 redraws starved the ending)
+    assert rep["redrawn"] == 0 and rep["still_bad"] == 1
+    # plenty of budget: the flagged picture is redrawn once
+    for b in beats1 + beats2:
+        b.pop("img", None)
+    for f in tmp_path.glob("art/*.jpg"):
+        f.unlink()
+    made.clear()
+    monkeypatch.setattr(aiart, "Budget", lambda path, limit: _B(40 * aiart.cost(aiart.KLEIN, 1024, 512, 1)))
+    rep = aiart.make_shots(cfg, script, tmp_path)
+    assert rep["redrawn"] == 1 and any(n == "s002_00_v2.jpg" for n in [n for n, _ in made])
+
+
+def test_generation_order_spreads_a_shortage():
+    order = aiart.generation_order(set(range(20)), hooks=[0, 1], firsts=[0, 10])
+    assert order[:3] == [0, 1, 10]
+    tail = order[3:]
+    first_half = sorted(tail[:len(tail) // 2])
+    assert max(b - a for a, b in zip(first_half, first_half[1:])) <= 4   # what gets drawn first covers the video
 
 
 class _B:
