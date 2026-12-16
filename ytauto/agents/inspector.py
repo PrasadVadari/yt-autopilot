@@ -334,6 +334,29 @@ def check_package(seo: dict, script: dict, wd: Path, english: bool) -> tuple[lis
     return problems, warnings
 
 
+def picture_hold(cfg, wd: Path) -> tuple[float, str]:
+    """Longest time one picture stays on screen without a cut (across scene cuts too) and a problem if too long."""
+    limit = float(cfg.get("art.max_hold_seconds", 14))
+    t_start, carry, carry_from = 0.0, None, 0.0
+    worst = (0.0, 0.0)
+    for e in (read_json(wd / "visuals.json", {}) or {}).get("scenes") or []:
+        h = read_json(wd / (str(e.get("clip", "")) + ".holds.json"), None) if e.get("clip") else None
+        dur = float(e.get("duration") or 0)
+        if h:
+            if carry is not None and h["first"] == carry[0]:              # same picture across the scene cut
+                worst = max(worst, (carry[1] + float(h["first_len"]), carry_from))
+            worst = max(worst, (float(h["longest"]), t_start + float(h["at"])))
+            carry, carry_from = (h["last"], float(h["last_len"])), t_start + dur - float(h["last_len"])
+        else:
+            carry = None
+        t_start += dur
+    if worst[0] > limit:
+        m, s_ = divmod(int(worst[1]), 60)
+        return round(worst[0], 1), (f"video: one picture stays {worst[0]:.0f} s without a cut at {m}:{s_:02d} "
+                                    f"(limit {limit:.0f} s) - viewers get bored; remake when pictures are available")
+    return round(worst[0], 1), ""
+
+
 def run(cfg, db, vid: int) -> dict:
     v = db.get_video(vid)
     wd = cfg.path(v["workdir"])
@@ -362,6 +385,13 @@ def run(cfg, db, vid: int) -> dict:
             problems.append("video: no AI pictures at all (Cloudflare refused) - remake when pictures are available")
         elif want and have < 0.7 * want:
             problems.append(f"video: only {have} of {want} planned AI pictures were made")
+    # 16 Dec: one picture stayed 1.5 minutes at the end (pictures ran out). Never again: a picture that stays
+    # longer than art.max_hold_seconds without a cut fails the video (it never reaches Prasad)
+    if str(cfg.get("production.visual", "board")) == "cinema":
+        hold, prob = picture_hold(cfg, wd)
+        checks["longest_picture_hold"] = hold
+        if prob:
+            problems.append(prob)
     # 13 Dec: whisper heard each scene - far more words than the script means repeated audio, far fewer
     # means missing audio (Gemini can repeat or drop a passage)
     for sc_v, sc_s in zip(voice.get("scenes") or [], script.get("scenes") or []):

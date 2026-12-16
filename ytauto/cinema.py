@@ -155,6 +155,25 @@ class CinemaScene:
     def _has_tally(beats) -> bool:
         return any(isinstance(b, dict) and b.get("tally") and b.get("type") == "number" for b in beats or [])
 
+    def holds(self) -> dict:
+        """How long one picture stays on screen without a cut (a reaction cut counts as a cut). The inspector fails
+        a video where one picture stays too long (16 Dec: the last 1.5 minutes showed one picture)."""
+        spans, cur, t0 = [], None, 0.0
+        for s in self.shots:
+            key = str(s.img)
+            if key != cur:
+                if cur is not None:
+                    spans.append((cur, t0, s.t0))
+                cur, t0 = key, s.t0
+        if cur is not None:
+            spans.append((cur, t0, self.duration))
+        if not spans:
+            return {"longest": 0.0, "at": 0.0, "first": "", "first_len": 0.0, "last": "", "last_len": 0.0}
+        lo = max(spans, key=lambda x: x[2] - x[1])
+        return {"longest": round(lo[2] - lo[1], 2), "at": round(lo[1], 2),
+                "first": spans[0][0], "first_len": round(spans[0][2] - spans[0][1], 2),
+                "last": spans[-1][0], "last_len": round(spans[-1][2] - spans[-1][1], 2)}
+
     def _hold_cards(self) -> None:
         """16 Dec: a card cut off by the next picture after 1.7 s can't be read. Keep it on screen for at least
         CARD_MIN seconds, over the next picture(s) too, unless another card comes first."""
@@ -387,6 +406,8 @@ def render_scene_clip(fonts_dir, theme_name: str, beats: list[dict], sent_times:
     proc.stdin.close()
     if proc.wait() != 0:
         raise RuntimeError(f"ffmpeg failed writing {out}")
+    if sc.has_art:
+        Path(str(out) + ".holds.json").write_text(json.dumps(sc.holds()), encoding="utf-8")
     Path(str(out) + ".sfx.json").write_text(json.dumps(sc.sfx_events() if sc.has_art else sc.ms.sfx_events()),
                                             encoding="utf-8")
     return out

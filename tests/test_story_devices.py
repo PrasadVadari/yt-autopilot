@@ -223,3 +223,26 @@ def test_a_card_right_after_a_picture_is_never_dropped_and_stays_readable(tmp_pa
     assert held and abs(held[0].card_until - (cards[0].card_t0 + cinema.CARD_MIN)) < 1e-6
     f_on, f_off = sc.frame_array(cards[0].card_t0 + 2.5), sc.frame_array(cards[0].card_t0 + cinema.CARD_MIN + 1.0)
     assert f_on[1000, 150].mean() < 100 and f_off[1000, 150, 2] > 200  # card over blue, then gone (blue again)
+
+
+def test_inspector_fails_one_picture_that_stays_too_long(tmp_path):
+    # 16 Dec: the last 1.5 minutes of the Christmas video showed one picture; this must never reach Prasad
+    import json as _j
+    from ytauto.agents.inspector import picture_hold
+    cfg = load_config(channel="receipt-math")
+    a, b = _img(tmp_path, "a.jpg", "red"), _img(tmp_path, "b.jpg", "blue")
+    scenes = []
+    for sid, beats, dur in ((1, [{"at": 0, "type": "scene", "img": a}, {"at": 1, "type": "scene", "img": b}], 8.0),
+                            (2, [{"at": 0, "type": "scene", "img": b}, {"at": 1, "type": "scene", "img": b,
+                                                                        "reuse": True}], 12.0)):
+        sc = cinema.CinemaScene(cfg.fonts_dir, "paper", beats, [(0, dur / 2 - 0.2), (dur / 2, dur)], dur, ["x", "y"])
+        clip = f"clips/scene_{sid:03d}.mp4"
+        (tmp_path / "clips").mkdir(exist_ok=True)
+        (tmp_path / (clip + ".holds.json")).write_text(_j.dumps(sc.holds()))
+        scenes.append({"id": sid, "clip": clip, "duration": dur})
+    (tmp_path / "visuals.json").write_text(_j.dumps({"scenes": scenes}))
+    hold, prob = picture_hold(cfg, tmp_path)
+    assert hold > 14 and "one picture stays" in prob                  # b: 4 s at the end of 1 + 12 s of scene 2
+    scenes[1]["clip"] = "none.mp4"
+    (tmp_path / "visuals.json").write_text(_j.dumps({"scenes": scenes}))
+    assert picture_hold(cfg, tmp_path)[1] == ""
