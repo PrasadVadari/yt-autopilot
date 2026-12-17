@@ -1,0 +1,22 @@
+name: Video stats
+# Live view counts for some videos (read-only).
+on:
+  workflow_dispatch:
+    inputs:
+      ids:
+        description: "video ids, space separated"
+        required: true
+permissions:
+  contents: read
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      ALL_SECRETS: ${{ toJSON(secrets) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+        with:
+          full: "false"
+      - run: python scripts/video_stats.py ${{ inputs.ids }}
