@@ -8,7 +8,7 @@ mode="$1"
 ch="${YT_CHANNEL:?}"; base="work/$ch"
 [ -n "${VIDEO_ID:-}" ] || { echo "art cache: no VIDEO_ID"; exit 0; }
 vdir="video_$(printf %04d "$VIDEO_ID")"; wd="$base/$vdir"; br="art-cache-$ch"
-url="https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+url="${ART_CACHE_URL:-https://x-access-token:${GITHUB_TOKEN:-}@github.com/${GITHUB_REPOSITORY:-}.git}"
 tmp=$(mktemp -d)
 if git ls-remote --exit-code --heads "$url" "$br" >/dev/null 2>&1; then
   git -C "$tmp" init -q && git -C "$tmp" fetch -q --depth 1 "$url" "$br" && git -C "$tmp" checkout -q FETCH_HEAD
