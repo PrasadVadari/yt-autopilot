@@ -40,8 +40,19 @@ jobs:
       - uses: ./.github/actions/setup
       - name: Restore state
         run: scripts/state.sh restore "$YT_CHANNEL"
+      - name: Reuse this video's saved pictures (only if its script is unchanged)
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: scripts/art_cache.sh restore
       - name: Remake video and open a new review
         run: python run.py cloud-remake
+      - name: Save this video's pictures (a later fix can reuse them)
+        if: always()
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: scripts/art_cache.sh save
       - name: Preview for Claude's check (frames, thumbnail, 720p copy)
         if: success()
         continue-on-error: true

@@ -221,29 +221,16 @@ class Voice:
             chunks.append(cur)
         takes = []                       # (piece files, words per second) per Gemini request
         try:
+            english = str(self.cfg.get("channel.language", "hi")).startswith("en") and \
+                self.cfg.get("voice.word_timing", True)
+            parts = []
             for ci, chunk in enumerate(chunks):
                 if ci:
                     time.sleep(21)  # 3 requests per minute
-                audio = self._gemini_chunk(" <long pause> ".join(chunk))
+                parts += self._clean_takes(chunk, english, depth=0)
+            chunks = [c for c, _ in parts]
+            for ci, (chunk, audio) in enumerate(parts):
                 pieces = None
-                english = str(self.cfg.get("channel.language", "hi")).startswith("en") and \
-                    self.cfg.get("voice.word_timing", True)
-                if english:
-                    # 14 Dec: Gemini sometimes reads a passage twice; ask again (at most twice) when whisper
-                    # hears far more words than the text has, and keep the closest recording
-                    from ..wordtime import heard_ratio
-                    wmodel = str(self.cfg.get("voice.word_timing_model", "base.en"))
-                    ratio = heard_ratio(audio, SR, chunk, model=wmodel)
-                    for retry in range(2):
-                        if ratio <= 1.2:
-                            break
-                        log.warning("gemini chunk %d: %.0f%% of the words heard (repeated passage) - asking again",
-                                    ci, ratio * 100)
-                        time.sleep(21)
-                        again = self._gemini_chunk(" <long pause> ".join(chunk))
-                        r2 = heard_ratio(again, SR, chunk, model=wmodel)
-                        if abs(r2 - 1) < abs(ratio - 1):
-                            audio, ratio = again, r2
                 if english:
                     from ..wordtime import split_by_words
                     pieces = split_by_words(audio, SR, chunk,
@@ -269,6 +256,36 @@ class Voice:
             self.voice = str(self.cfg.get("voice.fallback_voice", "hm_psi"))
             self.cache.clear()
             return {"engine": "kokoro (fallback)", "gemini_error": str(e)[:400]}
+
+    def _clean_takes(self, chunk: list[str], english: bool, depth: int) -> list[tuple[list[str], np.ndarray]]:
+        """One Gemini recording per chunk. 14-17 Dec: Gemini sometimes reads a passage again and again (the Gym
+        video's first chunk came back at 411% and 302% of its words, twice, and was cut in the wrong places).
+        Ask once more; if it still repeats, split the chunk in two and record the halves separately (max 2 levels).
+        Returns [(sentences, audio)] in order."""
+        import time
+        audio = self._gemini_chunk(" <long pause> ".join(chunk))
+        if not english:
+            return [(chunk, audio)]
+        from ..wordtime import heard_ratio
+        wmodel = str(self.cfg.get("voice.word_timing_model", "base.en"))
+        ratio = heard_ratio(audio, SR, chunk, model=wmodel)
+        if ratio > 1.2:
+            log.warning("gemini: %.0f%% of the words heard (repeated passage) - asking again", ratio * 100)
+            time.sleep(21)
+            again = self._gemini_chunk(" <long pause> ".join(chunk))
+            r2 = heard_ratio(again, SR, chunk, model=wmodel)
+            if abs(r2 - 1) < abs(ratio - 1):
+                audio, ratio = again, r2
+        if ratio > 1.2 and len(chunk) >= 4 and depth < 2:
+            half = len(chunk) // 2
+            log.warning("gemini: still %.0f%% - recording the chunk in two halves", ratio * 100)
+            time.sleep(21)
+            first = self._clean_takes(chunk[:half], english, depth + 1)
+            time.sleep(21)
+            return first + self._clean_takes(chunk[half:], english, depth + 1)
+        if ratio > 1.2:
+            log.warning("gemini: chunk still at %.0f%% after splitting - the inspector will check it", ratio * 100)
+        return [(chunk, audio)]
 
     def synth(self, sentence: str) -> np.ndarray:
         if self.engine in ("chatterbox", "gemini") and not self.mock:

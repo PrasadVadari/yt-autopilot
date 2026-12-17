@@ -340,7 +340,7 @@ def picture_hold(cfg, wd: Path) -> tuple[float, str]:
     t_start, carry, carry_from = 0.0, None, 0.0
     worst = (0.0, 0.0)
     for e in (read_json(wd / "visuals.json", {}) or {}).get("scenes") or []:
-        h = read_json(wd / (str(e.get("clip", "")) + ".holds.json"), None) if e.get("clip") else None
+        h = e.get("holds") or (read_json(wd / (str(e.get("clip", "")) + ".holds.json"), None) if e.get("clip") else None)
         dur = float(e.get("duration") or 0)
         if h:
             if carry is not None and h["first"] == carry[0]:              # same picture across the scene cut

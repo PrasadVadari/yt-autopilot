@@ -673,6 +673,12 @@ def run_whiteboard(cfg, script: dict, voice: dict, wd: Path, out: Path) -> dict:
     data = {"scenes": result, "credits": []}
     if art_rep is not None:
         data["art"] = art_rep
+    # 17 Dec: the clips (and their .holds.json) are deleted after editing, before the inspector runs; keep the
+    # picture holds in the video's folder so the "one picture too long" gate can really check them
+    for e in result:
+        h = read_json(wd / (e["clip"] + ".holds.json"), None)
+        if h:
+            e["holds"] = h
     write_json(out, data)
     return data
 

@@ -246,3 +246,38 @@ def test_inspector_fails_one_picture_that_stays_too_long(tmp_path):
     scenes[1]["clip"] = "none.mp4"
     (tmp_path / "visuals.json").write_text(_j.dumps({"scenes": scenes}))
     assert picture_hold(cfg, tmp_path)[1] == ""
+
+
+def test_hold_gate_works_after_the_clips_are_deleted(tmp_path):
+    # 17 Dec: editor.cleanup_intermediates removes visuals/ before the inspector -> the gate saw nothing (0.0 s)
+    import json as _j
+    from ytauto.agents.inspector import picture_hold
+    cfg = load_config(channel="receipt-math")
+    h = {"longest": 30.0, "at": 2.0, "first": "a", "first_len": 2.0, "last": "a", "last_len": 30.0}
+    (tmp_path / "visuals.json").write_text(_j.dumps({"scenes": [{"id": 1, "clip": "visuals/gone.mp4",
+                                                                 "duration": 32.0, "holds": h}]}))
+    hold, prob = picture_hold(cfg, tmp_path)
+    assert hold == 30.0 and prob
+
+
+def test_gemini_repeating_chunk_is_split_in_halves(monkeypatch):
+    import numpy as np
+    from ytauto import wordtime
+    from ytauto.agents import voice as V
+    cfg = load_config(channel="money-behind-brands")
+    vb = V.Voice.__new__(V.Voice)
+    vb.cfg = cfg
+    calls = []
+
+    def fake_chunk(text):
+        calls.append(text.count("<long pause>") + 1)
+        return np.full(1000, len(calls), dtype=np.float32)
+    vb._gemini_chunk = fake_chunk
+    # whole chunk (6 sentences) keeps repeating; the 3-sentence halves are fine
+    monkeypatch.setattr(wordtime, "heard_ratio", lambda a, sr, chunk, model=None: 3.0 if len(chunk) > 3 else 1.0)
+    monkeypatch.setattr(V.time if hasattr(V, "time") else __import__("time"), "sleep", lambda s: None)
+    import time as _t
+    monkeypatch.setattr(_t, "sleep", lambda s: None)
+    parts = vb._clean_takes([f"Sentence {i}." for i in range(6)], True, 0)
+    assert [len(c) for c, _ in parts] == [3, 3]
+    assert calls == [6, 6, 3, 3]                                        # ask, ask again, then two halves
