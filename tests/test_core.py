@@ -95,7 +95,7 @@ def test_publish_slots(cfg, tmp_path):
     s2 = next_long_slot(cfg, db, now)
     assert s2.isoformat() == "2026-12-05T13:00:00+00:00"  # Sat 18:30 IST
     shorts = short_slots(cfg, db, s1, 2)
-    assert [s.isoformat() for s in shorts] == ["2026-12-03T07:30:00+00:00", "2026-12-04T07:30:00+00:00"]
+    assert [s.isoformat() for s in shorts] == [s1.isoformat(), "2026-12-03T07:30:00+00:00"]  # first Short goes with its long video
     assert vid
 
 
@@ -126,3 +126,21 @@ def test_dashboard_routes(cfg, tmp_path):
     r = cl.post(f"/video/{vid}/decide", data={"d": "approve"})
     assert r.status_code == 302 and db.get_video(vid)["status"] == "approved"
     assert cl.get(f"/file/{vid}/../../secrets/token.json").status_code == 404
+
+
+def test_first_short_goes_with_long(tmp_path, monkeypatch):
+    from datetime import datetime, timezone
+    from ytauto.agents import publisher
+
+    class Cfg:
+        def __init__(self, d): self.d = d
+        def get(self, k, default=None): return self.d.get(k, default)
+
+    class FakeDB:
+        def list_videos(self, *a, **k): return []
+    monkeypatch.setattr(publisher, "_used_slots", lambda db, extra=None: set())
+    long_at = datetime(2026, 12, 21, 17, 0, tzinfo=timezone.utc)
+    s = publisher.short_slots(Cfg({"publishing.timezone": "America/New_York", "publishing.shorts_time": "10:00"}), FakeDB(), long_at, 2)
+    assert s[0] == long_at and s[1] > long_at
+    old = publisher.short_slots(Cfg({"publishing.shorts_with_long": False, "publishing.shorts_time": "10:00"}), FakeDB(), long_at, 1)
+    assert old[0] > long_at

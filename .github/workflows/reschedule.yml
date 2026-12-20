@@ -1,5 +1,5 @@
 name: Change public time
-# Moves one already scheduled long video to a new public time (India time). Its Shorts keep their times.
+# Moves one already scheduled long video AND its Shorts to a new public time (India time).
 on:
   workflow_dispatch:
     inputs:

@@ -43,6 +43,9 @@ def short_slots(cfg, db, after: datetime, count: int, extra=None) -> list[dateti
     used = _used_slots(db, extra)
     base = after.astimezone(tz)
     out: list[datetime] = []
+    # 20 Dec (Prasad): the first Short goes public at the same moment as its long video.
+    if count and cfg.get("publishing.shorts_with_long", True):
+        out.append(after.astimezone(timezone.utc))
     i = 1
     while len(out) < count and i < 60:
         cand = (base + timedelta(days=i)).replace(hour=hh, minute=mm, second=0, microsecond=0)

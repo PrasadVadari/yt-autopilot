@@ -197,8 +197,16 @@ def cmd_cloud_precheck(cfg) -> int:
     return 0
 
 
+def _same_time(a, b) -> bool:
+    from datetime import datetime
+    try:
+        return bool(a) and datetime.fromisoformat(str(a)) == datetime.fromisoformat(str(b))
+    except ValueError:
+        return False
+
+
 def cmd_cloud_reschedule(cfg) -> int:
-    """Moves an already scheduled long video (and nothing else) to a new public time, given in India time.
+    """Moves an already scheduled long video and its Shorts to a new public time, given in India time.
     Env: VIDEO_ID (number from the dashboard), PUBLISH_AT_IST ("2026-12-06 18:30")."""
     from datetime import datetime
     from zoneinfo import ZoneInfo
@@ -213,12 +221,26 @@ def cmd_cloud_reschedule(cfg) -> int:
     v = db.get_video(vid)
     if not v or v["status"] != "scheduled" or not v.get("youtube_id"):
         raise SystemExit(f"video {vid} is not a scheduled video")
-    if (when - datetime.now(ZoneInfo("Asia/Kolkata"))).total_seconds() < 15 * 60:
+    iso = when.astimezone(ZoneInfo("UTC")).replace(microsecond=0).isoformat()
+    left = (when - datetime.now(ZoneInfo("Asia/Kolkata"))).total_seconds()
+    already = _same_time(v.get("publish_at"), iso)
+    # 20 Dec (Prasad): a Short goes public together with its long video. If the long video already has this
+    # time, only its Shorts are moved, so a few minutes of notice are enough.
+    if left < (3 * 60 if already else 15 * 60):
         raise SystemExit("new time must be at least 15 minutes from now")
-    schedule_existing(ytc.youtube(cfg), cfg, v["youtube_id"], when)
-    db.update_video(vid, publish_at=when.astimezone(ZoneInfo("UTC")).replace(microsecond=0).isoformat())
-    db.event("INFO", f"rescheduled to {when.isoformat()} by Prasad", vid, "review")
+    yt = ytc.youtube(cfg)
+    if not already:
+        schedule_existing(yt, cfg, v["youtube_id"], when)
+        db.update_video(vid, publish_at=iso)
+        db.event("INFO", f"rescheduled to {when.isoformat()} by Prasad", vid, "review")
     print(f"video {vid} ({v['youtube_id']}) now public at {when.isoformat()}")
+    for sh in db.list_videos(kind="short", parent_id=vid, status="scheduled"):
+        if not sh.get("youtube_id") or _same_time(sh.get("publish_at"), iso):
+            continue
+        schedule_existing(yt, cfg, sh["youtube_id"], when)
+        db.update_video(sh["id"], publish_at=iso)
+        db.event("INFO", f"short moved with its long video to {when.isoformat()}", sh["id"], "review")
+        print(f"short {sh['id']} ({sh['youtube_id']}) now public at {when.isoformat()}")
     try:
         cloud.update_status_issue(cfg, db)
     except Exception as e:

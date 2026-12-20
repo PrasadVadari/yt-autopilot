@@ -129,5 +129,5 @@ def test_orphan_short_is_uploaded_later(tmp_path, monkeypatch):
     monkeypatch.setattr(ytc, "youtube", lambda c: fake)
     publisher.publish_approved(cfg, db)
     sh = db.get_video(sid)
-    assert sh["status"] == "scheduled" and sh["publish_at"].startswith("2026-12-06")
+    assert sh["status"] == "scheduled" and sh["publish_at"].startswith("2026-12-05T13:00")  # same moment as its long video
     assert "youtu.be/ytLONG" in fake.bodies[0]["snippet"]["description"]
