@@ -521,3 +521,66 @@ def make_shots(cfg, script: dict, wd: Path, log=None, attach_only: bool = False)
             b["reuse"] = True
     rep["neurons"] = budget._load()["used"]
     return rep
+
+
+# 21 Dec: Cloudflare's free neurons are a ROLLING 24 h window. A run that starts < 24 h after the last heavy picture
+# run finds only the leftover budget and runs out halfway (Christmas, 16 Dec). The probe above only draws one
+# picture, so it cannot see this. A heavy run (produce/remake that took > HEAVY_MIN minutes) is treated as having
+# drawn pictures until it ended - later than the real last picture, so the rule errs on the safe side.
+WINDOW_HOURS = 24
+HEAVY_MIN = 15
+HEAVY_WORKFLOWS = ("produce.yml", "remake.yml")
+
+
+def heavy_run_ends(runs: list[dict]) -> list:
+    """End times (UTC datetimes) of finished runs that took long enough to have drawn a video's pictures."""
+    from datetime import datetime
+    out = []
+    for r in runs:
+        if r.get("status") != "completed":
+            continue
+        try:
+            t0 = datetime.fromisoformat(str(r["run_started_at"]).replace("Z", "+00:00"))
+            t1 = datetime.fromisoformat(str(r["updated_at"]).replace("Z", "+00:00"))
+        except (KeyError, ValueError):
+            continue
+        if (t1 - t0).total_seconds() >= HEAVY_MIN * 60:
+            out.append(t1)
+    return out
+
+
+def window_blocker(now=None, runs: list[dict] | None = None) -> str | None:
+    """Reason to wait if a heavy picture run ended less than 24 h ago, else None. Fails open (None) when GitHub
+    cannot be asked, so a network hiccup never stops production; the picture probe still runs."""
+    from datetime import datetime, timedelta, timezone
+    now = now or datetime.now(timezone.utc)
+    if runs is None:
+        runs = _recent_runs()
+        if runs is None:
+            return None
+    ends = [t for t in heavy_run_ends(runs) if now - t < timedelta(hours=WINDOW_HOURS)]
+    if not ends:
+        return None
+    free = max(ends) + timedelta(hours=WINDOW_HOURS)
+    return (f"Cloudflare 24 h window not free yet (last picture run ended {max(ends):%d %b %H:%M} UTC; "
+            f"free after {free:%d %b %H:%M} UTC)")
+
+
+def _recent_runs() -> list[dict] | None:
+    import json as _json
+    import urllib.request
+    repo, token = os.environ.get("GITHUB_REPOSITORY"), os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
+    if not repo or not token:
+        return None
+    out = []
+    try:
+        for wf in HEAVY_WORKFLOWS:
+            req = urllib.request.Request(f"https://api.github.com/repos/{repo}/actions/workflows/{wf}/runs?per_page=15",
+                                         headers={"Authorization": f"Bearer {token}",
+                                                  "Accept": "application/vnd.github+json"})
+            with urllib.request.urlopen(req, timeout=20) as resp:
+                out += _json.load(resp).get("workflow_runs", [])
+    except Exception as e:  # noqa: BLE001
+        log.warning("window check: GitHub runs not readable (%s) - not blocking", e)
+        return None
+    return out

@@ -281,3 +281,17 @@ def test_gemini_repeating_chunk_is_split_in_halves(monkeypatch):
     parts = vb._clean_takes([f"Sentence {i}." for i in range(6)], True, 0)
     assert [len(c) for c, _ in parts] == [3, 3]
     assert calls == [6, 6, 3, 3]                                        # ask, ask again, then two halves
+
+
+def test_window_blocker_waits_24h_after_heavy_run():
+    from datetime import datetime, timezone
+    from ytauto import aiart
+    runs = [
+        {"status": "completed", "run_started_at": "2026-12-21T16:40:19Z", "updated_at": "2026-12-21T17:38:16Z"},  # heavy
+        {"status": "completed", "run_started_at": "2026-12-20T23:44:16Z", "updated_at": "2026-12-20T23:46:00Z"},  # skip night
+        {"status": "in_progress", "run_started_at": "2026-12-22T16:40:00Z", "updated_at": "2026-12-22T16:41:00Z"},
+    ]
+    at = lambda s: datetime.fromisoformat(s).replace(tzinfo=timezone.utc)
+    assert aiart.window_blocker(at("2026-12-22T16:40:00"), runs)          # 22:10 IST try: wait
+    assert aiart.window_blocker(at("2026-12-22T18:40:00"), runs) is None  # 00:10 IST try: go
+    assert aiart.window_blocker(at("2026-12-22T16:40:00"), []) is None

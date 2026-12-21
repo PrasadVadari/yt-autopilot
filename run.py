@@ -185,9 +185,11 @@ def cmd_cloud_precheck(cfg) -> int:
         # 15 Dec: two videos were made at 00:10 while Cloudflare was used up -> no AI pictures at all. A cinema
         # video is only made when pictures can be drawn; the next try (or night) makes it instead.
         from ytauto import aiart
-        ok, msg = aiart.probe()
-        if not ok:
-            blocker = msg
+        blocker = aiart.window_blocker()
+        if not blocker:
+            ok, msg = aiart.probe()
+            if not ok:
+                blocker = msg
     print("precheck:", f"skip ({blocker})" if blocker else "go")
     out = os.environ.get("GITHUB_OUTPUT")
     if out:
