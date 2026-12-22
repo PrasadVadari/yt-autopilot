@@ -43,12 +43,12 @@ def _background(cfg, wd: Path, script: dict) -> Path | None:
 
 
 def _words_block(fonts_dir: str, text: str, highlight: str, max_w: int, max_h: int) -> Image.Image:
-    words = str(text).split()[:6]
+    words = str(text).split()  # 22 Dec: never drop words silently (the inspector limits them to 6)
     hl = {w.lower().strip(".,!?:") for w in str(highlight).split()}
     size = 150
     while size > 50:
         lines = motion.wrap(fonts_dir, words, size, max_w)
-        if len(lines) <= 2:
+        if len(lines) <= 3:
             lh = int(size * 1.12)
             if lh * len(lines) <= max_h:
                 break

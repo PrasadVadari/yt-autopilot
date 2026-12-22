@@ -528,7 +528,10 @@ def run(cfg, db, claude, vid: int) -> dict:
                              visuals.get("credits", []), meta.get("hashtags", []), extra,
                              DISCLOSURE_EN if is_en(cfg) else DISCLOSURE)
     tidea = script.get("thumbnail_idea", {}) or {}
-    ttext = meta.get("thumbnail_text") or tidea.get("text") or best
+    # 22 Dec: the SEO step shortened "POPCORN EARNS AS MUCH AS THE MOVIE" to "POPCORN EARNS AS MUCH" (no meaning).
+    # The script's checked thumbnail lines are the idea, so they win over the SEO text.
+    tlines = [str(x.get("text", "")).strip() for x in (tidea.get("lines") or []) if isinstance(x, dict)]
+    ttext = " ".join(x for x in tlines if x) or meta.get("thumbnail_text") or tidea.get("text") or best
     thl = meta.get("thumbnail_highlight") or tidea.get("highlight", "")
     thumb, photo_credits = None, None
     style = str(cfg.get("look.thumbnail", "photo"))

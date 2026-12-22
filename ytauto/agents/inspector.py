@@ -219,7 +219,7 @@ def check_originality(db, vid: int, seo: dict, script: dict) -> tuple[list[str],
     lines = [x for x in ((script.get("thumbnail_idea") or {}).get("lines") or []) if isinstance(x, dict)]
     if lines:  # 13 Dec thumbnail v2: 2-3 styled lines of 3-9 words in total (reference thumbnails)
         words = sum(len(str(x.get("text", "")).split()) for x in lines)
-        if words > 7:
+        if words > 6:
             problems.append(f"thumbnail lines have {words} words (max 6, one clear idea)")
         nums = sum(1 for x in lines for w in str(x.get("text", "")).split() if any(c.isdigit() for c in w))
         if nums > 1:
