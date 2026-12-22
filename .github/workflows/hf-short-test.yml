@@ -7,6 +7,8 @@ on:
         default: "money-behind-brands"
       video_no:
         default: "5"
+      short_no:
+        default: "0"
 
 permissions:
   contents: write
@@ -29,7 +31,7 @@ jobs:
           git fetch -q --depth 1 origin "state-${{ inputs.channel }}" "art-cache-${{ inputs.channel }}"
           git worktree add -q /tmp/state "origin/state-${{ inputs.channel }}"
           git worktree add -q /tmp/artcache "origin/art-cache-${{ inputs.channel }}"
-      - run: python scripts/hf_short_try.py "${{ inputs.channel }}" "${{ inputs.video_no }}" /tmp/hf_short.mp4
+      - run: python scripts/hf_short_try.py "${{ inputs.channel }}" "${{ inputs.video_no }}" /tmp/hf_short.mp4 "${{ inputs.short_no }}"
       - if: always()
         run: cd /tmp/hfwork/hf 2>/dev/null && hyperframes lint 2>&1 | tail -30 || true
       - name: unused

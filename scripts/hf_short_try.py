@@ -23,7 +23,7 @@ try:
     aiart.prepare_beats(cfg, script, wd / "art")
 except Exception as e:  # noqa: BLE001
     print("prepare_beats:", e)
-short = (script.get("shorts") or [])[0]
+short = (script.get("shorts") or [])[int(sys.argv[4]) if len(sys.argv) > 4 else 0]
 vmap = {s["id"]: s for s in voice["scenes"]}
 hook = short.get("hook_audio")
 hook_d = float(hook["duration"]) if hook else 0.0
