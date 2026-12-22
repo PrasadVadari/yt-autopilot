@@ -69,12 +69,33 @@ def script_words(words: list[dict], narration: str) -> list[dict]:
     heard = [dict(w) for w in words or []]
     said = [x for x in str(narration or "").split() if norm(x)]
     a, b = [norm(x) for x in said], [norm(str(w.get("w", ""))) for w in heard]
-    for op, i1, i2, j1, j2 in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes():
-        if op == "replace" and i2 - i1 == j2 - j1:
+    ops = difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes()
+    for op, i1, i2, j1, j2 in reversed(ops):              # from the end, so earlier indexes stay valid
+        if op != "replace":
+            continue
+        if i2 - i1 == j2 - j1:
             for k in range(i2 - i1):
                 if not any(c.isdigit() for c in b[j1 + k]):
                     heard[j1 + k]["w"] = said[i1 + k]
-    return heard
+        elif (i2 - i1 <= 4 and j2 - j1 <= 4 and not any(c.isdigit() for x in b[j1:j2] for c in x)
+              and not any(c.isdigit() for x in a[i1:i2] for c in x)):
+            # "Kelly Bluebug" for "Kelly Blue Book": the script words share the heard words' time
+            s0, e0, n = float(heard[j1]["s"]), float(heard[j2 - 1]["e"]), i2 - i1
+            heard[j1:j2] = [{"w": said[i1 + k], "s": round(s0 + (e0 - s0) * k / n, 3),
+                             "e": round(s0 + (e0 - s0) * (k + 1) / n, 3)} for k in range(n)]
+    return merge_numbers(heard)
+
+
+def merge_numbers(words: list[dict]) -> list[dict]:
+    """Whisper sometimes splits "$56,221." into "$56" + ",221." - join them so the caption shows one number."""
+    out: list[dict] = []
+    for w in words:
+        txt = str(w.get("w", ""))
+        if out and re.match(r"^[,.]\d", txt) and re.search(r"\d$", out[-1]["w"]):
+            out[-1] = dict(out[-1], w=out[-1]["w"] + txt, e=w["e"])
+        else:
+            out.append(dict(w))
+    return out
 
 
 def number_text(v: float, prefix: str = "", suffix: str = "") -> tuple[str, int]:
@@ -106,6 +127,18 @@ def plan_scene(cfg, sc: dict, sv: dict, offset: float, seed: int) -> tuple[list[
         # a card stays until the next card, or at least CARD_MIN (held over later pictures)
         card = {"t0": round(t0, 3), "type": s.beat.type, "tally": bool(ev.get("tally")),
                 "label": str(ev.get("label") or ""), "_shot": s, "_cs": cs}
+        if s.beat.type == "versus":
+            card["title"] = str(ev.get("title") or "")
+            card["sides"] = [{"label": str((ev.get(k) or {}).get("label") or ""),
+                              "value": str((ev.get(k) or {}).get("value") or "")} for k in ("left", "right")]
+        elif s.beat.type == "bars":
+            from .motion import fmt_num, num
+            items = [i for i in (ev.get("items") or []) if isinstance(i, dict)][:4]
+            top = max([num(i.get("value")) for i in items] or [1]) or 1
+            card["title"] = str(ev.get("title") or "")
+            card["bars"] = [{"label": str(i.get("label") or ""), "share": round(num(i.get("value")) / top, 3),
+                             "text": fmt_num(num(i.get("value")), str(ev.get("prefix") or ""), str(ev.get("suffix") or ""))}
+                            for i in items]
         if s.beat.type == "number":
             from .motion import num
             v = num(ev.get("value"))
@@ -122,6 +155,21 @@ def plan_scene(cfg, sc: dict, sv: dict, offset: float, seed: int) -> tuple[list[
 
 
 # ---------------------------------------------------------------- composition
+MAX_HOLD = 10.0               # a Short never shows one picture longer than this without a cut
+
+
+def longest_hold(shots: list[dict]) -> float:
+    """Longest time the same picture stays on screen in a row (a reaction cut counts as a cut)."""
+    best, i = 0.0, 0
+    while i < len(shots):
+        j = i
+        while j + 1 < len(shots) and shots[j + 1]["img"] == shots[i]["img"]:
+            j += 1
+        best = max(best, shots[j]["t1"] - shots[i]["t0"])
+        i = j + 1
+    return best
+
+
 def _move(move: str, span: float) -> tuple[dict, dict]:
     """Camera move -> GSAP from/to (x in px of the picture's extra width, scale)."""
     extra = 2120 - W
@@ -162,11 +210,17 @@ def build(cfg, sdir: Path, short: dict, script: dict, voice: dict, chosen: list[
         t += float(vmap[sid]["duration"])
     if not shots:
         raise HFError("no pictures for this Short")
-    if hook_d > 0:                                        # the hook plays over the first picture
-        first = dict(shots[0])
+    if hook_d > 0:
+        # the hook plays over a DIFFERENT picture than the first story shot (22 Dec test: hook + first scene on
+        # one picture = 15 s without a cut)
+        pick = next((s for s in shots if s["img"] != shots[0]["img"] and s["kind"] != "reaction"), shots[0])
+        first = dict(pick)
         first.update({"t0": 0.0, "t1": hook_d, "g0": 0.0, "g1": hook_d, "move": "push-in", "kind": "hook"})
         shots.insert(0, first)
     shots[-1]["t1"] = max(shots[-1]["t1"], total)
+    longest = longest_hold(shots)
+    if longest > MAX_HOLD:
+        raise HFError(f"one picture stays {longest:.1f}s (max {MAX_HOLD}s)")
     # pictures: copy once each + a blurred dark copy for the background
     names: dict[str, str] = {}
     for s in shots:
@@ -184,7 +238,7 @@ def build(cfg, sdir: Path, short: dict, script: dict, voice: dict, chosen: list[
         names[s["img"]] = n
     # cards that are not a plain number: the classic card picture, drawn finished
     for i, c in enumerate(cards):
-        if c["type"] != "number":
+        if c["type"] not in ("number", "versus", "bars"):
             img = c["_cs"]._card(c["_shot"], 6.0)
             img.save(out / "img" / f"card{i:02d}.png")
             c["png"] = f"img/card{i:02d}.png"
@@ -232,6 +286,26 @@ def _html(short, shots, cards, chunks, names, total, hook_d) -> str:
             js.append(f'count("#n{i}", {c["from"] if c["tally"] else 0}, {c["value"]}, {c["dec"]}, {json.dumps(c["prefix"])}, '
                       f'{json.dumps(c["suffix"])}, {c["t0"] + 0.2:.3f}, 1.1);')
             js.append(f'tl.to("#c{i}", {{scale:1.1, duration:0.12, yoyo:true, repeat:1}}, {c["t0"] + 1.3:.3f});')
+        elif c["type"] == "versus":
+            l, r = c["sides"]
+            els.append(f'<div id="c{i}" class="clip card vs" data-start="{c["t0"]:.3f}" data-duration="{d:.3f}" '
+                       f'data-track-index="6"><div class="lab">{html.escape(c["title"].upper())}</div><div class="row">'
+                       f'<div class="side" id="vl{i}"><div class="v">{html.escape(l["value"])}</div><div class="sl">{html.escape(l["label"])}</div></div>'
+                       f'<div class="vsx">VS</div>'
+                       f'<div class="side" id="vr{i}"><div class="v hot">{html.escape(r["value"])}</div><div class="sl">{html.escape(r["label"])}</div></div>'
+                       f'</div></div>')
+            js.append(f'tl.from("#c{i}", {{opacity:0, scale:0.6, duration:0.35, ease:"back.out(2)"}}, {c["t0"]:.3f});')
+            js.append(f'tl.from("#vl{i}", {{opacity:0, x:-80, duration:0.3}}, {c["t0"] + 0.3:.3f});')
+            js.append(f'tl.from("#vr{i}", {{opacity:0, x:80, duration:0.3}}, {c["t0"] + 0.9:.3f});')
+        elif c["type"] == "bars":
+            rows = "".join(f'<div class="br"><div class="bl">{html.escape(b["label"])}</div><div class="bt">'
+                           f'<div class="bf" id="b{i}_{k}" style="width:{max(4, b["share"] * 100):.1f}%"></div></div>'
+                           f'<div class="bv">{html.escape(b["text"])}</div></div>' for k, b in enumerate(c["bars"]))
+            els.append(f'<div id="c{i}" class="clip card bars" data-start="{c["t0"]:.3f}" data-duration="{d:.3f}" '
+                       f'data-track-index="6"><div class="lab">{html.escape(c["title"].upper())}</div>{rows}</div>')
+            js.append(f'tl.from("#c{i}", {{opacity:0, scale:0.6, duration:0.35, ease:"back.out(2)"}}, {c["t0"]:.3f});')
+            for k in range(len(c["bars"])):
+                js.append(f'tl.from("#b{i}_{k}", {{width:"0%", duration:0.7, ease:"power2.out"}}, {c["t0"] + 0.3 + k * 0.25:.3f});')
         else:
             els.append(f'<div id="c{i}" class="clip cardimg" data-start="{c["t0"]:.3f}" data-duration="{d:.3f}" '
                        f'data-track-index="6"><img src="{c["png"]}"></div>')
@@ -269,8 +343,15 @@ html,body{{margin:0;background:#000;overflow:hidden}}
   font-family:PopX,sans-serif;box-shadow:0 18px 50px rgba(0,0,0,.6)}}
 .card .lab{{font-size:40px;letter-spacing:3px;color:#FFD400}}
 .card .num{{font-family:Anton,PopX,sans-serif;font-size:150px;line-height:1.05}}
+.vs{{min-width:900px}} .vs .row{{display:flex;align-items:center;justify-content:center;gap:26px;margin-top:8px}}
+.vs .side{{flex:1}} .vs .v{{font-family:Anton,PopX,sans-serif;font-size:104px;line-height:1.05}} .vs .hot{{color:#FF5A4E}}
+.vs .sl{{font-size:34px;color:#ddd}} .vsx{{font-family:Anton,sans-serif;font-size:60px;color:#FFD400}}
+.bars{{min-width:900px;text-align:left}} .bars .lab{{text-align:center;margin-bottom:10px}}
+.br{{display:flex;align-items:center;gap:18px;margin:12px 0}} .bl{{width:200px;font-size:40px}}
+.bt{{flex:1;height:58px;background:rgba(255,255,255,.12);border-radius:12px;overflow:hidden}}
+.bf{{height:100%;background:#FFD400;border-radius:12px}} .bv{{width:210px;font-family:Anton,sans-serif;font-size:60px;text-align:right}}
 .cardimg{{position:absolute;left:0;right:0;top:{CARD_Y}px;text-align:center;z-index:6}}
-.cardimg img{{max-width:960px;max-height:560px}}
+.cardimg img{{width:980px;max-height:620px;object-fit:contain}}
 .cap{{position:absolute;left:40px;right:40px;top:{CAP_Y}px;text-align:center;font-family:Anton,PopX,sans-serif;
   font-size:112px;line-height:1.1;color:#fff;z-index:7;
   text-shadow:0 7px 0 #000,7px 0 0 #000,-7px 0 0 #000,0 -7px 0 #000,0 0 30px rgba(0,0,0,.9)}}

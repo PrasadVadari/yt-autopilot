@@ -54,3 +54,18 @@ def test_script_words_fix_mishearing_keep_digits():
     out = script_words(heard, "The arm and dreams, costs ten thousand dollars.")
     assert [w["w"] for w in out] == ["the", "arm,", "and", "dreams,", "costs", "$10,000."]
     assert out[2]["s"] == .2
+
+
+def test_caption_fixes_unequal_mishearing_and_split_numbers():
+    from ytauto.hf_short import script_words
+    heard = [{"w": "Kelly", "s": 0, "e": .3}, {"w": "Bluebug", "s": .3, "e": .9}, {"w": "says", "s": .9, "e": 1.1},
+             {"w": "$56", "s": 1.1, "e": 1.5}, {"w": ",221.", "s": 1.5, "e": 2.0}]
+    out = script_words(heard, "Kelly Blue Book says fifty-six thousand two hundred twenty-one dollars.")
+    assert [w["w"] for w in out] == ["Kelly", "Blue", "Book", "says", "$56,221."]
+    assert out[1]["s"] == .3 and out[2]["e"] == .9 and out[-1]["e"] == 2.0
+
+
+def test_longest_hold():
+    from ytauto.hf_short import longest_hold
+    sh = [{"img": "a", "t0": 0, "t1": 6}, {"img": "a", "t0": 6, "t1": 15}, {"img": "b", "t0": 15, "t1": 18}]
+    assert longest_hold(sh) == 15
