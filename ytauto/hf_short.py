@@ -298,13 +298,23 @@ window.__timelines["short"] = tl;
 
 # ---------------------------------------------------------------- render
 def _cli() -> list[str]:
-    exe = shutil.which("hyperframes")
+    exe = os.environ.get("HYPERFRAMES_BIN") or shutil.which("hyperframes")
     return [exe] if exe else ["npx", "-y", f"hyperframes@{HF_VERSION}"]
+
+
+def _env() -> dict:
+    """Own Node 22 (HYPERFRAMES_BIN's folder) first on PATH for HyperFrames only; the rest of the run keeps the
+    runner's Node (Claude Code was installed with it)."""
+    env = dict(os.environ, HYPERFRAMES_SKIP_SKILLS="1", DO_NOT_TRACK="1")
+    exe = os.environ.get("HYPERFRAMES_BIN")
+    if exe:
+        env["PATH"] = str(Path(exe).parent) + os.pathsep + env.get("PATH", "")
+    return env
 
 
 def render(folder: Path, out: Path, timeout: int = 1500) -> float:
     """HyperFrames -> silent MP4. Returns seconds taken. Raises HFError."""
-    env = dict(os.environ, HYPERFRAMES_SKIP_SKILLS="1", DO_NOT_TRACK="1")
+    env = _env()
     try:
         subprocess.run(_cli() + ["telemetry", "disable"], cwd=folder, env=env, capture_output=True, timeout=120)
     except Exception:  # noqa: BLE001 - telemetry switch is best effort
@@ -321,4 +331,4 @@ def render(folder: Path, out: Path, timeout: int = 1500) -> float:
 
 
 def available() -> bool:
-    return bool(shutil.which("hyperframes") or shutil.which("npx"))
+    return bool(os.environ.get("HYPERFRAMES_BIN") or shutil.which("hyperframes") or shutil.which("npx"))

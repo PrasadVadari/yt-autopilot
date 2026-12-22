@@ -17,6 +17,14 @@ cp "$wd"/art/react_*.jpg "$out/" 2>/dev/null || true   # 16 Dec: new host reacti
 ffmpeg -loglevel error -y -i "$wd/final.mp4" -vf scale=1280:-2 -c:v libx264 -preset veryfast -crf 30 \
   -c:a aac -b:a 96k -movflags +faststart "$out/preview.mp4" || true
 cp data/claude_usage.jsonl "$out/" 2>/dev/null || true
+# 22 Dec: the Shorts too (classic and the HyperFrames one), small copies to watch
+for s in "$wd"/short_*/; do
+  n=$(basename "$s")
+  for f in short.mp4 short_hf.mp4 short_classic.mp4; do
+    [ -f "$s$f" ] && ffmpeg -loglevel error -y -i "$s$f" -vf scale=720:-2 -c:v libx264 -preset veryfast -crf 30 \
+      -c:a aac -b:a 96k -movflags +faststart "$out/${n}_${f}" || true
+  done
+done
 cd "$out"
 git init -q
 br=pilot-previews; [ "$ch" = "dhande" ] || br="pilot-previews-$ch"   # parallel pilots must not overwrite each other
