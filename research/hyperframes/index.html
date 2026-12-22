@@ -1,0 +1,39 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+  html,body{margin:0;background:#000;overflow:hidden}
+  #stage{position:relative;width:1920px;height:1080px;overflow:hidden;font-family:Arial Black,Arial,sans-serif}
+  #bg{position:absolute;inset:-4%;width:108%;height:108%;object-fit:cover}
+  #card{position:absolute;left:70px;top:60px;padding:22px 40px;border-radius:26px;
+        background:rgba(12,14,22,.72);border:3px solid rgba(255,214,0,.9);color:#fff;transform-origin:left center}
+  #label{font-size:34px;letter-spacing:3px;color:#ffd600}
+  #num{font-size:120px;line-height:1.05}
+  #hook{position:absolute;left:0;right:0;bottom:110px;text-align:center;font-size:96px;color:#fff;
+        text-shadow:0 6px 0 #000,0 0 30px #000}
+  .w{display:inline-block;opacity:0;margin:0 14px}
+</style></head>
+<body>
+<div id="stage" data-composition-id="hftest" data-start="0" data-width="1920" data-height="1080">
+  <img id="bg" class="clip" src="bg.jpg" data-start="0" data-duration="6" data-track-index="0">
+  <div id="card" class="clip" data-start="0" data-duration="6" data-track-index="1">
+    <div id="label">SEAGULL PRICE</div><div id="num">$9,810</div>
+  </div>
+  <div id="hook" class="clip" data-start="0" data-duration="6" data-track-index="2">
+    <span class="w">POPCORN</span><span class="w">PAYS</span><span class="w" style="color:#ffd600">MORE</span>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script>
+  const tl = gsap.timeline({ paused: true });
+  tl.fromTo("#bg", {scale:1.0, x:0}, {scale:1.08, x:-40, duration:6, ease:"none"}, 0);
+  tl.from("#card", {scale:0.6, opacity:0, duration:0.45, ease:"back.out(2)"}, 0.2);
+  const n = {v:9810};
+  tl.to(n, {v:19600, duration:1.8, ease:"power2.out",
+            onUpdate:()=>{document.getElementById("num").textContent="$"+Math.round(n.v).toLocaleString("en-US")}}, 1.0);
+  tl.to("#card", {scale:1.12, duration:0.15, yoyo:true, repeat:1}, 2.8);
+  tl.to(".w", {opacity:1, y:0, duration:0.25, stagger:0.35, ease:"back.out(3)"}, 3.3);
+  tl.from(".w", {y:60, duration:0.25, stagger:0.35}, 3.3);
+  window.__timelines = window.__timelines || {};
+  window.__timelines["hftest"] = tl;
+</script>
+</body></html>

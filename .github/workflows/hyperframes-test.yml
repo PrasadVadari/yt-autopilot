@@ -1,0 +1,40 @@
+name: HyperFrames test
+# 22 Dec research: can the free HyperFrames CLI (Apache-2.0) render an animated card on a GitHub runner, and how fast?
+# Touches no video, no state, no YouTube, no Cloudflare. Result goes to the hf-test branch.
+on: workflow_dispatch
+
+permissions:
+  contents: write
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+      - name: Look at the starter project
+        run: |
+          cd /tmp && time npx -y hyperframes@latest init starter < /dev/null || true
+          ls -la /tmp/starter || true
+          head -60 /tmp/starter/index.html 2>/dev/null || find /tmp/starter -maxdepth 2 -type f | head -20
+          npx -y hyperframes@latest render --help || true
+      - name: Render the test composition
+        run: |
+          rm -rf /tmp/hf && mkdir -p /tmp/hf && cp -r research/hyperframes/* /tmp/hf/
+          [ -f /tmp/starter/hyperframes.json ] && cp /tmp/starter/hyperframes.json /tmp/hf/ || true
+          cd /tmp/hf && start=$(date +%s)
+          npx -y hyperframes@latest render 2>&1 | tail -40
+          echo "RENDER_SECONDS=$(( $(date +%s) - start ))"
+          find /tmp/hf -name "*.mp4" -newer index.html | head
+      - name: Save result
+        run: |
+          mp4=$(find /tmp/hf -name "*.mp4" | head -1)
+          [ -n "$mp4" ] || { echo "no mp4"; exit 1; }
+          ffprobe -v error -show_entries stream=width,height,r_frame_rate -show_entries format=duration -of compact "$mp4"
+          git config user.name "yt-autopilot-bot"; git config user.email "bot@users.noreply.github.com"
+          git checkout --orphan hf-test && git rm -rq --cached . && git clean -fdq -e "$mp4"
+          cp "$mp4" ./hf_test.mp4 && git add hf_test.mp4 && git commit -qm "hyperframes test" && git push -qf origin HEAD:hf-test
