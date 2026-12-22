@@ -83,7 +83,40 @@ def script_words(words: list[dict], narration: str) -> list[dict]:
             s0, e0, n = float(heard[j1]["s"]), float(heard[j2 - 1]["e"]), i2 - i1
             heard[j1:j2] = [{"w": said[i1 + k], "s": round(s0 + (e0 - s0) * k / n, 3),
                              "e": round(s0 + (e0 - s0) * (k + 1) / n, 3)} for k in range(n)]
-    return merge_numbers(heard)
+    return merge_numbers(_fuzzy_fix(heard, said))
+
+
+def _fuzzy_fix(heard: list[dict], said: list[str]) -> list[dict]:
+    """Second pass for misheard words the alignment could not place (next to a number): a heard word that is not
+    in the script is replaced by the nearby script word (or two words: "Bluebug" -> "Blue Book") it most looks like."""
+    import difflib
+    norm = lambda s: re.sub(r"[^a-z0-9']", "", s.lower())
+    vocab = {norm(x) for x in said}
+    out: list[dict] = []
+    for j, w in enumerate(heard):
+        h = norm(str(w.get("w", "")))
+        if not h or h in vocab or any(c.isdigit() for c in h) or not said:
+            out.append(w)
+            continue
+        c = round(j * len(said) / max(1, len(heard)))
+        best, best_score, pick = 0.0, -9.0, None
+        for i in range(max(0, c - 15), min(len(said), c + 16)):
+            for k in (1, 2):
+                if i + k > len(said):
+                    continue
+                cand = said[i:i + k]
+                joined = "".join(norm(x) for x in cand)
+                r = difflib.SequenceMatcher(None, h, joined).ratio()
+                score = r - 0.3 * abs(len(h) - len(joined)) / len(h)    # prefer a match of about the same length
+                if score > best_score:
+                    best_score, best, pick = score, r, cand
+        if pick and best >= (0.65 if len(h) >= 6 else 0.8):   # long words: "bluebug"~"bluebook" is 0.67
+            s0, e0, n = float(w["s"]), float(w["e"]), len(pick)
+            out += [{"w": pick[k] + (re.search(r"[,.!?]+$", str(w["w"])).group(0) if k == n - 1 and re.search(r"[,.!?]+$", str(w["w"])) and not re.search(r"[,.!?]$", pick[k]) else ""),
+                     "s": round(s0 + (e0 - s0) * k / n, 3), "e": round(s0 + (e0 - s0) * (k + 1) / n, 3)} for k in range(n)]
+        else:
+            out.append(w)
+    return out
 
 
 def merge_numbers(words: list[dict]) -> list[dict]:

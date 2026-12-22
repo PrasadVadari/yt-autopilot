@@ -69,3 +69,11 @@ def test_longest_hold():
     from ytauto.hf_short import longest_hold
     sh = [{"img": "a", "t0": 0, "t1": 6}, {"img": "a", "t0": 6, "t1": 15}, {"img": "b", "t0": 15, "t1": 18}]
     assert longest_hold(sh) == 15
+
+
+def test_fuzzy_fix_next_to_number():
+    from ytauto.hf_short import script_words
+    heard = [{"w": "In", "s": 0, "e": .2}, {"w": "October,", "s": .2, "e": .6}, {"w": "2026,", "s": .6, "e": 1.2},
+             {"w": "Kelly", "s": 1.2, "e": 1.5}, {"w": "Bluebug", "s": 1.5, "e": 2.1}, {"w": "says", "s": 2.1, "e": 2.3}]
+    out = script_words(heard, "In October twenty twenty-six, Kelley Blue Book says the average.")
+    assert [w["w"] for w in out] == ["In", "October,", "2026,", "Kelley", "Blue", "Book", "says"]
