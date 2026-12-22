@@ -124,7 +124,8 @@ jobs:
       # 22 Dec: HyperFrames (Shorts) needs Node 22. Own copy in /opt, used only by hf_short.py (HYPERFRAMES_BIN);
       # the runner's Node stays as it is for Claude Code. If this fails, Shorts are made the classic way.
       - name: HyperFrames for Shorts
-        if: steps.pre.outputs.go == 'true'
+        # 22 Dec: off while GitHub's free minutes are nearly used up (repo variable HF_SHORTS=on turns it back on)
+        if: steps.pre.outputs.go == 'true' && vars.HF_SHORTS == 'on'
         continue-on-error: true
         run: |
           curl -fsSL https://nodejs.org/dist/v22.19.0/node-v22.19.0-linux-x64.tar.xz | sudo tar xJ -C /opt
