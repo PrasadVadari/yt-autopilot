@@ -295,12 +295,12 @@ def render(folder: Path, out: Path, timeout: int = 1500) -> float:
         pass
     t = time.time()
     try:
-        p = subprocess.run(_cli() + ["render", "--quiet", "--no-best-effort", "-o", str(out.resolve())],
+        p = subprocess.run(_cli() + ["render", "--no-best-effort", "-o", str(out.resolve())],
                            cwd=folder, env=env, capture_output=True, text=True, timeout=timeout)
     except (OSError, subprocess.TimeoutExpired) as e:
         raise HFError(f"hyperframes did not run: {e}") from e
     if p.returncode != 0 or not out.exists() or out.stat().st_size < 50_000:
-        raise HFError(f"hyperframes render failed ({p.returncode}): {(p.stderr or p.stdout)[-600:]}")
+        raise HFError(f"hyperframes render failed ({p.returncode}): {((p.stdout or '') + (p.stderr or ''))[-1500:]}")
     return time.time() - t
 
 
