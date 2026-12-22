@@ -481,8 +481,38 @@ def render_short(cfg, wd: Path, sh_index: int, short: dict, script: dict, voice:
                 "-map", "[v]", "-map", "2:a", "-t", f"{total:.3f}", "-r", str(cfg.get('video.fps', 30)),
                 *video_encode_args(cfg), "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", "short.mp4"],
                cwd=sdir)
-    return {"file": str(out.relative_to(wd)), "seconds": round(duration(out), 2), "scene_ids": chosen,
-            "hook_text": short.get("hook_text", "")}
+    res = {"file": str(out.relative_to(wd)), "seconds": round(duration(out), 2), "scene_ids": chosen,
+           "hook_text": short.get("hook_text", "")}
+    engine = str(cfg.get("shorts.engine", "classic"))
+    if visual == "cinema" and (engine == "hyperframes" or cfg.get("shorts.hf_shadow", False)):
+        res.update(_hyperframes_short(cfg, sdir, short, script, voice, chosen, hook_d, total, use=engine == "hyperframes"))
+    return res
+
+
+def _hyperframes_short(cfg, sdir: Path, short: dict, script: dict, voice: dict, chosen: list, hook_d: float,
+                       total: float, use: bool) -> dict:
+    """22 Dec: the same Short drawn by HyperFrames (ytauto/hf_short.py), with the classic audio mix.
+    use=False (shadow): saved as short_hf.mp4 for review only. use=True: it becomes short.mp4 and the classic one
+    is kept as short_classic.mp4. Any failure keeps the classic Short."""
+    from .. import hf_short
+    try:
+        folder = hf_short.build(cfg, sdir, short, script, voice, chosen, hook_d, total)
+        silent = sdir / "hf_silent.mp4"
+        secs = hf_short.render(folder, silent)
+        hf = sdir / "short_hf.mp4"
+        run_ffmpeg(["-i", "hf_silent.mp4", "-i", "mix.m4a", "-map", "0:v", "-map", "1:a", "-t", f"{total:.3f}",
+                    "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", "short_hf.mp4"], cwd=sdir)
+        if abs(duration(hf) - total) > 1.0:
+            raise hf_short.HFError(f"length {duration(hf):.1f}s, expected {total:.1f}s")
+        silent.unlink(missing_ok=True)
+        log.info("hyperframes short rendered in %.0fs", secs)
+        if use:
+            shutil.move(str(sdir / "short.mp4"), str(sdir / "short_classic.mp4"))
+            shutil.copy(hf, sdir / "short.mp4")
+        return {"hyperframes": "used" if use else "shadow", "hf_seconds": round(secs)}
+    except Exception as e:  # noqa: BLE001 - never lose a Short over the new renderer
+        log.warning("hyperframes short failed, classic Short kept: %s", e)
+        return {"hyperframes": f"failed: {str(e)[:200]}"}
 
 
 def run_shorts(cfg, db, vid: int) -> list[dict]:

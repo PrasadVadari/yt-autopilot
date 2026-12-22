@@ -1,0 +1,47 @@
+import json
+from pathlib import Path
+
+import numpy as np
+
+
+def test_caption_chunks_split_on_count_pause_and_sentence():
+    from ytauto.hf_short import caption_chunks
+    words = [{"w": "Popcorn", "s": 0.0, "e": 0.4}, {"w": "pays", "s": 0.4, "e": 0.7}, {"w": "more", "s": 0.7, "e": 1.0},
+             {"w": "than", "s": 1.0, "e": 1.2}, {"w": "tickets.", "s": 1.2, "e": 1.6}, {"w": "Really", "s": 1.7, "e": 2.0},
+             {"w": "now", "s": 3.0, "e": 3.3}]
+    ch = caption_chunks(words, 10.0)
+    assert [[w["w"] for w in c["words"]] for c in ch] == [["Popcorn", "pays", "more"], ["than", "tickets."], ["Really"], ["now"]]
+    assert ch[0]["t0"] == 10.0 and ch[0]["t1"] <= ch[1]["t0"]
+    assert all(c["t1"] > c["t0"] for c in ch)
+
+
+def test_number_text_matches_classic_card():
+    from ytauto.hf_short import number_text
+    assert number_text(19600, "$") == ("$19,600", 0)
+    assert number_text(22.36, "", "%") == ("22.36%", 2)
+
+
+def test_build_writes_composition(tmp_path):
+    import cv2
+    from ytauto.config import load_config
+    from ytauto import hf_short
+    cfg = load_config(channel="money-behind-brands")
+    img = tmp_path / "a.jpg"
+    cv2.imwrite(str(img), (np.random.rand(512, 1024, 3) * 255).astype("uint8"))
+    words = [{"w": w, "s": i * 0.5, "e": i * 0.5 + 0.4} for i, w in enumerate("Popcorn pays more than the ticket.".split())]
+    script = {"scenes": [{"id": 1, "narration": "Popcorn pays more than the ticket.",
+                          "beats": [{"at": 0, "type": "scene", "scene": "x", "img": str(img)},
+                                    {"at": 0, "type": "number", "value": 19600, "prefix": "$", "label": "Price",
+                                     "word": "more", "tally": True, "from": 9810}]}]}
+    voice = {"scenes": [{"id": 1, "duration": 3.5, "wav": "x.wav", "words": words,
+                         "sentences": [{"text": "Popcorn pays more than the ticket.", "start": 0.0, "end": 2.9}]}]}
+    short = {"hook_text": "POPCORN VS TICKET", "hook_audio": {"duration": 2.0, "wav": "h.wav",
+             "sentences": [{"text": "Here is the math.", "start": 0.0, "end": 1.6}]}}
+    out = hf_short.build(cfg, tmp_path, short, script, voice, [1], 2.0, 5.5)
+    html = (out / "index.html").read_text()
+    assert 'data-composition-id="short"' in html and "window.__timelines" in html
+    assert "$9,810" in html and "POPCORN" in html and 'count("#n0", 9810.0, 19600.0, 0' in html
+    plan = json.loads((out / "plan.json").read_text())
+    assert plan["shots"][0]["t0"] == 0.0 and plan["shots"][-1]["t1"] >= 5.5
+    assert plan["cards"][0]["t0"] >= 2.0                         # after the hook
+    assert (out / "img" / "p000.jpg").exists() and (out / "img" / "p000_bg.jpg").exists()
