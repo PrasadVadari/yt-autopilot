@@ -30,7 +30,7 @@ GSAP_URL = "https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"
 W, H = 1080, 1920
 PIC_H = 1060                  # picture height on screen (a 2:1 picture is then 2120 wide: it pans across)
 PIC_CY = 0.43                 # picture centre (share of the height)
-CAP_Y = 1470                  # caption line (top)
+CAP_Y = 1200                  # caption line (top): above YouTube's title/buttons at the bottom of a Short
 CARD_Y = 120                  # number / chart cards (top)
 
 
@@ -59,6 +59,22 @@ def caption_chunks(words: list[dict], offset: float, max_words: int = 3, max_gap
         end = min(end, c[-1]["e"] + 0.7)
         chunks.append({"t0": round(c[0]["s"], 3), "t1": round(max(end, c[0]["s"] + 0.25), 3), "words": c})
     return chunks
+
+
+def script_words(words: list[dict], narration: str) -> list[dict]:
+    """Whisper's word times with the script's spelling: a misheard word ("fin" for "and") is replaced by the
+    script word it lines up with (one-for-one only). Numbers whisper wrote as digits ("$10,000") stay digits."""
+    import difflib
+    norm = lambda s: re.sub(r"[^a-z0-9']", "", s.lower())
+    heard = [dict(w) for w in words or []]
+    said = [x for x in str(narration or "").split() if norm(x)]
+    a, b = [norm(x) for x in said], [norm(str(w.get("w", ""))) for w in heard]
+    for op, i1, i2, j1, j2 in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes():
+        if op == "replace" and i2 - i1 == j2 - j1:
+            for k in range(i2 - i1):
+                if not any(c.isdigit() for c in b[j1 + k]):
+                    heard[j1 + k]["w"] = said[i1 + k]
+    return heard
 
 
 def number_text(v: float, prefix: str = "", suffix: str = "") -> tuple[str, int]:
@@ -142,7 +158,7 @@ def build(cfg, sdir: Path, short: dict, script: dict, voice: dict, chosen: list[
         sh, cd = plan_scene(cfg, scenes[sid], vmap[sid], t, sid)
         shots += sh
         cards += cd
-        chunks += caption_chunks(vmap[sid].get("words") or [], t)
+        chunks += caption_chunks(script_words(vmap[sid].get("words") or [], scenes[sid].get("narration", "")), t)
         t += float(vmap[sid]["duration"])
     if not shots:
         raise HFError("no pictures for this Short")

@@ -45,3 +45,12 @@ def test_build_writes_composition(tmp_path):
     assert plan["shots"][0]["t0"] == 0.0 and plan["shots"][-1]["t1"] >= 5.5
     assert plan["cards"][0]["t0"] >= 2.0                         # after the hook
     assert (out / "img" / "p000.jpg").exists() and (out / "img" / "p000_bg.jpg").exists()
+
+
+def test_script_words_fix_mishearing_keep_digits():
+    from ytauto.hf_short import script_words
+    heard = [{"w": "the", "s": 0, "e": .1}, {"w": "arm,", "s": .1, "e": .2}, {"w": "fin", "s": .2, "e": .3},
+             {"w": "dreams,", "s": .3, "e": .4}, {"w": "costs", "s": .4, "e": .5}, {"w": "$10,000.", "s": .5, "e": .9}]
+    out = script_words(heard, "The arm and dreams, costs ten thousand dollars.")
+    assert [w["w"] for w in out] == ["the", "arm,", "and", "dreams,", "costs", "$10,000."]
+    assert out[2]["s"] == .2
