@@ -1,0 +1,30 @@
+name: Replace thumbnail
+# Replaces the thumbnail of one uploaded video with assets/thumb_fixes/<youtube_id>.jpg (checked by Claude first).
+on:
+  workflow_dispatch:
+    inputs:
+      channel:
+        description: "Channel id"
+        required: true
+      youtube_id:
+        description: "YouTube video id"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  thumb:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      YT_CHANNEL: ${{ inputs.channel }}
+      YOUTUBE_ID: ${{ inputs.youtube_id }}
+      THUMB: assets/thumb_fixes/${{ inputs.youtube_id }}.jpg
+      ALL_SECRETS: ${{ toJSON(secrets) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+        with:
+          full: "false"
+      - run: python scripts/set_thumbnail.py
