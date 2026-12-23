@@ -127,12 +127,9 @@ def make(pipe, model, job, dtype):
     kw = dict(image=img, prompt=job["prompt"], negative_prompt=NEG, width=w, height=h,
               num_frames=int(job["frames"]), num_inference_steps=int(job["steps"]), generator=gen)
     kw["guidance_scale"] = float(job.get("guidance", 3.0 if model == "ltx" else 5.0))
-    te = getattr(pipe, "_te", None)
-    if te is not None:                       # text encoder on the second GPU: encode there, hand over the result
-        pipe.text_encoder = te
-        pe, ne = pipe.encode_prompt(prompt=kw.pop("prompt"), negative_prompt=kw.pop("negative_prompt"),
-                                    do_classifier_free_guidance=True, device=torch.device("cpu"))
-        pipe.text_encoder = None
+    if job.get("_emb") is not None:          # prompts encoded up front (text encoder already freed)
+        pe, ne = job["_emb"]
+        kw.pop("prompt"), kw.pop("negative_prompt")
         kw.update(prompt_embeds=pe.to("cuda:0"), negative_prompt_embeds=ne.to("cuda:0"))
     t = time.time()
     if model == "wan":
@@ -192,6 +189,20 @@ def run_model(only):
             results.append({"model": model, "error": f"load: {e}", "trace": traceback.format_exc()[-1500:]})
             continue
         info[f"load_{model}_s"] = load_s
+        if getattr(pipe, "_te", None) is not None:
+            # 23 Dec (fourth try): the whole Kaggle machine died once the video model was parked in memory next
+            # to the 13 GB text encoder. Encode every prompt first, then free the text encoder.
+            import gc
+            t = time.time()
+            for j in jobs:
+                if j.get("model", "ltx") == model:
+                    pipe.text_encoder = pipe._te
+                    pe, ne = pipe.encode_prompt(prompt=j["prompt"], negative_prompt=NEG,
+                                                do_classifier_free_guidance=True, device=torch.device("cpu"))
+                    j["_emb"] = (pe, ne)
+            pipe.text_encoder, pipe._te = None, None
+            gc.collect()
+            info[f"encode_{model}_s"] = round(time.time() - t, 1)
         for job in [j for j in jobs if j.get("model", "ltx") == model]:
             job = dict(job, path=os.path.join(base, job["image"]))
             rec = {k: job.get(k) for k in ("name", "model", "width", "height", "frames", "steps", "fps")}

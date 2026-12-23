@@ -190,7 +190,11 @@ def wait(kernel_id: str, max_wait_s: int = 4 * 3600, poll_s: int = 60, log=print
 def fetch(kernel_id: str, outdir: Path) -> dict:
     outdir = Path(outdir)
     outdir.mkdir(parents=True, exist_ok=True)
-    _kaggle("kernels", "output", kernel_id, "-p", str(outdir), "-o", timeout=1800)
+    try:
+        _kaggle("kernels", "output", kernel_id, "-p", str(outdir), "-o", timeout=1800)
+    except KaggleError as e:                 # a crashed kernel can have no output to list
+        (outdir / "fetch-error.txt").write_text(str(e))
+        return {"fetch_error": str(e)[-300:]}
     rep = next(iter(outdir.rglob("report.json")), None)
     return json.loads(rep.read_text()) if rep else {}
 
