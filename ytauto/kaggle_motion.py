@@ -40,11 +40,38 @@ def enabled() -> bool:
     return bool(os.environ.get("KAGGLE_API_TOKEN") and os.environ.get("KAGGLE_USERNAME"))
 
 
-def user() -> str:
-    u = os.environ.get("KAGGLE_USERNAME", "").strip()
-    if not u:
-        raise KaggleError("KAGGLE_USERNAME is not set")
-    return u
+_USER: str | None = None
+
+
+def token_user() -> str | None:
+    """The account the API token belongs to (Kaggle tells the CLI when it checks the token)."""
+    try:
+        from kaggle.api.kaggle_api_extended import KaggleApi
+        api = KaggleApi()
+        api.authenticate()
+        u = api.config_values.get("username")
+        return str(u) if u else None
+    except Exception:
+        return None
+
+
+def user(log=None) -> str:
+    """Kaggle username for the dataset and kernel ids. 23 Dec: Kaggle answered 403 for every dataset under the
+    KAGGLE_USERNAME secret, so the account that owns the token wins; the secret is only the fallback."""
+    global _USER
+    if _USER:
+        return _USER
+    env = os.environ.get("KAGGLE_USERNAME", "").strip()
+    tok = token_user() if os.environ.get("KAGGLE_API_TOKEN") else None
+    if log and tok and env:
+        log("Kaggle token account " + ("matches" if tok.lower() == env.lower() else "differs from") +
+            " the KAGGLE_USERNAME secret; using the token's account")
+    if log and os.environ.get("KAGGLE_API_TOKEN") and not tok:
+        log("Kaggle did not confirm the API token's account (token not accepted?)")
+    _USER = tok or env
+    if not _USER:
+        raise KaggleError("no Kaggle username: the API token was not accepted and KAGGLE_USERNAME is not set")
+    return _USER
 
 
 def job(name: str, image: str, prompt: str, model: str = "ltx", vertical: bool = False, **over) -> dict:
@@ -167,6 +194,7 @@ def run(jobs: list[dict], pictures: dict[str, Path], workdir: Path, outdir: Path
         timeout_s: int = 3 * 3600, log=print, **pack_kw) -> dict:
     if not enabled():
         raise KaggleError("KAGGLE_USERNAME / KAGGLE_API_TOKEN not set")
+    user(log)
     ds, kd = pack(jobs, pictures, workdir, **pack_kw)
     push_dataset(ds, log=log)
     kid = push_kernel(kd, accelerator, timeout_s)

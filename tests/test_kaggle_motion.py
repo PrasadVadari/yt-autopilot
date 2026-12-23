@@ -14,6 +14,8 @@ def test_job_sizes(monkeypatch):
 
 def test_pack(tmp_path, monkeypatch):
     monkeypatch.setenv("KAGGLE_USERNAME", "prasad")
+    monkeypatch.delenv("KAGGLE_API_TOKEN", raising=False)
+    monkeypatch.setattr(km, "_USER", None)
     pic = tmp_path / "p.jpg"
     pic.write_bytes(b"jpg")
     ds, kd = km.pack([km.job("a", "p.jpg", "x")], {"p.jpg": pic}, tmp_path / "w")
