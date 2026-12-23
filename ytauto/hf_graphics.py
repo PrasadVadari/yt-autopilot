@@ -101,8 +101,8 @@ html,body{{margin:0;background:#000;overflow:hidden}}
 #bgv{{position:absolute;inset:0;width:100%;height:100%}}
 .card{{position:absolute;padding:14px 34px 18px;border-radius:24px;background:rgba(12,14,22,.80);
   border:3px solid #FFD400;color:#fff;font-family:PopX,sans-serif;box-shadow:0 14px 40px rgba(0,0,0,.55);z-index:5}}
-.card .lab{{font-size:28px;letter-spacing:3px;color:#FFD400}}
-.num{{font-family:Anton,PopX,sans-serif;line-height:1.05}} .num.big{{font-size:112px}} .num.tally{{font-size:80px}}
+.card .lab{{font-size:30px;letter-spacing:3px;color:#FFD400}}
+.num{{font-family:Anton,PopX,sans-serif;line-height:1.05}} .num.big{{font-size:112px}} .num.tally{{font-size:96px}}
 .row{{display:flex;align-items:center;gap:24px;margin-top:6px}} .side{{min-width:260px;text-align:center}}
 .v{{font-family:Anton,PopX,sans-serif;font-size:88px;line-height:1.05}} .hot{{color:#FF5A4E}}
 .sl{{font-size:26px;color:#ddd}} .vsx{{font-family:Anton,sans-serif;font-size:50px;color:#FFD400}}
