@@ -1,0 +1,61 @@
+{
+ "info": {
+  "pip_s": 29.0,
+  "gpus": [
+   "Tesla T4",
+   "Tesla T4"
+  ],
+  "dtype": "torch.float16",
+  "load_wan_s": 309.0,
+  "encode_wan_s": 329.5,
+  "total_s": 1997.3
+ },
+ "clips": [
+  {
+   "name": "crowd",
+   "model": "wan",
+   "width": 832,
+   "height": 480,
+   "frames": 49,
+   "steps": 30,
+   "fps": 24,
+   "gen_s": 420.9,
+   "video_s": 2.04,
+   "peak_gb": 13.5,
+   "file": "crowd_wan.mp4",
+   "smooth_s": 14.2,
+   "smooth_file": "crowd_wan_30fps.mp4"
+  },
+  {
+   "name": "gym",
+   "model": "wan",
+   "width": 832,
+   "height": 480,
+   "frames": 49,
+   "steps": 30,
+   "fps": 24,
+   "gen_s": 412.5,
+   "video_s": 2.04,
+   "peak_gb": 13.5,
+   "file": "gym_wan.mp4",
+   "smooth_s": 15.0,
+   "smooth_file": "gym_wan_30fps.mp4"
+  },
+  {
+   "name": "host",
+   "model": "wan",
+   "width": 480,
+   "height": 832,
+   "frames": 49,
+   "steps": 30,
+   "fps": 24,
+   "gen_s": 411.5,
+   "video_s": 2.04,
+   "peak_gb": 13.5,
+   "file": "host_wan.mp4",
+   "smooth_s": 15.2,
+   "smooth_file": "host_wan_30fps.mp4"
+  }
+ ],
+ "status": "complete"
+}

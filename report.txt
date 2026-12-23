@@ -1,0 +1,8 @@
+pictures: older cartoon test pictures (today's free Cloudflare pictures were used up)
+status: complete
+gpus: ['Tesla T4', 'Tesla T4']
+total kernel time: 1997.3 s
+crowd [wan 832x480]: 420.9 s for 2.04 s of video, peak 13.5 GB
+gym [wan 832x480]: 412.5 s for 2.04 s of video, peak 13.5 GB
+host [wan 480x832]: 411.5 s for 2.04 s of video, peak 13.5 GB
+wan: 203 GPU s per second of moving video -> about 8 minutes of moving video a week, 1.3 minutes per long video (6 a week)
