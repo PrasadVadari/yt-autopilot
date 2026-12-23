@@ -173,6 +173,8 @@ limits:
 
 # Cinema engine (13 Dec): narrator character chosen by Prasad; picture of it in assets/characters/money-behind-brands.jpg
 art:
+  # 23 Dec (growth plan): painted documentary look like Prasad's reference (The Entire History Of Maggi In 12 Minutes)
+  style: "painted semi-realistic digital illustration, documentary storytelling art, rich period detail, warm cinematic lighting with soft shadows, painterly brush texture, deep warm colors, 16:9 composition, detailed background"
   character_desc: "a sharp woman around 40, black bob haircut, emerald green blazer, white blouse, black trousers"
   character_ref: assets/characters/money-behind-brands.jpg
   max_neurons_per_video: 9000       # 15 Dec: one video a day gets the whole free 10,000 (~116 pictures)

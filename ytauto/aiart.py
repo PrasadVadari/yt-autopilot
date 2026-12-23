@@ -36,6 +36,16 @@ STYLE = ("clean modern cartoon editorial illustration, bold dark outlines, flat 
          "no watermark")
 
 
+
+def channel_style(cfg) -> str:
+    """23 Dec (growth plan): art.style per channel. Margo Margins uses a painted documentary look like Prasad's
+    reference (The Entire History Of Maggi In 12 Minutes); other channels keep the clean cartoon STYLE."""
+    s = str(cfg.get("art.style", "") or "").strip() if cfg is not None else ""
+    if not s:
+        return STYLE
+    return s if "no text" in s else s + ", no text, no letters, no words, no logos, no watermark"
+
+
 class ArtUnavailable(Exception):
     """No keys, daily budget used up, or the service failed: use a motion beat instead."""
 
@@ -404,7 +414,7 @@ def make_shots(cfg, script: dict, wd: Path, log=None, attach_only: bool = False)
         cp = out_dir / f"cast_{c['id']}.jpg"
         if not cp.exists() and not stop:
             try:
-                generate(character_prompt(look, "standing, relaxed natural pose, friendly face"), cp, w=512, h=768,
+                generate(character_prompt(look, "standing, relaxed natural pose, friendly face"), cp, w=512, h=768, style=channel_style(cfg),
                          seed=7, budget=budget, cache_dir=out_dir / "cache")
                 rep["cast"] += 1
             except ArtUnavailable as e:
@@ -480,7 +490,7 @@ def make_shots(cfg, script: dict, wd: Path, log=None, attach_only: bool = False)
             continue
         prompt, refs = shot_prompt(b, desc, nref, cast)
         try:
-            generate(prompt, out, w=w, h=h, seed=int(sc["id"]) * 100 + i, refs=refs,
+            generate(prompt, out, w=w, h=h, seed=int(sc["id"]) * 100 + i, refs=refs, style=channel_style(cfg),
                      budget=budget, cache_dir=out_dir / "cache")
             b["img"] = str(out.resolve())
             rep["made"] += 1
@@ -497,7 +507,7 @@ def make_shots(cfg, script: dict, wd: Path, log=None, attach_only: bool = False)
                                          res["raw"].get("notes", ""))
                         alt = out.with_name(out.stem + "_v2.jpg")
                         try:
-                            generate(f"{prompt} {STRICT}", alt, w=w, h=h, seed=int(sc["id"]) * 100 + i + 1000,
+                            generate(f"{prompt} {STRICT}", alt, w=w, h=h, seed=int(sc["id"]) * 100 + i + 1000, style=channel_style(cfg),
                                      refs=refs, budget=budget, cache_dir=out_dir / "cache")
                             rep["redrawn"] += 1
                             res2 = picture_check.check(alt)

@@ -245,7 +245,7 @@ def make_thumbnail_v2(cfg, wd, script: dict) -> Path | None:
         prompt, refs = aiart.shot_prompt({"scene": thumb_scene_prompt(cfg, tidea), "char": thumb_host(cfg)}, desc,
                                          ref if ref.exists() else None, {})
         try:
-            aiart.generate(prompt, bgp, w=1280, h=720, seed=777, refs=refs,
+            aiart.generate(prompt, bgp, w=1280, h=720, seed=777, refs=refs, style=aiart.channel_style(cfg),
                            budget=aiart.Budget(wd / "aiart_budget.json", limit=aiart.SAFETY))
         except aiart.ArtUnavailable:
             return None

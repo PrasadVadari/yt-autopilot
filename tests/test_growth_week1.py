@@ -103,3 +103,11 @@ def test_gemini_delivery_note(monkeypatch):
     v.cfg = v.cfg.with_overrides({"voice.gemini_direction": ""})
     v._gemini_call("m", "Hello there.")
     assert sent["text"] == "Hello there."
+
+
+def test_art_style_per_channel():
+    from ytauto import aiart
+    doc = load_config(channel="money-behind-brands")
+    calc = load_config(channel="receipt-math")
+    assert "painted semi-realistic" in aiart.channel_style(doc) and "no text" in aiart.channel_style(doc)
+    assert aiart.channel_style(calc) == aiart.STYLE
