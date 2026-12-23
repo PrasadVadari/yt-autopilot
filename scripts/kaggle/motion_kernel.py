@@ -18,6 +18,7 @@ import time
 import traceback
 
 os.environ.setdefault("HF_HOME", "/tmp/hf")
+os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True")
 OUT = "/kaggle/working" if os.path.isdir("/kaggle/working") else os.path.abspath("motion-out")
 CLIPS = os.path.join(OUT, "clips")
 os.makedirs(CLIPS, exist_ok=True)
@@ -83,7 +84,18 @@ def load(model, dtype):
         from diffusers import AutoencoderKLWan, WanImageToVideoPipeline
         vae = AutoencoderKLWan.from_pretrained(MODELS["wan"], subfolder="vae", torch_dtype=torch.float32)
         pipe = WanImageToVideoPipeline.from_pretrained(MODELS["wan"], vae=vae, torch_dtype=dtype)
-        pipe.enable_model_cpu_offload()
+        if hasattr(pipe.vae, "enable_tiling"):
+            pipe.vae.enable_tiling()
+        if torch.cuda.device_count() >= 2:
+            # 23 Dec: on one 16 GB T4 the 5B model + its 5.7B text encoder ran out of GPU memory. Kaggle gives two
+            # T4s: the text encoder lives on the second, the video model and VAE on the first.
+            te = pipe.text_encoder.to("cuda:1")
+            pipe.text_encoder = None
+            pipe.transformer.to("cuda:0")
+            pipe.vae.to("cuda:0")
+            pipe._te = te
+        else:
+            pipe.enable_sequential_cpu_offload()
     else:
         raise ValueError(f"unknown model {model}")
     return pipe, round(time.time() - t, 1)
@@ -99,6 +111,13 @@ def make(pipe, model, job, dtype):
     kw = dict(image=img, prompt=job["prompt"], negative_prompt=NEG, width=w, height=h,
               num_frames=int(job["frames"]), num_inference_steps=int(job["steps"]), generator=gen)
     kw["guidance_scale"] = float(job.get("guidance", 3.0 if model == "ltx" else 5.0))
+    te = getattr(pipe, "_te", None)
+    if te is not None:                       # text encoder on the second GPU: encode there, hand over the result
+        pipe.text_encoder = te
+        pe, ne = pipe.encode_prompt(prompt=kw.pop("prompt"), negative_prompt=kw.pop("negative_prompt"),
+                                    do_classifier_free_guidance=True, device=torch.device("cuda:1"))
+        pipe.text_encoder = None
+        kw.update(prompt_embeds=pe.to("cuda:0"), negative_prompt_embeds=ne.to("cuda:0"))
     t = time.time()
     frames = pipe(**kw).frames[0]
     gen_s = round(time.time() - t, 1)
