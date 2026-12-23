@@ -78,6 +78,7 @@ video:
   # The caption file is uploaded as a YouTube caption track for every long video and Short.
   burn_captions: false
   fps: 30
+  graphics: hyperframes            # 23 Dec (Prasad "B mix"): cards drawn by HyperFrames over our 2.5D clips; "classic" = old cards (also the automatic fallback)
   crf: 20
   preset: "veryfast"
   music_volume: 0.07                # background music volume (0 = no music)

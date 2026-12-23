@@ -651,10 +651,14 @@ def run_whiteboard(cfg, script: dict, voice: dict, wd: Path, out: Path) -> dict:
         clip = sdir / "board.mp4"
         if not clip.exists() and visual == "cinema":
             from .. import cinema
-            cinema.render_scene_clip(cfg.fonts_dir, str(cfg.get("look.theme", "paper")), sc.get("beats") or [],
-                                     whiteboard.sentence_times(sv), float(sv["duration"]), clip, fps=fps,
-                                     encode_args=video_encode_args(cfg), sent_texts=whiteboard.sentence_texts(sv), words=sv.get("words"),
-                                     size=(1920, 1080), seed=sid, title=str(sc.get("section", "")))
+            args = dict(encode_args=video_encode_args(cfg), sent_texts=whiteboard.sentence_texts(sv), words=sv.get("words"),
+                        size=(1920, 1080), seed=sid, title=str(sc.get("section", "")))
+            done = False
+            if hf_graphics_on(cfg):
+                done = _hf_scene(cfg, sc, sv, sdir, clip, fps, args)
+            if not done:
+                cinema.render_scene_clip(cfg.fonts_dir, str(cfg.get("look.theme", "paper")), sc.get("beats") or [],
+                                         whiteboard.sentence_times(sv), float(sv["duration"]), clip, fps=fps, **args)
         elif not clip.exists() and visual == "motion":
             from .. import motion
             motion.render_scene_clip(cfg.fonts_dir, str(cfg.get("look.theme", "paper")), sc.get("beats") or [],
@@ -681,6 +685,42 @@ def run_whiteboard(cfg, script: dict, voice: dict, wd: Path, out: Path) -> dict:
             e["holds"] = h
     write_json(out, data)
     return data
+
+
+# ------------------------------------------------------------------ 23 Dec: HyperFrames graphics (mix "B")
+def hf_graphics_on(cfg) -> bool:
+    import os
+    return str(cfg.get("video.graphics", "classic")) == "hyperframes" and bool(os.environ.get("HYPERFRAMES_BIN"))
+
+
+def _hf_scene(cfg, sc: dict, sv: dict, sdir: Path, clip: Path, fps: int, args: dict) -> bool:
+    """Clean clip (pictures + 2.5D camera) from cinema, cards on top from HyperFrames. True = clip written.
+    False = caller renders the classic clip (any HyperFrames problem never costs the video)."""
+    import shutil as _sh
+    from .. import cinema, hf_graphics
+    clean = sdir / "clean.mp4"
+    try:
+        cinema.render_scene_clip(cfg.fonts_dir, str(cfg.get("look.theme", "paper")), sc.get("beats") or [],
+                                 whiteboard.sentence_times(sv), float(sv["duration"]), clean, fps=fps,
+                                 overlays=False, **args)
+        for side in (".holds.json", ".sfx.json"):          # timing sidecars belong to the final clip
+            if Path(str(clean) + side).exists():
+                _sh.copy(str(clean) + side, str(clip) + side)
+        if not hf_graphics.has_cards(sc):
+            _sh.move(str(clean), str(clip))
+            return True
+        folder = sdir / "hf"
+        hf_graphics.build(cfg, folder, clean, sc, sv, int(sc["id"]))
+        secs = hf_graphics.render_scene(cfg, folder, clip, float(sv["duration"]), args["encode_args"], fps)
+        log.info("scene %s: HyperFrames graphics in %.0fs", sc["id"], secs)
+        _sh.rmtree(folder, ignore_errors=True)
+        clean.unlink(missing_ok=True)
+        return True
+    except Exception as e:  # noqa: BLE001
+        log.warning("scene %s: HyperFrames graphics failed, classic clip instead: %s", sc.get("id"), e)
+        for f in (clip, Path(str(clip) + ".holds.json"), Path(str(clip) + ".sfx.json")):
+            Path(f).unlink(missing_ok=True)
+        return False
 
 
 # ------------------------------------------------------------------ agent entry

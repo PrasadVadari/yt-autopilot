@@ -77,3 +77,30 @@ def test_fuzzy_fix_next_to_number():
              {"w": "Kelly", "s": 1.2, "e": 1.5}, {"w": "Bluebug", "s": 1.5, "e": 2.1}, {"w": "says", "s": 2.1, "e": 2.3}]
     out = script_words(heard, "In October twenty twenty-six, Kelley Blue Book says the average.")
     assert [w["w"] for w in out] == ["In", "October,", "2026,", "Kelley", "Blue", "Book", "says"]
+
+
+def test_graphics_composition_over_clip(tmp_path):
+    import cv2
+    from ytauto.config import load_config
+    from ytauto import hf_graphics
+    cfg = load_config(channel="money-behind-brands")
+    img = tmp_path / "a.jpg"
+    cv2.imwrite(str(img), (np.random.rand(512, 1024, 3) * 255).astype("uint8"))
+    clip = tmp_path / "clean.mp4"
+    clip.write_bytes(b"x" * 100)
+    words = [{"w": w, "s": i * 0.5, "e": i * 0.5 + 0.4} for i, w in enumerate("Wei pays nine thousand dollars today.".split())]
+    sc = {"id": 3, "narration": "Wei pays nine thousand dollars today.",
+          "beats": [{"at": 0, "type": "scene", "scene": "x", "img": str(img)},
+                    {"at": 0, "type": "number", "value": 9810, "prefix": "$", "label": "Seagull price", "word": "nine",
+                     "tally": True, "from": 0},
+                    {"at": 0, "type": "versus", "title": "Price", "word": "today",
+                     "left": {"label": "China", "value": "$9,810"}, "right": {"label": "US", "value": "$56,221"}}]}
+    sv = {"id": 3, "duration": 4.0, "words": words, "sentences": [{"text": sc["narration"], "start": 0.0, "end": 3.0}]}
+    assert hf_graphics.has_cards(sc)
+    cards = hf_graphics.build(cfg, tmp_path / "hf", clip, sc, sv, 3)
+    html = (tmp_path / "hf" / "index.html").read_text()
+    assert 'src="clip.mp4"' in html and 'data-duration="4.000"' in html
+    assert any(c["type"] == "number" and c["side"] == "top-left" for c in cards)
+    assert "VS" in html and "$56,221" in html
+    assert all(0 <= c["t0"] < c["t1"] <= 4.0 for c in cards)
+    assert not hf_graphics.has_cards({"beats": [{"type": "scene"}]})

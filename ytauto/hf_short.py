@@ -139,12 +139,12 @@ def number_text(v: float, prefix: str = "", suffix: str = "") -> tuple[str, int]
     return s, (len(m.group(1)) if m else 0)
 
 
-def plan_scene(cfg, sc: dict, sv: dict, offset: float, seed: int) -> tuple[list[dict], list[dict]]:
+def plan_scene(cfg, sc: dict, sv: dict, offset: float, seed: int, size=(W, H)) -> tuple[list[dict], list[dict]]:
     """Shots and cards of one scene, on the Short's global clock, from the same planner as the classic Short."""
     from . import cinema, whiteboard
     cs = cinema.CinemaScene(cfg.fonts_dir, str(cfg.get("look.theme", "paper")), sc.get("beats") or [],
                             whiteboard.sentence_times(sv), float(sv["duration"]), whiteboard.sentence_texts(sv),
-                            size=(W, H), seed=seed, words=sv.get("words"))
+                            size=size, seed=seed, words=sv.get("words"))
     shots, cards, seen = [], [], set()
     for s in cs.shots:
         if s.img is None:
@@ -435,7 +435,7 @@ def render(folder: Path, out: Path, timeout: int = 1500) -> float:
         pass
     t = time.time()
     try:
-        p = subprocess.run(_cli() + ["render", "--no-best-effort", "-o", str(out.resolve())],
+        p = subprocess.run(_cli() + ["render", "--no-best-effort", "--fps", "30", "-o", str(out.resolve())],
                            cwd=folder, env=env, capture_output=True, text=True, timeout=timeout)
     except (OSError, subprocess.TimeoutExpired) as e:
         raise HFError(f"hyperframes did not run: {e}") from e

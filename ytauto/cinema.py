@@ -77,7 +77,8 @@ CARD_MIN = 3.0        # a number card stays at least this long (over the next pi
 class CinemaScene:
     def __init__(self, fonts_dir, theme_name: str, beats: list[dict], sent_times: list[tuple], duration: float,
                  sent_texts: list[str] | None = None, size=(1920, 1080), seed: int = 0, title: str = "",
-                 words: list[dict] | None = None):
+                 words: list[dict] | None = None, overlays: bool = True):
+        self.overlays = overlays     # 23 Dec: False = clean pictures only; HyperFrames draws the cards on top
         self.w, self.h = size
         self.vertical = self.h > self.w
         self.duration = max(0.5, float(duration))
@@ -321,7 +322,7 @@ class CinemaScene:
         return card
 
     def _with_overlay(self, frame: np.ndarray, s: Shot, t: float) -> np.ndarray:
-        if s.beat is None:
+        if s.beat is None or not self.overlays:
             return frame
         # the overlay (number, chart) starts exactly when its word is spoken, even if the shot started earlier
         lt = t - float(getattr(s, "card_t0", None) or max(s.t0, float(getattr(s.beat, "spoken", s.t0))))
@@ -394,8 +395,9 @@ class CinemaScene:
 
 def render_scene_clip(fonts_dir, theme_name: str, beats: list[dict], sent_times: list[tuple], duration: float,
                       out: Path, fps: int = motion.FPS, encode_args: list[str] | None = None, sent_texts=None,
-                      size=(1920, 1080), seed: int = 0, title: str = "", words=None) -> Path:
-    sc = CinemaScene(fonts_dir, theme_name, beats, sent_times, duration, sent_texts, size, seed, title, words)
+                      size=(1920, 1080), seed: int = 0, title: str = "", words=None, overlays: bool = True) -> Path:
+    sc = CinemaScene(fonts_dir, theme_name, beats, sent_times, duration, sent_texts, size, seed, title, words,
+                     overlays=overlays)
     w, h = size
     n = max(1, int(round(sc.duration * fps)))
     enc = encode_args or ["-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p"]
