@@ -15,7 +15,7 @@ channel:
   topic_queue:
   # 23 Dec (growth plan): brand documentaries first. English demand for this format is still to be checked with
   # the youtube-research workflow before merging.
-  - topic: The entire history of Costco in 12 minutes
+  - topic: The entire history of Costco in 10 minutes
     angle: From a converted warehouse to a membership machine - why the $1.50 hot dog combo never moved, and why membership fees, not groceries, carry the profit.
     why_now: evergreen; the hot dog price is a story everyone knows
     proof: reference format The Entire History Of Maggi In 12 Minutes (1.86M views, 3.6K-sub channel, Nov 2026)
@@ -98,7 +98,7 @@ channel:
   format_notes: >-
     Every video is the true story of ONE well-known company in time order, told like a documentary: a cold open inside one real dated moment, then back to the beginning, chapter by chapter, with how the company made money in each era. Use the company's public annual report numbers and date them. Neutral tone: no fan or hater talk, no stock tips, never draw real logos (company = a building or shop with its name as a label).
   title_style: >-
-    The famous name in the first three words and a promise of the whole story: 'The Entire History of Costco in 12 Minutes', 'How McDonald's Became a Real Estate Company', 'How LEGO Almost Went Bankrupt'. The minutes in the title must match the video; every number must appear in the video. No 'Explained', no hype.
+    The famous name in the first three words and a promise of the whole story: 'The Entire History of Costco in 10 Minutes', 'How McDonald's Became a Real Estate Company', 'How LEGO Almost Went Bankrupt'. The minutes in the title must match the video; every number must appear in the video. No 'Explained', no hype.
   structures:
   - "the entire history: cold open in the crisis, then founding to today in time order, the money engine of each era"
   - "rise and fall: the moment it peaked, back to the start, the decision that broke it, what is left today"
@@ -125,16 +125,18 @@ auth:
 production:
   style: v3
   shorts_per_video: 1              # 2 channels a night: 2 long + 2 Shorts fit YouTube's 10,000 API units
-  days:                            # 23 Dec (growth plan): two documentaries a week, made Mon + Thu nights (India time)
+  days:                            # 23 Dec (Prasad): 3 long videos a week per channel, made Mon + Wed + Fri nights (India time)
   - Mon
-  - Thu
-  target_minutes:                  # 23 Dec (growth plan): 11-13 min like the reference; pictures follow the story, not every sentence
-  - 11
-  - 13
+  - Wed
+  - Fri
+  target_minutes:                  # 23 Dec (Prasad): 8-10 min
+  - 8
+  - 10
 publishing:
   timezone: America/New_York
-  long_video_days:                 # 23 Dec (growth plan): fixed days, Wed + Sat 12:00 New York
-  - Wed
+  long_video_days:                 # 23 Dec (Prasad: 3 a week): Tue + Thu + Sat 12:00 New York
+  - Tue
+  - Thu
   - Sat
   min_days_between_long: 2         # never two long videos of this channel within 2 days (20 Dec: two in one minute)
   long_video_time: '12:00'
@@ -156,10 +158,10 @@ look:
   theme: kraft
   thumb_host: false                # 23 Dec (growth plan): documentary posters without Margo, so it no longer looks like Checkbook Detective
 quality:
-  min_scenes: 24                   # 23 Dec (growth plan): 11-13 minute documentaries
-  max_scenes: 45
-  min_words: 1650
-  max_words: 1950
+  min_scenes: 20                   # 23 Dec (growth plan): 8-10 minute documentaries
+  max_scenes: 38
+  min_words: 1250
+  max_words: 1550
   banned_phrases:
   - buy now
   - guaranteed returns
@@ -167,7 +169,7 @@ quality:
   - 'financial advice:'
   - can't lose
 limits:
-  max_long_videos_per_week: 2     # 23 Dec (growth plan): two documentaries a week
+  max_long_videos_per_week: 3     # 23 Dec (Prasad): 3 long videos + 3 Shorts a week
   skip_nights: ['2026-12-15', '2026-12-16', '2026-12-17', '2026-12-18', '2026-12-19', '2026-12-20']   # afternoon/evening remakes use the pictures: 16 Christmas, 17+18 Gym, 19 $100K, 20 China EV
   min_hours_between_videos: 18    # a video every night (24 h apart); 30 h would skip every second night
 

@@ -28,11 +28,11 @@ def test_long_videos_keep_a_gap(tmp_path):
 
 
 def test_channel_schedules_are_fixed():
-    for ch, days in (("money-behind-brands", ["Wed", "Sat"]), ("receipt-math", ["Tue", "Fri"])):
+    for ch, days in (("money-behind-brands", ["Tue", "Thu", "Sat"]), ("receipt-math", ["Mon", "Wed", "Fri"])):
         cfg = load_config(channel=ch)
         assert cfg.get("publishing.long_video_days") == days
         assert cfg.get("publishing.min_days_between_long") == 2
-        assert cfg.get("limits.max_long_videos_per_week") == 2
+        assert cfg.get("limits.max_long_videos_per_week") == 3
 
 
 def test_documentary_prompt_and_lengths():
@@ -40,13 +40,13 @@ def test_documentary_prompt_and_lengths():
     doc = load_config(channel="money-behind-brands")
     assert script_en.is_documentary(doc)
     p = script_en.build_prompt_v3_en(doc, {"topic": "Costco"}, "s", {}, [], "shop")
-    assert "COLD OPEN" in p and "time order" in p and "1650-1950 narration words" in p and "750-900" not in p
+    assert "COLD OPEN" in p and "time order" in p and "1250-1550 narration words" in p and "750-900" not in p
     calc = load_config(channel="receipt-math")
     assert not script_en.is_documentary(calc)
     p2 = script_en.build_prompt_v3_en(calc, {"topic": "t"}, "s", {}, [], "shop")
     assert "COLD OPEN" not in p2 and "1200-1500 narration words" in p2 and "about 8-10 minutes" in p2
     r = script_en.retention_prompt_v3_en({"scenes": []}, doc)
-    assert "INSIDE one real, dated moment" in r and "no background history yet" not in r and "1650-1950" in r
+    assert "INSIDE one real, dated moment" in r and "no background history yet" not in r and "1250-1550" in r
     c = script_en.critic_prompt_en({"scenes": []}, calc)
     assert "1200-1500 narration words" in c
     # old callers without a config keep the old wording
