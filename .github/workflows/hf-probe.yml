@@ -1,0 +1,32 @@
+name: HyperFrames probe
+# 23 Dec research: (1) our video as a <video> clip under HyperFrames graphics, (2) render speed, (3) transparent output.
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null && npm i -g hyperframes@0.10.59 > /dev/null 2>&1 && hyperframes telemetry disable || true
+      - name: options
+        run: hyperframes render --help 2>&1 | sed -n 1,80p
+      - name: video under graphics
+        run: |
+          mkdir -p /tmp/a && cp research/hf_probe/bg.mp4 /tmp/a/ && cp research/hf_probe/index.html /tmp/a/index.html
+          cd /tmp/a && s=$(date +%s); hyperframes render --no-best-effort -o /tmp/out/video_under.mp4 2>&1 | tail -15; echo "SECONDS_VIDEO=$(( $(date +%s)-s ))"
+      - name: transparent overlay attempts
+        run: |
+          mkdir -p /tmp/b && cp research/hf_probe/overlay.html /tmp/b/index.html
+          cd /tmp/b
+          for fmt in webm mov; do s=$(date +%s); hyperframes render --format $fmt --transparent -o /tmp/out/overlay.$fmt 2>&1 | tail -6; echo "SECONDS_$fmt=$(( $(date +%s)-s ))"; done
+          ls -la /tmp/out; for f in /tmp/out/overlay.*; do ffprobe -v error -show_entries stream=codec_name,pix_fmt -of compact "$f" || true; done
+      - if: always()
+        run: |
+          cd /tmp/out && git init -q && git checkout -qb hf-test && git add . && \
+            git -c user.name=yt-autopilot-bot -c user.email=bot@users.noreply.github.com commit -qm probe && \
+            git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:hf-test
