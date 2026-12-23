@@ -697,7 +697,7 @@ def _hf_scene(cfg, sc: dict, sv: dict, sdir: Path, clip: Path, fps: int, args: d
     """Clean clip (pictures + 2.5D camera) from cinema, cards on top from HyperFrames. True = clip written.
     False = caller renders the classic clip (any HyperFrames problem never costs the video)."""
     import shutil as _sh
-    from .. import cinema, hf_graphics
+    from .. import cinema, hf_graphics, whiteboard
     clean = sdir / "clean.mp4"
     try:
         cinema.render_scene_clip(cfg.fonts_dir, str(cfg.get("look.theme", "paper")), sc.get("beats") or [],
