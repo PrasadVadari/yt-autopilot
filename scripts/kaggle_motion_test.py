@@ -34,26 +34,28 @@ SHOTS = [
 ]
 
 
-# when today's free Cloudflare pictures are used up: the older cartoon test pictures (branch depth-demo), so the
+# when today's free Cloudflare pictures are used up: three older Margo Margins pictures from the art cache, so the
 # GPU timing can still be measured today; the ink-and-watercolor look is tested on the next run
-FALLBACK = [("gym", False, "pic0.jpg",
-             "A cartoon woman with a black bob haircut in a green blazer stands in a bright gym and talks to the "
-             "camera, she blinks, moves her head and gestures with one hand, the camera slowly pushes in. "
-             "Consistent face, gentle natural motion."),
-            ("street", False, "pic2.jpg",
-             "A winter shopping street at dusk, shoppers carrying bags walk along the sidewalk, snow falls gently, "
-             "street lamps glow, the camera slowly moves forward down the street."),
-            ("couch", True, "pic4.jpg",
-             "A woman with curly red hair and round glasses sits on a sofa holding a coffee mug, she lifts the mug, "
-             "takes a sip and smiles, tree lights twinkle beside her, the camera slowly pushes in. Consistent face.")]
+CACHE_BRANCH = "art-cache-money-behind-brands"
+FALLBACK = [("crowd", False, "video_0003/s001_00.jpg",
+             "Crowds of people walk along the sidewalk at night and stream into the brightly lit glass building, "
+             "street lamps glow, the camera slowly pushes in toward the entrance. Consistent figures, gentle "
+             "natural motion."),
+            ("gym", False, "video_0003/s006_00.jpg",
+             "People in workout clothes stand at a gym front desk, they talk, laugh, turn their heads and sip from "
+             "bottles, one person waves, the camera slowly pans right. Consistent faces, gentle natural motion."),
+            ("host", True, "video_0003/s006_02.jpg",
+             "A woman with a black bob haircut in a green blazer stands among rows of sneakers, she looks down, "
+             "then lifts her head and looks at the camera with a small smile, the camera slowly pushes in. "
+             "Consistent face, gentle natural motion.")]
 
 
 def fallback_pictures(pics: Path, models):
-    subprocess.run(["git", "fetch", "-q", "--depth", "1", "origin", "depth-demo"], check=True)
+    subprocess.run(["git", "fetch", "-q", "--depth", "1", "origin", CACHE_BRANCH], check=True)
     pictures, jobs = {}, []
     for name, vertical, src, motion in FALLBACK:
-        p = pics / src
-        p.write_bytes(subprocess.run(["git", "show", f"origin/depth-demo:{src}"], capture_output=True,
+        p = pics / f"{name}.jpg"
+        p.write_bytes(subprocess.run(["git", "show", f"FETCH_HEAD:{src}"], capture_output=True,
                                      check=True).stdout)
         pictures[p.name] = p
         for m in models:
