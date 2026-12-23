@@ -28,11 +28,17 @@ def next_long_slot(cfg, db, now: datetime | None = None, extra=None) -> datetime
     hh, mm = map(int, str(cfg.get("publishing.long_video_time", "18:30")).split(":"))
     days = {DAYS[d] for d in cfg.get("publishing.long_video_days", ["Wed", "Sat"])}
     used = _used_slots(db, extra)
+    # 23 Dec (growth plan): a new channel's small test audience is split when two long videos go public close
+    # together (20 Dec: two long videos + two Shorts in the same minute). Keep this many days between them.
+    gap = float(cfg.get("publishing.min_days_between_long", 0) or 0)
+    taken = [datetime.fromisoformat(v["publish_at"]) for v in db.list_videos(kind="long", status=["scheduled", "published"])
+             if v.get("publish_at")]
     for i in range(0, 120):
         day = now + timedelta(days=i)
         cand = day.replace(hour=hh, minute=mm, second=0, microsecond=0)
         iso = cand.astimezone(timezone.utc).replace(microsecond=0).isoformat()
-        if cand.weekday() in days and cand > now + timedelta(hours=2) and iso not in used:
+        too_close = gap and any(abs((cand - t).total_seconds()) < gap * 86400 - 3600 for t in taken)
+        if cand.weekday() in days and cand > now + timedelta(hours=2) and iso not in used and not too_close:
             return cand.astimezone(timezone.utc)
     raise RuntimeError("no free publishing slot in the next 120 days")
 

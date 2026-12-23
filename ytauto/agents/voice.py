@@ -161,6 +161,11 @@ class Voice:
         key = os.environ.get("GEMINI_API_KEY", "")
         if not key:
             raise RuntimeError("GEMINI_API_KEY missing")
+        # 23 Dec (growth plan): Gemini TTS takes a plain-language delivery note before the text ("Say in a warm,
+        # unhurried documentary storyteller voice: ..."); without it every video was read in one flat tone.
+        direction = str(self.cfg.get("voice.gemini_direction", "") or "").strip().rstrip(":")
+        if direction:
+            text = f"{direction}: {text}"
         body = {"contents": [{"parts": [{"text": text}]}],
                 "generationConfig": {"responseModalities": ["AUDIO"],
                                      "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": self.gemini_voice}}}}}

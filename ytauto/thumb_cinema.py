@@ -211,8 +211,19 @@ def _arrow(img: Image.Image, start: tuple, end: tuple, width: int = 26):
             d.polygon([(end[0] + 6 * m.cos(ang), end[1] + 6 * m.sin(ang)), left, right], fill=col + (255,))
 
 
+def thumb_host(cfg) -> bool:
+    """23 Dec (growth plan): each channel its own thumbnail look. look.thumb_host: false = documentary look with no
+    host: the story's era moment and its product, painted, with the year range or one big number as words."""
+    return bool(cfg.get("look.thumb_host", True))
+
+
 def thumb_scene_prompt(cfg, tidea: dict) -> str:
     scene = str(tidea.get("scene") or "").strip()
+    if not thumb_host(cfg):
+        return (f"{scene}. Thumbnail composition: the story's main object or its most dramatic period moment fills "
+                "the RIGHT two thirds, large and close; NO narrator or host; the TOP LEFT area is simple and darker "
+                "(space for words); painted semi-realistic documentary illustration with period detail, warm "
+                "cinematic light, strong contrast")
     return (f"{scene}. Thumbnail composition: the host is in the RIGHT third of the picture, large, from the waist up, "
             "with a big clear facial expression; the story's main object is in the lower LEFT half; the TOP LEFT "
             "area is simple and darker (space for words); money props where they fit (stacks of cash, coins); "
@@ -231,7 +242,7 @@ def make_thumbnail_v2(cfg, wd, script: dict) -> Path | None:
             return None
         desc = str(cfg.get("art.character_desc", "") or "")
         ref = ROOT / str(cfg.get("art.character_ref", f"assets/characters/{cfg.channel_id}.jpg"))
-        prompt, refs = aiart.shot_prompt({"scene": thumb_scene_prompt(cfg, tidea), "char": True}, desc,
+        prompt, refs = aiart.shot_prompt({"scene": thumb_scene_prompt(cfg, tidea), "char": thumb_host(cfg)}, desc,
                                          ref if ref.exists() else None, {})
         try:
             aiart.generate(prompt, bgp, w=1280, h=720, seed=777, refs=refs,

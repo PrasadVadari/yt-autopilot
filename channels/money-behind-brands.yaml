@@ -6,9 +6,39 @@ channel:
   host: Margo                       # the narrator character's name (Grey Finances-style persona)
   language: en
   niche: How famous companies really make their money, explained with real numbers
+  # 23 Dec (growth plan, Prasad approved): brand documentaries like his reference "The Entire History Of Maggi In
+  # 12 Minutes" (1.86M views on a 3.6K-sub channel): one famous brand's true story in time order, told from a cold
+  # open inside one real moment, with this channel's money angle in every era. Prompts: ytauto/agents/script_en.py.
+  story_mode: documentary
   audience: US adults 18-45 curious about business and the brands they use every day
   # 13 Dec: hand-picked from YouTube outlier research (small channels, US/English, last 6 months). Used in order.
   topic_queue:
+  # 23 Dec (growth plan): brand documentaries first. English demand for this format is still to be checked with
+  # the youtube-research workflow before merging.
+  - topic: The entire history of Costco in 12 minutes
+    angle: From a converted warehouse to a membership machine - why the $1.50 hot dog combo never moved, and why membership fees, not groceries, carry the profit.
+    why_now: evergreen; the hot dog price is a story everyone knows
+    proof: reference format The Entire History Of Maggi In 12 Minutes (1.86M views, 3.6K-sub channel, Nov 2026)
+    must_check: [Price Club founding year and place (Sol Price), Costco founding 1983 and the 1993 merger, the hot dog combo price history and Jelinek's 2018 account of Sinegal's words (attribute it), fiscal 2025 membership fees vs operating income from the 10-K, combos sold last fiscal year (Costco annual meeting)]
+    key_sources: [https://investor.costco.com/]
+  - topic: How McDonald's became a real estate company
+    angle: The burgers made McDonald's famous, but owning the land under franchise restaurants made it rich - follow the money from Ray Kroc's early deals to today's rent from franchisees.
+    why_now: evergreen; everyone knows the brand
+    proof: brand documentary format (reference 1.86M views on a small channel)
+    must_check: [McDonald's latest 10-K - revenue from franchised restaurants split into rents and royalties, share of restaurants franchised, how much land and buildings McDonald's owns, the Franchise Realty Corporation history from a reliable source with dates]
+    key_sources: [https://corporate.mcdonalds.com/corpmcd/investors.html]
+  - topic: The entire history of Nintendo, from playing cards to Switch
+    angle: A Kyoto card shop survived 130 years by changing what it sold again and again - each era's money engine, from cards to Game Boy to Switch.
+    why_now: evergreen; new console news keeps the brand in search
+    proof: brand documentary format (reference 1.86M views on a small channel)
+    must_check: [founding year 1889 and Fusajiro Yamauchi from a reliable source, the 1960s-70s side businesses with dates, Game Boy and Switch lifetime unit sales from Nintendo IR, latest fiscal year revenue and profit from Nintendo IR]
+    key_sources: [https://www.nintendo.co.jp/ir/en/]
+  - topic: How LEGO almost went bankrupt and came back
+    angle: In the early 2000s LEGO was losing money on too many new parts and side businesses; the comeback was a return to the brick - the money story of the turnaround.
+    why_now: evergreen; holiday toy season just ended
+    proof: brand documentary format (reference 1.86M views on a small channel)
+    must_check: [LEGO's loss year(s) in the early 2000s with figures from LEGO annual reports or reliable press, CEO change 2004, number of unique elements cut, latest annual revenue and profit from LEGO Group annual report]
+    key_sources: [https://www.lego.com/en-us/aboutus/lego-group/annual-results]
   - topic: How gyms make money from people who never show up
     angle: Planet Fitness-style gyms are built for members who pay and stay away; the January rush is the business model, not a problem. Publish before New Year resolutions.
     why_now: New Year's resolutions; January is the biggest sign-up month for gyms
@@ -66,10 +96,13 @@ channel:
   - brand profit breakdown
   past_topics: []
   format_notes: >-
-    Every video follows the money of ONE well-known company: where each dollar of revenue comes from and where it goes, drawn as a simple money map. Open with a surprising fact about how the company really makes money. Use the company's public annual report numbers and date them. Neutral tone: no fan or hater talk, no stock tips, never draw real logos (company = a building or shop with its name as a label).
+    Every video is the true story of ONE well-known company in time order, told like a documentary: a cold open inside one real dated moment, then back to the beginning, chapter by chapter, with how the company made money in each era. Use the company's public annual report numbers and date them. Neutral tone: no fan or hater talk, no stock tips, never draw real logos (company = a building or shop with its name as a label).
   title_style: >-
-    The surprising money source: 'Costco Barely Profits From Groceries', 'Where Netflix Makes Its Real Money'. Name the company in the title; every number must appear in the video. No 'Explained', no hype.
+    The famous name in the first three words and a promise of the whole story: 'The Entire History of Costco in 12 Minutes', 'How McDonald's Became a Real Estate Company', 'How LEGO Almost Went Bankrupt'. The minutes in the title must match the video; every number must appear in the video. No 'Explained', no hype.
   structures:
+  - "the entire history: cold open in the crisis, then founding to today in time order, the money engine of each era"
+  - "rise and fall: the moment it peaked, back to the start, the decision that broke it, what is left today"
+  - "the comeback: cold open at the lowest point, the road down, the turnaround and the money behind it"
   - "the money map: every revenue stream of one company, biggest surprise last"
   - "the one product that pays for everything: the quiet profit engine behind the famous one"
   - "follow one dollar: one customer purchase traced to every party that gets a cut"
@@ -92,23 +125,18 @@ auth:
 production:
   style: v3
   shorts_per_video: 1              # 2 channels a night: 2 long + 2 Shorts fit YouTube's 10,000 API units
-  days:                            # 15 Dec Prasad: ONE video a day (channels take turns) -> ~120 pictures, every sentence its own
+  days:                            # 23 Dec (growth plan): two documentaries a week, made Mon + Thu nights (India time)
   - Mon
-  - Wed
-  - Fri
-  target_minutes:                  # 14 Dec Prasad: 6-7 min so EVERY sentence gets its own AI picture
-  - 6
-  - 7
+  - Thu
+  target_minutes:                  # 23 Dec (growth plan): 11-13 min like the reference; pictures follow the story, not every sentence
+  - 11
+  - 13
 publishing:
   timezone: America/New_York
-  long_video_days:                 # every day, 12:00 New York
-  - Mon
-  - Tue
+  long_video_days:                 # 23 Dec (growth plan): fixed days, Wed + Sat 12:00 New York
   - Wed
-  - Thu
-  - Fri
   - Sat
-  - Sun
+  min_days_between_long: 2         # never two long videos of this channel within 2 days (20 Dec: two in one minute)
   long_video_time: '12:00'
   shorts_time: '10:00'
   default_tags: []
@@ -122,13 +150,16 @@ voice:
   gemini_fallback_model: gemini-3.8-flash-lite-tts
   fallback_voice: af_bella
   voice: af_bella
+  # 23 Dec (growth plan): a delivery note sent with the text, so Kore reads like a storyteller, not a flat list
+  gemini_direction: Say this as a warm, unhurried documentary storyteller, with quiet suspense in the dramatic moments and a smile in the light ones
 look:
   theme: kraft
+  thumb_host: false                # 23 Dec (growth plan): documentary posters without Margo, so it no longer looks like Checkbook Detective
 quality:
-  min_scenes: 14
-  max_scenes: 28
-  min_words: 1000                  # ~90 sentences -> every sentence its own picture (one video a day)
-  max_words: 1150
+  min_scenes: 24                   # 23 Dec (growth plan): 11-13 minute documentaries
+  max_scenes: 45
+  min_words: 1650
+  max_words: 1950
   banned_phrases:
   - buy now
   - guaranteed returns
@@ -136,7 +167,7 @@ quality:
   - 'financial advice:'
   - can't lose
 limits:
-  max_long_videos_per_week: 4     # 15 Dec: channels take turns, one video a day in total
+  max_long_videos_per_week: 2     # 23 Dec (growth plan): two documentaries a week
   skip_nights: ['2026-12-15', '2026-12-16', '2026-12-17', '2026-12-18', '2026-12-19', '2026-12-20']   # afternoon/evening remakes use the pictures: 16 Christmas, 17+18 Gym, 19 $100K, 20 China EV
   min_hours_between_videos: 18    # a video every night (24 h apart); 30 h would skip every second night
 

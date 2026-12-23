@@ -59,9 +59,9 @@ channel:
   - rent vs buy math
   past_topics: []
   format_notes: >-
-    Every video takes ONE everyday money decision of an ordinary American (a car, a phone plan, rent, a credit card) and works out the real total line by line like a receipt being added up, with a final 'total' reveal. Calm, practical, no shaming, no product promotion. End with one simple rule of thumb the viewer can use.
+    Every video takes ONE named item or one famous money question (a Tesla Model Y, a Disney World trip, a golden retriever, the Super Bowl) and works out the real total line by line like a receipt being added up, with a final 'total' reveal. Open inside a real moment of that purchase (the dealer hands over the keys, the first vet bill arrives) and say the total within 10 seconds. Calm, practical, no shaming, no product promotion. End with one simple rule of thumb the viewer can use.
   title_style: >-
-    A concrete total the viewer did not expect: 'Your $30,000 Car Really Costs $51,400', 'The $9.99 Subscription That Costs $1,200'. Every number must appear in the video. No 'Explained', no fear-mongering.
+    One named item or famous question in the first three words, plus the total: 'A $41,630 Tesla Model Y Really Costs $65,854 Over 5 Years' (the channel's best video so far), 'The Real Cost of Owning a Golden Retriever (I Did the Math)'. Never a vague title without a named item. Every number must appear in the video. No 'Explained', no fear-mongering.
   structures:
   - "the full receipt: one purchase, every hidden line item added up to the real total"
   - "two choices, one calculator: renting vs buying, leasing vs owning, worked out side by side"
@@ -85,24 +85,18 @@ auth:
 production:
   style: v3
   shorts_per_video: 1              # 2 channels a night: 2 long + 2 Shorts fit YouTube's 10,000 API units
-  days:                            # 15 Dec Prasad: ONE video a day (channels take turns) -> ~120 pictures, every sentence its own
+  days:                            # 23 Dec (growth plan): two videos a week, made Sun + Wed nights (India time)
   - Sun
-  - Tue
-  - Thu
-  - Sat
-  target_minutes:                  # 14 Dec Prasad: 6-7 min so EVERY sentence gets its own AI picture
-  - 6
-  - 7
+  - Wed
+  target_minutes:                  # 23 Dec (growth plan): 8-10 min
+  - 8
+  - 10
 publishing:
   timezone: America/New_York
-  long_video_days:                 # every day, 12:00 New York
-  - Mon
+  long_video_days:                 # 23 Dec (growth plan): fixed days, Tue + Fri 12:00 New York
   - Tue
-  - Wed
-  - Thu
   - Fri
-  - Sat
-  - Sun
+  min_days_between_long: 2         # never two long videos of this channel within 2 days
   long_video_time: '12:00'
   shorts_time: '10:00'
   default_tags: []
@@ -116,13 +110,15 @@ voice:
   gemini_fallback_model: gemini-3.8-flash-lite-tts
   fallback_voice: af_heart
   voice: af_heart
+  # 23 Dec (growth plan): a delivery note sent with the text, so Aoede sounds like a friend doing the math
+  gemini_direction: Say this like a friendly, curious friend working out the math out loud, with a little surprise on each total
 look:
   theme: ledger
 quality:
-  min_scenes: 14
-  max_scenes: 28
-  min_words: 1000                  # ~90 sentences -> every sentence its own picture (one video a day)
-  max_words: 1150
+  min_scenes: 20                   # 23 Dec (growth plan): 8-10 minute videos
+  max_scenes: 38
+  min_words: 1200
+  max_words: 1500
   banned_phrases:
   - buy now
   - guaranteed returns
@@ -130,7 +126,7 @@ quality:
   - 'financial advice:'
   - can't lose
 limits:
-  max_long_videos_per_week: 4     # 15 Dec: channels take turns, one video a day in total
+  max_long_videos_per_week: 2     # 23 Dec (growth plan): two videos a week
   skip_nights: ['2026-12-15', '2026-12-16', '2026-12-17', '2026-12-18', '2026-12-19', '2026-12-20']   # afternoon/evening remakes use the pictures: 16 Christmas, 17+18 Gym, 19 $100K, 20 China EV
   min_hours_between_videos: 18    # a video every night (24 h apart); 30 h would skip every second night
 

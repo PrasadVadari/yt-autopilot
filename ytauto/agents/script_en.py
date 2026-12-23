@@ -3,6 +3,7 @@ exactly as they were; script.py picks these when channel.language is "en"."""
 from __future__ import annotations
 
 import json
+import re
 from datetime import date
 
 SCHEMA_DOC_V3_EN = """{
@@ -89,6 +90,87 @@ NARRATION_RULES_EN = """Narration rules (read by a text-to-speech voice, so thes
 """
 
 
+LENGTH_EN = "16-26 scenes, 750-900 narration words total (about 5-6 minutes)"
+
+DOC_RULES_EN = """STORY RULES (brand documentary, like the top "The Entire History of X" channels; follow strictly):
+- Tell the TRUE story of ONE famous company or product in time order, with this channel's angle: how it made (or
+  lost) money in each era. Real people (founders, CEOs) are named in the narration with sourced facts only.
+  Never invent dialogue: a quote must be real, sourced and attributed ("as he told the Seattle Times in 2018").
+- "cast" = up to 3 real people of the story, each with an English "look" of a generic person of that era (age,
+  clothes, hair); in pictures they are never a likeness of the real person and never named.
+- COLD OPEN (first 20-30 seconds): open INSIDE one real, dated moment from the most dramatic point of the story
+  (a crisis, a launch, a decision), told as a scene in the present tense: a place, a year, a person, one small
+  physical detail ("June 2015. A small shop in Delhi. The shopkeeper's hands are shaking."). Then the stakes
+  number. Then the ONE question the video answers ("So how did it get here, and how did it survive?").
+  Never a greeting, the channel name, "in this video" or "today we will".
+- Then jump back to the beginning ("To understand it, we have to go back to 1976.") and tell it in chapters in
+  time order: the origin problem, the first idea, the move that made the money, the rise, the crisis or turning
+  point, what happened next, today. Each chapter = consecutive scenes with the same "section" name.
+- End every chapter on a small hook that pulls into the next ("And that road ran through Japan.").
+- Put the viewer's own life in it: one or two moments the audience has lived with this product (where, when,
+  how), so the story feels like theirs.
+- One twist the viewer can repeat to a friend: the surprising money truth behind the famous thing.
+- A mini-reveal every 45-60 seconds; never a list of facts.
+- Ending: answer the cold open's question, call back to the opening moment in one line, then ONE easy comment
+  question about the viewer's own habit ("What do you always buy at Costco?"), then one short subscribe line.
+- FIRST 30 SECONDS (this decides whether YouTube keeps showing the video; check it first):
+  - Sentence 1: at most 14 words, a place and a year or a vivid detail of the opening moment.
+  - By 20 seconds: the stakes number and the one question the video answers.
+  - Scene 1 board: something big appears at "at": 0 (the place and year as text, or the moment's main object);
+    no empty first second.
+- Every number and date comes from the research sources; date money figures ("in fiscal 2025").
+- __LENGTH__. Cut anything that does not move the story.
+- Board: draw what is said, when it is said. A number appears as a stack, counter or labelled object at the
+  moment it is spoken. People show emotion (mood) that matches the story.
+- Talk like a storyteller: short sentences, present tense inside scenes, questions to the viewer, no jargon
+  without a one-line explanation."""
+
+DOC_THUMB_EN = ("- \"scene\": English, 20-45 words: the story's most dramatic period moment or its famous product, big "
+                "and close, with period detail; NO host or narrator in the picture (this channel's thumbnails are "
+                "documentary posters); no written text in the picture. The words may give the year range "
+                "(\"1976 TO 2026\") or ONE big number.")
+
+
+def is_documentary(cfg) -> bool:
+    """23 Dec (growth plan): channel.story_mode: documentary = the brand-history format of Prasad's reference."""
+    return str(cfg.get("channel.story_mode", "") if cfg is not None else "").lower() == "documentary"
+
+
+def length_rule(cfg) -> str:
+    """Scenes, words and minutes from the channel's own settings (before, the prompts always said 750-900 words
+    while the channel files asked the quality check for 1000-1150, so scripts were sent back to be fixed)."""
+    if cfg is None:
+        return LENGTH_EN
+    w_lo, w_hi = cfg.get("quality.min_words", 750), cfg.get("quality.max_words", 900)
+    s_lo, s_hi = cfg.get("quality.min_scenes", 16), cfg.get("quality.max_scenes", 26)
+    m_lo, m_hi = cfg.get("production.target_minutes", [5, 6])
+    return f"{s_lo}-{s_hi} scenes, {w_lo}-{w_hi} narration words total (about {m_lo}-{m_hi} minutes)"
+
+
+def story_rules(cfg) -> str:
+    if is_documentary(cfg):
+        return DOC_RULES_EN.replace("__LENGTH__", length_rule(cfg))
+    return V3_RULES_EN.replace(LENGTH_EN, length_rule(cfg))
+
+
+def words_rule(cfg) -> str:
+    if cfg is None:
+        return "750-900"
+    return f"{cfg.get('quality.min_words', 750)}-{cfg.get('quality.max_words', 900)}"
+
+
+def documentary_thumb(prompt: str, cfg) -> str:
+    """The cinema thumbnail rule asks for the host acting in the scene; a documentary channel has no host on it."""
+    if not is_documentary(cfg) or cfg.get("look.thumb_host", True):
+        return prompt
+    p = re.sub(r'- "scene": English, 20-45 words: the host ACTING[^\n]*\n[^\n]*\n[^\n]*picture\.', lambda m: DOC_THUMB_EN,
+               prompt)
+    # the cinema retention rules open on a number; a documentary opens inside one real moment, then the number
+    return p.replace("- Seconds 0-7: prove the title/thumbnail promise with ONE concrete, surprising example or number",
+                     "- Seconds 0-7: open inside the real dated moment of the cold open (documentary channel), then the "
+                     "stakes number by 20 seconds; this proves the title/thumbnail promise with ONE concrete example or number")
+
+
 def build_prompt_v3_en(cfg, topic: dict, structure: str, learnings: dict, prev_titles: list[str],
                        object_kinds: str) -> str:
     host = str(cfg.get("channel.host", "") or "")
@@ -118,14 +200,14 @@ figures (last 30-60 days). Never present a number older than 60 days as "today" 
 true (e.g. "in May twenty twenty-six"). If the situation has changed since, the script must say so.
 
 STEP 2 — WRITE an original whiteboard story script.
-{V3_RULES_EN}
+{story_rules(cfg)}
 {NARRATION_RULES_EN}
 Reply with ONLY valid JSON in exactly this schema:
 {SCHEMA_DOC_V3_EN.replace("OBJECT_KINDS", object_kinds)}"""
 
 
-def retention_prompt_v3_en(script: dict) -> str:
-    return f"""You are the Retention Editor of a top YouTube storytelling channel. A viewer can leave at any second.
+def retention_prompt_v3_en(script: dict, cfg=None) -> str:
+    return _fit(f"""You are the Retention Editor of a top YouTube storytelling channel. A viewer can leave at any second.
 Read this whiteboard story script JSON as a viewer would and FIX it directly:
 0. FIRST 30 SECONDS (this decides whether YouTube keeps showing the video; check it first):
    - Sentence 1: at most 14 words, the single most surprising fact WITH its number, about something the viewer
@@ -148,12 +230,12 @@ Read this whiteboard story script JSON as a viewer would and FIX it directly:
 Keep the same JSON schema. Reply with ONLY JSON: {{"changes": ["short list"], "script": <the full improved script JSON>}}
 
 SCRIPT:
-{json.dumps(script, ensure_ascii=False)}"""
+{json.dumps(script, ensure_ascii=False)}""", cfg)
 
 
-def critic_prompt_en(script: dict) -> str:
+def critic_prompt_en(script: dict, cfg=None) -> str:
     today = date.today().isoformat()
-    return f"""You are the Script Critic (a separate, skeptical editor). Review this script JSON for an English
+    return _fit(f"""You are the Script Critic (a separate, skeptical editor). Review this script JSON for an English
 YouTube explainer. Check and FIX directly:
 1. Facts: any number or claim that is not supported by the listed sources, internally inconsistent, or likely
    outdated — verify with web search; correct or remove it. Keep the sources list accurate.
@@ -171,4 +253,24 @@ YouTube explainer. Check and FIX directly:
 Reply with ONLY JSON: {{"issues_found": ["short list"], "script": <the full corrected script JSON>}}
 
 SCRIPT:
-{json.dumps(script, ensure_ascii=False)}"""
+{json.dumps(script, ensure_ascii=False)}""", cfg)
+
+
+DOC_FIRST30 = """0. FIRST 30 SECONDS (this decides whether YouTube keeps showing the video; check it first):
+   - The video opens INSIDE one real, dated moment (a place, a year, a person, one physical detail), in the
+     present tense. Sentence 1: at most 14 words. Never a greeting, the channel name, "in this video".
+   - By 20 seconds: the stakes number and the ONE question the video answers.
+   - Scene 1 board: something big appears at "at": 0 (the place and year, or the moment's main object); no empty
+     first second.
+   - After the cold open the story goes back to the beginning in time order; every chapter ends on a hook.
+"""
+
+
+def _fit(prompt: str, cfg) -> str:
+    """Channel word counts (and the documentary opening) in the critic and retention prompts."""
+    p = prompt.replace("750-900", words_rule(cfg))
+    if is_documentary(cfg):
+        p = re.sub(r"0\. FIRST 30 SECONDS.*?no background history yet\.\n", lambda m: DOC_FIRST30, p, flags=re.S)
+        p = p.replace("Make it feel like a story about the character, not a lecture",
+                      "Make it feel like a true story told by a documentary narrator, not a lecture")
+    return p

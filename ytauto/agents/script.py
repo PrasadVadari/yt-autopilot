@@ -9,7 +9,7 @@ from datetime import date
 from ..lang import is_en
 from ..llm import read_json, write_json
 from ..log import get_logger
-from .script_en import build_prompt_v3_en, critic_prompt_en, retention_prompt_v3_en
+from .script_en import build_prompt_v3_en, critic_prompt_en, documentary_thumb, retention_prompt_v3_en
 
 log = get_logger("script")
 
@@ -355,16 +355,16 @@ def run(cfg, db, claude, vid: int) -> dict:
     cine = is_cinema(cfg)
     from .motion_prompt import max_pictures
     mpics = max_pictures(cfg)
-    mz = (lambda x: motionize(x, lang, cine, mpics)) if motion else (lambda x: x)
+    mz = (lambda x: documentary_thumb(motionize(x, lang, cine, mpics), cfg)) if motion else (lambda x: x)
     draft = claude.ask("script", mz(prompt), tools=["WebSearch", "WebFetch"], max_turns=60)
     write_json(wd / "script_draft.json", draft)
-    reviewed = claude.ask("critic", mz(critic_prompt_en(draft) if english else critic_prompt(draft, is_v3(cfg))),
+    reviewed = claude.ask("critic", mz(critic_prompt_en(draft, cfg) if english else critic_prompt(draft, is_v3(cfg))),
                           tools=["WebSearch", "WebFetch"], max_turns=40)
     script = reviewed.get("script", draft) if isinstance(reviewed, dict) else draft
     write_json(wd / "critic_notes.json", {"issues_found": reviewed.get("issues_found", []) if isinstance(reviewed, dict) else []})
     if is_v2(cfg) or is_v3(cfg):
         retention = retention_prompt_v3_en if english else (retention_prompt_v3 if is_v3(cfg) else boring_prompt)
-        tightened = claude.ask("retention", mz(retention(script)), max_turns=10)
+        tightened = claude.ask("retention", mz(retention(script, cfg) if english else retention(script)), max_turns=10)
         if isinstance(tightened, dict) and isinstance(tightened.get("script"), dict) and tightened["script"].get("scenes"):
             script = tightened["script"]
             write_json(wd / "retention_notes.json", {"changes": tightened.get("changes", [])})
