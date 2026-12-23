@@ -106,6 +106,7 @@ def parse_status(text: str) -> str:
 
 def push_dataset(ds: Path, wait_s: int = 900, log=print) -> None:
     ref = f"{user()}/{DATASET_SLUG}"
+    out2 = ""
     out = _kaggle("datasets", "version", "-p", str(ds), "-m", f"jobs {time.strftime('%F %T')}", "-r", "skip",
                   check=False)
     # a dataset that doesn't exist yet answers 403 (not 404) to a new version: then create it
@@ -114,14 +115,19 @@ def push_dataset(ds: Path, wait_s: int = 900, log=print) -> None:
         out2 = _kaggle("datasets", "create", "-p", str(ds), "-r", "skip", check=False)
         if re.search(r"error|denied|forbidden|40[13]", out2, re.I) and not re.search(r"successful", out2, re.I):
             raise KaggleError(f"dataset upload failed: version: {out.strip()[-300:]} / create: {out2.strip()[-300:]}")
-    t = time.time()
+    log(f"dataset upload: {(out2 or out).strip()[-200:]}")
+    t, errors = time.time(), 0
     while time.time() - t < wait_s:
-        st = parse_status(_kaggle("datasets", "status", ref, check=False))
+        raw = _kaggle("datasets", "status", ref, check=False).strip()
+        st = raw.lower().split()[-1].strip('".') if raw else ""
+        log(f"dataset status: {raw[-160:]}")
         if st in ("ready", "complete"):
             return
         if st == "error":
-            raise KaggleError("Kaggle could not process the dataset")
-        time.sleep(15)
+            errors += 1                      # right after a create the status can briefly read as an error
+            if errors >= 6:
+                raise KaggleError(f"Kaggle could not process the dataset: {raw[-300:]}")
+        time.sleep(20)
     raise KaggleError("dataset still processing after %ds" % wait_s)
 
 
