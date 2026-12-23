@@ -82,20 +82,19 @@ def load(model, dtype):
         pipe.vae.enable_tiling()
     elif model == "wan":
         from diffusers import AutoencoderKLWan, WanImageToVideoPipeline
+        from transformers import UMT5EncoderModel
         vae = AutoencoderKLWan.from_pretrained(MODELS["wan"], subfolder="vae", torch_dtype=torch.float32)
-        pipe = WanImageToVideoPipeline.from_pretrained(MODELS["wan"], vae=vae, torch_dtype=dtype)
+        # 23 Dec: the text encoder (about 13 GB in 16-bit) filled a whole 16 GB T4 by itself, so it stays in the
+        # machine's memory and encodes each prompt on the CPU (bf16, a few seconds); the video model and VAE get
+        # the first GPU to themselves.
+        te = UMT5EncoderModel.from_pretrained(MODELS["wan"], subfolder="text_encoder", torch_dtype=torch.bfloat16)
+        pipe = WanImageToVideoPipeline.from_pretrained(MODELS["wan"], vae=vae, text_encoder=te, torch_dtype=dtype)
         if hasattr(pipe.vae, "enable_tiling"):
             pipe.vae.enable_tiling()
-        if torch.cuda.device_count() >= 2:
-            # 23 Dec: on one 16 GB T4 the 5B model + its 5.7B text encoder ran out of GPU memory. Kaggle gives two
-            # T4s: the text encoder lives on the second, the video model and VAE on the first.
-            te = pipe.text_encoder.to("cuda:1")
-            pipe.text_encoder = None
-            pipe.transformer.to("cuda:0")
-            pipe.vae.to("cuda:0")
-            pipe._te = te
-        else:
-            pipe.enable_sequential_cpu_offload()
+        pipe.text_encoder = None
+        pipe._te = te
+        pipe.transformer.to("cuda:0")
+        pipe.vae.to("cuda:0")
     else:
         raise ValueError(f"unknown model {model}")
     return pipe, round(time.time() - t, 1)
@@ -115,7 +114,7 @@ def make(pipe, model, job, dtype):
     if te is not None:                       # text encoder on the second GPU: encode there, hand over the result
         pipe.text_encoder = te
         pe, ne = pipe.encode_prompt(prompt=kw.pop("prompt"), negative_prompt=kw.pop("negative_prompt"),
-                                    do_classifier_free_guidance=True, device=torch.device("cuda:1"))
+                                    do_classifier_free_guidance=True, device=torch.device("cpu"))
         pipe.text_encoder = None
         kw.update(prompt_embeds=pe.to("cuda:0"), negative_prompt_embeds=ne.to("cuda:0"))
     t = time.time()
