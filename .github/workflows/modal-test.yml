@@ -1,32 +1,45 @@
-name: Modal moving-clip test
-# LTX-Video image-to-video on Modal's free credit (L4, max 40 min). Result -> branch modal-test.
-on: workflow_dispatch
+name: Moving-clip test (Kaggle free GPU)
+# 23 Dec: Modal needs a card for GPUs, so this test now runs on Kaggle's free GPU (about 30 GPU hours a week).
+# 3 new ink-and-watercolor pictures -> moving clips with LTX-Video and Wan 2.2, smoothed to 30 fps.
+# Result (pictures, clips, report.txt with GPU time per clip) -> branch kaggle-motion-test. Nothing is uploaded.
+# Secrets: KAGGLE_USERNAME, KAGGLE_API_TOKEN (Kaggle new-style API token), CLOUDFLARE_ACCOUNT_ID, CLOUDFLARE_API_TOKEN.
+on:
+  workflow_dispatch:
+    inputs:
+      models:
+        description: "Models to test, comma separated (ltx, wan)"
+        default: "ltx,wan"
+      accelerator:
+        description: "Kaggle GPU (NvidiaTeslaT4 = T4 x2)"
+        default: "NvidiaTeslaT4"
 permissions:
   contents: write
 jobs:
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 300
+    env:
+      KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+      KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: pip install -q modal
-      - name: Pictures
+      - name: Kaggle CLI (API tokens need >= 1.8.0)
+        run: pip install -q kaggle==2.2.6 requests pillow pyyaml
+      - name: Check secrets
         run: |
-          mkdir -p /tmp/pics
-          git fetch -q --depth 1 origin depth-demo
-          for i in 0 2 3 4; do git show origin/depth-demo:pic$i.jpg > /tmp/pics/pic$i.jpg; done
-      - name: Make clips on Modal
-        env:
-          MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
-          MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
-        run: modal run scripts/modal_ltx.py --spec scripts/modal_test_spec.json --outdir modal-test
+          [ -n "$KAGGLE_USERNAME" ] && [ -n "$KAGGLE_API_TOKEN" ] || { echo "::error::KAGGLE_USERNAME / KAGGLE_API_TOKEN secrets are missing"; exit 1; }
+          [ -n "$CLOUDFLARE_API_TOKEN" ] || { echo "::error::Cloudflare secrets are missing"; exit 1; }
+      - name: Pictures + moving clips on Kaggle
+        run: PYTHONPATH=. python scripts/kaggle_motion_test.py "${{ inputs.models }}" "${{ inputs.accelerator }}"
       - name: Push result
         if: always()
         run: |
-          [ -d modal-test ] || exit 0
-          cd modal-test && git init -q && git checkout -q -b modal-test && git add -A
-          git -c user.name=bot -c user.email=bot@example.com commit -qm "modal test $(date -u +%FT%TZ)"
-          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" modal-test
+          [ -d kaggle-motion-test ] || exit 0
+          cd kaggle-motion-test && git init -q && git checkout -q -b kaggle-motion-test && git add -A
+          git -c user.name=bot -c user.email=bot@example.com commit -qm "kaggle motion test $(date -u +%FT%TZ)"
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" kaggle-motion-test
