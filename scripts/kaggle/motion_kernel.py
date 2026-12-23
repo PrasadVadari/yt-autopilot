@@ -89,8 +89,7 @@ def load(model, dtype):
         # the first GPU to themselves.
         te = UMT5EncoderModel.from_pretrained(MODELS["wan"], subfolder="text_encoder", torch_dtype=torch.bfloat16)
         pipe = WanImageToVideoPipeline.from_pretrained(MODELS["wan"], vae=vae, text_encoder=te, torch_dtype=dtype)
-        if hasattr(pipe.vae, "enable_tiling"):
-            pipe.vae.enable_tiling()
+        # no VAE tiling: Wan 2.2's VAE works on patches and its tiled path fails (23 Dec, third try)
         pipe.text_encoder = None
         pipe._te = te
         pipe.transformer.to("cuda:0")
@@ -98,6 +97,24 @@ def load(model, dtype):
     else:
         raise ValueError(f"unknown model {model}")
     return pipe, round(time.time() - t, 1)
+
+
+def wan_decode(pipe, latents):
+    """Decode Wan latents with the video model parked in CPU memory, so the VAE has the GPU's room."""
+    import torch
+    pipe.transformer.to("cpu")
+    torch.cuda.empty_cache()
+    try:
+        vae = pipe.vae
+        latents = latents.to(vae.device, vae.dtype)
+        mean = torch.tensor(vae.config.latents_mean).view(1, vae.config.z_dim, 1, 1, 1).to(latents)
+        std = 1.0 / torch.tensor(vae.config.latents_std).view(1, vae.config.z_dim, 1, 1, 1).to(latents)
+        with torch.no_grad():
+            video = vae.decode(latents / std + mean, return_dict=False)[0]
+        return pipe.video_processor.postprocess_video(video, output_type="np")[0]
+    finally:
+        torch.cuda.empty_cache()
+        pipe.transformer.to("cuda:0")
 
 
 def make(pipe, model, job, dtype):
@@ -118,7 +135,10 @@ def make(pipe, model, job, dtype):
         pipe.text_encoder = None
         kw.update(prompt_embeds=pe.to("cuda:0"), negative_prompt_embeds=ne.to("cuda:0"))
     t = time.time()
-    frames = pipe(**kw).frames[0]
+    if model == "wan":
+        frames = wan_decode(pipe, pipe(output_type="latent", **kw).frames)
+    else:
+        frames = pipe(**kw).frames[0]
     gen_s = round(time.time() - t, 1)
     raw = os.path.join(CLIPS, f"{job['name']}_{model}.mp4")
     export_to_video(frames, raw, fps=int(job.get("fps", 24)))
