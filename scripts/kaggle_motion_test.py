@@ -4,6 +4,7 @@ Makes 3 new Margo Margins pictures in the ink-and-watercolor look (Cloudflare fr
 turns each into a moving clip with LTX-Video and with Wan 2.2 on Kaggle, smooths them to 30 fps and writes
 kaggle-motion-test/ (pictures, clips, report.txt with GPU seconds per clip and what a week of free time buys)."""
 import json
+import subprocess
 import sys
 from pathlib import Path
 
@@ -33,21 +34,53 @@ SHOTS = [
 ]
 
 
+# when today's free Cloudflare pictures are used up: the older cartoon test pictures (branch depth-demo), so the
+# GPU timing can still be measured today; the ink-and-watercolor look is tested on the next run
+FALLBACK = [("gym", False, "pic0.jpg",
+             "A cartoon woman with a black bob haircut in a green blazer stands in a bright gym and talks to the "
+             "camera, she blinks, moves her head and gestures with one hand, the camera slowly pushes in. "
+             "Consistent face, gentle natural motion."),
+            ("street", False, "pic2.jpg",
+             "A winter shopping street at dusk, shoppers carrying bags walk along the sidewalk, snow falls gently, "
+             "street lamps glow, the camera slowly moves forward down the street."),
+            ("couch", True, "pic4.jpg",
+             "A woman with curly red hair and round glasses sits on a sofa holding a coffee mug, she lifts the mug, "
+             "takes a sip and smiles, tree lights twinkle beside her, the camera slowly pushes in. Consistent face.")]
+
+
+def fallback_pictures(pics: Path, models):
+    subprocess.run(["git", "fetch", "-q", "--depth", "1", "origin", "depth-demo"], check=True)
+    pictures, jobs = {}, []
+    for name, vertical, src, motion in FALLBACK:
+        p = pics / src
+        p.write_bytes(subprocess.run(["git", "show", f"origin/depth-demo:{src}"], capture_output=True,
+                                     check=True).stdout)
+        pictures[p.name] = p
+        for m in models:
+            jobs.append(km.job(name, p.name, motion, model=m, vertical=vertical))
+    return pictures, jobs
+
+
 def main(models=("ltx", "wan"), accelerator="NvidiaTeslaT4"):
     cfg = load_config(channel="money-behind-brands")
     style = aiart.channel_style(cfg).replace("16:9 composition", "")
     pics = OUT / "pictures"
     pics.mkdir(parents=True, exist_ok=True)
-    pictures, jobs = {}, []
-    for name, vertical, scene, motion in SHOTS:
-        w, h = (576, 1024) if vertical else (1024, 576)
-        p = aiart.generate(scene, pics / f"{name}.jpg", w=w, h=h, seed=11, style=style)
-        pictures[p.name] = p
-        for m in models:
-            jobs.append(km.job(name, p.name, motion, model=m, vertical=vertical))
+    pictures, jobs, note = {}, [], "pictures: new ink-and-watercolor Margo Margins pictures"
+    try:
+        for name, vertical, scene, motion in SHOTS:
+            w, h = (576, 1024) if vertical else (1024, 576)
+            p = aiart.generate(scene, pics / f"{name}.jpg", w=w, h=h, seed=11, style=style)
+            pictures[p.name] = p
+            for m in models:
+                jobs.append(km.job(name, p.name, motion, model=m, vertical=vertical))
+    except aiart.ArtUnavailable as e:
+        print(f"no new pictures today ({e}); using the older test pictures", flush=True)
+        note = "pictures: older cartoon test pictures (today's free Cloudflare pictures were used up)"
+        pictures, jobs = fallback_pictures(pics, models)
     rep = km.run(jobs, pictures, Path("/tmp/kaggle-motion"), OUT / "output", accelerator=accelerator)
     (OUT / "report.json").write_text(json.dumps(rep, indent=1))
-    lines = km.summary(rep)
+    lines = [note] + km.summary(rep)
     (OUT / "report.txt").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
     return 0 if rep.get("status") == "complete" else 1
