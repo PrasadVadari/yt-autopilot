@@ -1,0 +1,314 @@
+{
+ "working_title": "Why Costco's $1.50 Hot Dog Never Changed",
+ "summary": "Costco's founder refused to let the CEO raise the $1.50 hot dog combo. The combo is a loss leader, and membership fees carry the profit.",
+ "open_loop": "Why would a company protect a deal that loses money?",
+ "cast": [
+  {
+   "id": "ceo",
+   "name_en": "the CEO",
+   "look": "man about 60, short grey hair, clean-shaven, navy suit, white shirt, dark tie, calm face"
+  },
+  {
+   "id": "founder",
+   "name_en": "the founder",
+   "look": "man about 75, white hair, round glasses, grey cardigan over a blue shirt, kind but stern face"
+  }
+ ],
+ "scenes": [
+  {
+   "section": "The Question",
+   "narration": "Costco's CEO goes to the founder with one question. Can we raise the price of the hot dog?",
+   "beats": [
+    {
+     "at": 0,
+     "type": "scene",
+     "scene": "wide shot of a quiet executive office at dusk with big windows over a parking lot full of cars, warm desk lamp glowing, an older man reading papers at a wooden desk",
+     "char": false,
+     "camera": "push-in",
+     "cast": [
+      "founder"
+     ],
+     "hook": true
+    },
+    {
+     "at": 0,
+     "type": "scene",
+     "scene": "medium shot of a grey-haired executive in a navy suit walking down a corridor holding a folder, determined face, warm light from an open door ahead",
+     "char": false,
+     "camera": "pan-right",
+     "word": "founder",
+     "cast": [
+      "ceo"
+     ],
+     "hook": true
+    },
+    {
+     "at": 1,
+     "type": "scene",
+     "scene": "over-the-shoulder shot from behind the grey-haired executive standing at the desk, the older man with white hair and round glasses looking up slowly, tense quiet moment",
+     "char": false,
+     "camera": "push-in-left",
+     "cast": [
+      "ceo",
+      "founder"
+     ],
+     "hook": true
+    },
+    {
+     "at": 1,
+     "type": "scene",
+     "scene": "close-up of a hot dog in a bun with a yellow mustard line and a red paper soda cup on a plastic tray, steam rising, soft dramatic light",
+     "char": false,
+     "camera": "push-in",
+     "word": "hot",
+     "hook": true
+    }
+   ],
+   "id": 1
+  },
+  {
+   "section": "The Answer",
+   "narration": "As Craig Jelinek tells it, Jim Sinegal's answer was: if you raise the effing hot dog, I will kill you.",
+   "beats": [
+    {
+     "at": 0,
+     "type": "scene",
+     "scene": "close-up of the older man with white hair and round glasses leaning forward over the desk, pointing one finger, stern eyes, strong side light, dramatic shadows",
+     "char": false,
+     "camera": "push-in",
+     "cast": [
+      "founder"
+     ]
+    },
+    {
+     "at": 0,
+     "type": "scene",
+     "scene": "medium shot of the grey-haired executive in the navy suit taking a small step back, eyebrows raised, holding the folder to his chest with both hands",
+     "char": false,
+     "camera": "pull-out",
+     "word": "kill",
+     "cast": [
+      "ceo"
+     ]
+    },
+    {
+     "at": 0,
+     "type": "stamp",
+     "text": "$1.50",
+     "sub": "not one cent more",
+     "word": "you",
+     "react": "shock"
+    }
+   ],
+   "id": 2
+  },
+  {
+   "section": "Since the 1980s",
+   "narration": "That hot dog and soda have cost one dollar fifty since the nineteen eighties.",
+   "beats": [
+    {
+     "at": 0,
+     "type": "scene",
+     "scene": "wide shot of a busy warehouse store food court in the 1980s, families at red tables, big menu board with only pictures of a hot dog and a cup, warm film colors",
+     "char": false,
+     "camera": "pan-right"
+    },
+    {
+     "at": 0,
+     "type": "scene",
+     "scene": "close-up of an old cash register drawer opening, coins and dollar bills inside, warm 1980s light, a tray with a hot dog waiting on the counter",
+     "char": false,
+     "camera": "push-in",
+     "word": "fifty"
+    }
+   ],
+   "id": 3
+  },
+  {
+   "section": "Inflation",
+   "narration": "With inflation, it would be about four dollars and forty cents today.",
+   "beats": [
+    {
+     "at": 0,
+     "type": "scene",
+     "scene": "a long row of supermarket price tags on a shelf, each one larger than the one before, rising toward the right like stairs, dramatic light, symbolic of inflation",
+     "char": false,
+     "camera": "rise"
+    },
+    {
+     "at": 0,
+     "type": "number",
+     "value": 4.4,
+     "from": 1.5,
+     "prefix": "$",
+     "label": "with inflation (NPR, 2024)",
+     "word": "forty"
+    }
+   ],
+   "id": 4
+  },
+  {
+   "section": "The Count",
+   "narration": "And Costco sold two hundred forty-five million of these combos last year.",
+   "beats": [
+    {
+     "at": 0,
+     "type": "scene",
+     "scene": "top-down shot of hundreds of trays with hot dogs and red soda cups filling a giant food court counter to the edge, busy hands of staff, bright light",
+     "char": false,
+     "camera": "pull-out"
+    },
+    {
+     "at": 0,
+     "type": "number",
+     "value": 245.1,
+     "from": 0,
+     "prefix": "",
+     "unit": "M",
+     "label": "combos sold, fiscal 2025",
+     "word": "million"
+    }
+   ],
+   "id": 5
+  },
+  {
+   "section": "The Question",
+   "narration": "So why protect a deal that analysts call a loss leader?",
+   "beats": [
+    {
+     "at": 0,
+     "type": "scene",
+     "scene": "the narrator standing in a warehouse store aisle holding a hot dog in one hand and a red soda cup in the other, one eyebrow raised, curious smile",
+     "char": true,
+     "camera": "push-in"
+    }
+   ],
+   "id": 6
+  },
+  {
+   "section": "The Product",
+   "narration": "Because the hot dog isn't the product. The membership is.",
+   "beats": [
+    {
+     "at": 0,
+     "type": "scene",
+     "scene": "close-up of a hot dog on a tray sliding out of a beam of warm light into shadow on a dark counter, cinematic mood",
+     "char": false,
+     "camera": "pan-left"
+    },
+    {
+     "at": 1,
+     "type": "scene",
+     "scene": "close-up of a hand holding up a plain blue membership card with a red stripe and no words, glowing golden light rays behind it, warehouse aisles blurred behind",
+     "char": false,
+     "camera": "push-in",
+     "word": "membership"
+    }
+   ],
+   "id": 7
+  },
+  {
+   "section": "The Money",
+   "narration": "Last year, membership fees brought in five point three billion dollars. That's about half of its operating profit.",
+   "beats": [
+    {
+     "at": 0,
+     "type": "scene",
+     "scene": "long line of shoppers at a warehouse store entrance at sunrise, each holding a membership card, shopping carts lined up, golden light, wide shot",
+     "char": false,
+     "camera": "pan-right"
+    },
+    {
+     "at": 1,
+     "type": "bars",
+     "title": "Costco, fiscal 2025",
+     "prefix": "$",
+     "suffix": "B",
+     "items": [
+      {
+       "label": "Profit",
+       "value": 10.4
+      },
+      {
+       "label": "Fees",
+       "value": 5.3
+      }
+     ],
+     "word": "half"
+    }
+   ],
+   "id": 8
+  },
+  {
+   "section": "Your Move",
+   "narration": "The hot dog just brings you back. Would you pay two dollars?",
+   "beats": [
+    {
+     "at": 0,
+     "type": "scene",
+     "scene": "wide shot of a warm food court at golden hour, families smiling and eating hot dogs at red tables, a big warehouse door glowing behind them",
+     "char": false,
+     "camera": "pull-out"
+    },
+    {
+     "at": 1,
+     "type": "scene",
+     "scene": "the narrator at a food court table holding a hot dog toward the viewer with a playful smile, one eyebrow raised, warm light",
+     "char": true,
+     "camera": "push-in",
+     "word": "two"
+    }
+   ],
+   "id": 9
+  }
+ ],
+ "sources": [
+  {
+   "title": "NPR: Costco hot dogs have cost $1.50 since the 1980s (2024)",
+   "url": "https://www.npr.org/2024/06/03/nx-s1-4990206/costco-hot-dog-price",
+   "used_for": "price since the 1980s, about $4.40 with inflation, Jelinek's 2018 account of Sinegal's words, loss leader"
+  },
+  {
+   "title": "Costco fiscal year 2025 results",
+   "url": "https://investor.costco.com/news/news-details/2025/Costco-Wholesale-Corporation-Reports-Fourth-Quarter-and-Fiscal-Year-2025-Operating-Results/default.aspx",
+   "used_for": "membership fees $5,323M, operating income $10,383M"
+  },
+  {
+   "title": "Mashed: 245 million combos in 2025",
+   "url": "https://www.mashed.com/2096043/costco-hot-dog-soda-combo-sales-2025",
+   "used_for": "245.1 million combos, Costco annual meeting Jan 2026"
+  }
+ ],
+ "shorts": [
+  {
+   "scene_ids": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "hook_text": "THE $1.50 HOT DOG RULE",
+   "title": "Costco's Founder Refused to Raise This Price"
+  }
+ ],
+ "thumbnail_idea": {
+  "lines": [
+   {
+    "text": "$1.50 FOREVER",
+    "style": "plain"
+   },
+   {
+    "text": "HERE'S WHY",
+    "style": "box_red"
+   }
+  ],
+  "scene": "close-up of a hot dog and a red soda cup on a tray in a 1980s warehouse food court, warm dramatic light, steam rising",
+  "text": "$1.50 FOREVER HERE'S WHY",
+  "highlight": "FOREVER"
+ }
+}

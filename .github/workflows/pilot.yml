@@ -26,6 +26,9 @@ on:
       upload:
         description: "Upload to YouTube as Private (false = only a preview mp4 on the pilot-previews branch)"
         default: "true"
+      shorts:
+        description: "Also make the script's Short (vertical; preview only, never uploaded by the pilot)"
+        default: "false"
 
 permissions:
   contents: write
@@ -52,6 +55,7 @@ jobs:
       PILOT_VOICE: ${{ inputs.voice }}
       PILOT_VISUAL: ${{ inputs.visual }}
       PILOT_UPLOAD: ${{ inputs.upload }}
+      PILOT_SHORTS: ${{ inputs.shorts }}
       PILOT_REUSE_DIR: ${{ inputs.reuse_run != '' && '/tmp/reuse' || '' }}
       PILOT_REUSE_RAW: ${{ inputs.reuse_run }}
     steps:
@@ -75,6 +79,15 @@ jobs:
           run-id: ${{ inputs.reuse_run }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path: /tmp/reuse
+      # 23 Dec: HyperFrames for the Short (same as produce.yml); if this fails the Short is made the classic way
+      - name: HyperFrames for Shorts
+        if: inputs.shorts == 'true'
+        continue-on-error: true
+        run: |
+          curl -fsSL https://nodejs.org/dist/v22.19.0/node-v22.19.0-linux-x64.tar.xz | sudo tar xJ -C /opt
+          N=/opt/node-v22.19.0-linux-x64/bin
+          sudo env PATH="$N:$PATH" $N/npm i -g hyperframes@0.10.59 > /dev/null 2>&1
+          PATH="$N:$PATH" $N/hyperframes --version && echo "HYPERFRAMES_BIN=$N/hyperframes" >> "$GITHUB_ENV"
       - name: Make pilot video and open comparison issue
         run: python run.py cloud-pilot
       - name: Push preview frames for review

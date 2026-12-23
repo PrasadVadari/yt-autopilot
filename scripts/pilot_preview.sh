@@ -23,6 +23,8 @@ for s in "$wd"/short_*/; do
   for f in short.mp4 short_hf.mp4 short_classic.mp4; do
     [ -f "$s$f" ] && ffmpeg -loglevel error -y -i "$s$f" -vf scale=720:-2 -c:v libx264 -preset veryfast -crf 30 \
       -c:a aac -b:a 96k -movflags +faststart "$out/${n}_${f}" || true
+    # 23 Dec: the full-quality Short too (to watch on the phone), when it fits GitHub's file limit
+    if [ -f "$s$f" ] && [ "$(stat -c %s "$s$f")" -lt 90000000 ]; then cp "$s$f" "$out/${n}_full_${f}"; fi
   done
 done
 cd "$out"

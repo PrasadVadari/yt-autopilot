@@ -53,7 +53,7 @@ def _reused_script(reuse_dir: str | None):
 
 
 def run(cfg, label: str = "v2", source_id: int | None = None, voice: str | None = None,
-        upload: bool = True, reuse_dir: str | None = None) -> dict:
+        upload: bool = True, reuse_dir: str | None = None, shorts: bool = False) -> dict:
     from .pipeline import Pipeline
 
     overrides = dict(PILOT_OVERRIDES)
@@ -83,9 +83,12 @@ def run(cfg, label: str = "v2", source_id: int | None = None, voice: str | None 
     steps: dict[str, float] = {}
     for name in names:
         s = time.time()
-        if name == "package":  # no Shorts for the pilot
+        if name == "package":  # no Shorts for the pilot unless asked for
             from .agents import package
             package.run(pcfg, p.db, p.claude, vid)
+            if shorts:  # 23 Dec (growth plan): a vertical Short test, previews only (never uploaded here)
+                from .agents import editor
+                editor.run_shorts(pcfg, p.db, vid)
         else:
             p._step(name, vid)
         steps[name] = round(time.time() - s, 1)
