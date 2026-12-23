@@ -28,7 +28,8 @@ CLI = os.environ.get("KAGGLE_BIN", "kaggle")
 # per model: clip size and length that fit a 16 GB T4. Sizes are multiples of 32; LTX frames are 8k+1, Wan 4k+1.
 DEFAULTS = {
     "ltx": {"long": (768, 448), "short": (448, 768), "frames": 97, "steps": 30, "fps": 24},
-    "wan": {"long": (1280, 704), "short": (704, 1280), "frames": 49, "steps": 30, "fps": 24},
+    # 23 Dec: 480p first, so the 5B model fits the free T4 with room to spare; go up to 704p once it runs
+    "wan": {"long": (832, 480), "short": (480, 832), "frames": 49, "steps": 30, "fps": 24},
 }
 
 

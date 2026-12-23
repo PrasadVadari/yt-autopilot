@@ -108,8 +108,34 @@ def make(pipe, model, job, dtype):
 
 
 def main():
-    import torch
+    """Each model runs in its own process (23 Dec: Wan crashed while loading because LTX was still in memory on
+    Kaggle's 29 GB machine), then the parts are merged into report.json."""
+    if "--model" in sys.argv:
+        return run_model(sys.argv[sys.argv.index("--model") + 1])
     info = {"pip_s": pip()}
+    spec = json.load(open(find_jobs()))
+    results = []
+    for model in sorted({j.get("model", "ltx") for j in spec["jobs"]}, key=lambda m: m != "ltx"):
+        part = os.path.join(OUT, f"part_{model}.json")
+        me = globals().get("__file__") or "/kaggle/src/script.py"
+        p = subprocess.run([sys.executable, os.path.abspath(me), "--model", model])
+        if os.path.exists(part):
+            got = json.load(open(part))
+            info.update(got["info"])
+            results += got["clips"]
+            os.remove(part)
+        else:
+            results.append({"model": model, "error": f"the {model} process ended with code {p.returncode} "
+                            "before writing results (out of memory?)"})
+    info["total_s"] = round(time.time() - T_START, 1)
+    rep = {"info": info, "clips": results}
+    json.dump(rep, open(os.path.join(OUT, "report.json"), "w"), indent=1)
+    print(json.dumps(rep, indent=1), flush=True)
+
+
+def run_model(only):
+    import torch
+    info = {}
     spec_path = find_jobs()
     base = os.path.dirname(spec_path)
     spec = json.load(open(spec_path))
@@ -121,7 +147,7 @@ def main():
     info["dtype"] = str(dtype)
     results, skipped = [], {}
     jobs = spec["jobs"]
-    for model in sorted({j.get("model", "ltx") for j in jobs}, key=lambda m: m != "ltx"):
+    for model in [only]:
         try:
             pipe, load_s = load(model, dtype)
         except Exception as e:                                   # keep going with the other model
@@ -153,10 +179,7 @@ def main():
             print(json.dumps(rec), flush=True)
         del pipe
         torch.cuda.empty_cache()
-    info["total_s"] = round(time.time() - T_START, 1)
-    rep = {"info": info, "clips": results}
-    json.dump(rep, open(os.path.join(OUT, "report.json"), "w"), indent=1)
-    print(json.dumps(rep, indent=1), flush=True)
+    json.dump({"info": info, "clips": results}, open(os.path.join(OUT, f"part_{only}.json"), "w"))
 
 
 if __name__ == "__main__":

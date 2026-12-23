@@ -7,7 +7,7 @@ def test_job_sizes(monkeypatch):
     j = km.job("Costco hot dog!", "a.jpg", "moves", model="ltx")
     assert (j["width"], j["height"], j["frames"]) == (768, 448, 97) and j["name"] == "Costco_hot_dog_"
     v = km.job("s", "a.jpg", "moves", model="wan", vertical=True)
-    assert (v["width"], v["height"]) == (704, 1280) and (v["frames"] - 1) % 4 == 0
+    assert (v["width"], v["height"]) == (480, 832) and (v["frames"] - 1) % 4 == 0
     for m, d in km.DEFAULTS.items():
         assert all(x % 32 == 0 for x in d["long"] + d["short"])
 
