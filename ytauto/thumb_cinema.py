@@ -222,7 +222,7 @@ def thumb_scene_prompt(cfg, tidea: dict) -> str:
     if not thumb_host(cfg):
         return (f"{scene}. Thumbnail composition: the story's main object or its most dramatic period moment fills "
                 "the RIGHT two thirds, large and close; NO narrator or host; the TOP LEFT area is simple and darker "
-                "(space for words); painted semi-realistic documentary illustration with period detail, warm "
+                "(space for words); ink and watercolor documentary illustration with period detail, warm "
                 "cinematic light, strong contrast")
     return (f"{scene}. Thumbnail composition: the host is in the RIGHT third of the picture, large, from the waist up, "
             "with a big clear facial expression; the story's main object is in the lower LEFT half; the TOP LEFT "
