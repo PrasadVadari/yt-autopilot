@@ -107,12 +107,13 @@ def parse_status(text: str) -> str:
 def push_dataset(ds: Path, wait_s: int = 900, log=print) -> None:
     ref = f"{user()}/{DATASET_SLUG}"
     out = _kaggle("datasets", "version", "-p", str(ds), "-m", f"jobs {time.strftime('%F %T')}", "-r", "skip",
-                  "-q", check=False)
-    if re.search(r"not found|404|does not exist", out, re.I):
-        log("creating the private Kaggle dataset")
-        _kaggle("datasets", "create", "-p", str(ds), "-r", "skip", "-q")
-    elif re.search(r"error|denied|401|403", out, re.I):
-        raise KaggleError(f"dataset upload failed: {out.strip()[-600:]}")
+                  check=False)
+    # a dataset that doesn't exist yet answers 403 (not 404) to a new version: then create it
+    if not re.search(r"successfully|upload successful|version created", out, re.I):
+        log(f"new dataset version not accepted ({out.strip()[-160:]}); creating the private Kaggle dataset")
+        out2 = _kaggle("datasets", "create", "-p", str(ds), "-r", "skip", check=False)
+        if re.search(r"error|denied|forbidden|40[13]", out2, re.I) and not re.search(r"successful", out2, re.I):
+            raise KaggleError(f"dataset upload failed: version: {out.strip()[-300:]} / create: {out2.strip()[-300:]}")
     t = time.time()
     while time.time() - t < wait_s:
         st = parse_status(_kaggle("datasets", "status", ref, check=False))
