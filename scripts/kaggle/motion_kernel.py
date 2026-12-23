@@ -33,6 +33,12 @@ T_START = time.time()
 
 def pip():
     t = time.time()
+    import socket
+    try:
+        socket.gethostbyname("pypi.org")
+    except OSError:
+        raise SystemExit("NO_INTERNET: this Kaggle kernel has no internet. Kaggle turns on internet (and GPUs) "
+                         "for kernels only after the account's phone number is verified in Kaggle's settings.")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "diffusers==0.35.2", "accelerate>=1.2",
                     "transformers>=4.52,<4.58", "sentencepiece", "ftfy", "imageio", "imageio-ffmpeg"], check=True)
     return round(time.time() - t, 1)

@@ -161,11 +161,12 @@ def push_dataset(ds: Path, wait_s: int = 900, log=print) -> None:
     raise KaggleError("dataset still processing after %ds" % wait_s)
 
 
-def push_kernel(kd: Path, accelerator: str = "NvidiaTeslaT4", timeout_s: int = 3 * 3600) -> str:
+def push_kernel(kd: Path, accelerator: str = "NvidiaTeslaT4", timeout_s: int = 3 * 3600, log=print) -> str:
     meta = json.loads((kd / "kernel-metadata.json").read_text())
     meta["machine_shape"] = accelerator
     (kd / "kernel-metadata.json").write_text(json.dumps(meta, indent=1))
     out = _kaggle("kernels", "push", "-p", str(kd), "--accelerator", accelerator, "-t", str(int(timeout_s)))
+    log(f"kernel push: {out.strip()[-300:]}")
     if re.search(r"error|invalid|not allowed|verify", out, re.I) and "successfully" not in out.lower():
         raise KaggleError(f"kernel push: {out.strip()[-600:]}")
     return meta["id"]
@@ -200,7 +201,7 @@ def run(jobs: list[dict], pictures: dict[str, Path], workdir: Path, outdir: Path
     user(log)
     ds, kd = pack(jobs, pictures, workdir, **pack_kw)
     push_dataset(ds, log=log)
-    kid = push_kernel(kd, accelerator, timeout_s)
+    kid = push_kernel(kd, accelerator, timeout_s, log=log)
     st = wait(kid, max_wait_s=timeout_s + 1800, log=log)
     rep = fetch(kid, outdir)
     rep["status"] = st
