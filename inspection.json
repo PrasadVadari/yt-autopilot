@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "problems": [],
+  "warnings": [
+    "board: scene 10: one picture stays 10s (aim for a change every 3-5 s)",
+    "board: scene 16: one picture stays 10s (aim for a change every 3-5 s)"
+  ],
+  "checks": {
+    "narration": {
+      "longest_silence_s": 0.9,
+      "clipped_share": 0.0,
+      "seconds": 347.7
+    },
+    "longest_picture_hold": 12.3,
+    "final_seconds": 347.8
+  }
+}
