@@ -1,0 +1,36 @@
+{
+  "insights": [
+    "Low confidence overall: there are only 3 videos and 85 total views, with 0 subscribers gained and no revenue data. Treat every pattern below as a hypothesis to test.",
+    "The Tesla Model Y video has 78 of the 85 views and 51 of the 62 minutes watched. A recognizable product with a concrete dollar gap may attract more viewers, but one video cannot separate the effect of topic, title, structure or distribution.",
+    "Tesla retention is the main visible problem: 59.5% are still watching at 30s and 18.9% at the middle, with 27.4% average view. The loss continues well after the hook.",
+    "The three steepest Tesla falls come in the first 25 seconds: a restated sticker-versus-real-cost line (4.4s), a teaser saying what the cost isn't (19.0s) and a vague answer (24.8s). A likely common cause is that the promised breakdown is slow to arrive. Each fall is the same 8.1% on a small sample, so this may be noise.",
+    "The Christmas video has the highest average view (40.7%, 184s) despite being the longest at 7.5 minutes, but it has only 2 views. This says nothing reliable about length or the 10-year structure.",
+    "The credit card video has 5 views and 26.5% average view. That is too little to judge the topic or the full-receipt structure."
+  ],
+  "do_more": [
+    "Test more true-cost-of-ownership videos on well-known big purchases (popular car models, trucks, iPhone plans, a typical starter home)",
+    "Side-by-side comparisons with a clear winner in dollars, such as buy vs lease for one named product",
+    "Topics where the sticker price and the real total differ by a large, specific amount",
+    "Repeat the Tesla angle 2-3 times with other named products to see whether its views were repeatable"
+  ],
+  "avoid": [
+    "Repeating the title's numbers as the whole opening line without immediately adding new information",
+    "Teasers that say what the answer isn't ('it isn't charging') before saying what it is",
+    "Vague payoffs such as 'it's five years of small bills'. Name the biggest cost and its dollar amount instead.",
+    "Spending the first 30 seconds on setup before showing the first real line item",
+    "Judging length or structure from videos with only a handful of views"
+  ],
+  "title_patterns": [
+    "Tentative, from one video: named product + sticker price vs real total + time frame ('A $41,630 Tesla Model Y Really Costs $65,854 Over 5 Years')",
+    "Not yet proven either way: generic 'The Real Cost of X' and curiosity-style titles with a small dollar figure had very few views, which may be due to topic or distribution rather than wording"
+  ],
+  "best_structures": [
+    "Provisional lead: side-by-side calculator or cost-of-ownership breakdown (the Tesla video, most views by far)",
+    "Keep testing the 10-year bill structure: highest average view percentage, but only 2 views"
+  ],
+  "hook_advice": "In the first 5 seconds, state the gap and name the biggest hidden cost with its dollar figure. For example: 'This Model Y costs $24,000 more than its sticker, and the biggest piece is [item], at $[amount].' Use only figures from the actual calculation. Show the first line item on screen by about second 10. Then open one specific question that gets answered later, such as which choice wins. Do not use negation teasers or vague summaries.",
+  "ideal_length_minutes": 5,
+  "confidence": "low",
+  "updated_at": "2026-12-22T17:41:44.767887+00:00",
+  "based_on_videos": 3
+}

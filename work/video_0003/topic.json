@@ -1,0 +1,152 @@
+{
+  "chosen": {
+    "topic": "The Real Cost of Owning a Tesla Model Y (5-Year Total)",
+    "angle": "Build one line-by-line receipt for 5 years covering depreciation, insurance, charging at home vs public, tires, registration fees and EV tax changes, then give a final total and a cost per mile.",
+    "why_now": "The federal EV credit has ended, EV prices and used values are shifting, and people are comparing EVs to gas cars at year end.",
+    "demand": 5,
+    "competition_gap": 3,
+    "data_availability": 5,
+    "evergreen": 4,
+    "advertiser_value": 5,
+    "risk_notes": "Use a clearly stated set of assumptions. Cite AAA and EIA numbers, and don't compare brands in a way that reads as a buy recommendation.",
+    "key_sources": [
+      "https://newsroom.aaa.com/auto/your-driving-costs/",
+      "https://www.eia.gov/electricity/monthly/",
+      "https://www.irs.gov/tax-professionals/standard-mileage-rates"
+    ],
+    "score": 4.45,
+    "structure": "two choices, one calculator: renting vs buying, leasing vs owning, worked out side by side"
+  },
+  "candidates": [
+    {
+      "topic": "The Real Cost of Owning a Tesla Model Y (5-Year Total)",
+      "angle": "Build one line-by-line receipt for 5 years covering depreciation, insurance, charging at home vs public, tires, registration fees and EV tax changes, then give a final total and a cost per mile.",
+      "why_now": "The federal EV credit has ended, EV prices and used values are shifting, and people are comparing EVs to gas cars at year end.",
+      "demand": 5,
+      "competition_gap": 3,
+      "data_availability": 5,
+      "evergreen": 4,
+      "advertiser_value": 5,
+      "risk_notes": "Use a clearly stated set of assumptions. Cite AAA and EIA numbers, and don't compare brands in a way that reads as a buy recommendation.",
+      "key_sources": [
+        "https://newsroom.aaa.com/auto/your-driving-costs/",
+        "https://www.eia.gov/electricity/monthly/",
+        "https://www.irs.gov/tax-professionals/standard-mileage-rates"
+      ],
+      "score": 4.45,
+      "structure": "two choices, one calculator: renting vs buying, leasing vs owning, worked out side by side"
+    },
+    {
+      "topic": "The Real Cost of Owning a Dog: Year 1 to Year 12 (The $30,000 Receipt)",
+      "angle": "Total one specific breed (e.g. Labrador) across vet bills, food, insurance, grooming and emergencies, with small, medium and large dog totals shown side by side.",
+      "why_now": "Vet prices keep rising faster than general inflation and pet insurance is being pushed heavily, so people want the real number before the holidays, when many dogs are bought or given as gifts.",
+      "demand": 4,
+      "competition_gap": 3,
+      "data_availability": 4,
+      "evergreen": 5,
+      "advertiser_value": 4,
+      "risk_notes": "Costs vary a lot by region and breed. State the ranges and avoid giving veterinary advice.",
+      "key_sources": [
+        "https://www.americanpetproducts.org/industry-trends-and-stats",
+        "https://www.bls.gov/cpi/",
+        "https://www.aspca.org/pet-care/general-pet-care/pet-care-costs"
+      ]
+    },
+    {
+      "topic": "What a Baby Really Costs in Year One in the US",
+      "angle": "Follow a receipt from the hospital bill and childcare through diapers, formula and gear, using USDA and BLS figures, and show what changes by state.",
+      "why_now": "Childcare costs and birth-cost headlines are in the news, and year-end tax and benefit planning gets people looking at family budgets.",
+      "demand": 4,
+      "competition_gap": 3,
+      "data_availability": 4,
+      "evergreen": 5,
+      "advertiser_value": 5,
+      "risk_notes": "Avoid medical advice and avoid framing for or against having children. Use cited averages and ranges.",
+      "key_sources": [
+        "https://www.usda.gov/media/blog/2017/01/13/cost-raising-child",
+        "https://www.childcareaware.org/price-landscape/",
+        "https://www.bls.gov/cpi/"
+      ]
+    },
+    {
+      "topic": "What a $33,000 Average US Wedding Actually Pays For (Line by Line)",
+      "angle": "Break the average wedding into venue, catering, dress and photographer, show where the markups are, and compare with a $5,000 version.",
+      "why_now": "Engagement season peaks around the holidays, and wedding vendor price inflation is a recurring news story.",
+      "demand": 4,
+      "competition_gap": 4,
+      "data_availability": 4,
+      "evergreen": 4,
+      "advertiser_value": 4,
+      "risk_notes": "The Knot and Zola figures are survey-based, so label them as industry survey averages.",
+      "key_sources": [
+        "https://www.theknot.com/content/average-wedding-cost",
+        "https://www.zola.com/expert-advice/how-much-does-the-average-wedding-cost",
+        "https://www.bls.gov/cpi/"
+      ]
+    },
+    {
+      "topic": "A Family of 4 at Disney World: The Real Receipt",
+      "angle": "Total tickets, Lightning Lane, hotel, food and parking for a 5-day trip in 2026, then show how the price has risen against inflation since 2015.",
+      "why_now": "Holiday trip planning is underway, and Disney's price increases and add-on fees get repeated news coverage.",
+      "demand": 5,
+      "competition_gap": 3,
+      "data_availability": 4,
+      "evergreen": 4,
+      "advertiser_value": 4,
+      "risk_notes": "Disney prices change by date. State the exact date checked and cite official pricing pages.",
+      "key_sources": [
+        "https://disneyworld.disney.go.com/admission/tickets/",
+        "https://www.bls.gov/cpi/",
+        "https://thewaltdisneycompany.com/investor-relations/"
+      ]
+    },
+    {
+      "topic": "The Real Cost of Owning a Boat (The Hidden Yearly Bill)",
+      "angle": "Follow a typical $60,000 used 24-foot boat through slip fees, insurance, fuel, winterizing and depreciation to a true cost per day on the water.",
+      "why_now": "The off-season is when people price boats, and used-boat prices and marine insurance rates are shifting.",
+      "demand": 3,
+      "competition_gap": 4,
+      "data_availability": 3,
+      "evergreen": 4,
+      "advertiser_value": 4,
+      "risk_notes": "Costs vary by region and boat type. State the assumptions and avoid making it a buy recommendation.",
+      "key_sources": [
+        "https://www.nmma.org/statistics",
+        "https://www.boatus.com/expert-advice/expert-advice-archive",
+        "https://www.bls.gov/cpi/"
+      ]
+    },
+    {
+      "topic": "Does a Costco Membership Pay for Itself? The Break-Even Math",
+      "angle": "Work out the break-even spend at the $65 and $130 tiers using Costco's reported membership fee income and its roughly 90% renewal rate, then show who loses money.",
+      "why_now": "The fee rose in 2024, and holiday shopping and warehouse-club comparisons are at their peak.",
+      "demand": 4,
+      "competition_gap": 4,
+      "data_availability": 5,
+      "evergreen": 4,
+      "advertiser_value": 4,
+      "risk_notes": "Present it as a math explanation, not as stock commentary or advice about Costco shares.",
+      "key_sources": [
+        "https://investor.costco.com/financial-information/sec-filings",
+        "https://www.costco.com/join-costco.html",
+        "https://www.bls.gov/cpi/"
+      ]
+    },
+    {
+      "topic": "Streaming vs Cable in 2026: What You Really Pay for 5 Services",
+      "angle": "Add up every price hike since launch for Netflix, Disney+, Max, Peacock and Paramount+, including ad tiers, and compare the total with the old cable bill and with CPI.",
+      "why_now": "Streaming price hikes keep arriving, and the Nintendo Switch Online price video shows interest in subscription creep.",
+      "demand": 4,
+      "competition_gap": 4,
+      "data_availability": 4,
+      "evergreen": 4,
+      "advertiser_value": 4,
+      "risk_notes": "Prices change often. Date-stamp every figure and cite company announcements or reputable news.",
+      "key_sources": [
+        "https://www.bls.gov/cpi/",
+        "https://help.netflix.com/en/node/24926",
+        "https://www.fcc.gov/consumers/guides/cable-television"
+      ]
+    }
+  ]
+}

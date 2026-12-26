@@ -1,0 +1,11 @@
+{
+  "issues_found": [
+    "Break-even was wrong: (2,933 − 929) ÷ 36 = $55.67, so changed $55 to $56 in narration and on screen",
+    "On-screen $1,104 did not match the narration's 'eleven hundred'; narration and Short hook now say 'eleven hundred four'",
+    "Narration was under 750 words; added short, concrete lines",
+    "Saver's $45 price now says it requires automatic payments",
+    "'He picks the phone company' could be confused with T-Mobile 'Picks'; changed to 'choose'",
+    "Stated the 256GB model so the $929 price is clear",
+    "Narrowed the Apple source note to match what the page supports about credits and cancellation"
+  ]
+}

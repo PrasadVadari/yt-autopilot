@@ -1,0 +1,503 @@
+1
+00:00:00,000 --> 00:00:03,918
+A hundred-thousand-dollar salary can leave you just eight hundred fifty dollars a
+
+2
+00:00:03,918 --> 00:00:05,660
+month, once you pay for a real life.
+
+3
+00:00:05,920 --> 00:00:09,710
+In San Francisco, with rent, a car and health insurance all on
+
+4
+00:00:09,710 --> 00:00:10,260
+the bill.
+
+5
+00:00:10,520 --> 00:00:12,360
+Not a year, and not a week.
+
+6
+00:00:12,620 --> 00:00:16,096
+A month, and that is before a single grocery run or a
+
+7
+00:00:16,096 --> 00:00:16,555
+coffee.
+
+8
+00:00:17,155 --> 00:00:20,907
+Meet Jordan, twenty-nine, who just opened two job offers on the very
+
+9
+00:00:20,907 --> 00:00:21,735
+same afternoon.
+
+10
+00:00:21,995 --> 00:00:25,286
+Both offers are exactly one hundred thousand dollars a year, with the
+
+11
+00:00:25,286 --> 00:00:26,765
+same title and the same duties.
+
+12
+00:00:27,025 --> 00:00:31,285
+One is in Austin, Texas, known for sunshine and live music.
+
+13
+00:00:31,545 --> 00:00:34,956
+One is in San Francisco, California, famous for its hills and its
+
+14
+00:00:34,956 --> 00:00:35,533
+red bridge.
+
+15
+00:00:36,133 --> 00:00:40,144
+Same pay, same job, same everything on paper, down to the last
+
+16
+00:00:40,144 --> 00:00:40,597
+dollar.
+
+17
+00:00:40,857 --> 00:00:43,274
+So which paycheck is really bigger once the bills arrive?
+
+18
+00:00:43,638 --> 00:00:46,774
+By the end, you'll see the gap: nearly forty thousand dollars a
+
+19
+00:00:46,774 --> 00:00:49,413
+year, and the one number to check before you say yes.
+
+20
+00:00:50,013 --> 00:00:53,475
+It starts on a napkin, where Jordan does the quick math, feeling
+
+21
+00:00:53,475 --> 00:00:54,178
+pretty smart.
+
+22
+00:00:54,438 --> 00:00:59,150
+One hundred thousand, divided by twelve, is eight thousand three hundred thirty-three
+
+23
+00:00:59,150 --> 00:01:00,037
+dollars a month.
+
+24
+00:01:00,297 --> 00:01:02,202
+Easy, Jordan thinks, leaning back.
+
+25
+00:01:02,462 --> 00:01:04,511
+Rent, car, savings, done.
+
+26
+00:01:04,771 --> 00:01:05,074
+Right?
+
+27
+00:01:05,438 --> 00:01:08,820
+But the government gets its slice first, long before the money reaches
+
+28
+00:01:08,820 --> 00:01:09,158
+Jordan.
+
+29
+00:01:09,758 --> 00:01:13,706
+The first rule: for twenty twenty-six, the federal standard deduction for a
+
+30
+00:01:13,706 --> 00:01:16,549
+single person is sixteen thousand one hundred dollars.
+
+31
+00:01:16,809 --> 00:01:20,051
+That amount comes off first, before any tax is calculated at all.
+
+32
+00:01:20,311 --> 00:01:24,285
+So Jordan is taxed on eighty-three thousand nine hundred dollars, not one
+
+33
+00:01:24,285 --> 00:01:25,210
+hundred thousand.
+
+34
+00:01:25,810 --> 00:01:28,117
+Here's the fine print that most people skip.
+
+35
+00:01:28,377 --> 00:01:31,760
+Tax brackets only tax the slice of money inside each one, not
+
+36
+00:01:31,760 --> 00:01:32,814
+the whole paycheck.
+
+37
+00:01:33,074 --> 00:01:35,856
+The first twelve thousand four hundred is taxed at ten percent.
+
+38
+00:01:36,116 --> 00:01:38,656
+The next thirty-eight thousand, at twelve percent.
+
+39
+00:01:38,916 --> 00:01:43,019
+Only the top slice, about thirty-three thousand five hundred dollars, is taxed
+
+40
+00:01:43,019 --> 00:01:44,176
+at twenty-two percent.
+
+41
+00:01:44,776 --> 00:01:48,002
+Add it up and the federal income tax comes to thirteen thousand
+
+42
+00:01:48,002 --> 00:01:49,436
+one hundred seventy dollars.
+
+43
+00:01:49,696 --> 00:01:53,168
+Then payroll tax takes six point two percent for Social Security and
+
+44
+00:01:53,168 --> 00:01:55,261
+one point four five percent for Medicare.
+
+45
+00:01:55,520 --> 00:01:58,873
+That is seven thousand six hundred fifty dollars more.
+
+46
+00:01:59,133 --> 00:02:01,348
+Ouch, and that is before health insurance.
+
+47
+00:02:01,948 --> 00:02:04,895
+Here's a twist inside that fine print that surprises almost everyone.
+
+48
+00:02:05,155 --> 00:02:07,049
+Say Jordan gets a five thousand dollar raise.
+
+49
+00:02:07,309 --> 00:02:10,476
+The top slice is taxed at twenty-two percent, plus seven point six
+
+50
+00:02:10,476 --> 00:02:11,676
+five percent payroll tax.
+
+51
+00:02:11,936 --> 00:02:15,078
+Jordan keeps only about thirty-five hundred dollars of it, so a raise
+
+52
+00:02:15,078 --> 00:02:16,216
+is smaller than it looks.
+
+53
+00:02:16,816 --> 00:02:20,809
+Next comes health insurance, the bill almost nobody sees on a pay
+
+54
+00:02:20,809 --> 00:02:21,116
+stub.
+
+55
+00:02:21,376 --> 00:02:25,320
+In October twenty twenty-six, the research group KFF reported the average full
+
+56
+00:02:25,320 --> 00:02:28,859
+premium for single coverage: nine thousand eight hundred four dollars.
+
+57
+00:02:29,119 --> 00:02:32,030
+Workers pay sixteen hundred seventy-two dollars of it.
+
+58
+00:02:32,290 --> 00:02:35,324
+The employer covers the rest, which is why many people never notice
+
+59
+00:02:35,324 --> 00:02:35,777
+the price.
+
+60
+00:02:36,377 --> 00:02:40,219
+Now the state, and Texas has no state income tax, which helps
+
+61
+00:02:40,219 --> 00:02:40,597
+a lot.
+
+62
+00:02:40,857 --> 00:02:45,193
+So in Austin, Jordan's paycheck lands at seventy-seven thousand five hundred eight
+
+63
+00:02:45,193 --> 00:02:45,986
+dollars a year.
+
+64
+00:02:46,246 --> 00:02:50,393
+That is about six thousand four hundred fifty-nine dollars a month, before
+
+65
+00:02:50,393 --> 00:02:51,626
+rent or anything else.
+
+66
+00:02:52,226 --> 00:02:55,285
+Now rent, which is the biggest bill in most budgets.
+
+67
+00:02:55,545 --> 00:02:59,386
+In November twenty twenty-six, the median one-bedroom in Austin cost fifteen hundred
+
+68
+00:02:59,386 --> 00:03:01,398
+thirty dollars a month, according to Zumper.
+
+69
+00:03:01,658 --> 00:03:05,538
+Over a year, that is eighteen thousand three hundred sixty dollars.
+
+70
+00:03:06,138 --> 00:03:09,343
+Then the car, because in many cities you simply need one.
+
+71
+00:03:09,603 --> 00:03:12,998
+Experian says the average new-car payment in the second quarter of twenty
+
+72
+00:03:12,998 --> 00:03:15,603
+twenty-six was seven hundred sixty-five dollars a month.
+
+73
+00:03:15,863 --> 00:03:19,139
+That is nine thousand one hundred eighty dollars a year, every year
+
+74
+00:03:19,139 --> 00:03:19,823
+the loan runs.
+
+75
+00:03:20,423 --> 00:03:21,860
+Now the fine print on that car loan.
+
+76
+00:03:22,120 --> 00:03:25,870
+The average new-car loan is forty-three thousand six hundred ten dollars.
+
+77
+00:03:26,130 --> 00:03:29,535
+The rate is six point three five percent, for almost seventy months.
+
+78
+00:03:29,795 --> 00:03:33,795
+Pay every payment, and you hand over roughly ninety-five hundred dollars in
+
+79
+00:03:33,795 --> 00:03:34,275
+interest.
+
+80
+00:03:34,535 --> 00:03:37,375
+Just for borrowing, on top of the price of the car.
+
+81
+00:03:37,975 --> 00:03:42,987
+So in Austin, Jordan keeps forty-nine thousand nine hundred sixty-eight dollars after
+
+82
+00:03:42,987 --> 00:03:45,051
+taxes, insurance, rent and the car.
+
+83
+00:03:45,311 --> 00:03:47,700
+That is about forty-one hundred sixty-four dollars a month.
+
+84
+00:03:47,960 --> 00:03:51,062
+Groceries, gas and fun still have to come out of that, so
+
+85
+00:03:51,062 --> 00:03:52,804
+it is livable but not luxurious.
+
+86
+00:03:53,404 --> 00:03:56,764
+Now Jordan flies west to San Francisco for a closer look.
+
+87
+00:03:57,024 --> 00:04:00,134
+Same job, same title, same boss on the video call.
+
+88
+00:04:00,394 --> 00:04:02,461
+Same one hundred thousand dollars a year.
+
+89
+00:04:02,721 --> 00:04:05,779
+The federal and payroll bills are identical, down to the dollar.
+
+90
+00:04:06,039 --> 00:04:08,640
+But California adds its own income tax on top.
+
+91
+00:04:09,240 --> 00:04:12,450
+The newest California brackets I could confirm are from twenty twenty-five.
+
+92
+00:04:12,710 --> 00:04:17,387
+They tax income above seventy-two thousand seven hundred twenty-five dollars at nine
+
+93
+00:04:17,387 --> 00:04:18,500
+point three percent.
+
+94
+00:04:18,760 --> 00:04:21,122
+Jordan's state bill comes to about fifty-two hundred dollars.
+
+95
+00:04:21,382 --> 00:04:24,566
+Twenty twenty-six shifts those lines slightly, so treat this as a close
+
+96
+00:04:24,566 --> 00:04:24,970
+estimate.
+
+97
+00:04:25,570 --> 00:04:28,530
+Then the rent, and this is where San Francisco bites.
+
+98
+00:04:28,790 --> 00:04:32,149
+In November twenty twenty-six, a one-bedroom in San Francisco had a median
+
+99
+00:04:32,149 --> 00:04:33,920
+rent of forty-four hundred ten dollars.
+
+100
+00:04:34,180 --> 00:04:38,122
+Times twelve, that is fifty-two thousand nine hundred twenty dollars.
+
+101
+00:04:38,382 --> 00:04:41,014
+About seventy-three percent of Jordan's take-home pay.
+
+102
+00:04:41,274 --> 00:04:44,663
+Almost three dollars in every four, gone before the first coffee.
+
+103
+00:04:45,263 --> 00:04:48,578
+Now subtract the same car, nine thousand one hundred eighty dollars a
+
+104
+00:04:48,578 --> 00:04:48,818
+year.
+
+105
+00:04:49,078 --> 00:04:51,809
+Jordan is left with ten thousand two hundred dollars a year.
+
+106
+00:04:52,069 --> 00:04:55,449
+That is eight hundred fifty dollars a month, before groceries, gas, a
+
+107
+00:04:55,449 --> 00:04:56,624
+phone, or one night out.
+
+108
+00:04:57,224 --> 00:04:58,238
+Compare that with the country.
+
+109
+00:04:58,498 --> 00:05:01,972
+The Census Bureau says the median household income was eighty-seven thousand four
+
+110
+00:05:01,972 --> 00:05:03,859
+hundred sixty dollars in twenty twenty-five.
+
+111
+00:05:04,119 --> 00:05:07,236
+And that is a whole household, often with two earners.
+
+112
+00:05:07,496 --> 00:05:10,041
+So six figures is not rich everywhere.
+
+113
+00:05:10,301 --> 00:05:13,416
+It is a price tag for a place, not a measure of
+
+114
+00:05:13,416 --> 00:05:14,543
+how rich you are.
+
+115
+00:05:15,143 --> 00:05:17,923
+Here is the rule of thumb, and it takes one minute.
+
+116
+00:05:18,183 --> 00:05:21,203
+Before you compare salaries, run the receipt line by line.
+
+117
+00:05:21,463 --> 00:05:25,795
+Take the pay, subtract tax, insurance, rent and the car, and keep
+
+118
+00:05:25,795 --> 00:05:26,861
+the last number.
+
+119
+00:05:27,121 --> 00:05:31,935
+My math assumes one single worker, no retirement savings, no California disability
+
+120
+00:05:31,935 --> 00:05:33,637
+tax, and no financial advice.
+
+121
+00:05:34,237 --> 00:05:38,027
+So Jordan picked Austin, where a hundred thousand actually leaves about fifty
+
+122
+00:05:38,027 --> 00:05:38,470
+thousand.
+
+123
+00:05:38,730 --> 00:05:42,922
+Same salary, nearly forty thousand dollars a year apart, all from the
+
+124
+00:05:42,922 --> 00:05:44,015
+cost of one place.
+
+125
+00:05:44,275 --> 00:05:46,940
+The number on the offer is only the start of the receipt.
+
+126
+00:05:47,200 --> 00:05:49,823
+Subscribe if you like seeing the bill added up line by line.

@@ -1,0 +1,44 @@
+{
+  "chosen": {
+    "topic": "The real cost of a free iPhone",
+    "angle": "The free phone is paid for by a 36-month lock-in and a pricier plan - add up three years on a carrier deal vs buying the phone and using a cheap plan. PROOF THIS FORMAT WORKS: hidden-cost format (true-cost videos 200K+ on small channels) and a phone everyone owns. VERIFY WITH CURRENT SOURCES BEFORE USING (use the newest figures; drop any you cannot confirm): current free iPhone offer terms from the big three carriers (bill credits over 36 months; required plan; trade-in rules; date them); price of those required plans vs the carrier's cheapest plan; unlocked iPhone price from Apple; price of a popular prepaid or MVNO plan; what happens to the credits if you leave early",
+    "why_now": "holiday phone deals",
+    "key_sources": [
+      "https://www.apple.com/shop/buy-iphone"
+    ],
+    "proof": "hidden-cost format (true-cost videos 200K+ on small channels) and a phone everyone owns",
+    "must_check": [
+      "current free iPhone offer terms from the big three carriers (bill credits over 36 months",
+      "required plan",
+      "trade-in rules; date them)",
+      "price of those required plans vs the carrier's cheapest plan",
+      "unlocked iPhone price from Apple",
+      "price of a popular prepaid or MVNO plan",
+      "what happens to the credits if you leave early"
+    ],
+    "risk_notes": "none",
+    "score": "queued",
+    "structure": "the full receipt: one purchase, every hidden line item added up to the real total"
+  },
+  "candidates": [
+    {
+      "topic": "The real cost of a free iPhone",
+      "angle": "The free phone is paid for by a 36-month lock-in and a pricier plan - add up three years on a carrier deal vs buying the phone and using a cheap plan. PROOF THIS FORMAT WORKS: hidden-cost format (true-cost videos 200K+ on small channels) and a phone everyone owns. VERIFY WITH CURRENT SOURCES BEFORE USING (use the newest figures; drop any you cannot confirm): current free iPhone offer terms from the big three carriers (bill credits over 36 months; required plan; trade-in rules; date them); price of those required plans vs the carrier's cheapest plan; unlocked iPhone price from Apple; price of a popular prepaid or MVNO plan; what happens to the credits if you leave early",
+      "why_now": "holiday phone deals",
+      "key_sources": [
+        "https://www.apple.com/shop/buy-iphone"
+      ],
+      "proof": "hidden-cost format (true-cost videos 200K+ on small channels) and a phone everyone owns",
+      "must_check": [
+        "current free iPhone offer terms from the big three carriers (bill credits over 36 months",
+        "required plan",
+        "trade-in rules; date them)",
+        "price of those required plans vs the carrier's cheapest plan",
+        "unlocked iPhone price from Apple",
+        "price of a popular prepaid or MVNO plan",
+        "what happens to the credits if you leave early"
+      ],
+      "risk_notes": "none"
+    }
+  ]
+}

@@ -1,0 +1,953 @@
+{
+  "working_title": "A \"Free\" iPhone Can Cost $1,104 More Than Buying It",
+  "summary": "Dana is about to take a holiday free iPhone deal, and her brother Marcus buys the same phone outright. A line-by-line, three-year receipt shows the required plan can cost more than the phone, and finds the monthly price where free starts to win.",
+  "open_loop": "Is the free iPhone really cheaper than buying it, and what monthly plan price decides it?",
+  "cast": [
+    {
+      "id": "dana",
+      "name": "Dana",
+      "name_en": "Dana",
+      "role": "dental assistant with a cracked phone",
+      "look": "Woman about 29, curly dark brown hair in a ponytail, mustard sweater, blue jeans, white sneakers",
+      "color": "orange",
+      "hat": false
+    },
+    {
+      "id": "marcus",
+      "name": "Marcus",
+      "name_en": "Marcus",
+      "role": "Dana's brother, who buys his phone outright",
+      "look": "Man about 33, short black hair, trimmed beard, round glasses, green hoodie, gray pants",
+      "color": "green",
+      "hat": false
+    }
+  ],
+  "scenes": [
+    {
+      "id": 1,
+      "section": "The free phone",
+      "narration": "This free iPhone can cost about eleven hundred dollars more than buying it. Dana almost said yes to it. Her screen was cracked, and the holiday deal said zero.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Close-up of Dana's hands holding a shiny new phone in a gift box with a red bow, while an extremely long blank paper receipt spills out of the box onto the floor",
+          "cast": [
+            "dana"
+          ],
+          "camera": "push-in"
+        },
+        {
+          "at": 0,
+          "word": "eleven",
+          "type": "number",
+          "value": 1104,
+          "from": 0,
+          "prefix": "$",
+          "suffix": "",
+          "unit": "",
+          "label": "extra cost over 3 years"
+        },
+        {
+          "at": 0,
+          "word": "buying",
+          "type": "scene",
+          "hook": true,
+          "scene": "Wide shot of the narrator looking shocked, holding one end of a paper receipt that stretches across a whole living room past a decorated holiday tree",
+          "char": true,
+          "camera": "pull-out"
+        },
+        {
+          "at": 1,
+          "word": "Dana",
+          "type": "scene",
+          "scene": "Medium shot inside a bright phone store with holiday garlands, Dana smiling and reaching with one hand toward a new phone on the counter",
+          "cast": [
+            "dana"
+          ],
+          "camera": "push-in-left"
+        },
+        {
+          "at": 1,
+          "word": "yes",
+          "type": "scene",
+          "hook": true,
+          "scene": "Close-up of Dana's excited face with wide eyes, warm holiday lights blurred behind her in the phone store",
+          "cast": [
+            "dana"
+          ],
+          "camera": "push-in"
+        },
+        {
+          "at": 2,
+          "word": "Her",
+          "type": "scene",
+          "scene": "Close-up, top-down, of an old phone with a badly cracked screen lying on a wooden kitchen table beside a mug of cocoa",
+          "camera": "rise"
+        },
+        {
+          "at": 2,
+          "word": "holiday",
+          "type": "scene",
+          "hook": true,
+          "scene": "Medium shot of a store display table with one new phone glowing under a spotlight, wrapped in a big red ribbon, falling paper snowflakes around it",
+          "camera": "pan-right"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "section": "The free phone",
+      "narration": "So is free actually cheaper? By the end, you'll know the one monthly price that decides it.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Medium shot of the narrator with a thoughtful raised eyebrow, weighing a gift box in one open palm and a small stack of cash in the other",
+          "char": true,
+          "camera": "push-in"
+        },
+        {
+          "at": 1,
+          "word": "price",
+          "type": "scene",
+          "scene": "Close-up of an old-fashioned balance scale on a desk, a new phone on one side and a pile of coins on the other, tipping slowly",
+          "camera": "push-in-left"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "section": "The free phone",
+      "narration": "First surprise. The phone never actually costs zero. You pay it off over thirty-six months, and the carrier cancels each payment with a credit.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Medium shot of the narrator lifting the lid off a gift box with both hands, looking surprised at a folded paper bill inside",
+          "char": true,
+          "camera": "rise"
+        },
+        {
+          "at": 1,
+          "word": "phone",
+          "type": "scene",
+          "keep": true
+        },
+        {
+          "at": 2,
+          "word": "thirty-six",
+          "type": "scene",
+          "scene": "Wide shot of a very long row of blank monthly calendar pages hanging on a line across a room, Dana walking beside them looking up",
+          "cast": [
+            "dana"
+          ],
+          "camera": "pan-right"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "section": "The deal",
+      "narration": "Here's Dana's offer, T-Mobile's December deal on an iPhone seventeen. The phone is about nine hundred thirty dollars. Credits cover about twenty-six dollars a month. She switches carriers, brings her number, and adds a new line. No trade-in needed.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Wide shot of a busy phone store in an American mall at holiday time, Dana at the counter facing a friendly sales worker",
+          "cast": [
+            "dana"
+          ],
+          "camera": "pan-left"
+        },
+        {
+          "at": 1,
+          "word": "phone",
+          "type": "scene",
+          "scene": "Close-up of a new smartphone standing on a counter stand with a plain blank price tag hanging from it",
+          "camera": "push-in"
+        },
+        {
+          "at": 2,
+          "word": "Credits",
+          "type": "scene",
+          "scene": "Top-down view of small gold coins arranged in a long neat line, leading toward a new smartphone on a wooden counter",
+          "camera": "pan-right"
+        },
+        {
+          "at": 3,
+          "word": "switches",
+          "type": "scene",
+          "scene": "Medium shot of Dana walking through a store doorway with both hands holding her old cracked phone, a decorated mall behind her",
+          "cast": [
+            "dana"
+          ],
+          "camera": "push-in-left"
+        },
+        {
+          "at": 4,
+          "word": "trade-in",
+          "type": "scene",
+          "keep": true
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "section": "The deal",
+      "narration": "Then comes the smaller print. Her plan must cost at least seventy-five dollars a month, with automatic payments. Dana assumed any plan would do. It won't.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Close-up of a magnifying glass hovering over the bottom of a long paper contract filled with plain gray lines, on a store counter",
+          "camera": "push-in"
+        },
+        {
+          "at": 1,
+          "word": "seventy-five",
+          "type": "scene",
+          "scene": "Medium shot of the narrator holding the long contract with both hands and frowning at its bottom edge",
+          "char": true,
+          "camera": "push-in-left"
+        },
+        {
+          "at": 2,
+          "word": "assumed",
+          "type": "scene",
+          "scene": "Medium shot of Dana relaxed and smiling at the store counter, shrugging with both palms up",
+          "cast": [
+            "dana"
+          ],
+          "camera": "pull-out"
+        },
+        {
+          "at": 3,
+          "word": "won't",
+          "type": "scene",
+          "scene": "Close-up of Dana's smile fading into a puzzled frown under the store lights",
+          "cast": [
+            "dana"
+          ],
+          "camera": "push-in"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "section": "The plan",
+      "narration": "T-Mobile's cheapest new plan, called Saver, is forty-five dollars. But this phone costs two Picks, which are the plan's perk tokens. Saver has zero. So Dana needs the plan called More.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Medium shot of a store counter with two plain stacked boxes, one small and one large, Dana looking at the small one",
+          "cast": [
+            "dana"
+          ],
+          "camera": "pan-right"
+        },
+        {
+          "at": 1,
+          "word": "Picks",
+          "type": "scene",
+          "scene": "Close-up of two shiny blank game-style tokens resting in an open palm above a store counter",
+          "camera": "push-in"
+        },
+        {
+          "at": 2,
+          "word": "zero",
+          "type": "scene",
+          "scene": "Close-up of a small empty tray on a counter, not a single token inside, soft shadow",
+          "camera": "push-in-left"
+        },
+        {
+          "at": 3,
+          "word": "More",
+          "type": "scene",
+          "scene": "Medium shot of Dana with both arms wrapped around the large box, looking unsure",
+          "cast": [
+            "dana"
+          ],
+          "camera": "rise"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "section": "The plan",
+      "narration": "That's thirty dollars extra, every month. It sounds small. But over thirty-six months, it's one thousand eighty dollars. That's more than the whole iPhone.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Close-up of a hand dropping a few bills into a glass jar on a kitchen counter next to a blank calendar",
+          "camera": "push-in"
+        },
+        {
+          "at": 1,
+          "word": "small",
+          "type": "scene",
+          "keep": true
+        },
+        {
+          "at": 2,
+          "word": "thousand",
+          "type": "number",
+          "value": 1080,
+          "from": 30,
+          "prefix": "$",
+          "suffix": "",
+          "unit": "",
+          "label": "extra plan cost, 3 years",
+          "react": "shock"
+        },
+        {
+          "at": 3,
+          "word": "iPhone",
+          "type": "scene",
+          "scene": "Wide shot of a giant glass jar stuffed with cash towering over a tiny smartphone on a table, the narrator pointing up at the jar",
+          "char": true,
+          "camera": "pull-out"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "section": "The plan",
+      "narration": "And here's a sneaky bit. More gives one line exactly two Picks. The phone eats both. So those streaming perks she pictured? Already spent.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Medium shot of the narrator leaning in with a sly raised eyebrow, one finger raised, the other hand behind the back",
+          "char": true,
+          "camera": "push-in"
+        },
+        {
+          "at": 1,
+          "word": "two",
+          "type": "scene",
+          "scene": "Close-up of two blank tokens on a counter beside a new smartphone",
+          "camera": "pan-left"
+        },
+        {
+          "at": 2,
+          "word": "eats",
+          "type": "scene",
+          "scene": "Close-up of both tokens dropping into a slot on top of a plain box that holds a new smartphone",
+          "camera": "push-in"
+        },
+        {
+          "at": 3,
+          "word": "streaming",
+          "type": "scene",
+          "scene": "Medium shot of Dana on a couch imagining movie night, holding a bowl of popcorn with both hands, a dark television seen from the side",
+          "cast": [
+            "dana"
+          ],
+          "camera": "pull-out"
+        },
+        {
+          "at": 4,
+          "word": "spent",
+          "type": "stamp",
+          "text": "SPENT",
+          "sub": "both Picks go to the phone",
+          "react": "eyebrow"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "section": "The receipt",
+      "narration": "So let's print Dana's receipt. Line one is the plan. Seventy-five dollars times twelve months is nine hundred dollars. That's only year one. She's signing up for three.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Close-up of a small receipt printer on a store counter starting to push out a long blank paper strip",
+          "camera": "push-in"
+        },
+        {
+          "at": 1,
+          "word": "plan",
+          "type": "scene",
+          "scene": "Medium shot of the narrator catching the paper strip with both hands, focused expression",
+          "char": true,
+          "camera": "rise"
+        },
+        {
+          "at": 2,
+          "word": "hundred",
+          "type": "number",
+          "tally": true,
+          "label": "Dana's total",
+          "value": 900,
+          "prefix": "$"
+        },
+        {
+          "at": 3,
+          "word": "year",
+          "type": "scene",
+          "scene": "Top-down view of three blank wall calendars laid in a row on a table, one marked with a simple green check icon",
+          "camera": "pan-right"
+        },
+        {
+          "at": 4,
+          "word": "three",
+          "type": "scene",
+          "keep": true
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "section": "The receipt",
+      "narration": "Three years of that plan comes to two thousand seven hundred dollars. And these new plans have no price guarantee. Her bill could climb, while her phone credit stays the same.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Wide shot of the paper receipt curling off the store counter and across the floor, Dana stepping back to watch it",
+          "cast": [
+            "dana"
+          ],
+          "camera": "pull-out"
+        },
+        {
+          "at": 0,
+          "word": "thousand",
+          "type": "number",
+          "tally": true,
+          "label": "Dana's total",
+          "value": 2700,
+          "prefix": "$"
+        },
+        {
+          "at": 1,
+          "word": "guarantee",
+          "type": "scene",
+          "scene": "Medium shot of the narrator shrugging with both palms up, beside an unlocked open padlock on a counter",
+          "char": true,
+          "camera": "push-in-left"
+        },
+        {
+          "at": 2,
+          "word": "climb",
+          "type": "scene",
+          "scene": "Close-up of a stack of coins growing taller in uneven steps beside a second short stack that stays level",
+          "camera": "rise"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "section": "The receipt",
+      "narration": "Line two is a fee, for something called regulatory programs and telco recovery. It's five dollars and forty-nine cents a month, on top of the plan price. Over three years, that's about one hundred ninety-eight dollars.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Close-up of a magnifying glass over one thin extra line on a long blank receipt",
+          "camera": "push-in"
+        },
+        {
+          "at": 1,
+          "word": "five",
+          "type": "scene",
+          "scene": "Top-down view of a few coins and a five dollar sized plain bill slid across a counter by one hand",
+          "camera": "pan-left"
+        },
+        {
+          "at": 2,
+          "word": "ninety-eight",
+          "type": "number",
+          "tally": true,
+          "label": "Dana's total",
+          "value": 2898,
+          "prefix": "$"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "section": "The receipt",
+      "narration": "Line three is a thirty-five dollar device connection charge at checkout. Now Dana's total is two thousand nine hundred thirty-three dollars. Other taxes on the plan would push it even higher.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Medium shot of Dana at the checkout counter holding out a payment card with one hand, the other hand resting on the counter",
+          "cast": [
+            "dana"
+          ],
+          "camera": "push-in"
+        },
+        {
+          "at": 1,
+          "word": "thousand",
+          "type": "number",
+          "tally": true,
+          "label": "Dana's total",
+          "value": 2933,
+          "prefix": "$",
+          "react": "shock"
+        },
+        {
+          "at": 2,
+          "word": "taxes",
+          "type": "scene",
+          "scene": "Wide shot of the enormous receipt now longer than Dana is tall, she holds its top with both hands, eyes wide",
+          "cast": [
+            "dana"
+          ],
+          "camera": "rise"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "section": "The brother",
+      "narration": "Then her brother Marcus walks in with a different plan. He'd buy the same iPhone from Apple, unlocked, for nine hundred twenty-nine dollars. Unlocked means he picks the phone company. It hurts more today. But watch what happens next.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Medium shot of Marcus coming through the store door, shaking snow off his hoodie, Dana turning to look at him",
+          "cast": [
+            "marcus",
+            "dana"
+          ],
+          "camera": "pan-left"
+        },
+        {
+          "at": 1,
+          "word": "unlocked",
+          "type": "scene",
+          "scene": "Close-up of a new smartphone in an open plain white box next to an open padlock on a kitchen table",
+          "camera": "push-in"
+        },
+        {
+          "at": 2,
+          "word": "picks",
+          "type": "scene",
+          "scene": "Medium shot of Marcus holding a tiny SIM card between two fingers, relaxed confident smile, kitchen background",
+          "cast": [
+            "marcus"
+          ],
+          "camera": "push-in-left"
+        },
+        {
+          "at": 3,
+          "word": "hurts",
+          "type": "scene",
+          "scene": "Close-up of Marcus wincing as he looks into his open wallet, holding it with both hands",
+          "cast": [
+            "marcus"
+          ],
+          "camera": "push-in"
+        },
+        {
+          "at": 4,
+          "word": "watch",
+          "type": "scene",
+          "keep": true
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "section": "The brother",
+      "narration": "He pairs it with a prepaid plan from Visible, which runs on Verizon's network. The regular price is twenty-five dollars a month, taxes and fees included. Three years of that is nine hundred dollars.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Wide shot of Marcus on a porch setting up his new phone, a distant cell tower on a snowy suburban hill",
+          "cast": [
+            "marcus"
+          ],
+          "camera": "pull-out"
+        },
+        {
+          "at": 1,
+          "word": "twenty-five",
+          "type": "scene",
+          "scene": "Close-up of a hand placing a few small bills on a kitchen table beside a smartphone",
+          "camera": "push-in"
+        },
+        {
+          "at": 2,
+          "word": "Three",
+          "type": "scene",
+          "scene": "Medium shot of the narrator holding up three fingers on one hand, the other hand on hip, calm smile",
+          "char": true,
+          "camera": "rise"
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "section": "The totals",
+      "narration": "Phone plus plan, Marcus pays one thousand eight hundred twenty-nine dollars. Dana pays two thousand nine hundred thirty-three. Phone sales tax hits them both, so we left it out. The gap is about eleven hundred dollars. Her free phone was the expensive one.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Medium shot of Marcus and Dana side by side at a kitchen table, he holds a short receipt with both hands",
+          "cast": [
+            "marcus",
+            "dana"
+          ],
+          "camera": "push-in"
+        },
+        {
+          "at": 1,
+          "word": "Dana",
+          "type": "versus",
+          "title": "Same phone, 3 years",
+          "left": {
+            "icon": "gift",
+            "label": "Dana, free deal",
+            "value": "$2,933"
+          },
+          "right": {
+            "icon": "cash",
+            "label": "Marcus, buys it",
+            "value": "$1,829"
+          }
+        },
+        {
+          "at": 2,
+          "word": "sales",
+          "type": "scene",
+          "scene": "Top-down view of two identical smartphones side by side, each with the same small pile of coins next to it",
+          "camera": "pan-right"
+        },
+        {
+          "at": 3,
+          "word": "gap",
+          "type": "scene",
+          "scene": "Wide shot of a very long receipt and a much shorter receipt laid side by side on a wooden floor, the narrator pointing at the difference",
+          "char": true,
+          "camera": "pull-out"
+        },
+        {
+          "at": 4,
+          "word": "expensive",
+          "type": "scene",
+          "scene": "Close-up of Dana staring at the gift box with a red bow, mouth open in disbelief",
+          "cast": [
+            "dana"
+          ],
+          "camera": "push-in"
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "section": "The fair fight",
+      "narration": "To be fair, these plans aren't twins. Dana's includes unlimited premium data and a big hotspot. Marcus's basic plan skips Verizon's fastest 5G. So check coverage where you live, because a weak signal is no bargain.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Medium shot of the narrator holding both palms out level, fair-minded expression, neutral living room",
+          "char": true,
+          "camera": "pan-left"
+        },
+        {
+          "at": 1,
+          "word": "hotspot",
+          "type": "scene",
+          "scene": "Medium shot of Dana working on a laptop at a train station bench, her phone beside it sending simple curved signal waves",
+          "cast": [
+            "dana"
+          ],
+          "camera": "push-in-left"
+        },
+        {
+          "at": 2,
+          "word": "fastest",
+          "type": "scene",
+          "scene": "Medium shot of Marcus waiting with his phone in a crowded stadium concourse, mildly impatient face",
+          "cast": [
+            "marcus"
+          ],
+          "camera": "pan-right"
+        },
+        {
+          "at": 3,
+          "word": "coverage",
+          "type": "scene",
+          "scene": "Wide shot of a rural American road with rolling hills, a person holding a phone up high with one hand searching for signal",
+          "camera": "rise"
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "section": "Leaving early",
+      "narration": "Now say Dana wants out after one year. The credits stop. The rest of the phone comes due, roughly six hundred twenty dollars. That free phone was a three-year commitment all along.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Medium shot of Dana a year later in spring, walking toward the exit of the phone store with a determined face",
+          "cast": [
+            "dana"
+          ],
+          "camera": "push-in"
+        },
+        {
+          "at": 1,
+          "word": "stop",
+          "type": "scene",
+          "scene": "Close-up of a line of gold coins on a counter that suddenly ends, leaving a long empty stretch",
+          "camera": "pan-right"
+        },
+        {
+          "at": 2,
+          "word": "six",
+          "type": "number",
+          "value": 620,
+          "from": 0,
+          "prefix": "$",
+          "suffix": "",
+          "unit": "",
+          "label": "owed after one year",
+          "react": "facepalm"
+        },
+        {
+          "at": 3,
+          "word": "commitment",
+          "type": "scene",
+          "scene": "Close-up of a smartphone wrapped in a red gift ribbon that is also looped through a small closed padlock",
+          "camera": "push-in"
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "section": "Leaving early",
+      "narration": "And this isn't only a T-Mobile thing. A T and T and Verizon also spread their phone credits across thirty-six months. Leave early, and the gift can turn back into a bill.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Wide shot of an American shopping street at dusk with three similar phone stores side by side, plain storefronts, holiday shoppers",
+          "camera": "pan-left"
+        },
+        {
+          "at": 1,
+          "word": "thirty-six",
+          "type": "scene",
+          "scene": "Top-down view of a table covered with many small blank calendar pages in neat rows, a new phone in the middle",
+          "camera": "pull-out"
+        },
+        {
+          "at": 2,
+          "word": "bill",
+          "type": "scene",
+          "scene": "Close-up of an opened gift box with a plain folded bill unfolding out of it",
+          "camera": "push-in"
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "section": "When free wins",
+      "narration": "So can free ever win? Yes. For Dana, the magic number is about fifty-five dollars a month, all in. If her other option costs more, the deal wins. If it costs less, buying wins. Even Saver, with its fee, is about fifty.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Medium shot of Dana and Marcus at the kitchen table, she leans forward with a hopeful questioning look",
+          "cast": [
+            "dana",
+            "marcus"
+          ],
+          "camera": "push-in"
+        },
+        {
+          "at": 1,
+          "word": "Yes",
+          "type": "scene",
+          "keep": true
+        },
+        {
+          "at": 2,
+          "word": "fifty-five",
+          "type": "number",
+          "value": 55,
+          "from": 0,
+          "prefix": "$",
+          "suffix": "",
+          "unit": "",
+          "label": "monthly break-even for Dana"
+        },
+        {
+          "at": 3,
+          "word": "more",
+          "type": "scene",
+          "scene": "Medium shot of the narrator giving a thumbs up with one hand while holding a gift box in the other",
+          "char": true,
+          "camera": "rise"
+        },
+        {
+          "at": 4,
+          "word": "less",
+          "type": "scene",
+          "scene": "Medium shot of Marcus smiling and patting his jeans pocket with one hand, coins in a jar beside him",
+          "cast": [
+            "marcus"
+          ],
+          "camera": "push-in-left"
+        },
+        {
+          "at": 5,
+          "word": "Saver",
+          "type": "scene",
+          "scene": "Close-up of the small plain box on the store counter next to a new smartphone and a short receipt",
+          "camera": "pan-right"
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "section": "Your rule",
+      "narration": "Here's your rule. Add up thirty-six months of the required bill. Compare that with the phone's price, plus thirty-six months of a cheaper plan. Deals change, so check the terms the day you buy. Because zero on the sign can still mean thousands on the receipt. Subscribe for the next one.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Medium shot of the narrator facing the viewer with a friendly confident smile, one finger raised, holiday lights behind",
+          "char": true,
+          "camera": "push-in"
+        },
+        {
+          "at": 1,
+          "word": "required",
+          "type": "scene",
+          "scene": "Close-up of Dana's hands using a calculator with one finger while the other hand holds it steady on a kitchen table",
+          "cast": [
+            "dana"
+          ],
+          "camera": "push-in-left"
+        },
+        {
+          "at": 2,
+          "word": "Compare",
+          "type": "scene",
+          "scene": "Top-down view of a long receipt and a short receipt side by side with a pencil between them",
+          "camera": "pan-right"
+        },
+        {
+          "at": 3,
+          "word": "check",
+          "type": "scene",
+          "scene": "Medium shot of Dana reading a paper contract carefully with both hands in the phone store",
+          "cast": [
+            "dana"
+          ],
+          "camera": "push-in"
+        },
+        {
+          "at": 4,
+          "word": "zero",
+          "type": "scene",
+          "scene": "Wide shot of the gift box with a red bow on the floor, its enormous receipt winding all around the living room, Dana and Marcus looking on",
+          "cast": [
+            "dana",
+            "marcus"
+          ],
+          "camera": "pull-out"
+        },
+        {
+          "at": 5,
+          "word": "Subscribe",
+          "type": "scene",
+          "keep": true
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Apple: Buy iPhone 17",
+      "url": "https://www.apple.com/shop/buy-iphone/iphone-17",
+      "used_for": "Unlocked iPhone 17 256GB price of $929; 36-month bill credits at AT&T, T-Mobile and Verizon; credits stop and balance is due on cancellation"
+    },
+    {
+      "title": "WhistleOut: T-Mobile is giving away the iPhone 17 this holiday, no trade-in needed (Dec 2026)",
+      "url": "https://www.whistleout.com/CellPhones/News/t-mobile-is-giving-away-the-iphone-17-this-holiday-no-trade-in-needed",
+      "used_for": "Offer terms: $929.99 phone, up to $930 in credits over 36 months, new line and number transfer, $75+ plan with AutoPay, two Picks, $35 connection charge, credits stop on early payoff or cancellation"
+    },
+    {
+      "title": "BestCellular: T-Mix plans and 2026 prices",
+      "url": "https://bestcellular.com/t-mobile-new-plans-t-mix/",
+      "used_for": "T-Mix Saver $45 with AutoPay and zero Picks; More $75 with two Picks; iPhone deal costs two Picks"
+    },
+    {
+      "title": "ShopHighSpeed: T-Mobile T-Mix plans explained (Oct 27, 2026)",
+      "url": "https://shophighspeed.com/guides/t-mobile-t-mix-plans/",
+      "used_for": "$5.49 per voice line regulatory and telco recovery fee, not included in plan prices"
+    },
+    {
+      "title": "TmoNews: T-Mobile announces T-Mix, no price lock (Oct 2026)",
+      "url": "https://www.tmonews.com/2026/10/t-mobile-finally-announces-t-mix-but-theres-no-price-lock-and-no-free-third-line/",
+      "used_for": "No price guarantee on T-Mix; AutoPay prices"
+    },
+    {
+      "title": "Droid Life: T-Mobile T-Mix plans explained (Oct 26, 2026)",
+      "url": "https://www.droid-life.com/2026/10/26/t-mobile-t-mix-plans-explained-are-they-any-good/",
+      "used_for": "T-Mix More includes unlimited premium data and up to 60GB high-speed hotspot"
+    },
+    {
+      "title": "Visible: Plans",
+      "url": "https://www.visible.com/plans",
+      "used_for": "Regular $25 monthly price, taxes and fees included, Verizon network; base plan listed without 5G Ultra Wideband"
+    },
+    {
+      "title": "AT&T: Apple iPhone 17",
+      "url": "https://www.att.com/buy/phones/apple-iphone-17.html",
+      "used_for": "AT&T also applies iPhone 17 credits over 36 months"
+    }
+  ],
+  "shorts": [
+    {
+      "scene_ids": [
+        6,
+        7
+      ],
+      "hook_narration": "This free phone needs a plan that costs more than the phone.",
+      "hook_text": "FREE PHONE, PRICIER PLAN"
+    },
+    {
+      "scene_ids": [
+        13,
+        14,
+        15
+      ],
+      "hook_narration": "Same iPhone, two siblings, an eleven hundred dollar gap.",
+      "hook_text": "SAME PHONE, $1,104 GAP"
+    }
+  ],
+  "thumbnail_idea": {
+    "lines": [
+      {
+        "text": "FREE IPHONE?",
+        "style": "plain"
+      },
+      {
+        "text": "YOU STILL PAY",
+        "style": "box_red"
+      }
+    ],
+    "scene": "The narrator with a shocked face and wide open mouth, holding a huge endless blank receipt with both hands, a new smartphone in a gift box with a red bow big in the lower left",
+    "text": "FREE IPHONE? YOU STILL PAY",
+    "highlight": "PAY",
+    "doodle": "gift"
+  }
+}

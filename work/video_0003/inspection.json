@@ -1,0 +1,15 @@
+{
+  "ok": false,
+  "problems": [
+    "title: title has the number 41630, which is not in the video"
+  ],
+  "warnings": [],
+  "checks": {
+    "narration": {
+      "longest_silence_s": 0.5,
+      "clipped_share": 0.0,
+      "seconds": 292.3
+    },
+    "final_seconds": 292.3
+  }
+}

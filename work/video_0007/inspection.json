@@ -1,0 +1,19 @@
+{
+  "ok": false,
+  "problems": [
+    "originality: thumbnail has 2 numbers (max 1 - a pile of numbers makes no sense to a stranger)"
+  ],
+  "warnings": [
+    "hook: first sentence has 20 words (aim for at most 14)",
+    "hook: the first scene is longer than 16 seconds"
+  ],
+  "checks": {
+    "narration": {
+      "longest_silence_s": 0.9,
+      "clipped_share": 0.0,
+      "seconds": 350.4
+    },
+    "longest_picture_hold": 9.9,
+    "final_seconds": 350.5
+  }
+}

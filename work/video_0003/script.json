@@ -1,0 +1,994 @@
+{
+  "working_title": "The Real Cost of Owning a Tesla Model Y (I Did the Math)",
+  "summary": "Marcus wants a Model Y and adds up five years line by line, owning on one side and leasing on the other. The sticker says $41,630, but CarEdge-based ownership costs land near $65,854, about 88 cents per mile.",
+  "open_loop": "What does a Model Y really cost over five years, and does buying or leasing win?",
+  "cast": [
+    {
+      "id": "marcus",
+      "name": "Marcus",
+      "role": "40-year-old deciding to buy or lease a Model Y",
+      "color": "blue",
+      "hat": false
+    }
+  ],
+  "scenes": [
+    {
+      "id": 1,
+      "section": "The Hook",
+      "narration": "A Model Y's forty-one thousand dollar sticker hides a sixty-six thousand dollar bill. Where do the extra twenty-five thousand go?",
+      "board": [
+        {
+          "at": 0,
+          "type": "counter",
+          "label": "5-year cost",
+          "from": 0,
+          "to": 66,
+          "unit": "K",
+          "prefix": "$",
+          "word": "sixty-six"
+        },
+        {
+          "at": 0,
+          "type": "object",
+          "id": "car",
+          "kind": "car",
+          "label": "Model Y sticker",
+          "value": "$41.6K",
+          "color": "blue",
+          "pos": "center",
+          "word": "forty-one"
+        },
+        {
+          "at": 1,
+          "type": "text",
+          "text": "Where are the other $25K?",
+          "pos": "bottom",
+          "size": "big",
+          "color": "red",
+          "word": "go"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "section": "The Hook",
+      "narration": "Meet Marcus, forty, fifteen thousand miles a year. Buy or lease? Your next car hides the same gap.",
+      "board": [
+        {
+          "at": 0,
+          "type": "person",
+          "id": "m",
+          "who": "marcus",
+          "mood": "happy",
+          "pos": "left",
+          "word": "Marcus"
+        },
+        {
+          "at": 1,
+          "type": "object",
+          "id": "car",
+          "kind": "car",
+          "label": "Model Y",
+          "color": "blue",
+          "pos": "right",
+          "word": "miles"
+        },
+        {
+          "at": 2,
+          "type": "bubble",
+          "who": "m",
+          "text": "Buy it or lease it?",
+          "word": "lease"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "section": "The Hook",
+      "narration": "By the end, you'll see his full receipt and who wins. First surprise: it isn't charging. It's insurance.",
+      "board": [
+        {
+          "at": 0,
+          "type": "person",
+          "id": "m",
+          "who": "marcus",
+          "mood": "neutral",
+          "pos": "left",
+          "word": "end"
+        },
+        {
+          "at": 1,
+          "type": "object",
+          "id": "rc",
+          "kind": "document",
+          "label": "Full receipt",
+          "value": "???",
+          "color": "orange",
+          "pos": "right",
+          "word": "receipt"
+        },
+        {
+          "at": 1,
+          "type": "circle",
+          "target": "rc",
+          "delay": 0.6,
+          "word": "wins"
+        },
+        {
+          "at": 2,
+          "type": "text",
+          "text": "Surprise: insurance",
+          "pos": "bottom",
+          "size": "big",
+          "color": "red",
+          "word": "insurance"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "section": "Two Columns",
+      "narration": "But a car isn't one payment. It's five years of small bills. So Marcus opens one calculator with two columns. Owning on the left, leasing on the right. He expects a close race.",
+      "board": [
+        {
+          "at": 0,
+          "type": "text",
+          "text": "A car is not one payment",
+          "pos": "top",
+          "size": "big",
+          "word": "payment"
+        },
+        {
+          "at": 1,
+          "type": "object",
+          "id": "cal",
+          "kind": "calendar",
+          "label": "5 years of bills",
+          "color": "red",
+          "pos": "center",
+          "word": "years"
+        },
+        {
+          "at": 2,
+          "type": "compare",
+          "left": {
+            "label": "OWN",
+            "value": 1
+          },
+          "right": {
+            "label": "LEASE",
+            "value": 1
+          },
+          "unit": "",
+          "prefix": "",
+          "word": "columns"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "section": "Two Columns",
+      "narration": "First, the bonus is gone. The seven thousand five hundred dollar federal credit ended on September thirtieth, twenty twenty-five. Ouch. Right after, Tesla raised Model Y lease prices by about fifty to seventy dollars a month.",
+      "board": [
+        {
+          "at": 0,
+          "type": "object",
+          "id": "gift",
+          "kind": "gift",
+          "label": "Federal EV credit",
+          "value": "$7,500",
+          "color": "green",
+          "pos": "left",
+          "word": "bonus"
+        },
+        {
+          "at": 1,
+          "type": "cross",
+          "target": "gift",
+          "word": "ended"
+        },
+        {
+          "at": 1,
+          "type": "text",
+          "text": "Ended Sept 30, 2025",
+          "pos": "bottom",
+          "size": "normal",
+          "color": "red",
+          "word": "September"
+        },
+        {
+          "at": 2,
+          "type": "object",
+          "id": "ls",
+          "kind": "document",
+          "label": "Lease price, Oct 2025",
+          "value": "+$50-70/mo",
+          "color": "orange",
+          "pos": "right",
+          "word": "lease"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "section": "The Owning Receipt",
+      "narration": "Owning first. The sticker isn't what he'll really pay. CarEdge says the typical new Model Y costs about fifty thousand dollars with options. After five years, Marcus could sell it for around nineteen thousand six hundred dollars.",
+      "board": [
+        {
+          "at": 0,
+          "type": "person",
+          "id": "m",
+          "who": "marcus",
+          "mood": "neutral",
+          "pos": "left",
+          "word": "Owning"
+        },
+        {
+          "at": 1,
+          "type": "stack",
+          "id": "s1",
+          "label": "New price",
+          "value": 50.4,
+          "unit": "K",
+          "color": "blue",
+          "prefix": "$",
+          "word": "fifty"
+        },
+        {
+          "at": 2,
+          "type": "stack",
+          "id": "s2",
+          "label": "Sells for in year 5",
+          "value": 19.6,
+          "unit": "K",
+          "color": "green",
+          "prefix": "$",
+          "word": "nineteen"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "section": "The Owning Receipt",
+      "narration": "Line one, depreciation. That's the value that disappears, about thirty thousand eight hundred dollars. It's forty-seven percent of his whole bill. Nobody sends him a check for it, but it's real. Marcus winces. He never counted it.",
+      "board": [
+        {
+          "at": 0,
+          "type": "text",
+          "text": "LINE 1: Depreciation",
+          "pos": "top",
+          "size": "normal",
+          "word": "depreciation"
+        },
+        {
+          "at": 1,
+          "type": "counter",
+          "label": "value lost",
+          "from": 0,
+          "to": 30.8,
+          "unit": "K",
+          "prefix": "$",
+          "word": "thirty"
+        },
+        {
+          "at": 2,
+          "type": "text",
+          "text": "47% of the bill",
+          "pos": "bottom",
+          "size": "big",
+          "color": "red",
+          "word": "forty-seven"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "section": "The Owning Receipt",
+      "narration": "Line two, interest. Does the bank take a cut too? Of course. Marcus finances with twenty percent down, a six year loan, and six point nine nine percent interest. That adds about seven thousand nine hundred dollars.",
+      "board": [
+        {
+          "at": 0,
+          "type": "object",
+          "id": "bk",
+          "kind": "bank",
+          "label": "Auto loan",
+          "value": "6.99%",
+          "color": "blue",
+          "pos": "left",
+          "word": "interest"
+        },
+        {
+          "at": 1,
+          "type": "text",
+          "text": "20% down, 72 months",
+          "pos": "bottom",
+          "size": "normal",
+          "word": "percent"
+        },
+        {
+          "at": 2,
+          "type": "counter",
+          "label": "interest paid",
+          "from": 0,
+          "to": 7.9,
+          "unit": "K",
+          "prefix": "$",
+          "word": "seven"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "section": "The Owning Receipt",
+      "narration": "Line three is the shocker, insurance. For a forty-year-old with a clean record, CarEdge estimates four thousand six hundred twenty-one dollars a year. Over five years, that's about twenty-three thousand one hundred dollars. Marcus freezes. That's more than half the sticker price.",
+      "board": [
+        {
+          "at": 0,
+          "type": "person",
+          "id": "m",
+          "who": "marcus",
+          "mood": "shocked",
+          "pos": "left",
+          "word": "shocker"
+        },
+        {
+          "at": 1,
+          "type": "object",
+          "id": "ins",
+          "kind": "document",
+          "label": "Insurance per year",
+          "value": "$4,621",
+          "color": "orange",
+          "pos": "right",
+          "word": "four"
+        },
+        {
+          "at": 2,
+          "type": "counter",
+          "label": "5 years of insurance",
+          "from": 0,
+          "to": 23.1,
+          "unit": "K",
+          "prefix": "$",
+          "word": "twenty-three"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "section": "The Owning Receipt",
+      "narration": "Think about it. Marcus will spend almost seven times more on insurance than on electricity and upkeep combined. Ask for an insurance quote before you ask for a test drive.",
+      "board": [
+        {
+          "at": 0,
+          "type": "person",
+          "id": "m",
+          "who": "marcus",
+          "mood": "worried",
+          "pos": "left",
+          "word": "Think"
+        },
+        {
+          "at": 1,
+          "type": "stack",
+          "id": "a",
+          "label": "Insurance",
+          "value": 23.1,
+          "unit": "K",
+          "color": "red",
+          "prefix": "$",
+          "word": "insurance"
+        },
+        {
+          "at": 1,
+          "type": "stack",
+          "id": "b",
+          "label": "Power + upkeep",
+          "value": 3.4,
+          "unit": "K",
+          "color": "green",
+          "prefix": "$",
+          "word": "electricity"
+        },
+        {
+          "at": 2,
+          "type": "text",
+          "text": "Quote first",
+          "pos": "bottom",
+          "size": "big",
+          "word": "quote"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "section": "Charging",
+      "narration": "Now the part everyone argues about: charging. Line four, power. At home, the national average was eighteen point one seven cents per kilowatt hour in September twenty twenty-six. That's from the Energy Information Administration. A hundred kilowatt hours costs about eighteen dollars.",
+      "board": [
+        {
+          "at": 0,
+          "type": "object",
+          "id": "home",
+          "kind": "house",
+          "label": "Home charging",
+          "color": "green",
+          "pos": "left",
+          "word": "charging"
+        },
+        {
+          "at": 1,
+          "type": "text",
+          "text": "18.17 cents per kWh (Sep 2026)",
+          "pos": "top",
+          "size": "normal",
+          "word": "eighteen"
+        },
+        {
+          "at": 2,
+          "type": "stack",
+          "id": "h",
+          "label": "100 kWh at home",
+          "value": 18,
+          "unit": "",
+          "color": "green",
+          "prefix": "$",
+          "word": "hundred"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "section": "Charging",
+      "narration": "But here's the catch: Marcus can't always plug in at home. A public fast charger averaged about fifty-three cents per kilowatt hour in early twenty twenty-six. The same hundred kilowatt hours costs fifty-three dollars. That's nearly triple.",
+      "board": [
+        {
+          "at": 0,
+          "type": "object",
+          "id": "pub",
+          "kind": "fuel",
+          "label": "Public fast charger",
+          "color": "red",
+          "pos": "left",
+          "word": "public"
+        },
+        {
+          "at": 1,
+          "type": "stack",
+          "id": "h",
+          "label": "Home",
+          "value": 18,
+          "unit": "",
+          "color": "green",
+          "prefix": "$",
+          "word": "hundred"
+        },
+        {
+          "at": 2,
+          "type": "stack",
+          "id": "p",
+          "label": "Public",
+          "value": 53,
+          "unit": "",
+          "color": "red",
+          "prefix": "$",
+          "word": "fifty-three"
+        },
+        {
+          "at": 3,
+          "type": "text",
+          "text": "Nearly 3x",
+          "pos": "bottom",
+          "size": "big",
+          "color": "red",
+          "word": "triple"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "section": "Charging",
+      "narration": "CarEdge budgets only one thousand nine hundred seventy-five dollars for five years of fuel. Scale that same energy to public prices, and it becomes nearly six thousand dollars. A home outlet is the hidden discount.",
+      "board": [
+        {
+          "at": 0,
+          "type": "stack",
+          "id": "f1",
+          "label": "Fuel budget",
+          "value": 2,
+          "unit": "K",
+          "color": "green",
+          "prefix": "$",
+          "word": "thousand"
+        },
+        {
+          "at": 1,
+          "type": "stack",
+          "id": "f2",
+          "label": "At public prices",
+          "value": 5.8,
+          "unit": "K",
+          "color": "red",
+          "prefix": "$",
+          "word": "six"
+        },
+        {
+          "at": 2,
+          "type": "text",
+          "text": "Home outlet = hidden discount",
+          "pos": "bottom",
+          "size": "big",
+          "color": "green",
+          "word": "discount"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "section": "The Owning Receipt",
+      "narration": "Line five, upkeep. Maintenance and repairs come to one thousand three hundred eighty-seven dollars. Tires belong in this bucket, but the calculator doesn't split them out. So we won't invent a number.",
+      "board": [
+        {
+          "at": 0,
+          "type": "object",
+          "id": "car",
+          "kind": "car",
+          "label": "Upkeep",
+          "value": "$1,387",
+          "color": "blue",
+          "pos": "center",
+          "word": "upkeep"
+        },
+        {
+          "at": 2,
+          "type": "text",
+          "text": "Tires: inside this line",
+          "pos": "bottom",
+          "size": "normal",
+          "word": "Tires"
+        },
+        {
+          "at": 3,
+          "type": "cross",
+          "target": "car",
+          "word": "invent"
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "section": "The Owning Receipt",
+      "narration": "Line six, registration. Yes, even the state wants a slice. The Tax Foundation says forty-one states add a yearly fee on electric cars, as of July twenty twenty-six. The typical fee is about one hundred fifty dollars. That's seven hundred fifty over five years.",
+      "board": [
+        {
+          "at": 0,
+          "type": "object",
+          "id": "gv",
+          "kind": "government",
+          "label": "Registration",
+          "color": "brown",
+          "pos": "left",
+          "word": "registration"
+        },
+        {
+          "at": 1,
+          "type": "text",
+          "text": "41 states add an EV fee (Jul 2026)",
+          "pos": "top",
+          "size": "normal",
+          "word": "forty-one"
+        },
+        {
+          "at": 2,
+          "type": "object",
+          "id": "fee",
+          "kind": "coins",
+          "label": "Typical fee/year",
+          "value": "$150",
+          "color": "orange",
+          "pos": "right",
+          "word": "hundred"
+        },
+        {
+          "at": 3,
+          "type": "counter",
+          "label": "5 years of fees",
+          "from": 0,
+          "to": 750,
+          "unit": "",
+          "prefix": "$",
+          "word": "seven"
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "section": "The Total",
+      "narration": "Now add it up. Marcus holds his breath. Depreciation, interest, insurance, power, upkeep, and fees. His ownership receipt comes to sixty-five thousand eight hundred fifty-four dollars. Remember that sticker?",
+      "board": [
+        {
+          "at": 0,
+          "type": "stack",
+          "id": "t1",
+          "label": "Depreciation",
+          "value": 30.8,
+          "unit": "K",
+          "color": "red",
+          "prefix": "$",
+          "word": "add"
+        },
+        {
+          "at": 1,
+          "type": "stack",
+          "id": "t2",
+          "label": "Insurance",
+          "value": 23.1,
+          "unit": "K",
+          "color": "orange",
+          "prefix": "$",
+          "word": "Depreciation"
+        },
+        {
+          "at": 1,
+          "type": "stack",
+          "id": "t3",
+          "label": "Interest",
+          "value": 7.9,
+          "unit": "K",
+          "color": "brown",
+          "prefix": "$",
+          "word": "interest"
+        },
+        {
+          "at": 1,
+          "type": "stack",
+          "id": "t4",
+          "label": "Power+upkeep+fees",
+          "value": 4.1,
+          "unit": "K",
+          "color": "green",
+          "prefix": "$",
+          "word": "fees"
+        },
+        {
+          "at": 2,
+          "type": "text",
+          "text": "TOTAL: $65,854",
+          "pos": "bottom",
+          "size": "big",
+          "color": "red",
+          "word": "sixty-five"
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "section": "The Total",
+      "narration": "Divide by seventy-five thousand miles. That's about eighty-eight cents every mile. For a yardstick, the IRS business mileage rate since July first, twenty twenty-six is seventy-six cents. It's a tax rate, not a true cost, but it shows how high this is.",
+      "board": [
+        {
+          "at": 0,
+          "type": "text",
+          "text": "$65,854 / 75,000 miles",
+          "pos": "top",
+          "size": "normal",
+          "word": "Divide"
+        },
+        {
+          "at": 1,
+          "type": "counter",
+          "label": "cost per mile",
+          "from": 0,
+          "to": 88,
+          "unit": "¢",
+          "prefix": "",
+          "word": "eighty-eight"
+        },
+        {
+          "at": 2,
+          "type": "compare",
+          "left": {
+            "label": "Model Y",
+            "value": 88
+          },
+          "right": {
+            "label": "IRS rate (Jul 2026)",
+            "value": 76
+          },
+          "unit": "¢",
+          "prefix": "",
+          "word": "seventy-six"
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "section": "The Lease Column",
+      "narration": "Now the lease column. Will leasing rescue him? Say Marcus leases for sixty months at the October twenty twenty-five price. That was five hundred twenty-nine to five hundred ninety-nine dollars a month. Payments alone come to about thirty-two to thirty-six thousand dollars.",
+      "board": [
+        {
+          "at": 0,
+          "type": "person",
+          "id": "m",
+          "who": "marcus",
+          "mood": "neutral",
+          "pos": "left",
+          "word": "lease"
+        },
+        {
+          "at": 1,
+          "type": "object",
+          "id": "pay",
+          "kind": "calendar",
+          "label": "Lease, 60 months (Oct 2025)",
+          "value": "$529-599/mo",
+          "color": "orange",
+          "pos": "right",
+          "word": "five"
+        },
+        {
+          "at": 2,
+          "type": "counter",
+          "label": "lease payments",
+          "from": 32,
+          "to": 36,
+          "unit": "K",
+          "prefix": "$",
+          "word": "thirty-two"
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "section": "The Lease Column",
+      "narration": "But insurance, power, upkeep, and fees still land on him. That's about twenty-seven thousand two hundred dollars. So the lease column totals between fifty-nine thousand and sixty-three thousand dollars. Not the landslide he hoped for.",
+      "board": [
+        {
+          "at": 0,
+          "type": "object",
+          "id": "bills",
+          "kind": "document",
+          "label": "Still his bills",
+          "color": "red",
+          "pos": "left",
+          "word": "insurance"
+        },
+        {
+          "at": 1,
+          "type": "stack",
+          "id": "x",
+          "label": "Bills he still pays",
+          "value": 27.2,
+          "unit": "K",
+          "color": "red",
+          "prefix": "$",
+          "word": "twenty-seven"
+        },
+        {
+          "at": 2,
+          "type": "text",
+          "text": "Lease total: $59K-$63K",
+          "pos": "bottom",
+          "size": "big",
+          "word": "fifty-nine"
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "section": "The Verdict",
+      "narration": "So who wins? On paper, leasing wins by roughly twenty-seven hundred to sixty-nine hundred dollars. But there's a catch. Those lease prices are from October twenty twenty-five. We also don't know the mileage limit or upfront fees. Check today's offer.",
+      "board": [
+        {
+          "at": 0,
+          "type": "compare",
+          "left": {
+            "label": "Own",
+            "value": 65.9
+          },
+          "right": {
+            "label": "Lease",
+            "value": 59
+          },
+          "unit": "K",
+          "prefix": "$",
+          "word": "leasing"
+        },
+        {
+          "at": 1,
+          "type": "person",
+          "id": "m",
+          "who": "marcus",
+          "mood": "worried",
+          "pos": "left",
+          "word": "catch"
+        },
+        {
+          "at": 2,
+          "type": "text",
+          "text": "Prices from Oct 2025",
+          "pos": "bottom",
+          "size": "normal",
+          "color": "red",
+          "word": "October"
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "section": "The Verdict",
+      "narration": "Here's the rule of thumb. Ignore the sticker. Add five years of costs, then divide by miles. For this Model Y, depreciation and insurance make up about eighty-two percent of the bill. This isn't financial advice.",
+      "board": [
+        {
+          "at": 0,
+          "type": "text",
+          "text": "Sticker is line one, not the total",
+          "pos": "top",
+          "size": "big",
+          "word": "rule"
+        },
+        {
+          "at": 1,
+          "type": "object",
+          "id": "cal",
+          "kind": "calendar",
+          "label": "5 years / miles",
+          "color": "green",
+          "pos": "center",
+          "word": "Add"
+        },
+        {
+          "at": 2,
+          "type": "text",
+          "text": "Depreciation + insurance = 82%",
+          "pos": "bottom",
+          "size": "normal",
+          "word": "eighty-two"
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "section": "The Verdict",
+      "narration": "Marcus's sticker said forty-one thousand. His receipt said sixty-six. Price tags are the first line, never the total. If you like receipts like this, subscribe.",
+      "board": [
+        {
+          "at": 0,
+          "type": "person",
+          "id": "m",
+          "who": "marcus",
+          "mood": "happy",
+          "pos": "left",
+          "word": "Marcus's"
+        },
+        {
+          "at": 0,
+          "type": "stack",
+          "id": "k1",
+          "label": "Sticker",
+          "value": 41.6,
+          "unit": "K",
+          "color": "blue",
+          "prefix": "$",
+          "word": "forty-one"
+        },
+        {
+          "at": 1,
+          "type": "stack",
+          "id": "k2",
+          "label": "Receipt",
+          "value": 65.9,
+          "unit": "K",
+          "color": "red",
+          "prefix": "$",
+          "word": "sixty-six"
+        },
+        {
+          "at": 2,
+          "type": "text",
+          "text": "Never the total",
+          "pos": "bottom",
+          "size": "big",
+          "word": "never"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "CarEdge: Tesla Model Y 5-year cost of ownership",
+      "url": "https://caredge.com/tesla/model-y/costs",
+      "used_for": "Depreciation $30,772, residual $19,608, insurance $4,621/yr, interest $7,865, fuel $1,975, maintenance $1,387, $65,104 total before the $750 fee line added here, 15,000 miles/yr, loan assumptions"
+    },
+    {
+      "title": "EIA Electric Power Monthly, Table 5.6.A",
+      "url": "https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_a",
+      "used_for": "US average residential electricity 18.17 cents/kWh, September 2026"
+    },
+    {
+      "title": "Electrek: EV fast charging is stabilizing in the US",
+      "url": "https://electrek.co/2026/04/23/ev-fast-charging-is-stabilizing-in-the-us-heres-what-changed/",
+      "used_for": "Average DC fast charging about $0.53/kWh in Q1 2026 (Paren)"
+    },
+    {
+      "title": "IRS Standard Mileage Rates",
+      "url": "https://www.irs.gov/tax-professionals/standard-mileage-rates",
+      "used_for": "76 cents per mile business rate from July 1, 2026"
+    },
+    {
+      "title": "Tax Foundation: Electric Vehicle Taxes by State",
+      "url": "https://taxfoundation.org/data/all/state/electric-vehicle-ev-taxes/",
+      "used_for": "41 states levy annual EV fee, typical about $150, range $50-$270, as of July 2026"
+    },
+    {
+      "title": "OPB: One year after the end of the EV tax credit",
+      "url": "https://www.opb.org/article/2026/09/30/one-year-after-the-end-of-the-ev-tax-credit-is-the-future-still-electric/",
+      "used_for": "$7,500 federal credit ended September 30, 2025"
+    },
+    {
+      "title": "Cars.com: After expired tax credit, Tesla leases are more expensive",
+      "url": "https://cars.com/articles/after-expired-tax-credit-tesla-leases-are-more-expensive-516720/",
+      "used_for": "Model Y lease $479-$529 before and $529-$599 after credit expired (October 2, 2025)"
+    },
+    {
+      "title": "Kelley Blue Book: 2026 Tesla Model Y",
+      "url": "https://www.kbb.com/tesla/model-y/2026/cost-to-own",
+      "used_for": "Standard trim MSRP $41,630"
+    }
+  ],
+  "shorts": [
+    {
+      "scene_ids": [
+        9,
+        10
+      ],
+      "hook_narration": "Five years of Model Y insurance costs about twenty-three thousand dollars. Electricity and upkeep together? About three thousand four hundred.",
+      "hook_text": "THE BILL NOBODY QUOTES",
+      "hook_audio": {
+        "wav": "short_hook_1.wav",
+        "duration": 8.848,
+        "sentences": [
+          {
+            "text": "Five years of Model Y insurance costs about twenty-three thousand dollars.",
+            "start": 0.0,
+            "end": 4.318
+          },
+          {
+            "text": "Electricity and upkeep together?",
+            "start": 4.578,
+            "end": 6.433
+          },
+          {
+            "text": "About three thousand four hundred.",
+            "start": 6.797,
+            "end": 8.428
+          }
+        ]
+      }
+    },
+    {
+      "scene_ids": [
+        11,
+        12,
+        13
+      ],
+      "hook_narration": "The same electricity costs eighteen dollars at home and fifty-three in public.",
+      "hook_text": "HOME VS PUBLIC CHARGING",
+      "hook_audio": {
+        "wav": "short_hook_2.wav",
+        "duration": 5.049,
+        "sentences": [
+          {
+            "text": "The same electricity costs eighteen dollars at home and fifty-three in public.",
+            "start": 0.0,
+            "end": 4.629
+          }
+        ]
+      }
+    }
+  ],
+  "thumbnail_idea": {
+    "text": "MODEL Y $66K",
+    "highlight": "$66K",
+    "doodle": "car with a long receipt"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "chosen": {
+    "topic": "The true cost of owning a dog in America",
+    "angle": "Puppy price is the smallest number - add 12 years of food, vet, insurance and boarding, and what it really costs per day. PROOF THIS FORMAT WORKS: true-cost format (The SHOCKING True Cost of Owning a Porsche 214K on a 7K channel). VERIFY WITH CURRENT SOURCES BEFORE USING (use the newest figures; drop any you cannot confirm): American Pet Products Association latest spending per dog by category; average dog lifespan; average emergency vet bill; pet insurance average monthly premium (NAPHIA); date every figure",
+    "why_now": "holiday puppy gifts",
+    "key_sources": [
+      "https://americanpetproducts.org/"
+    ],
+    "proof": "true-cost format (The SHOCKING True Cost of Owning a Porsche 214K on a 7K channel)",
+    "must_check": [
+      "American Pet Products Association latest spending per dog by category",
+      "average dog lifespan",
+      "average emergency vet bill",
+      "pet insurance average monthly premium (NAPHIA)",
+      "date every figure"
+    ],
+    "risk_notes": "none",
+    "score": "queued",
+    "structure": "two choices, one calculator: renting vs buying, leasing vs owning, worked out side by side"
+  },
+  "candidates": [
+    {
+      "topic": "The true cost of owning a dog in America",
+      "angle": "Puppy price is the smallest number - add 12 years of food, vet, insurance and boarding, and what it really costs per day. PROOF THIS FORMAT WORKS: true-cost format (The SHOCKING True Cost of Owning a Porsche 214K on a 7K channel). VERIFY WITH CURRENT SOURCES BEFORE USING (use the newest figures; drop any you cannot confirm): American Pet Products Association latest spending per dog by category; average dog lifespan; average emergency vet bill; pet insurance average monthly premium (NAPHIA); date every figure",
+      "why_now": "holiday puppy gifts",
+      "key_sources": [
+        "https://americanpetproducts.org/"
+      ],
+      "proof": "true-cost format (The SHOCKING True Cost of Owning a Porsche 214K on a 7K channel)",
+      "must_check": [
+        "American Pet Products Association latest spending per dog by category",
+        "average dog lifespan",
+        "average emergency vet bill",
+        "pet insurance average monthly premium (NAPHIA)",
+        "date every figure"
+      ],
+      "risk_notes": "none"
+    }
+  ]
+}

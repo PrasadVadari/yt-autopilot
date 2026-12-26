@@ -1,0 +1,14 @@
+{
+  "issues_found": [
+    "Scene 1 and the title stated CarEdge's estimate as flat fact; the hook now attributes it to CarEdge",
+    "Scene 11 sentence over 20 words; split",
+    "Scene 18 sentence over 20 words; split, and the lease price is dated 2025 and flagged as old",
+    "Scene 20 sentence over 20 words; now says 'on paper', names the October 2025 date, and notes that due-at-signing costs are not counted",
+    "Scene 15 trimmed and dated",
+    "Scene 17 IRS rate dated 2026 in narration and on the board",
+    "Scene 12 home stack word fixed so it no longer points at the 'fifty-three' cue",
+    "Short 1 hook was wrong: insurance is not the biggest bill, depreciation is. Rewritten with the correct comparison",
+    "Arithmetic checked: $65,104 CarEdge total plus $750 fees equals $65,854; 47%, 82%, $2.7K-$6.9K lease gap and $5.8K public-price fuel all reconcile",
+    "Web search was not run in this pass. The EIA, Tax Foundation, IRS and lease figures are kept as sourced and dated, not independently re-verified"
+  ]
+}

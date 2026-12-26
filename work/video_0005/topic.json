@@ -1,0 +1,44 @@
+{
+  "chosen": {
+    "topic": "The real cost of Christmas in America",
+    "angle": "Add up what one average American household really spends for the holidays - gifts, food, travel, decorations and the credit card interest in January - and what that same money becomes in a year. PROOF THIS FORMAT WORKS: true-cost + honest math format (The SHOCKING True Cost of Owning a Porsche 214K on a 7K channel; Flight Attendants Reveal What They Make and How They Spend It 695K). VERIFY WITH CURRENT SOURCES BEFORE USING (use the newest figures; drop any you cannot confirm): National Retail Federation holiday spending forecast per person for 2026 (gifts; food; decorations); share of holiday shoppers who use credit cards or buy now pay later and carry debt into the new year (LendingTree or similar 2026 survey); average credit card APR from the Federal Reserve G.19; average holiday travel cost (AAA)",
+    "why_now": "Christmas week",
+    "key_sources": [
+      "https://nrf.com/",
+      "https://www.federalreserve.gov/releases/g19/current/"
+    ],
+    "proof": "true-cost + honest math format (The SHOCKING True Cost of Owning a Porsche 214K on a 7K channel; Flight Attendants Reveal What They Make and How They Spend It 695K)",
+    "must_check": [
+      "National Retail Federation holiday spending forecast per person for 2026 (gifts",
+      "food",
+      "decorations)",
+      "share of holiday shoppers who use credit cards or buy now pay later and carry debt into the new year (LendingTree or similar 2026 survey)",
+      "average credit card APR from the Federal Reserve G.19",
+      "average holiday travel cost (AAA)"
+    ],
+    "risk_notes": "none",
+    "score": "queued",
+    "structure": "the 10-year bill: what one small monthly habit adds up to over time"
+  },
+  "candidates": [
+    {
+      "topic": "The real cost of Christmas in America",
+      "angle": "Add up what one average American household really spends for the holidays - gifts, food, travel, decorations and the credit card interest in January - and what that same money becomes in a year. PROOF THIS FORMAT WORKS: true-cost + honest math format (The SHOCKING True Cost of Owning a Porsche 214K on a 7K channel; Flight Attendants Reveal What They Make and How They Spend It 695K). VERIFY WITH CURRENT SOURCES BEFORE USING (use the newest figures; drop any you cannot confirm): National Retail Federation holiday spending forecast per person for 2026 (gifts; food; decorations); share of holiday shoppers who use credit cards or buy now pay later and carry debt into the new year (LendingTree or similar 2026 survey); average credit card APR from the Federal Reserve G.19; average holiday travel cost (AAA)",
+      "why_now": "Christmas week",
+      "key_sources": [
+        "https://nrf.com/",
+        "https://www.federalreserve.gov/releases/g19/current/"
+      ],
+      "proof": "true-cost + honest math format (The SHOCKING True Cost of Owning a Porsche 214K on a 7K channel; Flight Attendants Reveal What They Make and How They Spend It 695K)",
+      "must_check": [
+        "National Retail Federation holiday spending forecast per person for 2026 (gifts",
+        "food",
+        "decorations)",
+        "share of holiday shoppers who use credit cards or buy now pay later and carry debt into the new year (LendingTree or similar 2026 survey)",
+        "average credit card APR from the Federal Reserve G.19",
+        "average holiday travel cost (AAA)"
+      ],
+      "risk_notes": "none"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "issues_found": [
+    "Scene 13: the on-screen interest figure ($9,527) didn't match the narration (about $9,500) or the sources. The sources give about $9,557, so the screen now shows $9,500 and the narration says 'roughly'.",
+    "Scenes 9 and 13: split two sentences of more than 20 words.",
+    "Scene 1: added the missing 'in San Francisco' context to the opening claim.",
+    "Scene 20: the assumptions line now says the math leaves out California's payroll disability insurance, so the SF figure isn't overstated as complete.",
+    "Scene 21: named Austin instead of the vague 'the city'.",
+    "I rechecked the arithmetic and it holds. That covers the federal tax of $13,170, payroll tax of $7,650, Austin take-home of $77,508 and $49,968 after rent and car, plus California tax of about $5,200, SF rent at 73% of take-home, and the $10,200 and $850 results. It also covers the roughly $39,800 gap.",
+    "I did not run web searches, so the 2026 and November 2026 source figures are unverified beyond internal consistency. No financial-advice language or generic filler was found."
+  ]
+}

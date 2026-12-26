@@ -1,0 +1,851 @@
+{
+  "working_title": "The $1,000 Swipe Receipt: Who Really Pays Your Credit Card Rewards?",
+  "summary": "We follow Dana's $1,000 card swipe line by line: what the shop pays, what the bank keeps, and what Dana gets back. Then we show who actually funds the rewards, using the CFPB's finding that people who pay in full earn most rewards but pay little interest.",
+  "open_loop": "Dana pays her card in full and earns $15 back. Who actually paid for that $15?",
+  "cast": [
+    {
+      "id": "dana",
+      "name": "Dana",
+      "role": "pays her credit card in full every month",
+      "color": "purple",
+      "hat": false
+    },
+    {
+      "id": "sam",
+      "name": "Sam",
+      "role": "owner of a small furniture shop",
+      "color": "orange",
+      "hat": false
+    }
+  ],
+  "scenes": [
+    {
+      "id": 1,
+      "section": "The swipe",
+      "narration": "Your thousand-dollar swipe earned fifteen dollars back. Who paid that? Not you, you might think. Not the bank, either. Let's add up the receipt.",
+      "board": [
+        {
+          "at": 0,
+          "type": "counter",
+          "label": "cash back",
+          "from": 0,
+          "to": 15,
+          "unit": "",
+          "prefix": "$"
+        },
+        {
+          "at": 0,
+          "type": "person",
+          "id": "d",
+          "who": "dana",
+          "mood": "happy",
+          "pos": "left"
+        },
+        {
+          "at": 1,
+          "type": "text",
+          "text": "WHO PAID IT?",
+          "pos": "bottom",
+          "size": "big",
+          "color": "red"
+        },
+        {
+          "at": 3,
+          "type": "object",
+          "id": "r",
+          "kind": "document",
+          "label": "The receipt",
+          "color": "blue",
+          "pos": "right"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "section": "The swipe",
+      "narration": "Meet Dana. She buys a thousand-dollar sofa on her card. Every month she pays the card off in full, so she never pays interest. She feels pretty smart about it.",
+      "board": [
+        {
+          "at": 0,
+          "type": "person",
+          "id": "d",
+          "who": "dana",
+          "mood": "happy",
+          "pos": "left"
+        },
+        {
+          "at": 0,
+          "type": "object",
+          "id": "c",
+          "kind": "credit_card",
+          "label": "Dana's card",
+          "value": "$1,000",
+          "color": "blue",
+          "pos": "center"
+        },
+        {
+          "at": 1,
+          "type": "text",
+          "text": "Paid in full. Zero interest.",
+          "pos": "bottom",
+          "size": "normal",
+          "color": "green"
+        },
+        {
+          "at": 2,
+          "type": "bubble",
+          "who": "d",
+          "text": "Free rewards. Nice!"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "section": "The swipe",
+      "narration": "Here is the question. If Dana pays no interest, how does her card company make money? And where does her fifteen dollars come from? By the end, you'll see exactly who covers it.",
+      "board": [
+        {
+          "at": 0,
+          "type": "object",
+          "id": "b",
+          "kind": "bank",
+          "label": "Card issuer",
+          "color": "blue",
+          "pos": "right"
+        },
+        {
+          "at": 0,
+          "type": "person",
+          "id": "d",
+          "who": "dana",
+          "mood": "worried",
+          "pos": "left"
+        },
+        {
+          "at": 1,
+          "type": "text",
+          "text": "$15 from where?",
+          "pos": "top",
+          "size": "big",
+          "color": "red"
+        },
+        {
+          "at": 2,
+          "type": "circle",
+          "target": "b",
+          "delay": 0.6
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "section": "Line 1: The shop's cut",
+      "narration": "Line one on the receipt. When Dana swipes, the shop does not get the full thousand dollars. It pays a fee called interchange. Think of it as a toll on every card payment.",
+      "board": [
+        {
+          "at": 0,
+          "type": "object",
+          "id": "s",
+          "kind": "shop",
+          "label": "Sam's Furniture",
+          "color": "orange",
+          "pos": "right"
+        },
+        {
+          "at": 1,
+          "type": "object",
+          "id": "c",
+          "kind": "credit_card",
+          "label": "$1,000 swipe",
+          "color": "blue",
+          "pos": "left"
+        },
+        {
+          "at": 1,
+          "type": "arrow",
+          "from": "c",
+          "to": "s",
+          "label": "fee comes out"
+        },
+        {
+          "at": 2,
+          "type": "text",
+          "text": "Interchange = the toll",
+          "pos": "bottom",
+          "size": "normal",
+          "color": ""
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "section": "Line 1: The shop's cut",
+      "narration": "Say Sam, the shop owner, pays two and a half percent on this sale. That's a round example, since real rates vary by card and store. On a thousand dollars, that is twenty-five dollars.",
+      "board": [
+        {
+          "at": 0,
+          "type": "person",
+          "id": "s1",
+          "who": "sam",
+          "mood": "worried",
+          "pos": "left"
+        },
+        {
+          "at": 0,
+          "type": "text",
+          "text": "Example rate: 2.5%",
+          "pos": "top",
+          "size": "normal",
+          "color": ""
+        },
+        {
+          "at": 2,
+          "type": "counter",
+          "label": "fee Sam pays",
+          "from": 0,
+          "to": 25,
+          "unit": "",
+          "prefix": "$"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "section": "Line 1: The shop's cut",
+      "narration": "So Sam gets nine hundred seventy-five dollars, not a thousand. Dana never sees that twenty-five dollars. It is taken before the money reaches the shop. That's line one.",
+      "board": [
+        {
+          "at": 0,
+          "type": "stack",
+          "id": "k1",
+          "label": "Sam keeps",
+          "value": 975,
+          "unit": "",
+          "color": "green",
+          "prefix": "$"
+        },
+        {
+          "at": 0,
+          "type": "stack",
+          "id": "k2",
+          "label": "Fee",
+          "value": 25,
+          "unit": "",
+          "color": "red",
+          "prefix": "$"
+        },
+        {
+          "at": 2,
+          "type": "text",
+          "text": "LINE 1: -$25",
+          "pos": "bottom",
+          "size": "big",
+          "color": "red"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "section": "Line 2: Where the fee goes",
+      "narration": "Where does the twenty-five dollars go? Most of it goes to the bank that issued Dana's card. A smaller slice goes to the card network and to the payment processor.",
+      "board": [
+        {
+          "at": 0,
+          "type": "object",
+          "id": "f",
+          "kind": "money_bag",
+          "label": "$25 fee",
+          "color": "red",
+          "pos": "left"
+        },
+        {
+          "at": 1,
+          "type": "object",
+          "id": "b",
+          "kind": "bank",
+          "label": "Issuing bank",
+          "color": "blue",
+          "pos": "center"
+        },
+        {
+          "at": 1,
+          "type": "flow",
+          "from": "f",
+          "to": "b",
+          "label": "biggest slice"
+        },
+        {
+          "at": 2,
+          "type": "object",
+          "id": "n",
+          "kind": "building",
+          "label": "Network + processor",
+          "color": "grey",
+          "pos": "right"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "section": "Line 2: Where the fee goes",
+      "narration": "Banks collect a lot this way. The St. Louis Fed reported that U.S. banks took in nearly sixty-six billion dollars in interchange fees in twenty twenty-five. That is about eleven percent of their noninterest income.",
+      "board": [
+        {
+          "at": 0,
+          "type": "object",
+          "id": "b",
+          "kind": "bank",
+          "label": "U.S. banks",
+          "color": "blue",
+          "pos": "left"
+        },
+        {
+          "at": 1,
+          "type": "counter",
+          "label": "interchange, 2025",
+          "from": 0,
+          "to": 66,
+          "unit": "B",
+          "prefix": "$"
+        },
+        {
+          "at": 2,
+          "type": "text",
+          "text": "~11% of noninterest income",
+          "pos": "bottom",
+          "size": "normal",
+          "color": ""
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "section": "Line 2: Where the fee goes",
+      "narration": "Now back to Dana's fifteen dollars. Suppose her card gives one and a half percent back. That is fifteen dollars, paid out of the fee. Rewards come straight out of the toll.",
+      "board": [
+        {
+          "at": 0,
+          "type": "person",
+          "id": "d",
+          "who": "dana",
+          "mood": "happy",
+          "pos": "left"
+        },
+        {
+          "at": 1,
+          "type": "stack",
+          "id": "r1",
+          "label": "Rewards to Dana",
+          "value": 15,
+          "unit": "",
+          "color": "green",
+          "prefix": "$"
+        },
+        {
+          "at": 1,
+          "type": "stack",
+          "id": "r2",
+          "label": "Fee from Sam",
+          "value": 25,
+          "unit": "",
+          "color": "red",
+          "prefix": "$"
+        },
+        {
+          "at": 2,
+          "type": "text",
+          "text": "LINE 2: +$15 back",
+          "pos": "bottom",
+          "size": "big",
+          "color": "green"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "section": "Line 2: Where the fee goes",
+      "narration": "Here is the first surprise. Dana's cash back is not a gift from the bank. It is a slice of the shop's twenty-five dollars. The bank is just passing it along.",
+      "board": [
+        {
+          "at": 0,
+          "type": "object",
+          "id": "s",
+          "kind": "shop",
+          "label": "Sam's shop",
+          "color": "orange",
+          "pos": "left"
+        },
+        {
+          "at": 1,
+          "type": "object",
+          "id": "b",
+          "kind": "bank",
+          "label": "Bank",
+          "color": "blue",
+          "pos": "center"
+        },
+        {
+          "at": 1,
+          "type": "flow",
+          "from": "s",
+          "to": "b",
+          "label": "$25"
+        },
+        {
+          "at": 2,
+          "type": "person",
+          "id": "d",
+          "who": "dana",
+          "mood": "shocked",
+          "pos": "right"
+        },
+        {
+          "at": 2,
+          "type": "flow",
+          "from": "b",
+          "to": "d",
+          "label": "$15"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "section": "Line 2: Where the fee goes",
+      "narration": "What about the other ten dollars? The bank uses it for fraud losses, customer service, and running the card system. Whatever is left is profit. So yes, banks can earn money even when you pay in full.",
+      "board": [
+        {
+          "at": 0,
+          "type": "stack",
+          "id": "o1",
+          "label": "Back to Dana",
+          "value": 15,
+          "unit": "",
+          "color": "green",
+          "prefix": "$"
+        },
+        {
+          "at": 0,
+          "type": "stack",
+          "id": "o2",
+          "label": "Bank keeps",
+          "value": 10,
+          "unit": "",
+          "color": "blue",
+          "prefix": "$"
+        },
+        {
+          "at": 1,
+          "type": "text",
+          "text": "Fraud, service, systems",
+          "pos": "bottom",
+          "size": "normal",
+          "color": ""
+        },
+        {
+          "at": 3,
+          "type": "text",
+          "text": "LINE 3: ~$10 (example)",
+          "pos": "top",
+          "size": "normal",
+          "color": ""
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "section": "Line 3: Who covers the toll",
+      "narration": "But Sam is not going to eat that twenty-five dollars forever. Think about it. A shop owner with thin margins has to put the cost somewhere. Where do you think it ends up?",
+      "board": [
+        {
+          "at": 0,
+          "type": "person",
+          "id": "s1",
+          "who": "sam",
+          "mood": "worried",
+          "pos": "left"
+        },
+        {
+          "at": 1,
+          "type": "bubble",
+          "who": "s1",
+          "text": "Fees are a real cost."
+        },
+        {
+          "at": 2,
+          "type": "object",
+          "id": "t",
+          "kind": "document",
+          "label": "Price tags",
+          "color": "orange",
+          "pos": "right"
+        },
+        {
+          "at": 2,
+          "type": "circle",
+          "target": "t",
+          "delay": 0.6
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "section": "Line 3: Who covers the toll",
+      "narration": "It ends up in prices. Sam sets one price for everyone, whether they pay with a card, cash, or a debit card. So the cost of rewards is spread across all of his customers.",
+      "board": [
+        {
+          "at": 0,
+          "type": "object",
+          "id": "t",
+          "kind": "document",
+          "label": "One price",
+          "value": "$1,000",
+          "color": "orange",
+          "pos": "center"
+        },
+        {
+          "at": 1,
+          "type": "object",
+          "id": "w",
+          "kind": "wallet",
+          "label": "Cash buyer",
+          "color": "green",
+          "pos": "left"
+        },
+        {
+          "at": 1,
+          "type": "object",
+          "id": "c",
+          "kind": "credit_card",
+          "label": "Card buyer",
+          "color": "blue",
+          "pos": "right"
+        },
+        {
+          "at": 2,
+          "type": "text",
+          "text": "Everyone shares the cost",
+          "pos": "bottom",
+          "size": "normal",
+          "color": ""
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "section": "Line 3: Who covers the toll",
+      "narration": "That means a shopper paying cash may be helping to fund Dana's cash back. Debit is cheaper for shops. The Federal Reserve says the average debit interchange fee was just thirty-four cents in twenty twenty-four.",
+      "board": [
+        {
+          "at": 0,
+          "type": "object",
+          "id": "w",
+          "kind": "notes",
+          "label": "Cash shopper",
+          "color": "green",
+          "pos": "left"
+        },
+        {
+          "at": 0,
+          "type": "flow",
+          "from": "w",
+          "to": "w",
+          "label": ""
+        },
+        {
+          "at": 1,
+          "type": "compare",
+          "left": {
+            "label": "Debit avg, 2024",
+            "value": 0.73
+          },
+          "right": {
+            "label": "Our credit example",
+            "value": 2.5
+          },
+          "unit": "%",
+          "prefix": ""
+        },
+        {
+          "at": 2,
+          "type": "text",
+          "text": "Debit: $0.34 per swipe",
+          "pos": "bottom",
+          "size": "normal",
+          "color": ""
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "section": "Line 4: The twist",
+      "narration": "Now the second surprise. Rewards need money from somewhere beyond shops. Banks also earn interest from people who carry a balance. Let's see how that splits up between people who pay in full and people who don't.",
+      "board": [
+        {
+          "at": 0,
+          "type": "object",
+          "id": "b",
+          "kind": "bank",
+          "label": "Bank",
+          "color": "blue",
+          "pos": "center"
+        },
+        {
+          "at": 1,
+          "type": "object",
+          "id": "m",
+          "kind": "money_bag",
+          "label": "Interest",
+          "color": "red",
+          "pos": "right"
+        },
+        {
+          "at": 1,
+          "type": "flow",
+          "from": "m",
+          "to": "b",
+          "label": "from balances"
+        },
+        {
+          "at": 2,
+          "type": "person",
+          "id": "d",
+          "who": "dana",
+          "mood": "neutral",
+          "pos": "left"
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "section": "Line 4: The twist",
+      "narration": "The CFPB looked at twenty twenty-two. Card companies charged about one hundred thirty billion dollars in interest and fees. People who pay in full, called transactors, paid just six percent of that.",
+      "board": [
+        {
+          "at": 0,
+          "type": "counter",
+          "label": "interest + fees, 2022",
+          "from": 0,
+          "to": 130,
+          "unit": "B",
+          "prefix": "$"
+        },
+        {
+          "at": 1,
+          "type": "stack",
+          "id": "t1",
+          "label": "Pay in full",
+          "value": 6,
+          "unit": "%",
+          "color": "green",
+          "prefix": ""
+        },
+        {
+          "at": 1,
+          "type": "stack",
+          "id": "t2",
+          "label": "Carry a balance",
+          "value": 94,
+          "unit": "%",
+          "color": "red",
+          "prefix": ""
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "section": "Line 4: The twist",
+      "narration": "But those same people earned seventy-three percent of all rewards. People carrying balances paid ninety-four percent of interest and fees, yet earned only twenty-seven percent of rewards. That is the hidden transfer.",
+      "board": [
+        {
+          "at": 0,
+          "type": "stack",
+          "id": "a1",
+          "label": "Rewards: pay in full",
+          "value": 73,
+          "unit": "%",
+          "color": "green",
+          "prefix": ""
+        },
+        {
+          "at": 0,
+          "type": "stack",
+          "id": "a2",
+          "label": "Rewards: carry balance",
+          "value": 27,
+          "unit": "%",
+          "color": "orange",
+          "prefix": ""
+        },
+        {
+          "at": 1,
+          "type": "text",
+          "text": "94% of interest, 27% of rewards",
+          "pos": "bottom",
+          "size": "normal",
+          "color": "red"
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "section": "The total",
+      "narration": "Now add up Dana's receipt. She paid one thousand dollars and got fifteen back. Her real cost looks like nine hundred eighty-five. But part of that fifteen was covered by Sam's customers and by people paying interest.",
+      "board": [
+        {
+          "at": 0,
+          "type": "text",
+          "text": "$1,000 sofa",
+          "pos": "top",
+          "size": "normal",
+          "color": ""
+        },
+        {
+          "at": 1,
+          "type": "text",
+          "text": "- $15 cash back = $985",
+          "pos": "center",
+          "size": "normal",
+          "color": "green"
+        },
+        {
+          "at": 2,
+          "type": "person",
+          "id": "d",
+          "who": "dana",
+          "mood": "shocked",
+          "pos": "left"
+        },
+        {
+          "at": 2,
+          "type": "object",
+          "id": "s",
+          "kind": "shop",
+          "label": "Sam's customers",
+          "color": "orange",
+          "pos": "right"
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "section": "The total",
+      "narration": "So who paid? The shop paid the fee, shoppers across the store paid through prices, and cardholders who carry balances paid through interest. Dana's free money was never free. It was shared.",
+      "board": [
+        {
+          "at": 0,
+          "type": "object",
+          "id": "s",
+          "kind": "shop",
+          "label": "Shop fees",
+          "color": "orange",
+          "pos": "left"
+        },
+        {
+          "at": 1,
+          "type": "object",
+          "id": "p",
+          "kind": "cart",
+          "label": "All shoppers",
+          "color": "green",
+          "pos": "center"
+        },
+        {
+          "at": 1,
+          "type": "object",
+          "id": "i",
+          "kind": "credit_card",
+          "label": "Balance carriers",
+          "color": "red",
+          "pos": "right"
+        },
+        {
+          "at": 2,
+          "type": "text",
+          "text": "TOTAL: shared by others",
+          "pos": "bottom",
+          "size": "big",
+          "color": "red"
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "section": "The rule of thumb",
+      "narration": "Here is a simple rule of thumb. Rewards are only a win if you pay in full and the price is not inflated for it. Never carry a balance to chase points. This is not financial advice. If this receipt surprised you, subscribe for the next one.",
+      "board": [
+        {
+          "at": 0,
+          "type": "person",
+          "id": "d",
+          "who": "dana",
+          "mood": "happy",
+          "pos": "left"
+        },
+        {
+          "at": 1,
+          "type": "text",
+          "text": "Rewards only work if you pay in full",
+          "pos": "center",
+          "size": "big",
+          "color": "green"
+        },
+        {
+          "at": 2,
+          "type": "cross",
+          "target": "d"
+        },
+        {
+          "at": 3,
+          "type": "object",
+          "id": "c",
+          "kind": "credit_card",
+          "label": "Receipt Math",
+          "color": "blue",
+          "pos": "right"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Federal Reserve: Average Debit Card Interchange Fee by Payment Card Network (2024 data, updated Dec 19, 2025)",
+      "url": "https://www.federalreserve.gov/paymentsystems/regii-average-interchange-fee.htm",
+      "used_for": "Average debit interchange fee of $0.34 per transaction and 0.73% of value in 2024"
+    },
+    {
+      "title": "CFPB press release, October 25, 2023 (2022 data)",
+      "url": "https://www.consumerfinance.gov/about-us/newsroom/cfpb-report-finds-credit-card-companies-charged-consumers-record-high-130-billion-in-interest-and-fees-in-2022",
+      "used_for": "About $130B interest and fees in 2022; transactors paid 6% of interest and fees and earned 73% of rewards; revolvers paid 94% and earned 27%"
+    },
+    {
+      "title": "St. Louis Fed: Banking Analytics: Credit and Debit Card Fees Collected by Banks Rose in 2025 (April 9, 2026)",
+      "url": "https://www.stlouisfed.org/on-the-economy/2026/apr/banking-analytics-credit-debit-card-fees-collected-banks-rose-2025",
+      "used_for": "Nearly $66B interchange collected by U.S. banks in 2025, about 11% of noninterest income"
+    }
+  ],
+  "shorts": [
+    {
+      "scene_ids": [
+        4,
+        5,
+        6
+      ],
+      "hook_narration": "On a thousand-dollar swipe, the shop never gets all thousand dollars.",
+      "hook_text": "THE SHOP NEVER GETS $1,000"
+    },
+    {
+      "scene_ids": [
+        16,
+        17,
+        18
+      ],
+      "hook_narration": "People who pay in full earn most rewards but pay almost no interest.",
+      "hook_text": "WHO REALLY FUNDS YOUR REWARDS?"
+    }
+  ],
+  "thumbnail_idea": {
+    "text": "WHO PAID $15?",
+    "highlight": "$15",
+    "doodle": "credit_card"
+  }
+}

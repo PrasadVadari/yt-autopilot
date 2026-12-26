@@ -1,0 +1,838 @@
+{
+  "working_title": "A $100,000 Salary Leaves Just $850 a Month in San Francisco (I Did the Math)",
+  "summary": "Jordan gets two $100,000 job offers, one in Austin and one in San Francisco. We follow one paycheck line by line through federal tax, payroll tax, health insurance, rent and a car payment, and the two cities end up about $39,800 a year apart.",
+  "open_loop": "Two identical $100,000 job offers: which paycheck is really bigger after taxes, insurance, rent and a car, and what number should you check before saying yes?",
+  "cast": [
+    {
+      "id": "jordan",
+      "name": "Jordan",
+      "role": "29-year-old with two $100,000 job offers",
+      "color": "blue",
+      "hat": false
+    }
+  ],
+  "scenes": [
+    {
+      "id": 1,
+      "section": "The hook",
+      "narration": "A one hundred thousand dollar salary can leave you eight hundred fifty dollars a month. Not a year. A month.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Close-up of a single paycheck stub sliding out of an envelope on a desk, with a huge pile of coins and bills shrinking down to a tiny stack beside it, dramatic mood.",
+          "char": false,
+          "camera": "push-in"
+        },
+        {
+          "at": 1,
+          "word": "Not",
+          "type": "number",
+          "value": 850,
+          "from": 0,
+          "prefix": "$",
+          "suffix": "",
+          "unit": "",
+          "label": "left each month in San Francisco"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "section": "The hook",
+      "narration": "Meet Jordan. Jordan just got two job offers, both paying exactly one hundred thousand dollars. One is in Austin. One is in San Francisco.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Medium shot of Jordan at a kitchen table holding a phone in each hand, wide-eyed and delighted, laptop open, two offer emails glowing on screens.",
+          "char": false,
+          "cast": [
+            {
+              "id": "jordan",
+              "name_en": "Jordan",
+              "look": "29-year-old with short brown hair, blue hoodie, jeans, friendly open face"
+            }
+          ],
+          "camera": "push-in"
+        },
+        {
+          "at": 2,
+          "word": "One",
+          "type": "scene",
+          "scene": "Wide split view: on the left a sunny Texas city skyline with a river and live-oak trees, on the right a hilly coastal city with a red suspension bridge in fog.",
+          "char": false,
+          "camera": "pan-right"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "section": "The hook",
+      "narration": "Which paycheck is really bigger? By the end, you'll see where every dollar goes, and the one number to check before you say yes.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Medium shot of the narrator holding up two identical stacks of hundred-dollar bills, one in each hand, raising an eyebrow and looking curious.",
+          "char": true,
+          "camera": "push-in-left"
+        },
+        {
+          "at": 1,
+          "word": "By",
+          "type": "scene",
+          "scene": "Top-down view of a long paper receipt unrolling across a table with a calculator and pencil beside it, ready to be added up line by line.",
+          "char": false,
+          "camera": "rise"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "section": "The assumption",
+      "narration": "Jordan does the quick math. One hundred thousand, divided by twelve, is eight thousand three hundred thirty-three dollars a month. Easy. Rent, car, savings, done. But the government gets its slice first.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Close-up of Jordan at a kitchen table typing on a calculator, smiling confidently, a notepad with scribbled circles beside the keyboard.",
+          "char": false,
+          "cast": [
+            {
+              "id": "jordan",
+              "name_en": "Jordan",
+              "look": "29-year-old with short brown hair, blue hoodie, jeans, friendly open face"
+            }
+          ],
+          "camera": "push-in"
+        },
+        {
+          "at": 2,
+          "word": "Easy.",
+          "type": "scene",
+          "scene": "Medium shot of Jordan leaning back in a chair, arms behind head, relaxed, thought bubble showing a tidy apartment, a small car and a piggy bank.",
+          "char": false,
+          "cast": [
+            {
+              "id": "jordan",
+              "name_en": "Jordan",
+              "look": "29-year-old with short brown hair, blue hoodie, jeans, friendly open face"
+            }
+          ],
+          "camera": "pull-out"
+        },
+        {
+          "at": 3,
+          "word": "But",
+          "type": "scene",
+          "scene": "Wide shot of a large government-style building with columns and a giant hand reaching down to take a bite from a stack of cash, ominous mood.",
+          "char": false,
+          "camera": "rise"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "section": "Taxes",
+      "narration": "For twenty twenty-six, the federal standard deduction for a single person is sixteen thousand one hundred dollars. That comes off first. So Jordan is taxed on eighty-three thousand nine hundred dollars, not one hundred thousand.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Medium shot of the narrator at a desk sliding a slice of a pile of cash into a labeled-free folder marked only with a checkmark, calm and explaining.",
+          "char": true,
+          "camera": "push-in"
+        },
+        {
+          "at": 1,
+          "word": "That",
+          "type": "scene",
+          "scene": "Close-up of hands cutting a stack of one hundred thousand dollars of bills, a small chunk set aside, the larger stack left in front.",
+          "char": false,
+          "camera": "pan-left"
+        },
+        {
+          "at": 2,
+          "word": "So",
+          "type": "scene",
+          "scene": "Top-down view of a tax form on a clipboard with a pen hovering over a blank box, a calculator showing a smaller number.",
+          "char": false,
+          "camera": "push-in"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "section": "Taxes",
+      "narration": "Here's the fine print. Tax brackets only tax the slice of money inside each one. The first twelve thousand four hundred is taxed at ten percent. The next thirty-eight thousand, at twelve percent. Only the top slice is taxed at twenty-two percent.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Close-up of the narrator holding a magnifying glass over a long strip of paper, squinting closely at tiny print, curious expression.",
+          "char": true,
+          "camera": "push-in"
+        },
+        {
+          "at": 1,
+          "word": "Tax",
+          "type": "scene",
+          "scene": "Wide shot of a three-step staircase made of coin stacks, each step taller than the last, money rolling up it, illustrating bracket layers.",
+          "char": false,
+          "camera": "rise"
+        },
+        {
+          "at": 2,
+          "word": "The",
+          "type": "list",
+          "title": "2026 single-filer brackets",
+          "items": [
+            "First $12,400: 10%",
+            "Next $38,000: 12%",
+            "Above $50,400: 22%"
+          ]
+        },
+        {
+          "at": 4,
+          "word": "Only",
+          "type": "scene",
+          "scene": "Close-up of the top step of the coin staircase glowing, a small stack of coins being taken from it by a hand.",
+          "char": false,
+          "camera": "push-in"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "section": "Taxes",
+      "narration": "Add it up and the federal income tax comes to thirteen thousand one hundred seventy dollars. Then payroll tax takes six point two percent for Social Security and one point four five percent for Medicare. That is seven thousand six hundred fifty dollars more.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Medium shot of the narrator adding numbers on a long receipt tape that spills over the desk onto the floor, focused expression.",
+          "char": true,
+          "camera": "pan-right"
+        },
+        {
+          "at": 1,
+          "word": "Then",
+          "type": "scene",
+          "scene": "Close-up of a pay stub being trimmed by a pair of scissors along two edges, small piles of cash falling beneath it.",
+          "char": false,
+          "camera": "push-in"
+        },
+        {
+          "at": 2,
+          "word": "That",
+          "type": "scene",
+          "scene": "Medium shot of Jordan staring at a paycheck with a worried face, a small stack of cash disappearing out of the envelope.",
+          "char": false,
+          "cast": [
+            {
+              "id": "jordan",
+              "name_en": "Jordan",
+              "look": "29-year-old with short brown hair, blue hoodie, jeans, friendly open face"
+            }
+          ],
+          "camera": "push-in"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "section": "Taxes",
+      "narration": "Here's a twist inside that fine print. Say Jordan gets a five thousand dollar raise. The top slice is taxed at twenty-two percent, plus seven point six five percent payroll tax. Jordan keeps only about thirty-five hundred dollars of it.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Medium shot of Jordan opening an email with a happy grin, a celebratory confetti burst, slight mischievous mood.",
+          "char": false,
+          "cast": [
+            {
+              "id": "jordan",
+              "name_en": "Jordan",
+              "look": "29-year-old with short brown hair, blue hoodie, jeans, friendly open face"
+            }
+          ],
+          "camera": "push-in"
+        },
+        {
+          "at": 2,
+          "word": "The",
+          "type": "scene",
+          "scene": "Top-down view of five hundred-dollar bills on a table with a large bite taken out of each one, leaving a little stack.",
+          "char": false,
+          "camera": "rise"
+        },
+        {
+          "at": 3,
+          "word": "Jordan",
+          "type": "scene",
+          "scene": "Close-up of Jordan's hand holding a smaller stack of bills than expected, with a surprised face reflected in a glass of water.",
+          "char": false,
+          "cast": [
+            {
+              "id": "jordan",
+              "name_en": "Jordan",
+              "look": "29-year-old with short brown hair, blue hoodie, jeans, friendly open face"
+            }
+          ],
+          "camera": "push-in-left"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "section": "Insurance",
+      "narration": "Next comes health insurance. In October twenty twenty-six, the research group KFF reported that the full premium for single coverage averages nine thousand eight hundred four dollars. Workers pay sixteen hundred seventy-two dollars of it. The employer covers the rest.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Wide shot of a hospital front entrance with a calm green lawn, a patient walking in, daytime, warm light.",
+          "char": false,
+          "camera": "pan-right"
+        },
+        {
+          "at": 1,
+          "word": "In",
+          "type": "scene",
+          "scene": "Medium shot of the narrator at a desk holding up a thick insurance folder, reading it with a bemused look.",
+          "char": true,
+          "camera": "push-in"
+        },
+        {
+          "at": 2,
+          "word": "Workers",
+          "type": "scene",
+          "scene": "Close-up of a pie shaped stack of coins split into a small slice marked with a person icon and a large slice marked with a building icon.",
+          "char": false,
+          "camera": "pull-out"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "section": "Austin",
+      "narration": "Texas has no state income tax. So in Austin, Jordan's paycheck lands at seventy-seven thousand five hundred eight dollars a year. That is about six thousand four hundred fifty-nine dollars a month.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Wide shot of a sunny Texas city street with live-oak trees and low-rise buildings, Jordan walking toward a downtown office building with a coffee.",
+          "char": false,
+          "cast": [
+            {
+              "id": "jordan",
+              "name_en": "Jordan",
+              "look": "29-year-old with short brown hair, blue hoodie, jeans, friendly open face"
+            }
+          ],
+          "camera": "pan-left"
+        },
+        {
+          "at": 1,
+          "word": "So",
+          "type": "number",
+          "value": 77508,
+          "from": 100000,
+          "prefix": "$",
+          "suffix": "",
+          "unit": "",
+          "label": "Austin take-home after taxes and insurance"
+        },
+        {
+          "at": 2,
+          "word": "That",
+          "type": "scene",
+          "scene": "Close-up of an ATM-style phone screen glowing with a payment deposit notification, a modest smile from Jordan in the reflection.",
+          "char": false,
+          "cast": [
+            {
+              "id": "jordan",
+              "name_en": "Jordan",
+              "look": "29-year-old with short brown hair, blue hoodie, jeans, friendly open face"
+            }
+          ],
+          "camera": "push-in"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "section": "Austin",
+      "narration": "Now rent. In November twenty twenty-six, the median one-bedroom in Austin cost fifteen hundred thirty dollars a month, according to Zumper. Over a year, that is eighteen thousand three hundred sixty dollars.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Medium shot of Jordan touring a bright one-bedroom apartment, a leasing agent's hand pointing to a window with a view of trees.",
+          "char": false,
+          "cast": [
+            {
+              "id": "jordan",
+              "name_en": "Jordan",
+              "look": "29-year-old with short brown hair, blue hoodie, jeans, friendly open face"
+            }
+          ],
+          "camera": "pan-right"
+        },
+        {
+          "at": 1,
+          "word": "In",
+          "type": "scene",
+          "scene": "Top-down view of a calendar with twelve rent checks fanned out beside a set of apartment keys.",
+          "char": false,
+          "camera": "rise"
+        },
+        {
+          "at": 2,
+          "word": "Over",
+          "type": "scene",
+          "scene": "Close-up of the narrator counting twelve envelopes on a table, tapping the stack with a finger and nodding.",
+          "char": true,
+          "camera": "push-in"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "section": "Austin",
+      "narration": "Then the car. Experian says the average new-car payment in the second quarter of twenty twenty-six was seven hundred sixty-five dollars a month. That is nine thousand one hundred eighty dollars a year.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Wide shot of a car dealership lot at sunset with rows of shiny new cars, Jordan standing in front of a silver sedan holding keys.",
+          "char": false,
+          "cast": [
+            {
+              "id": "jordan",
+              "name_en": "Jordan",
+              "look": "29-year-old with short brown hair, blue hoodie, jeans, friendly open face"
+            }
+          ],
+          "camera": "pan-left"
+        },
+        {
+          "at": 1,
+          "word": "Experian",
+          "type": "scene",
+          "scene": "Close-up of a monthly bill envelope with a small car icon next to a stack of bills being counted out.",
+          "char": false,
+          "camera": "push-in"
+        },
+        {
+          "at": 2,
+          "word": "That",
+          "type": "scene",
+          "scene": "Medium shot of the narrator at the receipt table writing the car line on the tape, a small car toy beside the calculator.",
+          "char": true,
+          "camera": "pull-out"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "section": "Fine print",
+      "narration": "Now the fine print on that loan. The average new-car loan is forty-three thousand six hundred ten dollars at six point three five percent, for almost seventy months. Pay every payment, and you hand over about ninety-five hundred dollars in interest.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Close-up of a loan contract page under a desk lamp, a pen hovering at the signature line, no legible text, tense mood.",
+          "char": false,
+          "camera": "push-in"
+        },
+        {
+          "at": 1,
+          "word": "The",
+          "type": "scene",
+          "scene": "Wide shot of a calendar wall with almost seventy months of boxes ticked off in a long grid stretching across the room.",
+          "char": false,
+          "camera": "pan-right"
+        },
+        {
+          "at": 2,
+          "word": "Pay",
+          "type": "number",
+          "value": 9527,
+          "from": 0,
+          "prefix": "$",
+          "suffix": "",
+          "unit": "",
+          "label": "interest on the average car loan"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "section": "Austin",
+      "narration": "So in Austin, Jordan keeps forty-nine thousand nine hundred sixty-eight dollars after taxes, insurance, rent and the car. That is about forty-one hundred sixty-four dollars a month. Groceries, gas and fun still have to come out of that.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Top-down view of a receipt tape ending in a circled total, with Jordan's hand placing a coffee cup nearby, calm and satisfied.",
+          "char": false,
+          "cast": [
+            {
+              "id": "jordan",
+              "name_en": "Jordan",
+              "look": "29-year-old with short brown hair, blue hoodie, jeans, friendly open face"
+            }
+          ],
+          "camera": "rise"
+        },
+        {
+          "at": 1,
+          "word": "That",
+          "type": "scene",
+          "scene": "Medium shot of the narrator holding a wallet with a modest amount of bills inside, shrugging with an okay expression.",
+          "char": true,
+          "camera": "push-in"
+        },
+        {
+          "at": 2,
+          "word": "Groceries,",
+          "type": "scene",
+          "scene": "Close-up of a supermarket cart with produce and a gas pump handle beside it, the wallet shrinking with each item.",
+          "char": false,
+          "camera": "pan-left"
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "section": "San Francisco",
+      "narration": "Now Jordan flies west to San Francisco. Same job. Same one hundred thousand dollars. The federal and payroll bills are identical. But California adds its own income tax.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Wide shot of a hilly coastal city with a red suspension bridge in morning fog, Jordan rolling a suitcase along a steep sidewalk.",
+          "char": false,
+          "cast": [
+            {
+              "id": "jordan",
+              "name_en": "Jordan",
+              "look": "29-year-old with short brown hair, blue hoodie, jeans, friendly open face"
+            }
+          ],
+          "camera": "pan-right"
+        },
+        {
+          "at": 3,
+          "word": "But",
+          "type": "scene",
+          "scene": "Medium shot of the narrator pointing to a second pay stub with an extra slice cut out of it, one eyebrow raised.",
+          "char": true,
+          "camera": "push-in"
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "section": "San Francisco",
+      "narration": "The newest California brackets I could confirm are from twenty twenty-five. They tax income above seventy-two thousand seven hundred twenty-five dollars at nine point three percent. Jordan's state bill comes to about fifty-two hundred dollars. Twenty twenty-six shifts those lines slightly.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Close-up of a map-shaped pie of coins with a sizable slice being lifted away by a hand, coastal state shape, tense mood.",
+          "char": false,
+          "camera": "push-in"
+        },
+        {
+          "at": 1,
+          "word": "They",
+          "type": "scene",
+          "scene": "Top-down view of a tax table on a clipboard, a finger tracing a row down to a highlighted percentage.",
+          "char": false,
+          "camera": "pan-left"
+        },
+        {
+          "at": 2,
+          "word": "Jordan's",
+          "type": "scene",
+          "scene": "Medium shot of Jordan frowning at a paycheck, a slim stack of bills leaving the envelope, hand over mouth.",
+          "char": false,
+          "cast": [
+            {
+              "id": "jordan",
+              "name_en": "Jordan",
+              "look": "29-year-old with short brown hair, blue hoodie, jeans, friendly open face"
+            }
+          ],
+          "camera": "push-in-left"
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "section": "San Francisco",
+      "narration": "Then the rent. In November twenty twenty-six, a one-bedroom in San Francisco had a median rent of forty-four hundred ten dollars. Times twelve, that is fifty-two thousand nine hundred twenty dollars. About seventy-three percent of Jordan's take-home pay.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Wide shot of a row of colorful narrow row-house apartments on a steep hill, Jordan standing at a doorway holding a key and looking up nervously.",
+          "char": false,
+          "cast": [
+            {
+              "id": "jordan",
+              "name_en": "Jordan",
+              "look": "29-year-old with short brown hair, blue hoodie, jeans, friendly open face"
+            }
+          ],
+          "camera": "rise"
+        },
+        {
+          "at": 1,
+          "word": "Times",
+          "type": "scene",
+          "scene": "Top-down view of twelve large rent envelopes stacked like a tower on a table, much taller than in Austin.",
+          "char": false,
+          "camera": "push-in"
+        },
+        {
+          "at": 2,
+          "word": "About",
+          "type": "scene",
+          "scene": "Close-up of a paycheck envelope where nearly the whole stack of cash is swallowed by a rent envelope, leaving a thin slice.",
+          "char": false,
+          "camera": "push-in-left"
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "section": "The total",
+      "narration": "Now subtract the same car and the same insurance. Jordan is left with ten thousand two hundred dollars a year. That is eight hundred fifty dollars a month, before groceries, gas, a phone, or one night out.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Medium shot of the narrator at the receipt table pulling the tape taut, scanning down to the final line, shocked expression.",
+          "char": true,
+          "camera": "push-in"
+        },
+        {
+          "at": 1,
+          "word": "Jordan",
+          "type": "scene",
+          "scene": "Close-up of a nearly empty wallet with a single small stack of bills, Jordan's wide eyes reflected on a phone screen.",
+          "char": false,
+          "cast": [
+            {
+              "id": "jordan",
+              "name_en": "Jordan",
+              "look": "29-year-old with short brown hair, blue hoodie, jeans, friendly open face"
+            }
+          ],
+          "camera": "push-in"
+        },
+        {
+          "at": 2,
+          "word": "That",
+          "type": "versus",
+          "title": "Left each month",
+          "left": {
+            "icon": "home",
+            "label": "Austin",
+            "value": "$4,164"
+          },
+          "right": {
+            "icon": "building-skyscraper",
+            "label": "San Francisco",
+            "value": "$850"
+          }
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "section": "The context",
+      "narration": "Compare that with the country. The Census Bureau says the median household income was eighty-seven thousand four hundred sixty dollars in twenty twenty-five. And that is a whole household, often with two earners. So six figures is not rich everywhere. It is a price tag for a place.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Wide shot of a busy American suburban neighborhood street with houses, cars and neighbors chatting over a fence, midday.",
+          "char": false,
+          "camera": "pan-left"
+        },
+        {
+          "at": 1,
+          "word": "The",
+          "type": "number",
+          "value": 87460,
+          "from": 0,
+          "prefix": "$",
+          "suffix": "",
+          "unit": "",
+          "label": "median US household income, 2025"
+        },
+        {
+          "at": 2,
+          "word": "And",
+          "type": "scene",
+          "scene": "Medium shot of a couple at a kitchen table each with a laptop and a coffee, sharing a calm smile.",
+          "char": false,
+          "camera": "push-in"
+        },
+        {
+          "at": 3,
+          "word": "So",
+          "type": "scene",
+          "scene": "Medium shot of the narrator holding a price tag shaped like a city skyline, gently smiling and shrugging.",
+          "char": true,
+          "camera": "push-in-left"
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "section": "The rule",
+      "narration": "Here is the rule of thumb. Before you compare salaries, run the receipt. Take the pay, subtract tax, insurance, rent and the car, and keep the last number. My math assumes one single worker, no retirement savings, and no financial advice.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Medium shot of the narrator holding up a long receipt with a circled total at the bottom, calm and friendly, pointing at it.",
+          "char": true,
+          "camera": "push-in"
+        },
+        {
+          "at": 1,
+          "word": "Before",
+          "type": "scene",
+          "scene": "Top-down view of two paychecks side by side with a pencil crossing off lines on a notepad beneath them.",
+          "char": false,
+          "camera": "rise"
+        },
+        {
+          "at": 3,
+          "word": "My",
+          "type": "scene",
+          "scene": "Close-up of a small note card with a checkmark and a calculator, simple friendly mood.",
+          "char": false,
+          "camera": "pull-out"
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "section": "The rule",
+      "narration": "So Jordan picked the city where a hundred thousand actually leaves about fifty thousand. Same salary, nearly forty thousand dollars a year apart. The number on the offer is only the start of the receipt. Subscribe if you like seeing the bill added up.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Wide shot of Jordan at sunset on a balcony in a Texas city, relaxed with a cup of coffee, skyline behind.",
+          "char": false,
+          "cast": [
+            {
+              "id": "jordan",
+              "name_en": "Jordan",
+              "look": "29-year-old with short brown hair, blue hoodie, jeans, friendly open face"
+            }
+          ],
+          "camera": "pull-out"
+        },
+        {
+          "at": 1,
+          "word": "Same",
+          "type": "scene",
+          "scene": "Split-screen style wide shot showing two stacks of cash, one tall and one tiny, side by side on a table, narrator nodding between them.",
+          "char": true,
+          "camera": "pan-right"
+        },
+        {
+          "at": 3,
+          "word": "Subscribe",
+          "type": "scene",
+          "scene": "Close-up of the narrator smiling and waving at the camera, receipt tape draped over one shoulder.",
+          "char": true,
+          "camera": "push-in"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "IRS: tax inflation adjustments for tax year 2026",
+      "url": "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill",
+      "used_for": "2026 standard deduction ($16,100) and single-filer brackets"
+    },
+    {
+      "title": "IRS Topic 751, Social Security and Medicare withholding rates",
+      "url": "https://www.irs.gov/taxtopics/tc751",
+      "used_for": "6.2% Social Security and 1.45% Medicare employee rates"
+    },
+    {
+      "title": "KFF 2026 Employer Health Benefits Survey",
+      "url": "https://www.kff.org/health-costs/report/2026-employer-health-benefits-survey/",
+      "used_for": "Average single premium $9,804, worker contribution $1,672 (released Oct. 22, 2026)"
+    },
+    {
+      "title": "Experian: Average Car Payment",
+      "url": "https://experian.com/blogs/ask-experian/average-car-payment",
+      "used_for": "Q2 2026 new-car payment $765, loan $43,610, 6.35% APR, about 69.5 months"
+    },
+    {
+      "title": "Zumper National Rent Report (November 2026)",
+      "url": "https://www.zumper.com/rent-research/national-rent-report",
+      "used_for": "Median 1-bedroom rent: Austin $1,530, San Francisco $4,410"
+    },
+    {
+      "title": "U.S. Census Bureau: Income in the United States 2025",
+      "url": "https://www.census.gov/library/publications/2026/demo/p60-289.html",
+      "used_for": "Median household income $87,460 in 2025 (released Sept. 15, 2026)"
+    },
+    {
+      "title": "Tax Foundation / TaxAct: California 2025 single-filer brackets",
+      "url": "https://blog.taxact.com/what-is-california-state-income-tax/",
+      "used_for": "California 2025 brackets and $5,706 standard deduction, used to estimate state tax (2026 figures not confirmed)"
+    }
+  ],
+  "shorts": [
+    {
+      "scene_ids": [
+        15,
+        16,
+        17,
+        18
+      ],
+      "hook_narration": "Same one hundred thousand dollars. One city leaves you eight hundred fifty a month.",
+      "hook_text": "$100K LEAVES $850"
+    },
+    {
+      "scene_ids": [
+        6,
+        7,
+        8
+      ],
+      "hook_narration": "A five thousand dollar raise only puts about thirty-five hundred in your pocket.",
+      "hook_text": "YOUR RAISE IS SMALLER"
+    }
+  ],
+  "thumbnail_idea": {
+    "lines": [
+      {
+        "text": "$100K SALARY",
+        "style": "plain"
+      },
+      {
+        "text": "LEAVES $850?",
+        "style": "box_red"
+      }
+    ],
+    "scene": "The narrator holds a long receipt that drops to the floor, mouth open in shock, with a huge stack of cash shrunk to a tiny pile in the lower left; a skyline and a red bridge behind. No written text.",
+    "text": "$100K SALARY LEAVES $850?",
+    "highlight": "$850"
+  }
+}

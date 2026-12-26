@@ -1,0 +1,52 @@
+{
+  "chosen": {
+    "topic": "What a $100,000 salary really buys in America in 2026",
+    "angle": "Follow one $100,000 paycheck from gross to what is left - federal, state and payroll tax, rent, car, groceries, insurance - in two cities, and show why six figures can feel tight. PROOF THIS FORMAT WORKS: honest-math format (Flight Attendants Reveal What They Make and Exactly How They Spend It 695K on an 11K channel). VERIFY WITH CURRENT SOURCES BEFORE USING (use the newest figures; drop any you cannot confirm): 2026 federal income tax brackets and standard deduction (IRS); Social Security and Medicare rates; state income tax for two example states (one with none; e.g. Texas; one high; e.g. California); median rent for a 1-bedroom in two named cities (dated source); average car payment (Experian or Edmunds); average health insurance employee premium (KFF); median household income for context (Census)",
+    "why_now": "new-year salary raises and budgeting",
+    "key_sources": [
+      "https://www.irs.gov/",
+      "https://www.kff.org/"
+    ],
+    "proof": "honest-math format (Flight Attendants Reveal What They Make and Exactly How They Spend It 695K on an 11K channel)",
+    "must_check": [
+      "2026 federal income tax brackets and standard deduction (IRS)",
+      "Social Security and Medicare rates",
+      "state income tax for two example states (one with none",
+      "e.g. Texas",
+      "one high",
+      "e.g. California)",
+      "median rent for a 1-bedroom in two named cities (dated source)",
+      "average car payment (Experian or Edmunds)",
+      "average health insurance employee premium (KFF)",
+      "median household income for context (Census)"
+    ],
+    "risk_notes": "none",
+    "score": "queued",
+    "structure": "the fine print in numbers: one fee or interest rule turned into real dollars"
+  },
+  "candidates": [
+    {
+      "topic": "What a $100,000 salary really buys in America in 2026",
+      "angle": "Follow one $100,000 paycheck from gross to what is left - federal, state and payroll tax, rent, car, groceries, insurance - in two cities, and show why six figures can feel tight. PROOF THIS FORMAT WORKS: honest-math format (Flight Attendants Reveal What They Make and Exactly How They Spend It 695K on an 11K channel). VERIFY WITH CURRENT SOURCES BEFORE USING (use the newest figures; drop any you cannot confirm): 2026 federal income tax brackets and standard deduction (IRS); Social Security and Medicare rates; state income tax for two example states (one with none; e.g. Texas; one high; e.g. California); median rent for a 1-bedroom in two named cities (dated source); average car payment (Experian or Edmunds); average health insurance employee premium (KFF); median household income for context (Census)",
+      "why_now": "new-year salary raises and budgeting",
+      "key_sources": [
+        "https://www.irs.gov/",
+        "https://www.kff.org/"
+      ],
+      "proof": "honest-math format (Flight Attendants Reveal What They Make and Exactly How They Spend It 695K on an 11K channel)",
+      "must_check": [
+        "2026 federal income tax brackets and standard deduction (IRS)",
+        "Social Security and Medicare rates",
+        "state income tax for two example states (one with none",
+        "e.g. Texas",
+        "one high",
+        "e.g. California)",
+        "median rent for a 1-bedroom in two named cities (dated source)",
+        "average car payment (Experian or Edmunds)",
+        "average health insurance employee premium (KFF)",
+        "median household income for context (Census)"
+      ],
+      "risk_notes": "none"
+    }
+  ]
+}

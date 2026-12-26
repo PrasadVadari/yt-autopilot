@@ -1,0 +1,581 @@
+{
+  "voice": "af_heart",
+  "total_seconds": 252.59,
+  "scenes": [
+    {
+      "wav": "scene_001.wav",
+      "duration": 8.443,
+      "sentences": [
+        {
+          "text": "Dana's thousand-dollar swipe earned fifteen dollars back, and she didn't pay it.",
+          "start": 0.0,
+          "end": 4.212
+        },
+        {
+          "text": "So who did?",
+          "start": 4.472,
+          "end": 5.271
+        },
+        {
+          "text": "Stay to the end and you'll see exactly who.",
+          "start": 5.635,
+          "end": 8.023
+        }
+      ],
+      "id": 1
+    },
+    {
+      "wav": "scene_002.wav",
+      "duration": 9.141,
+      "sentences": [
+        {
+          "text": "Meet Dana.",
+          "start": 0.0,
+          "end": 0.83
+        },
+        {
+          "text": "She pays her card off in full every month, so she never pays interest.",
+          "start": 1.09,
+          "end": 5.063
+        },
+        {
+          "text": "She feels smart.",
+          "start": 5.323,
+          "end": 6.378
+        },
+        {
+          "text": "But here's the catch: someone is paying.",
+          "start": 6.638,
+          "end": 8.721
+        }
+      ],
+      "id": 2
+    },
+    {
+      "wav": "scene_003.wav",
+      "duration": 8.916,
+      "sentences": [
+        {
+          "text": "If Dana pays no interest, where does her fifteen dollars come from?",
+          "start": 0.0,
+          "end": 3.561
+        },
+        {
+          "text": "If you own a rewards card, it touches your wallet too.",
+          "start": 3.925,
+          "end": 6.929
+        },
+        {
+          "text": "Let's add up the receipt.",
+          "start": 7.189,
+          "end": 8.496
+        }
+      ],
+      "id": 3
+    },
+    {
+      "wav": "scene_004.wav",
+      "duration": 12.651,
+      "sentences": [
+        {
+          "text": "Line one on the receipt.",
+          "start": 0.0,
+          "end": 1.404
+        },
+        {
+          "text": "When Dana swipes, Sam's shop does not get the full thousand dollars.",
+          "start": 1.664,
+          "end": 5.584
+        },
+        {
+          "text": "It pays a fee called interchange.",
+          "start": 5.844,
+          "end": 7.729
+        },
+        {
+          "text": "Think of it as a toll on every card payment, and Sam pays it, not Dana.",
+          "start": 7.989,
+          "end": 12.231
+        }
+      ],
+      "id": 4
+    },
+    {
+      "wav": "scene_005.wav",
+      "duration": 12.561,
+      "sentences": [
+        {
+          "text": "How big is the toll?",
+          "start": 0.0,
+          "end": 1.181
+        },
+        {
+          "text": "Say Sam, the shop owner, pays two and a half percent on this sale.",
+          "start": 1.545,
+          "end": 5.12
+        },
+        {
+          "text": "That's a round example, since real rates vary by card and store.",
+          "start": 5.38,
+          "end": 9.028
+        },
+        {
+          "text": "On a thousand dollars, that is twenty-five dollars.",
+          "start": 9.288,
+          "end": 12.141
+        }
+      ],
+      "id": 5
+    },
+    {
+      "wav": "scene_006.wav",
+      "duration": 12.746,
+      "sentences": [
+        {
+          "text": "So Sam gets nine hundred seventy-five dollars, not a thousand.",
+          "start": 0.0,
+          "end": 3.872
+        },
+        {
+          "text": "Dana never sees that twenty-five dollars, and Sam winces every time.",
+          "start": 4.132,
+          "end": 8.261
+        },
+        {
+          "text": "It is taken before the money reaches the shop.",
+          "start": 8.521,
+          "end": 11.104
+        },
+        {
+          "text": "That's line one.",
+          "start": 11.364,
+          "end": 12.326
+        }
+      ],
+      "id": 6
+    },
+    {
+      "wav": "scene_007.wav",
+      "duration": 9.669,
+      "sentences": [
+        {
+          "text": "So where does the twenty-five dollars go?",
+          "start": 0.0,
+          "end": 1.947
+        },
+        {
+          "text": "Most of it goes to the bank that issued Dana's card.",
+          "start": 2.311,
+          "end": 5.186
+        },
+        {
+          "text": "A smaller slice goes to the card network and the payment processor.",
+          "start": 5.446,
+          "end": 9.249
+        }
+      ],
+      "id": 7
+    },
+    {
+      "wav": "scene_008.wav",
+      "duration": 15.038,
+      "sentences": [
+        {
+          "text": "Does that really add up?",
+          "start": 0.0,
+          "end": 1.225
+        },
+        {
+          "text": "It does.",
+          "start": 1.589,
+          "end": 2.267
+        },
+        {
+          "text": "The St.",
+          "start": 2.527,
+          "end": 3.192
+        },
+        {
+          "text": "Louis Fed reported that U.S.",
+          "start": 3.452,
+          "end": 5.433
+        },
+        {
+          "text": "banks took in nearly sixty-six billion dollars in interchange fees in twenty twenty-five.",
+          "start": 5.693,
+          "end": 11.139
+        },
+        {
+          "text": "That is about eleven percent of their noninterest income.",
+          "start": 11.399,
+          "end": 14.618
+        }
+      ],
+      "id": 8
+    },
+    {
+      "wav": "scene_009.wav",
+      "duration": 11.412,
+      "sentences": [
+        {
+          "text": "Now back to Dana's fifteen dollars.",
+          "start": 0.0,
+          "end": 2.018
+        },
+        {
+          "text": "Suppose her card gives one and a half percent back.",
+          "start": 2.278,
+          "end": 5.105
+        },
+        {
+          "text": "That is fifteen dollars, paid out of the fee.",
+          "start": 5.365,
+          "end": 7.68
+        },
+        {
+          "text": "Rewards come straight out of the toll.",
+          "start": 7.94,
+          "end": 9.715
+        },
+        {
+          "text": "Hold that thought.",
+          "start": 9.975,
+          "end": 10.992
+        }
+      ],
+      "id": 9
+    },
+    {
+      "wav": "scene_010.wav",
+      "duration": 10.662,
+      "sentences": [
+        {
+          "text": "Here is the first surprise.",
+          "start": 0.0,
+          "end": 1.469
+        },
+        {
+          "text": "Dana's cash back is not a gift from the bank.",
+          "start": 1.729,
+          "end": 4.184
+        },
+        {
+          "text": "It is a slice of the shop's twenty-five dollars.",
+          "start": 4.444,
+          "end": 6.91
+        },
+        {
+          "text": "The bank is just passing it along, and Dana's jaw drops.",
+          "start": 7.17,
+          "end": 10.242
+        }
+      ],
+      "id": 10
+    },
+    {
+      "wav": "scene_011.wav",
+      "duration": 12.768,
+      "sentences": [
+        {
+          "text": "What about the other ten dollars?",
+          "start": 0.0,
+          "end": 1.486
+        },
+        {
+          "text": "In this example, the bank uses it for fraud losses, customer service, and running the card system.",
+          "start": 1.849,
+          "end": 7.592
+        },
+        {
+          "text": "Whatever is left is profit.",
+          "start": 7.852,
+          "end": 9.496
+        },
+        {
+          "text": "Nobody in this chain is giving anything away.",
+          "start": 9.756,
+          "end": 12.348
+        }
+      ],
+      "id": 11
+    },
+    {
+      "wav": "scene_012.wav",
+      "duration": 10.812,
+      "sentences": [
+        {
+          "text": "But Sam may not eat that twenty-five dollars forever.",
+          "start": 0.0,
+          "end": 2.771
+        },
+        {
+          "text": "He does the math, and he does not like it.",
+          "start": 3.031,
+          "end": 5.142
+        },
+        {
+          "text": "A shop owner with thin margins has to put the cost somewhere.",
+          "start": 5.402,
+          "end": 8.856
+        },
+        {
+          "text": "Where do you think it ends up?",
+          "start": 9.116,
+          "end": 10.392
+        }
+      ],
+      "id": 12
+    },
+    {
+      "wav": "scene_013.wav",
+      "duration": 14.118,
+      "sentences": [
+        {
+          "text": "Likely in prices.",
+          "start": 0.0,
+          "end": 1.22
+        },
+        {
+          "text": "Most shops post one price for everyone, whether they pay with a credit card, cash, or debit.",
+          "start": 1.48,
+          "end": 7.07
+        },
+        {
+          "text": "Think about that: the sofa costs the same for all.",
+          "start": 7.33,
+          "end": 10.057
+        },
+        {
+          "text": "So the cost of rewards can get spread across all customers.",
+          "start": 10.317,
+          "end": 13.698
+        }
+      ],
+      "id": 13
+    },
+    {
+      "wav": "scene_014.wav",
+      "duration": 13.44,
+      "sentences": [
+        {
+          "text": "So a cash shopper may be helping fund Dana's cash back.",
+          "start": 0.0,
+          "end": 3.157
+        },
+        {
+          "text": "Debit costs shops far less.",
+          "start": 3.417,
+          "end": 5.101
+        },
+        {
+          "text": "The Federal Reserve says the average debit fee in twenty twenty-four was thirty-four cents, about seventy-three hundredths of a percent.",
+          "start": 5.361,
+          "end": 13.02
+        }
+      ],
+      "id": 14
+    },
+    {
+      "wav": "scene_015.wav",
+      "duration": 13.285,
+      "sentences": [
+        {
+          "text": "Now the second surprise.",
+          "start": 0.0,
+          "end": 1.405
+        },
+        {
+          "text": "Shops are not the only ones paying.",
+          "start": 1.665,
+          "end": 3.411
+        },
+        {
+          "text": "Banks also earn interest from people who carry a balance.",
+          "start": 3.671,
+          "end": 6.666
+        },
+        {
+          "text": "So who really gets the better deal?",
+          "start": 6.926,
+          "end": 8.624
+        },
+        {
+          "text": "Let's see how it splits between people who pay in full and people who don't.",
+          "start": 8.988,
+          "end": 12.865
+        }
+      ],
+      "id": 15
+    },
+    {
+      "wav": "scene_016.wav",
+      "duration": 16.085,
+      "sentences": [
+        {
+          "text": "A twenty twenty-three CFPB report covered twenty twenty-two.",
+          "start": 0.0,
+          "end": 4.095
+        },
+        {
+          "text": "Card companies charged about one hundred thirty billion dollars in interest and fees.",
+          "start": 4.355,
+          "end": 9.453
+        },
+        {
+          "text": "People who pay in full, called transactors, paid just six percent.",
+          "start": 9.713,
+          "end": 13.631
+        },
+        {
+          "text": "Six.",
+          "start": 13.891,
+          "end": 14.5
+        },
+        {
+          "text": "Out of a hundred.",
+          "start": 14.76,
+          "end": 15.665
+        }
+      ],
+      "id": 16
+    },
+    {
+      "wav": "scene_017.wav",
+      "duration": 14.879,
+      "sentences": [
+        {
+          "text": "But here's the catch.",
+          "start": 0.0,
+          "end": 1.094
+        },
+        {
+          "text": "At major card companies, those same people earned seventy-three percent of rewards.",
+          "start": 1.354,
+          "end": 6.162
+        },
+        {
+          "text": "Balance carriers paid ninety-four percent of interest and fees, yet earned only twenty-seven percent of rewards.",
+          "start": 6.422,
+          "end": 12.704
+        },
+        {
+          "text": "That is the hidden transfer.",
+          "start": 12.964,
+          "end": 14.459
+        }
+      ],
+      "id": 17
+    },
+    {
+      "wav": "scene_018.wav",
+      "duration": 13.266,
+      "sentences": [
+        {
+          "text": "Now add up Dana's receipt.",
+          "start": 0.0,
+          "end": 1.595
+        },
+        {
+          "text": "She paid one thousand dollars and got fifteen back.",
+          "start": 1.855,
+          "end": 4.798
+        },
+        {
+          "text": "Her cost looks like nine hundred eighty-five.",
+          "start": 5.058,
+          "end": 7.48
+        },
+        {
+          "text": "Looks like a win, right?",
+          "start": 7.74,
+          "end": 8.931
+        },
+        {
+          "text": "But others helped cover that fifteen, through prices and interest.",
+          "start": 9.295,
+          "end": 12.846
+        }
+      ],
+      "id": 18
+    },
+    {
+      "wav": "scene_019.wav",
+      "duration": 12.273,
+      "sentences": [
+        {
+          "text": "So who paid?",
+          "start": 0.0,
+          "end": 0.829
+        },
+        {
+          "text": "The shop paid the fee.",
+          "start": 1.193,
+          "end": 2.467
+        },
+        {
+          "text": "Shoppers across the store may pay through prices.",
+          "start": 2.727,
+          "end": 5.317
+        },
+        {
+          "text": "Cardholders who carry balances pay through interest.",
+          "start": 5.577,
+          "end": 8.583
+        },
+        {
+          "text": "Dana's free money was never free.",
+          "start": 8.843,
+          "end": 10.816
+        },
+        {
+          "text": "It was shared.",
+          "start": 11.076,
+          "end": 11.853
+        }
+      ],
+      "id": 19
+    },
+    {
+      "wav": "scene_020.wav",
+      "duration": 20.428,
+      "sentences": [
+        {
+          "text": "Remember our question?",
+          "start": 0.0,
+          "end": 1.167
+        },
+        {
+          "text": "Who paid Dana's fifteen dollars?",
+          "start": 1.531,
+          "end": 3.325
+        },
+        {
+          "text": "Not Dana.",
+          "start": 3.689,
+          "end": 4.453
+        },
+        {
+          "text": "Here is the takeaway: rewards always cost someone.",
+          "start": 4.713,
+          "end": 7.7
+        },
+        {
+          "text": "In the CFPB's data, people who pay in full gained the most, and people who carry balances paid the most.",
+          "start": 7.96,
+          "end": 14.526
+        },
+        {
+          "text": "This is not financial advice.",
+          "start": 14.786,
+          "end": 16.502
+        },
+        {
+          "text": "If this receipt surprised you, subscribe for the next one.",
+          "start": 16.762,
+          "end": 20.008
+        }
+      ],
+      "id": 20
+    }
+  ]
+}

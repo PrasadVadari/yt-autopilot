@@ -1,0 +1,11 @@
+{
+  "issues_found": [
+    "Checked the three sources by search: the CFPB 2022 figures, the St. Louis Fed 2025 interchange figures and the Fed 2024 debit fee figures all hold. A newer CFPB report (December 2025) exists, but I could not confirm an updated rewards split, so the 2022 data stays and is dated.",
+    "Scene 16 and 17: the CFPB data is from 2022, so both scenes now say so in narration and on screen. They also say the rewards share is for major issuers, as the CFPB reported.",
+    "Scene 14: the board compare used 0.73% while the narration only said 34 cents. The narration now states both. A broken self-pointing flow was removed.",
+    "Scene 20: 'Never carry a balance to chase points' and 'only a win if' read like advice. Replaced with a neutral takeaway and kept the disclaimer.",
+    "Scenes 12, 13 and 19: the claim that fees raise prices was stated as fact. It is now hedged as likely or may, since the sources do not prove it.",
+    "Scene 9 and 11: the $15 reward and $10 remainder are marked as an example.",
+    "Voice: trimmed filler and tightened a few robotic lines. All sentences are 20 words or fewer. Title and thumbnail are still true today."
+  ]
+}

@@ -1,0 +1,158 @@
+{
+  "chosen": {
+    "topic": "How credit card companies make money when you pay in full",
+    "angle": "Walk through one $1,000 swipe: the roughly 2–3% interchange the merchant pays, how rewards are funded, and who actually covers them, using a receipt-style breakdown.",
+    "why_now": "A 395k-view video from a 713-sub channel shows the demand is large. Credit card fees and rewards are in the news.",
+    "demand": 5,
+    "competition_gap": 3,
+    "data_availability": 4,
+    "evergreen": 5,
+    "advertiser_value": 5,
+    "risk_notes": "Do not recommend specific cards. Describe interchange as a range and cite the Fed and CFPB.",
+    "key_sources": [
+      "https://files.consumerfinance.gov/f/documents/cfpb_consumer-credit-card-market-report_2025-12.pdf",
+      "https://www.federalreserve.gov/paymentsystems/regii-average-interchange-fee.htm"
+    ],
+    "score": 4.4,
+    "structure": "the full receipt: one purchase, every hidden line item added up to the real total"
+  },
+  "candidates": [
+    {
+      "topic": "How credit card companies make money when you pay in full",
+      "angle": "Walk through one $1,000 swipe: the roughly 2–3% interchange the merchant pays, how rewards are funded, and who actually covers them, using a receipt-style breakdown.",
+      "why_now": "A 395k-view video from a 713-sub channel shows the demand is large. Credit card fees and rewards are in the news.",
+      "demand": 5,
+      "competition_gap": 3,
+      "data_availability": 4,
+      "evergreen": 5,
+      "advertiser_value": 5,
+      "risk_notes": "Do not recommend specific cards. Describe interchange as a range and cite the Fed and CFPB.",
+      "key_sources": [
+        "https://files.consumerfinance.gov/f/documents/cfpb_consumer-credit-card-market-report_2025-12.pdf",
+        "https://www.federalreserve.gov/paymentsystems/regii-average-interchange-fee.htm"
+      ],
+      "score": 4.4,
+      "structure": "the full receipt: one purchase, every hidden line item added up to the real total"
+    },
+    {
+      "topic": "What a 19.7% credit card APR costs you on a $3,000 balance",
+      "angle": "Show the month-by-month math of minimum payments versus fixed payments, with the average APR and the grace period explained line by line.",
+      "why_now": "The average APR is about 19.7%. Rate-cap proposals and rising premium-card annual fees are in the news.",
+      "demand": 4,
+      "competition_gap": 3,
+      "data_availability": 5,
+      "evergreen": 5,
+      "advertiser_value": 5,
+      "risk_notes": "Stay with explanation and do not advise on products. Note that the January 2026 10% cap proposal was not enacted.",
+      "key_sources": [
+        "https://www.bankrate.com/credit-cards/advice/current-interest-rates/",
+        "https://www.everycrsreport.com/files/2026-11-16_R49517_01d830767a0145a35cf709ec3caeefd16120d412.html"
+      ]
+    },
+    {
+      "topic": "The real annual cost of owning an EV vs a gas car in the US",
+      "angle": "Use a receipt-style, per-mile breakdown that includes charging costs, insurance, depreciation and tax-credit changes, with all inputs from public datasets.",
+      "why_now": "A 216k-view short on EV ownership cost shows the demand. Electricity prices are rising and the federal EV credit has ended.",
+      "demand": 5,
+      "competition_gap": 3,
+      "data_availability": 4,
+      "evergreen": 4,
+      "advertiser_value": 4,
+      "risk_notes": "Figures vary by state and model. State the assumptions clearly and avoid political framing of the credit changes.",
+      "key_sources": [
+        "https://afdc.energy.gov/",
+        "https://www.eia.gov/electricity/monthly/"
+      ]
+    },
+    {
+      "topic": "Streamflation: what your streaming subscriptions really cost per hour watched",
+      "angle": "Total all of a typical household's services and divide by hours watched, then compare with 2019 prices and with CPI.",
+      "why_now": "Streaming prices rose about 19.5% in 2025 and hikes continued in 2026. The holiday season is when people audit subscriptions.",
+      "demand": 4,
+      "competition_gap": 4,
+      "data_availability": 4,
+      "evergreen": 3,
+      "advertiser_value": 3,
+      "risk_notes": "Price lists change often, so verify them on the publish date. Treat the 19.5% figure as coming from a BLS-based analysis.",
+      "key_sources": [
+        "https://www.nerdwallet.com/finance/news/tv-streaming-costs-2026",
+        "https://www.bls.gov/cpi/"
+      ]
+    },
+    {
+      "topic": "Why your electric bill keeps rising: the math of a kWh",
+      "angle": "Break one real bill into generation, delivery and fees, then show how data-center demand and rate cases feed into it.",
+      "why_now": "The EIA projects residential prices about 4.2% higher than in 2025, and winter bills are arriving.",
+      "demand": 4,
+      "competition_gap": 4,
+      "data_availability": 5,
+      "evergreen": 4,
+      "advertiser_value": 3,
+      "risk_notes": "Avoid blaming particular politicians or policies. State rates vary a lot, so use national EIA figures and one or two example states.",
+      "key_sources": [
+        "https://www.eia.gov/outlooks/steo/",
+        "https://www.eia.gov/electricity/monthly/"
+      ]
+    },
+    {
+      "topic": "Car insurance: where your premium dollar goes",
+      "angle": "Take an average premium and split it into claims, repair costs, fees and profit, using NAIC and BLS data on why rates rose.",
+      "why_now": "Premiums are still rising in many states even though the increases are slowing, and renewal notices arrive year-round.",
+      "demand": 4,
+      "competition_gap": 4,
+      "data_availability": 4,
+      "evergreen": 4,
+      "advertiser_value": 5,
+      "risk_notes": "Do not recommend insurers. Premiums are state-specific, so use cautious wording on regional averages.",
+      "key_sources": [
+        "https://content.naic.org/",
+        "https://www.bls.gov/cpi/"
+      ]
+    },
+    {
+      "topic": "The true cost of a 'free' or 0% APR car deal",
+      "angle": "Compare a 0% financing offer with the cash rebate you give up, using a worked example with real loan math.",
+      "why_now": "A 229k-view short on 'free' cars shows the demand. Year-end dealer promotions run through December.",
+      "demand": 4,
+      "competition_gap": 3,
+      "data_availability": 4,
+      "evergreen": 4,
+      "advertiser_value": 5,
+      "risk_notes": "Use a clearly labeled hypothetical example. Keep it to explaining the math and do not tell viewers to buy.",
+      "key_sources": [
+        "https://www.consumerfinance.gov/consumer-tools/auto-loans/",
+        "https://www.federalreserve.gov/releases/g19/current/"
+      ]
+    },
+    {
+      "topic": "7 bills that quietly went up this year, with the receipt math",
+      "angle": "Build one household's monthly bill list and add up exactly how much more it costs than a year ago, using CPI components.",
+      "why_now": "Roundups of bills that quietly increased in 2026 are circulating, and people review budgets before the new year.",
+      "demand": 4,
+      "competition_gap": 3,
+      "data_availability": 5,
+      "evergreen": 3,
+      "advertiser_value": 4,
+      "risk_notes": "Use BLS CPI categories and avoid unsourced blog claims. Avoid political commentary on inflation.",
+      "key_sources": [
+        "https://www.bls.gov/cpi/",
+        "https://money.com/things-getting-more-expensive-2026/"
+      ]
+    },
+    {
+      "topic": "AI subscriptions at $20 vs $200 a month: who actually breaks even",
+      "angle": "Use a break-even calculation based on hours saved at different hourly wages, with published plan prices and a plain-English view of the costs.",
+      "why_now": "The 'I did the math' AI-subscription videos, at 103k and 66k views, show steady demand. Many people are choosing subscriptions for the new year.",
+      "demand": 4,
+      "competition_gap": 3,
+      "data_availability": 3,
+      "evergreen": 2,
+      "advertiser_value": 3,
+      "risk_notes": "Plan prices change often, so check them at publish. Keep the framing neutral and avoid ranking vendors.",
+      "key_sources": [
+        "https://www.bls.gov/oes/",
+        "https://openai.com/chatgpt/pricing/"
+      ]
+    }
+  ]
+}

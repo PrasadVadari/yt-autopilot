@@ -1,0 +1,5457 @@
+{
+  "voice": "gemini:Aoede",
+  "total_seconds": 347.68,
+  "scenes": [
+    {
+      "wav": "scene_001.wav",
+      "duration": 11.813,
+      "sentences": [
+        {
+          "text": "This twenty-five hundred dollar puppy could cost Maya thirty-one thousand dollars.",
+          "start": 0.0,
+          "end": 4.5
+        },
+        {
+          "text": "It's Christmas Eve, the breeder is holding the puppy until midnight, and she's about to say yes.",
+          "start": 4.76,
+          "end": 9.777
+        },
+        {
+          "text": "Could your wallet handle that?",
+          "start": 10.037,
+          "end": 11.213
+        }
+      ],
+      "id": 1,
+      "words": [
+        {
+          "w": "This",
+          "s": 0.0,
+          "e": 0.24
+        },
+        {
+          "w": "$2",
+          "s": 0.24,
+          "e": 0.72
+        },
+        {
+          "w": ",500",
+          "s": 0.72,
+          "e": 1.52
+        },
+        {
+          "w": "puppy",
+          "s": 1.52,
+          "e": 2.16
+        },
+        {
+          "w": "could",
+          "s": 2.16,
+          "e": 2.78
+        },
+        {
+          "w": "cost",
+          "s": 2.78,
+          "e": 3.08
+        },
+        {
+          "w": "Maya",
+          "s": 3.08,
+          "e": 3.36
+        },
+        {
+          "w": "31.",
+          "s": 3.36,
+          "e": 4.24
+        },
+        {
+          "w": "It's",
+          "s": 4.5,
+          "e": 4.88
+        },
+        {
+          "w": "Christmas",
+          "s": 4.88,
+          "e": 5.1
+        },
+        {
+          "w": "Eve.",
+          "s": 5.1,
+          "e": 5.44
+        },
+        {
+          "w": "The",
+          "s": 6.28,
+          "e": 6.34
+        },
+        {
+          "w": "breeder",
+          "s": 6.34,
+          "e": 6.62
+        },
+        {
+          "w": "is",
+          "s": 6.62,
+          "e": 6.78
+        },
+        {
+          "w": "holding",
+          "s": 6.78,
+          "e": 7.0
+        },
+        {
+          "w": "the",
+          "s": 7.0,
+          "e": 7.16
+        },
+        {
+          "w": "puppy",
+          "s": 7.16,
+          "e": 7.32
+        },
+        {
+          "w": "until",
+          "s": 7.32,
+          "e": 7.66
+        },
+        {
+          "w": "midnight,",
+          "s": 7.66,
+          "e": 7.88
+        },
+        {
+          "w": "and",
+          "s": 8.64,
+          "e": 8.72
+        },
+        {
+          "w": "she's",
+          "s": 8.72,
+          "e": 8.92
+        },
+        {
+          "w": "about",
+          "s": 8.92,
+          "e": 9.06
+        },
+        {
+          "w": "to",
+          "s": 9.06,
+          "e": 9.2
+        },
+        {
+          "w": "say",
+          "s": 9.2,
+          "e": 9.34
+        },
+        {
+          "w": "yes.",
+          "s": 9.34,
+          "e": 9.6
+        },
+        {
+          "w": "Could",
+          "s": 10.12,
+          "e": 10.16
+        },
+        {
+          "w": "your",
+          "s": 10.16,
+          "e": 10.28
+        },
+        {
+          "w": "wallet",
+          "s": 10.28,
+          "e": 10.48
+        },
+        {
+          "w": "handle",
+          "s": 10.48,
+          "e": 10.82
+        },
+        {
+          "w": "that?",
+          "s": 10.82,
+          "e": 11.06
+        }
+      ]
+    },
+    {
+      "wav": "scene_002.wav",
+      "duration": 15.964,
+      "sentences": [
+        {
+          "text": "Then Jordan asks from the kitchen, would adopting really save money?",
+          "start": 0.0,
+          "end": 3.971
+        },
+        {
+          "text": "Maya's breeder puppy costs twenty-five hundred dollars.",
+          "start": 4.335,
+          "end": 6.644
+        },
+        {
+          "text": "The dog they met at the shelter last weekend costs two hundred.",
+          "start": 6.904,
+          "end": 10.044
+        },
+        {
+          "text": "Jordan isn't so sure that settles it, because a dog keeps sending bills long after you bring it home.",
+          "start": 10.304,
+          "end": 15.364
+        }
+      ],
+      "id": 2,
+      "words": [
+        {
+          "w": "Then",
+          "s": 0.0,
+          "e": 0.18
+        },
+        {
+          "w": "Jordan",
+          "s": 0.18,
+          "e": 0.38
+        },
+        {
+          "w": "asks",
+          "s": 0.38,
+          "e": 0.7
+        },
+        {
+          "w": "from",
+          "s": 0.7,
+          "e": 0.98
+        },
+        {
+          "w": "the",
+          "s": 0.98,
+          "e": 1.1
+        },
+        {
+          "w": "kitchen,",
+          "s": 1.1,
+          "e": 1.28
+        },
+        {
+          "w": "what",
+          "s": 2.0,
+          "e": 2.16
+        },
+        {
+          "w": "adopting",
+          "s": 2.16,
+          "e": 2.82
+        },
+        {
+          "w": "really",
+          "s": 2.82,
+          "e": 3.12
+        },
+        {
+          "w": "save",
+          "s": 3.12,
+          "e": 3.54
+        },
+        {
+          "w": "money?",
+          "s": 3.54,
+          "e": 3.82
+        },
+        {
+          "w": "Maya's",
+          "s": 4.52,
+          "e": 4.68
+        },
+        {
+          "w": "breeder",
+          "s": 4.68,
+          "e": 4.96
+        },
+        {
+          "w": "puppy",
+          "s": 4.96,
+          "e": 5.14
+        },
+        {
+          "w": "costs",
+          "s": 5.14,
+          "e": 5.5
+        },
+        {
+          "w": "2",
+          "s": 5.5,
+          "e": 6.0
+        },
+        {
+          "w": ",500.",
+          "s": 6.0,
+          "e": 6.36
+        },
+        {
+          "w": "The",
+          "s": 6.84,
+          "e": 7.34
+        },
+        {
+          "w": "dog",
+          "s": 7.34,
+          "e": 7.52
+        },
+        {
+          "w": "they",
+          "s": 7.52,
+          "e": 7.64
+        },
+        {
+          "w": "met",
+          "s": 7.64,
+          "e": 7.76
+        },
+        {
+          "w": "at",
+          "s": 7.76,
+          "e": 7.9
+        },
+        {
+          "w": "the",
+          "s": 7.9,
+          "e": 7.96
+        },
+        {
+          "w": "shelter",
+          "s": 7.96,
+          "e": 8.18
+        },
+        {
+          "w": "last",
+          "s": 8.18,
+          "e": 8.54
+        },
+        {
+          "w": "weekend",
+          "s": 8.54,
+          "e": 8.82
+        },
+        {
+          "w": "costs",
+          "s": 8.82,
+          "e": 9.22
+        },
+        {
+          "w": "200.",
+          "s": 9.22,
+          "e": 9.76
+        },
+        {
+          "w": "Jordan",
+          "s": 10.44,
+          "e": 10.44
+        },
+        {
+          "w": "isn't",
+          "s": 10.44,
+          "e": 10.92
+        },
+        {
+          "w": "so",
+          "s": 10.92,
+          "e": 11.12
+        },
+        {
+          "w": "sure",
+          "s": 11.12,
+          "e": 11.28
+        },
+        {
+          "w": "that",
+          "s": 11.28,
+          "e": 11.46
+        },
+        {
+          "w": "settles",
+          "s": 11.46,
+          "e": 11.78
+        },
+        {
+          "w": "it",
+          "s": 11.78,
+          "e": 11.96
+        },
+        {
+          "w": "because",
+          "s": 11.96,
+          "e": 12.28
+        },
+        {
+          "w": "a",
+          "s": 12.28,
+          "e": 12.88
+        },
+        {
+          "w": "dog",
+          "s": 12.88,
+          "e": 13.06
+        },
+        {
+          "w": "keeps",
+          "s": 13.06,
+          "e": 13.26
+        },
+        {
+          "w": "sending",
+          "s": 13.26,
+          "e": 13.66
+        },
+        {
+          "w": "bills",
+          "s": 13.66,
+          "e": 13.9
+        },
+        {
+          "w": "long",
+          "s": 13.9,
+          "e": 14.22
+        },
+        {
+          "w": "after",
+          "s": 14.22,
+          "e": 14.64
+        },
+        {
+          "w": "you",
+          "s": 14.64,
+          "e": 14.74
+        },
+        {
+          "w": "bring",
+          "s": 14.74,
+          "e": 14.88
+        },
+        {
+          "w": "it",
+          "s": 14.88,
+          "e": 15.0
+        },
+        {
+          "w": "home.",
+          "s": 15.0,
+          "e": 15.18
+        }
+      ]
+    },
+    {
+      "wav": "scene_003.wav",
+      "duration": 13.962,
+      "sentences": [
+        {
+          "text": "So they're going to write out the whole receipt, one line at a time.",
+          "start": 0.0,
+          "end": 3.005
+        },
+        {
+          "text": "By the end, you'll see each dog's cost per day.",
+          "start": 3.265,
+          "end": 5.856
+        },
+        {
+          "text": "Here's one surprise now.",
+          "start": 6.116,
+          "end": 7.391
+        },
+        {
+          "text": "The price is only about eight percent of the puppy's bill.",
+          "start": 7.651,
+          "end": 10.489
+        },
+        {
+          "text": "The other ninety-two percent shows up later, quietly.",
+          "start": 10.749,
+          "end": 13.362
+        }
+      ],
+      "id": 3,
+      "words": [
+        {
+          "w": "So",
+          "s": 0.0,
+          "e": 0.16
+        },
+        {
+          "w": "they're",
+          "s": 0.16,
+          "e": 0.48
+        },
+        {
+          "w": "going",
+          "s": 0.48,
+          "e": 0.66
+        },
+        {
+          "w": "to",
+          "s": 0.66,
+          "e": 0.76
+        },
+        {
+          "w": "write",
+          "s": 0.76,
+          "e": 0.84
+        },
+        {
+          "w": "out",
+          "s": 0.84,
+          "e": 0.98
+        },
+        {
+          "w": "the",
+          "s": 0.98,
+          "e": 1.1
+        },
+        {
+          "w": "whole",
+          "s": 1.1,
+          "e": 1.2
+        },
+        {
+          "w": "receipt,",
+          "s": 1.2,
+          "e": 1.5
+        },
+        {
+          "w": "one",
+          "s": 2.0,
+          "e": 2.06
+        },
+        {
+          "w": "line",
+          "s": 2.06,
+          "e": 2.34
+        },
+        {
+          "w": "at",
+          "s": 2.34,
+          "e": 2.54
+        },
+        {
+          "w": "a",
+          "s": 2.54,
+          "e": 2.56
+        },
+        {
+          "w": "time.",
+          "s": 2.56,
+          "e": 2.82
+        },
+        {
+          "w": "By",
+          "s": 3.28,
+          "e": 3.34
+        },
+        {
+          "w": "the",
+          "s": 3.34,
+          "e": 3.48
+        },
+        {
+          "w": "end,",
+          "s": 3.48,
+          "e": 3.66
+        },
+        {
+          "w": "you'll",
+          "s": 3.76,
+          "e": 3.98
+        },
+        {
+          "w": "see",
+          "s": 3.98,
+          "e": 4.14
+        },
+        {
+          "w": "each",
+          "s": 4.14,
+          "e": 4.4
+        },
+        {
+          "w": "dog's",
+          "s": 4.4,
+          "e": 4.78
+        },
+        {
+          "w": "cost",
+          "s": 4.78,
+          "e": 5.06
+        },
+        {
+          "w": "per",
+          "s": 5.06,
+          "e": 5.36
+        },
+        {
+          "w": "day.",
+          "s": 5.36,
+          "e": 5.66
+        },
+        {
+          "w": "Here's",
+          "s": 6.14,
+          "e": 6.42
+        },
+        {
+          "w": "one",
+          "s": 6.42,
+          "e": 6.58
+        },
+        {
+          "w": "surprise",
+          "s": 6.58,
+          "e": 6.8
+        },
+        {
+          "w": "now.",
+          "s": 6.8,
+          "e": 7.2
+        },
+        {
+          "w": "The",
+          "s": 7.68,
+          "e": 7.72
+        },
+        {
+          "w": "price",
+          "s": 7.72,
+          "e": 7.98
+        },
+        {
+          "w": "is",
+          "s": 7.98,
+          "e": 8.24
+        },
+        {
+          "w": "only",
+          "s": 8.24,
+          "e": 8.5
+        },
+        {
+          "w": "about",
+          "s": 8.5,
+          "e": 8.7
+        },
+        {
+          "w": "8",
+          "s": 8.7,
+          "e": 9.02
+        },
+        {
+          "w": "%",
+          "s": 9.02,
+          "e": 9.46
+        },
+        {
+          "w": "of",
+          "s": 9.46,
+          "e": 9.7
+        },
+        {
+          "w": "the",
+          "s": 9.7,
+          "e": 9.8
+        },
+        {
+          "w": "puppy's",
+          "s": 9.8,
+          "e": 10.14
+        },
+        {
+          "w": "bill.",
+          "s": 10.14,
+          "e": 10.32
+        },
+        {
+          "w": "The",
+          "s": 10.78,
+          "e": 10.82
+        },
+        {
+          "w": "other",
+          "s": 10.82,
+          "e": 10.96
+        },
+        {
+          "w": "92",
+          "s": 10.96,
+          "e": 11.26
+        },
+        {
+          "w": "%",
+          "s": 11.26,
+          "e": 11.86
+        },
+        {
+          "w": "shows",
+          "s": 11.86,
+          "e": 12.12
+        },
+        {
+          "w": "up",
+          "s": 12.12,
+          "e": 12.32
+        },
+        {
+          "w": "later,",
+          "s": 12.32,
+          "e": 12.62
+        },
+        {
+          "w": "quietly.",
+          "s": 12.9,
+          "e": 13.14
+        }
+      ]
+    },
+    {
+      "wav": "scene_004.wav",
+      "duration": 17.494,
+      "sentences": [
+        {
+          "text": "They set up one calculator with two columns.",
+          "start": 0.0,
+          "end": 1.773
+        },
+        {
+          "text": "To keep it fair, both dogs are medium sized, and both live twelve years.",
+          "start": 2.033,
+          "end": 5.534
+        },
+        {
+          "text": "A twenty twenty-three study of thirteen million American dogs put the average near twelve point seven.",
+          "start": 5.794,
+          "end": 11.004
+        },
+        {
+          "text": "So twelve is slightly on the low side, which means a little less food and fewer checkups on paper.",
+          "start": 11.264,
+          "end": 16.894
+        }
+      ],
+      "id": 4,
+      "words": [
+        {
+          "w": "They",
+          "s": 0.0,
+          "e": 0.08
+        },
+        {
+          "w": "set",
+          "s": 0.08,
+          "e": 0.22
+        },
+        {
+          "w": "up",
+          "s": 0.22,
+          "e": 0.36
+        },
+        {
+          "w": "one",
+          "s": 0.36,
+          "e": 0.54
+        },
+        {
+          "w": "calculator",
+          "s": 0.54,
+          "e": 0.86
+        },
+        {
+          "w": "with",
+          "s": 0.86,
+          "e": 1.2
+        },
+        {
+          "w": "two",
+          "s": 1.2,
+          "e": 1.36
+        },
+        {
+          "w": "columns.",
+          "s": 1.36,
+          "e": 1.54
+        },
+        {
+          "w": "To",
+          "s": 2.1,
+          "e": 2.14
+        },
+        {
+          "w": "keep",
+          "s": 2.14,
+          "e": 2.26
+        },
+        {
+          "w": "it",
+          "s": 2.26,
+          "e": 2.36
+        },
+        {
+          "w": "fair,",
+          "s": 2.36,
+          "e": 2.54
+        },
+        {
+          "w": "both",
+          "s": 2.88,
+          "e": 2.94
+        },
+        {
+          "w": "dogs",
+          "s": 2.94,
+          "e": 3.18
+        },
+        {
+          "w": "are",
+          "s": 3.18,
+          "e": 3.42
+        },
+        {
+          "w": "medium",
+          "s": 3.42,
+          "e": 3.68
+        },
+        {
+          "w": "sized",
+          "s": 3.68,
+          "e": 4.06
+        },
+        {
+          "w": "and",
+          "s": 4.06,
+          "e": 4.56
+        },
+        {
+          "w": "both",
+          "s": 4.56,
+          "e": 4.76
+        },
+        {
+          "w": "live",
+          "s": 4.76,
+          "e": 5.04
+        },
+        {
+          "w": "12",
+          "s": 5.04,
+          "e": 5.32
+        },
+        {
+          "w": "years.",
+          "s": 5.32,
+          "e": 5.52
+        },
+        {
+          "w": "A",
+          "s": 6.16,
+          "e": 6.56
+        },
+        {
+          "w": "2023",
+          "s": 6.56,
+          "e": 6.98
+        },
+        {
+          "w": "study",
+          "s": 6.98,
+          "e": 7.48
+        },
+        {
+          "w": "of",
+          "s": 7.48,
+          "e": 7.66
+        },
+        {
+          "w": "13",
+          "s": 7.66,
+          "e": 7.86
+        },
+        {
+          "w": "million",
+          "s": 7.86,
+          "e": 8.18
+        },
+        {
+          "w": "American",
+          "s": 8.18,
+          "e": 8.44
+        },
+        {
+          "w": "dogs",
+          "s": 8.44,
+          "e": 8.88
+        },
+        {
+          "w": "put",
+          "s": 8.88,
+          "e": 9.2
+        },
+        {
+          "w": "the",
+          "s": 9.2,
+          "e": 9.32
+        },
+        {
+          "w": "average",
+          "s": 9.32,
+          "e": 9.7
+        },
+        {
+          "w": "near",
+          "s": 9.7,
+          "e": 9.94
+        },
+        {
+          "w": "12",
+          "s": 9.94,
+          "e": 10.16
+        },
+        {
+          "w": ".7.",
+          "s": 10.16,
+          "e": 10.78
+        },
+        {
+          "w": "So",
+          "s": 11.42,
+          "e": 11.78
+        },
+        {
+          "w": "12",
+          "s": 11.78,
+          "e": 12.08
+        },
+        {
+          "w": "is",
+          "s": 12.08,
+          "e": 12.38
+        },
+        {
+          "w": "slightly",
+          "s": 12.38,
+          "e": 12.7
+        },
+        {
+          "w": "on",
+          "s": 12.7,
+          "e": 13.0
+        },
+        {
+          "w": "the",
+          "s": 13.0,
+          "e": 13.1
+        },
+        {
+          "w": "low",
+          "s": 13.1,
+          "e": 13.2
+        },
+        {
+          "w": "side,",
+          "s": 13.2,
+          "e": 13.5
+        },
+        {
+          "w": "which",
+          "s": 13.9,
+          "e": 14.08
+        },
+        {
+          "w": "means",
+          "s": 14.08,
+          "e": 14.3
+        },
+        {
+          "w": "a",
+          "s": 14.3,
+          "e": 14.56
+        },
+        {
+          "w": "little",
+          "s": 14.56,
+          "e": 14.72
+        },
+        {
+          "w": "less",
+          "s": 14.72,
+          "e": 14.94
+        },
+        {
+          "w": "food",
+          "s": 14.94,
+          "e": 15.18
+        },
+        {
+          "w": "and",
+          "s": 15.18,
+          "e": 15.5
+        },
+        {
+          "w": "fewer",
+          "s": 15.5,
+          "e": 15.72
+        },
+        {
+          "w": "checkups",
+          "s": 15.72,
+          "e": 16.2
+        },
+        {
+          "w": "on",
+          "s": 16.2,
+          "e": 16.44
+        },
+        {
+          "w": "paper.",
+          "s": 16.44,
+          "e": 16.66
+        }
+      ]
+    },
+    {
+      "wav": "scene_005.wav",
+      "duration": 17.031,
+      "sentences": [
+        {
+          "text": "The first new line is the starter kit.",
+          "start": 0.0,
+          "end": 1.584
+        },
+        {
+          "text": "A crate, a leash, two bowls, a bed, about three hundred and fifty dollars.",
+          "start": 1.844,
+          "end": 6.21
+        },
+        {
+          "text": "You pay it once, usually in one cheerful trip to the pet store.",
+          "start": 6.47,
+          "end": 9.749
+        },
+        {
+          "text": "Maya's puppy total is now two thousand eight hundred and fifty dollars.",
+          "start": 10.009,
+          "end": 14.565
+        },
+        {
+          "text": "Jordan shrugs.",
+          "start": 14.825,
+          "end": 15.527
+        },
+        {
+          "text": "That's not scary.",
+          "start": 15.787,
+          "end": 16.431
+        }
+      ],
+      "id": 5,
+      "words": [
+        {
+          "w": "The",
+          "s": 0.0,
+          "e": 0.08
+        },
+        {
+          "w": "first",
+          "s": 0.08,
+          "e": 0.24
+        },
+        {
+          "w": "new",
+          "s": 0.24,
+          "e": 0.42
+        },
+        {
+          "w": "line",
+          "s": 0.42,
+          "e": 0.62
+        },
+        {
+          "w": "is",
+          "s": 0.62,
+          "e": 0.82
+        },
+        {
+          "w": "the",
+          "s": 0.82,
+          "e": 0.94
+        },
+        {
+          "w": "starter",
+          "s": 0.94,
+          "e": 1.16
+        },
+        {
+          "w": "kit.",
+          "s": 1.16,
+          "e": 1.42
+        },
+        {
+          "w": "A",
+          "s": 1.96,
+          "e": 1.98
+        },
+        {
+          "w": "crate,",
+          "s": 1.98,
+          "e": 2.14
+        },
+        {
+          "w": "a",
+          "s": 2.4,
+          "e": 2.44
+        },
+        {
+          "w": "leash,",
+          "s": 2.44,
+          "e": 2.58
+        },
+        {
+          "w": "two",
+          "s": 3.1,
+          "e": 3.14
+        },
+        {
+          "w": "bowls,",
+          "s": 3.14,
+          "e": 3.32
+        },
+        {
+          "w": "a",
+          "s": 3.8,
+          "e": 3.84
+        },
+        {
+          "w": "bed,",
+          "s": 3.84,
+          "e": 4.0
+        },
+        {
+          "w": "about",
+          "s": 4.44,
+          "e": 4.62
+        },
+        {
+          "w": "$350.",
+          "s": 4.62,
+          "e": 5.1
+        },
+        {
+          "w": "You",
+          "s": 6.18,
+          "e": 6.54
+        },
+        {
+          "w": "pay",
+          "s": 6.54,
+          "e": 6.68
+        },
+        {
+          "w": "at",
+          "s": 6.68,
+          "e": 6.82
+        },
+        {
+          "w": "once,",
+          "s": 6.82,
+          "e": 6.98
+        },
+        {
+          "w": "usually",
+          "s": 7.48,
+          "e": 7.8
+        },
+        {
+          "w": "in",
+          "s": 7.8,
+          "e": 8.12
+        },
+        {
+          "w": "one",
+          "s": 8.12,
+          "e": 8.32
+        },
+        {
+          "w": "cheerful",
+          "s": 8.32,
+          "e": 8.5
+        },
+        {
+          "w": "trip",
+          "s": 8.5,
+          "e": 8.92
+        },
+        {
+          "w": "to",
+          "s": 8.92,
+          "e": 9.18
+        },
+        {
+          "w": "the",
+          "s": 9.18,
+          "e": 9.3
+        },
+        {
+          "w": "pet",
+          "s": 9.3,
+          "e": 9.42
+        },
+        {
+          "w": "store.",
+          "s": 9.42,
+          "e": 9.72
+        },
+        {
+          "w": "Maya's",
+          "s": 10.76,
+          "e": 11.16
+        },
+        {
+          "w": "puppy",
+          "s": 11.16,
+          "e": 11.36
+        },
+        {
+          "w": "total",
+          "s": 11.36,
+          "e": 11.66
+        },
+        {
+          "w": "is",
+          "s": 11.66,
+          "e": 11.96
+        },
+        {
+          "w": "now",
+          "s": 11.96,
+          "e": 12.16
+        },
+        {
+          "w": "$2",
+          "s": 12.16,
+          "e": 12.62
+        },
+        {
+          "w": ",850.",
+          "s": 12.62,
+          "e": 13.4
+        },
+        {
+          "w": "Jordan",
+          "s": 14.58,
+          "e": 15.0
+        },
+        {
+          "w": "Trucks,",
+          "s": 15.0,
+          "e": 15.46
+        },
+        {
+          "w": "that's",
+          "s": 15.7,
+          "e": 16.06
+        },
+        {
+          "w": "not",
+          "s": 16.06,
+          "e": 16.22
+        },
+        {
+          "w": "scary.",
+          "s": 16.22,
+          "e": 16.4
+        }
+      ]
+    },
+    {
+      "wav": "scene_006.wav",
+      "duration": 19.503,
+      "sentences": [
+        {
+          "text": "Not yet, because the big lines repeat every single year.",
+          "start": 0.0,
+          "end": 4.26
+        },
+        {
+          "text": "Food runs about four hundred and forty-six dollars a year.",
+          "start": 4.52,
+          "end": 7.235
+        },
+        {
+          "text": "That sounds manageable, a bit over a dollar a day.",
+          "start": 7.495,
+          "end": 10.256
+        },
+        {
+          "text": "But over twelve years, it's five thousand three hundred and fifty-two dollars.",
+          "start": 10.516,
+          "end": 14.927
+        },
+        {
+          "text": "That's already more than twice what the puppy cost, and it all went into a bowl.",
+          "start": 15.187,
+          "end": 18.903
+        }
+      ],
+      "id": 6,
+      "words": [
+        {
+          "w": "Not",
+          "s": 0.0,
+          "e": 0.92
+        },
+        {
+          "w": "yet,",
+          "s": 0.92,
+          "e": 1.12
+        },
+        {
+          "w": "because",
+          "s": 1.62,
+          "e": 2.0
+        },
+        {
+          "w": "the",
+          "s": 2.0,
+          "e": 2.2
+        },
+        {
+          "w": "big",
+          "s": 2.2,
+          "e": 2.34
+        },
+        {
+          "w": "lines",
+          "s": 2.34,
+          "e": 2.62
+        },
+        {
+          "w": "repeat",
+          "s": 2.62,
+          "e": 2.9
+        },
+        {
+          "w": "every",
+          "s": 2.9,
+          "e": 3.48
+        },
+        {
+          "w": "single",
+          "s": 3.48,
+          "e": 3.88
+        },
+        {
+          "w": "year.",
+          "s": 3.88,
+          "e": 4.22
+        },
+        {
+          "w": "Food",
+          "s": 4.52,
+          "e": 4.68
+        },
+        {
+          "w": "runs",
+          "s": 4.68,
+          "e": 5.0
+        },
+        {
+          "w": "about",
+          "s": 5.0,
+          "e": 5.34
+        },
+        {
+          "w": "$446",
+          "s": 5.34,
+          "e": 6.14
+        },
+        {
+          "w": "a",
+          "s": 6.14,
+          "e": 6.9
+        },
+        {
+          "w": "year.",
+          "s": 6.9,
+          "e": 7.08
+        },
+        {
+          "w": "That",
+          "s": 7.56,
+          "e": 7.58
+        },
+        {
+          "w": "sounds",
+          "s": 7.58,
+          "e": 7.78
+        },
+        {
+          "w": "manageable.",
+          "s": 7.78,
+          "e": 8.08
+        },
+        {
+          "w": "A",
+          "s": 8.9,
+          "e": 8.94
+        },
+        {
+          "w": "bit",
+          "s": 8.94,
+          "e": 9.04
+        },
+        {
+          "w": "over",
+          "s": 9.04,
+          "e": 9.36
+        },
+        {
+          "w": "a",
+          "s": 9.36,
+          "e": 9.52
+        },
+        {
+          "w": "dollar",
+          "s": 9.52,
+          "e": 9.84
+        },
+        {
+          "w": "a",
+          "s": 9.84,
+          "e": 10.02
+        },
+        {
+          "w": "day.",
+          "s": 10.02,
+          "e": 10.22
+        },
+        {
+          "w": "But",
+          "s": 11.3,
+          "e": 11.52
+        },
+        {
+          "w": "over",
+          "s": 11.52,
+          "e": 11.66
+        },
+        {
+          "w": "12",
+          "s": 11.66,
+          "e": 11.94
+        },
+        {
+          "w": "years,",
+          "s": 11.94,
+          "e": 12.18
+        },
+        {
+          "w": "it's",
+          "s": 12.42,
+          "e": 12.5
+        },
+        {
+          "w": "$5",
+          "s": 12.5,
+          "e": 12.88
+        },
+        {
+          "w": ",352.",
+          "s": 12.88,
+          "e": 13.8
+        },
+        {
+          "w": "That's",
+          "s": 15.04,
+          "e": 15.32
+        },
+        {
+          "w": "already",
+          "s": 15.32,
+          "e": 15.62
+        },
+        {
+          "w": "more",
+          "s": 15.62,
+          "e": 15.82
+        },
+        {
+          "w": "than",
+          "s": 15.82,
+          "e": 15.98
+        },
+        {
+          "w": "twice",
+          "s": 15.98,
+          "e": 16.2
+        },
+        {
+          "w": "what",
+          "s": 16.2,
+          "e": 16.6
+        },
+        {
+          "w": "the",
+          "s": 16.6,
+          "e": 16.7
+        },
+        {
+          "w": "puppy",
+          "s": 16.7,
+          "e": 16.82
+        },
+        {
+          "w": "cost.",
+          "s": 16.82,
+          "e": 17.14
+        },
+        {
+          "w": "And",
+          "s": 17.58,
+          "e": 17.7
+        },
+        {
+          "w": "it",
+          "s": 17.7,
+          "e": 17.84
+        },
+        {
+          "w": "all",
+          "s": 17.84,
+          "e": 18.0
+        },
+        {
+          "w": "went",
+          "s": 18.0,
+          "e": 18.16
+        },
+        {
+          "w": "into",
+          "s": 18.16,
+          "e": 18.44
+        },
+        {
+          "w": "a",
+          "s": 18.44,
+          "e": 18.58
+        },
+        {
+          "w": "bowl.",
+          "s": 18.58,
+          "e": 18.74
+        }
+      ]
+    },
+    {
+      "wav": "scene_007.wav",
+      "duration": 16.762,
+      "sentences": [
+        {
+          "text": "Next comes routine vet care, about four hundred and twenty-three dollars a year.",
+          "start": 0.0,
+          "end": 3.51
+        },
+        {
+          "text": "Think checkups, the ordinary visits where everything is basically fine.",
+          "start": 3.77,
+          "end": 6.947
+        },
+        {
+          "text": "That adds five thousand and seventy-six dollars.",
+          "start": 7.207,
+          "end": 9.291
+        },
+        {
+          "text": "Her total jumps to thirteen thousand two hundred and seventy-eight.",
+          "start": 9.551,
+          "end": 12.798
+        },
+        {
+          "text": "And we haven't had a single bad day yet.",
+          "start": 13.058,
+          "end": 16.162
+        }
+      ],
+      "id": 7,
+      "words": [
+        {
+          "w": "Next",
+          "s": 0.0,
+          "e": 0.18
+        },
+        {
+          "w": "comes",
+          "s": 0.18,
+          "e": 0.48
+        },
+        {
+          "w": "routine",
+          "s": 0.48,
+          "e": 0.72
+        },
+        {
+          "w": "vet",
+          "s": 0.72,
+          "e": 0.98
+        },
+        {
+          "w": "care,",
+          "s": 0.98,
+          "e": 1.16
+        },
+        {
+          "w": "about",
+          "s": 1.7,
+          "e": 1.7
+        },
+        {
+          "w": "$423",
+          "s": 1.7,
+          "e": 2.36
+        },
+        {
+          "w": "a",
+          "s": 2.36,
+          "e": 3.2
+        },
+        {
+          "w": "year.",
+          "s": 3.2,
+          "e": 3.36
+        },
+        {
+          "w": "Think",
+          "s": 3.88,
+          "e": 3.88
+        },
+        {
+          "w": "checkups,",
+          "s": 3.88,
+          "e": 4.34
+        },
+        {
+          "w": "the",
+          "s": 4.72,
+          "e": 4.86
+        },
+        {
+          "w": "ordinary",
+          "s": 4.86,
+          "e": 5.06
+        },
+        {
+          "w": "visits",
+          "s": 5.06,
+          "e": 5.46
+        },
+        {
+          "w": "where",
+          "s": 5.46,
+          "e": 5.72
+        },
+        {
+          "w": "everything",
+          "s": 5.72,
+          "e": 5.98
+        },
+        {
+          "w": "is",
+          "s": 5.98,
+          "e": 6.2
+        },
+        {
+          "w": "basically",
+          "s": 6.2,
+          "e": 6.48
+        },
+        {
+          "w": "fine.",
+          "s": 6.48,
+          "e": 6.8
+        },
+        {
+          "w": "That",
+          "s": 7.24,
+          "e": 7.28
+        },
+        {
+          "w": "adds",
+          "s": 7.28,
+          "e": 7.52
+        },
+        {
+          "w": "$5",
+          "s": 7.52,
+          "e": 7.86
+        },
+        {
+          "w": ",076.",
+          "s": 7.86,
+          "e": 9.04
+        },
+        {
+          "w": "Her",
+          "s": 10.12,
+          "e": 10.68
+        },
+        {
+          "w": "total",
+          "s": 10.68,
+          "e": 10.88
+        },
+        {
+          "w": "jumps",
+          "s": 10.88,
+          "e": 11.18
+        },
+        {
+          "w": "to",
+          "s": 11.18,
+          "e": 11.38
+        },
+        {
+          "w": "$13",
+          "s": 11.38,
+          "e": 11.72
+        },
+        {
+          "w": ",278,",
+          "s": 11.72,
+          "e": 12.76
+        },
+        {
+          "w": "and",
+          "s": 14.14,
+          "e": 14.36
+        },
+        {
+          "w": "we",
+          "s": 14.36,
+          "e": 14.66
+        },
+        {
+          "w": "haven't",
+          "s": 14.66,
+          "e": 14.92
+        },
+        {
+          "w": "had",
+          "s": 14.92,
+          "e": 15.0
+        },
+        {
+          "w": "a",
+          "s": 15.0,
+          "e": 15.1
+        },
+        {
+          "w": "single",
+          "s": 15.1,
+          "e": 15.32
+        },
+        {
+          "w": "bad",
+          "s": 15.32,
+          "e": 15.68
+        },
+        {
+          "w": "day",
+          "s": 15.68,
+          "e": 15.86
+        },
+        {
+          "w": "yet.",
+          "s": 15.86,
+          "e": 16.04
+        }
+      ]
+    },
+    {
+      "wav": "scene_008.wav",
+      "duration": 13.868,
+      "sentences": [
+        {
+          "text": "For that bad day, Maya wants insurance.",
+          "start": 0.0,
+          "end": 1.876
+        },
+        {
+          "text": "The average accident and illness plan for a dog cost eight hundred and thirty-six dollars in twenty twenty-five.",
+          "start": 2.136,
+          "end": 6.485
+        },
+        {
+          "text": "That's about seventy dollars a month.",
+          "start": 6.745,
+          "end": 8.213
+        },
+        {
+          "text": "It feels like just another subscription, the kind you stop noticing.",
+          "start": 8.473,
+          "end": 11.677
+        },
+        {
+          "text": "Guess what twelve years of that comes to.",
+          "start": 11.937,
+          "end": 13.268
+        }
+      ],
+      "id": 8,
+      "words": [
+        {
+          "w": "For",
+          "s": 0.0,
+          "e": 0.1
+        },
+        {
+          "w": "that",
+          "s": 0.1,
+          "e": 0.22
+        },
+        {
+          "w": "bad",
+          "s": 0.22,
+          "e": 0.4
+        },
+        {
+          "w": "day,",
+          "s": 0.4,
+          "e": 0.72
+        },
+        {
+          "w": "Maya",
+          "s": 1.1,
+          "e": 1.2
+        },
+        {
+          "w": "wants",
+          "s": 1.2,
+          "e": 1.44
+        },
+        {
+          "w": "insurance.",
+          "s": 1.44,
+          "e": 1.68
+        },
+        {
+          "w": "The",
+          "s": 2.2,
+          "e": 2.2
+        },
+        {
+          "w": "average",
+          "s": 2.2,
+          "e": 2.42
+        },
+        {
+          "w": "accident",
+          "s": 2.42,
+          "e": 2.84
+        },
+        {
+          "w": "and",
+          "s": 2.84,
+          "e": 3.1
+        },
+        {
+          "w": "illness",
+          "s": 3.1,
+          "e": 3.24
+        },
+        {
+          "w": "plan",
+          "s": 3.24,
+          "e": 3.54
+        },
+        {
+          "w": "for",
+          "s": 3.54,
+          "e": 3.72
+        },
+        {
+          "w": "a",
+          "s": 3.72,
+          "e": 3.8
+        },
+        {
+          "w": "dog",
+          "s": 3.8,
+          "e": 3.96
+        },
+        {
+          "w": "cost",
+          "s": 3.96,
+          "e": 4.2
+        },
+        {
+          "w": "$836",
+          "s": 4.2,
+          "e": 5.02
+        },
+        {
+          "w": "in",
+          "s": 5.02,
+          "e": 5.74
+        },
+        {
+          "w": "2025.",
+          "s": 5.74,
+          "e": 6.18
+        },
+        {
+          "w": "That's",
+          "s": 6.82,
+          "e": 6.9
+        },
+        {
+          "w": "about",
+          "s": 6.9,
+          "e": 7.04
+        },
+        {
+          "w": "$70",
+          "s": 7.04,
+          "e": 7.5
+        },
+        {
+          "w": "a",
+          "s": 7.5,
+          "e": 7.88
+        },
+        {
+          "w": "month.",
+          "s": 7.88,
+          "e": 8.04
+        },
+        {
+          "w": "It",
+          "s": 8.56,
+          "e": 8.58
+        },
+        {
+          "w": "feels",
+          "s": 8.58,
+          "e": 8.72
+        },
+        {
+          "w": "like",
+          "s": 8.72,
+          "e": 8.94
+        },
+        {
+          "w": "just",
+          "s": 8.94,
+          "e": 9.1
+        },
+        {
+          "w": "another",
+          "s": 9.1,
+          "e": 9.38
+        },
+        {
+          "w": "subscription.",
+          "s": 9.38,
+          "e": 9.86
+        },
+        {
+          "w": "The",
+          "s": 10.48,
+          "e": 10.5
+        },
+        {
+          "w": "kind",
+          "s": 10.5,
+          "e": 10.66
+        },
+        {
+          "w": "you",
+          "s": 10.66,
+          "e": 10.9
+        },
+        {
+          "w": "stop",
+          "s": 10.9,
+          "e": 11.16
+        },
+        {
+          "w": "noticing.",
+          "s": 11.16,
+          "e": 11.56
+        },
+        {
+          "w": "Guess",
+          "s": 12.08,
+          "e": 12.08
+        },
+        {
+          "w": "what",
+          "s": 12.08,
+          "e": 12.26
+        },
+        {
+          "w": "12",
+          "s": 12.26,
+          "e": 12.44
+        },
+        {
+          "w": "years",
+          "s": 12.44,
+          "e": 12.58
+        },
+        {
+          "w": "of",
+          "s": 12.58,
+          "e": 12.74
+        },
+        {
+          "w": "that",
+          "s": 12.74,
+          "e": 12.84
+        },
+        {
+          "w": "comes",
+          "s": 12.84,
+          "e": 13.06
+        },
+        {
+          "w": "to?",
+          "s": 13.06,
+          "e": 13.24
+        }
+      ]
+    },
+    {
+      "wav": "scene_009.wav",
+      "duration": 18.051,
+      "sentences": [
+        {
+          "text": "Ten thousand and thirty-two dollars.",
+          "start": 0.0,
+          "end": 2.707
+        },
+        {
+          "text": "That's the biggest line on the receipt, almost double the food.",
+          "start": 2.967,
+          "end": 5.609
+        },
+        {
+          "text": "Maya's total is now twenty-three thousand three hundred and ten.",
+          "start": 5.869,
+          "end": 10.113
+        },
+        {
+          "text": "And we're holding the premium flat, which is generous.",
+          "start": 10.373,
+          "end": 12.581
+        },
+        {
+          "text": "The average rose eleven and a half percent from twenty twenty-four to twenty twenty-five.",
+          "start": 12.841,
+          "end": 17.451
+        }
+      ],
+      "id": 9,
+      "words": [
+        {
+          "w": "$10",
+          "s": 0.0,
+          "e": 0.96
+        },
+        {
+          "w": ",032.",
+          "s": 0.96,
+          "e": 1.86
+        },
+        {
+          "w": "That's",
+          "s": 2.74,
+          "e": 3.14
+        },
+        {
+          "w": "the",
+          "s": 3.14,
+          "e": 3.24
+        },
+        {
+          "w": "biggest",
+          "s": 3.24,
+          "e": 3.38
+        },
+        {
+          "w": "line",
+          "s": 3.38,
+          "e": 3.68
+        },
+        {
+          "w": "on",
+          "s": 3.68,
+          "e": 3.82
+        },
+        {
+          "w": "the",
+          "s": 3.82,
+          "e": 3.9
+        },
+        {
+          "w": "receipt.",
+          "s": 3.9,
+          "e": 4.1
+        },
+        {
+          "w": "Almost",
+          "s": 4.86,
+          "e": 4.86
+        },
+        {
+          "w": "double",
+          "s": 4.86,
+          "e": 5.16
+        },
+        {
+          "w": "the",
+          "s": 5.16,
+          "e": 5.38
+        },
+        {
+          "w": "food.",
+          "s": 5.38,
+          "e": 5.58
+        },
+        {
+          "w": "Maya's",
+          "s": 6.56,
+          "e": 7.0
+        },
+        {
+          "w": "total",
+          "s": 7.0,
+          "e": 7.12
+        },
+        {
+          "w": "is",
+          "s": 7.12,
+          "e": 7.36
+        },
+        {
+          "w": "now",
+          "s": 7.36,
+          "e": 7.5
+        },
+        {
+          "w": "23",
+          "s": 7.5,
+          "e": 8.1
+        },
+        {
+          "w": ",310.",
+          "s": 8.1,
+          "e": 8.74
+        },
+        {
+          "w": "And",
+          "s": 10.02,
+          "e": 10.46
+        },
+        {
+          "w": "we're",
+          "s": 10.46,
+          "e": 10.64
+        },
+        {
+          "w": "holding",
+          "s": 10.64,
+          "e": 10.88
+        },
+        {
+          "w": "the",
+          "s": 10.88,
+          "e": 11.04
+        },
+        {
+          "w": "premium",
+          "s": 11.04,
+          "e": 11.34
+        },
+        {
+          "w": "flat,",
+          "s": 11.34,
+          "e": 11.6
+        },
+        {
+          "w": "which",
+          "s": 11.92,
+          "e": 12.02
+        },
+        {
+          "w": "is",
+          "s": 12.02,
+          "e": 12.24
+        },
+        {
+          "w": "general",
+          "s": 12.24,
+          "e": 12.52
+        },
+        {
+          "w": "price.",
+          "s": 12.52,
+          "e": 12.94
+        },
+        {
+          "w": "The",
+          "s": 13.76,
+          "e": 13.78
+        },
+        {
+          "w": "average",
+          "s": 13.78,
+          "e": 13.96
+        },
+        {
+          "w": "rose",
+          "s": 13.96,
+          "e": 14.26
+        },
+        {
+          "w": "11",
+          "s": 14.26,
+          "e": 14.74
+        },
+        {
+          "w": ".5",
+          "s": 14.74,
+          "e": 15.1
+        },
+        {
+          "w": "%",
+          "s": 15.1,
+          "e": 15.44
+        },
+        {
+          "w": "from",
+          "s": 15.44,
+          "e": 15.72
+        },
+        {
+          "w": "2024",
+          "s": 15.72,
+          "e": 16.0
+        },
+        {
+          "w": "to",
+          "s": 16.0,
+          "e": 16.56
+        },
+        {
+          "w": "2025.",
+          "s": 16.56,
+          "e": 17.18
+        }
+      ]
+    },
+    {
+      "wav": "scene_010.wav",
+      "duration": 18.983,
+      "sentences": [
+        {
+          "text": "So Jordan says, easy, skip the insurance.",
+          "start": 0.0,
+          "end": 2.409
+        },
+        {
+          "text": "Most owners do.",
+          "start": 2.669,
+          "end": 3.514
+        },
+        {
+          "text": "In twenty twenty-five, only about six in every hundred American dogs were insured.",
+          "start": 3.774,
+          "end": 7.328
+        },
+        {
+          "text": "Without it, her total so far falls back to thirteen thousand two hundred and seventy-eight.",
+          "start": 7.588,
+          "end": 12.412
+        },
+        {
+          "text": "That's over ten thousand dollars gone from the receipt with one stroke of a marker.",
+          "start": 12.672,
+          "end": 16.948
+        },
+        {
+          "text": "Sounds like a win, right?",
+          "start": 17.208,
+          "end": 18.383
+        }
+      ],
+      "id": 10,
+      "words": [
+        {
+          "w": "So",
+          "s": 0.0,
+          "e": 0.14
+        },
+        {
+          "w": "Jordan",
+          "s": 0.14,
+          "e": 0.3
+        },
+        {
+          "w": "says,",
+          "s": 0.3,
+          "e": 0.58
+        },
+        {
+          "w": "easy,",
+          "s": 1.06,
+          "e": 1.3
+        },
+        {
+          "w": "skip",
+          "s": 1.66,
+          "e": 1.9
+        },
+        {
+          "w": "the",
+          "s": 1.9,
+          "e": 2.1
+        },
+        {
+          "w": "insurance.",
+          "s": 2.1,
+          "e": 2.24
+        },
+        {
+          "w": "Most",
+          "s": 2.72,
+          "e": 2.74
+        },
+        {
+          "w": "owners",
+          "s": 2.74,
+          "e": 3.14
+        },
+        {
+          "w": "do.",
+          "s": 3.14,
+          "e": 3.36
+        },
+        {
+          "w": "In",
+          "s": 3.8,
+          "e": 3.88
+        },
+        {
+          "w": "2025,",
+          "s": 3.88,
+          "e": 4.2
+        },
+        {
+          "w": "only",
+          "s": 4.24,
+          "e": 4.9
+        },
+        {
+          "w": "about",
+          "s": 4.9,
+          "e": 5.08
+        },
+        {
+          "w": "six",
+          "s": 5.08,
+          "e": 5.42
+        },
+        {
+          "w": "in",
+          "s": 5.42,
+          "e": 5.64
+        },
+        {
+          "w": "every",
+          "s": 5.64,
+          "e": 5.82
+        },
+        {
+          "w": "100",
+          "s": 5.82,
+          "e": 6.14
+        },
+        {
+          "w": "American",
+          "s": 6.14,
+          "e": 6.34
+        },
+        {
+          "w": "dogs",
+          "s": 6.34,
+          "e": 6.74
+        },
+        {
+          "w": "were",
+          "s": 6.74,
+          "e": 6.94
+        },
+        {
+          "w": "insured.",
+          "s": 6.94,
+          "e": 7.1
+        },
+        {
+          "w": "Without",
+          "s": 7.82,
+          "e": 7.82
+        },
+        {
+          "w": "it,",
+          "s": 7.82,
+          "e": 8.12
+        },
+        {
+          "w": "her",
+          "s": 8.38,
+          "e": 8.56
+        },
+        {
+          "w": "total",
+          "s": 8.56,
+          "e": 8.84
+        },
+        {
+          "w": "so",
+          "s": 8.84,
+          "e": 9.14
+        },
+        {
+          "w": "far",
+          "s": 9.14,
+          "e": 9.42
+        },
+        {
+          "w": "falls",
+          "s": 9.42,
+          "e": 9.7
+        },
+        {
+          "w": "back",
+          "s": 9.7,
+          "e": 9.96
+        },
+        {
+          "w": "to",
+          "s": 9.96,
+          "e": 10.14
+        },
+        {
+          "w": "13",
+          "s": 10.14,
+          "e": 10.82
+        },
+        {
+          "w": ",278.",
+          "s": 10.82,
+          "e": 11.28
+        },
+        {
+          "w": "That's",
+          "s": 12.86,
+          "e": 13.32
+        },
+        {
+          "w": "over",
+          "s": 13.32,
+          "e": 13.58
+        },
+        {
+          "w": "$10",
+          "s": 13.58,
+          "e": 13.84
+        },
+        {
+          "w": ",000",
+          "s": 13.84,
+          "e": 14.2
+        },
+        {
+          "w": "gone",
+          "s": 14.2,
+          "e": 14.76
+        },
+        {
+          "w": "from",
+          "s": 14.76,
+          "e": 15.02
+        },
+        {
+          "w": "the",
+          "s": 15.02,
+          "e": 15.16
+        },
+        {
+          "w": "receipt",
+          "s": 15.16,
+          "e": 15.4
+        },
+        {
+          "w": "with",
+          "s": 15.4,
+          "e": 15.72
+        },
+        {
+          "w": "one",
+          "s": 15.72,
+          "e": 16.04
+        },
+        {
+          "w": "stroke",
+          "s": 16.04,
+          "e": 16.34
+        },
+        {
+          "w": "of",
+          "s": 16.34,
+          "e": 16.5
+        },
+        {
+          "w": "a",
+          "s": 16.5,
+          "e": 16.58
+        },
+        {
+          "w": "marker.",
+          "s": 16.58,
+          "e": 16.74
+        },
+        {
+          "w": "Sounds",
+          "s": 17.32,
+          "e": 17.32
+        },
+        {
+          "w": "like",
+          "s": 17.32,
+          "e": 17.6
+        },
+        {
+          "w": "a",
+          "s": 17.6,
+          "e": 17.68
+        },
+        {
+          "w": "win,",
+          "s": 17.68,
+          "e": 17.88
+        },
+        {
+          "w": "right?",
+          "s": 18.08,
+          "e": 18.18
+        }
+      ]
+    },
+    {
+      "wav": "scene_011.wav",
+      "duration": 20.891,
+      "sentences": [
+        {
+          "text": "But here's the catch.",
+          "start": 0.0,
+          "end": 0.84
+        },
+        {
+          "text": "Picture two in the morning, and the puppy has just swallowed a sock.",
+          "start": 1.1,
+          "end": 3.833
+        },
+        {
+          "text": "In June twenty twenty-six, Rover put a typical emergency visit near three hundred dollars.",
+          "start": 4.093,
+          "end": 8.796
+        },
+        {
+          "text": "With tests and an overnight stay, it can reach four thousand.",
+          "start": 9.056,
+          "end": 12.756
+        },
+        {
+          "text": "Surgery can pass five thousand.",
+          "start": 13.016,
+          "end": 14.469
+        },
+        {
+          "text": "In Rover's twenty twenty-six survey, thirty-eight percent of pet parents couldn't cover an emergency without debt.",
+          "start": 14.729,
+          "end": 20.291
+        }
+      ],
+      "id": 11,
+      "words": [
+        {
+          "w": "But",
+          "s": 0.0,
+          "e": 0.08
+        },
+        {
+          "w": "here's",
+          "s": 0.08,
+          "e": 0.38
+        },
+        {
+          "w": "the",
+          "s": 0.38,
+          "e": 0.48
+        },
+        {
+          "w": "catch.",
+          "s": 0.48,
+          "e": 0.64
+        },
+        {
+          "w": "Picture",
+          "s": 1.28,
+          "e": 1.28
+        },
+        {
+          "w": "two",
+          "s": 1.28,
+          "e": 1.42
+        },
+        {
+          "w": "in",
+          "s": 1.42,
+          "e": 1.6
+        },
+        {
+          "w": "the",
+          "s": 1.6,
+          "e": 1.64
+        },
+        {
+          "w": "morning",
+          "s": 1.64,
+          "e": 1.9
+        },
+        {
+          "w": "and",
+          "s": 1.9,
+          "e": 2.18
+        },
+        {
+          "w": "the",
+          "s": 2.18,
+          "e": 2.28
+        },
+        {
+          "w": "puppy",
+          "s": 2.28,
+          "e": 2.46
+        },
+        {
+          "w": "has",
+          "s": 2.46,
+          "e": 2.74
+        },
+        {
+          "w": "just",
+          "s": 2.74,
+          "e": 2.94
+        },
+        {
+          "w": "swallowed",
+          "s": 2.94,
+          "e": 3.16
+        },
+        {
+          "w": "a",
+          "s": 3.16,
+          "e": 3.42
+        },
+        {
+          "w": "sock.",
+          "s": 3.42,
+          "e": 3.66
+        },
+        {
+          "w": "In",
+          "s": 4.22,
+          "e": 4.24
+        },
+        {
+          "w": "June,",
+          "s": 4.24,
+          "e": 4.4
+        },
+        {
+          "w": "2026,",
+          "s": 4.42,
+          "e": 5.26
+        },
+        {
+          "w": "Rover",
+          "s": 5.56,
+          "e": 5.6
+        },
+        {
+          "w": "put",
+          "s": 5.6,
+          "e": 5.92
+        },
+        {
+          "w": "a",
+          "s": 5.92,
+          "e": 6.02
+        },
+        {
+          "w": "typical",
+          "s": 6.02,
+          "e": 6.34
+        },
+        {
+          "w": "emergency",
+          "s": 6.34,
+          "e": 6.78
+        },
+        {
+          "w": "visit",
+          "s": 6.78,
+          "e": 7.24
+        },
+        {
+          "w": "near",
+          "s": 7.24,
+          "e": 7.68
+        },
+        {
+          "w": "$300.",
+          "s": 7.68,
+          "e": 8.22
+        },
+        {
+          "w": "With",
+          "s": 9.02,
+          "e": 9.62
+        },
+        {
+          "w": "tests",
+          "s": 9.62,
+          "e": 9.86
+        },
+        {
+          "w": "and",
+          "s": 9.86,
+          "e": 10.36
+        },
+        {
+          "w": "an",
+          "s": 10.36,
+          "e": 10.48
+        },
+        {
+          "w": "overnight",
+          "s": 10.48,
+          "e": 10.7
+        },
+        {
+          "w": "stay,",
+          "s": 10.7,
+          "e": 11.14
+        },
+        {
+          "w": "it",
+          "s": 11.52,
+          "e": 11.56
+        },
+        {
+          "w": "can",
+          "s": 11.56,
+          "e": 11.7
+        },
+        {
+          "w": "reach",
+          "s": 11.7,
+          "e": 11.86
+        },
+        {
+          "w": "4",
+          "s": 11.86,
+          "e": 12.18
+        },
+        {
+          "w": ",000.",
+          "s": 12.18,
+          "e": 12.62
+        },
+        {
+          "w": "Surgery",
+          "s": 13.16,
+          "e": 13.16
+        },
+        {
+          "w": "can",
+          "s": 13.16,
+          "e": 13.42
+        },
+        {
+          "w": "pass",
+          "s": 13.42,
+          "e": 13.6
+        },
+        {
+          "w": "5",
+          "s": 13.6,
+          "e": 14.02
+        },
+        {
+          "w": ",000.",
+          "s": 14.02,
+          "e": 14.4
+        },
+        {
+          "w": "In",
+          "s": 14.84,
+          "e": 14.86
+        },
+        {
+          "w": "Rover's",
+          "s": 14.86,
+          "e": 15.24
+        },
+        {
+          "w": "2026",
+          "s": 15.24,
+          "e": 15.7
+        },
+        {
+          "w": "survey,",
+          "s": 15.7,
+          "e": 16.24
+        },
+        {
+          "w": "38",
+          "s": 16.64,
+          "e": 17.0
+        },
+        {
+          "w": "%",
+          "s": 17.0,
+          "e": 17.38
+        },
+        {
+          "w": "of",
+          "s": 17.38,
+          "e": 17.52
+        },
+        {
+          "w": "pet",
+          "s": 17.52,
+          "e": 17.64
+        },
+        {
+          "w": "parents",
+          "s": 17.64,
+          "e": 17.98
+        },
+        {
+          "w": "couldn't",
+          "s": 17.98,
+          "e": 18.38
+        },
+        {
+          "w": "cover",
+          "s": 18.38,
+          "e": 18.66
+        },
+        {
+          "w": "an",
+          "s": 18.66,
+          "e": 18.8
+        },
+        {
+          "w": "emergency",
+          "s": 18.8,
+          "e": 19.24
+        },
+        {
+          "w": "without",
+          "s": 19.24,
+          "e": 19.72
+        },
+        {
+          "w": "debt.",
+          "s": 19.72,
+          "e": 20.1
+        }
+      ]
+    },
+    {
+      "wav": "scene_012.wav",
+      "duration": 17.667,
+      "sentences": [
+        {
+          "text": "Back to the receipt, because two sneaky lines are still missing.",
+          "start": 0.0,
+          "end": 3.511
+        },
+        {
+          "text": "Toys and treats run about two hundred and seventeen dollars a year.",
+          "start": 3.771,
+          "end": 6.688
+        },
+        {
+          "text": "Nobody budgets for them, because each one is just a few bucks at the checkout.",
+          "start": 6.948,
+          "end": 10.43
+        },
+        {
+          "text": "Over twelve years, that's two thousand six hundred and four dollars, mostly spent on things destroyed by Tuesday.",
+          "start": 10.69,
+          "end": 16.192
+        },
+        {
+          "text": "Sound familiar?",
+          "start": 16.453,
+          "end": 17.067
+        }
+      ],
+      "id": 12,
+      "words": [
+        {
+          "w": "Back",
+          "s": 0.0,
+          "e": 0.36
+        },
+        {
+          "w": "to",
+          "s": 0.36,
+          "e": 0.5
+        },
+        {
+          "w": "their",
+          "s": 0.5,
+          "e": 0.58
+        },
+        {
+          "w": "receipt,",
+          "s": 0.58,
+          "e": 0.86
+        },
+        {
+          "w": "because",
+          "s": 1.44,
+          "e": 1.46
+        },
+        {
+          "w": "two",
+          "s": 1.46,
+          "e": 1.68
+        },
+        {
+          "w": "sneaky",
+          "s": 1.68,
+          "e": 2.08
+        },
+        {
+          "w": "lines",
+          "s": 2.08,
+          "e": 2.5
+        },
+        {
+          "w": "are",
+          "s": 2.5,
+          "e": 2.76
+        },
+        {
+          "w": "still",
+          "s": 2.76,
+          "e": 3.02
+        },
+        {
+          "w": "missing.",
+          "s": 3.02,
+          "e": 3.32
+        },
+        {
+          "w": "Toys",
+          "s": 3.82,
+          "e": 3.94
+        },
+        {
+          "w": "and",
+          "s": 3.94,
+          "e": 4.16
+        },
+        {
+          "w": "treats",
+          "s": 4.16,
+          "e": 4.3
+        },
+        {
+          "w": "run",
+          "s": 4.3,
+          "e": 4.68
+        },
+        {
+          "w": "about",
+          "s": 4.68,
+          "e": 4.92
+        },
+        {
+          "w": "$217",
+          "s": 4.92,
+          "e": 5.44
+        },
+        {
+          "w": "a",
+          "s": 5.44,
+          "e": 6.3
+        },
+        {
+          "w": "year.",
+          "s": 6.3,
+          "e": 6.5
+        },
+        {
+          "w": "Nobody",
+          "s": 7.44,
+          "e": 7.44
+        },
+        {
+          "w": "budgets",
+          "s": 7.44,
+          "e": 7.76
+        },
+        {
+          "w": "for",
+          "s": 7.76,
+          "e": 8.06
+        },
+        {
+          "w": "them",
+          "s": 8.06,
+          "e": 8.2
+        },
+        {
+          "w": "because",
+          "s": 8.2,
+          "e": 8.5
+        },
+        {
+          "w": "each",
+          "s": 8.5,
+          "e": 8.74
+        },
+        {
+          "w": "one",
+          "s": 8.74,
+          "e": 8.96
+        },
+        {
+          "w": "is",
+          "s": 8.96,
+          "e": 9.08
+        },
+        {
+          "w": "just",
+          "s": 9.08,
+          "e": 9.26
+        },
+        {
+          "w": "a",
+          "s": 9.26,
+          "e": 9.34
+        },
+        {
+          "w": "few",
+          "s": 9.34,
+          "e": 9.52
+        },
+        {
+          "w": "bucks",
+          "s": 9.52,
+          "e": 9.74
+        },
+        {
+          "w": "at",
+          "s": 9.74,
+          "e": 9.96
+        },
+        {
+          "w": "the",
+          "s": 9.96,
+          "e": 10.04
+        },
+        {
+          "w": "checkout.",
+          "s": 10.04,
+          "e": 10.24
+        },
+        {
+          "w": "Over",
+          "s": 10.74,
+          "e": 10.94
+        },
+        {
+          "w": "12",
+          "s": 10.94,
+          "e": 11.2
+        },
+        {
+          "w": "years,",
+          "s": 11.2,
+          "e": 11.42
+        },
+        {
+          "w": "that's",
+          "s": 11.7,
+          "e": 11.88
+        },
+        {
+          "w": "$2",
+          "s": 11.88,
+          "e": 12.12
+        },
+        {
+          "w": ",604.",
+          "s": 12.12,
+          "e": 12.86
+        },
+        {
+          "w": "Mostly",
+          "s": 14.04,
+          "e": 14.52
+        },
+        {
+          "w": "spent",
+          "s": 14.52,
+          "e": 14.74
+        },
+        {
+          "w": "on",
+          "s": 14.74,
+          "e": 14.94
+        },
+        {
+          "w": "things",
+          "s": 14.94,
+          "e": 15.14
+        },
+        {
+          "w": "destroyed",
+          "s": 15.14,
+          "e": 15.56
+        },
+        {
+          "w": "by",
+          "s": 15.56,
+          "e": 15.82
+        },
+        {
+          "w": "Tuesday.",
+          "s": 15.82,
+          "e": 16.0
+        },
+        {
+          "w": "Sound",
+          "s": 16.48,
+          "e": 16.6
+        },
+        {
+          "w": "familiar?",
+          "s": 16.6,
+          "e": 16.82
+        }
+      ]
+    },
+    {
+      "wav": "scene_013.wav",
+      "duration": 17.93,
+      "sentences": [
+        {
+          "text": "The other one is going away.",
+          "start": 0.0,
+          "end": 1.125
+        },
+        {
+          "text": "Say Maya and Jordan take one week of vacation a year, which means seven nights of boarding.",
+          "start": 1.385,
+          "end": 5.986
+        },
+        {
+          "text": "In an October twenty twenty-six review, the middle posted price was fifty-eight dollars a night.",
+          "start": 6.246,
+          "end": 11.104
+        },
+        {
+          "text": "That's four hundred and six dollars for the week.",
+          "start": 11.364,
+          "end": 13.117
+        },
+        {
+          "text": "Over twelve years, it's four thousand eight hundred and seventy-two.",
+          "start": 13.377,
+          "end": 17.33
+        }
+      ],
+      "id": 13,
+      "words": [
+        {
+          "w": "The",
+          "s": 0.0,
+          "e": 0.1
+        },
+        {
+          "w": "other",
+          "s": 0.1,
+          "e": 0.22
+        },
+        {
+          "w": "one",
+          "s": 0.22,
+          "e": 0.36
+        },
+        {
+          "w": "is",
+          "s": 0.36,
+          "e": 0.46
+        },
+        {
+          "w": "going",
+          "s": 0.46,
+          "e": 0.66
+        },
+        {
+          "w": "away.",
+          "s": 0.66,
+          "e": 0.96
+        },
+        {
+          "w": "Same",
+          "s": 1.58,
+          "e": 1.58
+        },
+        {
+          "w": "Maya",
+          "s": 1.58,
+          "e": 1.84
+        },
+        {
+          "w": "and",
+          "s": 1.84,
+          "e": 2.1
+        },
+        {
+          "w": "Jordan",
+          "s": 2.1,
+          "e": 2.24
+        },
+        {
+          "w": "take",
+          "s": 2.24,
+          "e": 2.52
+        },
+        {
+          "w": "one",
+          "s": 2.52,
+          "e": 2.82
+        },
+        {
+          "w": "week",
+          "s": 2.82,
+          "e": 3.08
+        },
+        {
+          "w": "of",
+          "s": 3.08,
+          "e": 3.24
+        },
+        {
+          "w": "vacation",
+          "s": 3.24,
+          "e": 3.5
+        },
+        {
+          "w": "a",
+          "s": 3.5,
+          "e": 3.78
+        },
+        {
+          "w": "year,",
+          "s": 3.78,
+          "e": 3.96
+        },
+        {
+          "w": "which",
+          "s": 4.46,
+          "e": 4.6
+        },
+        {
+          "w": "means",
+          "s": 4.6,
+          "e": 4.78
+        },
+        {
+          "w": "seven",
+          "s": 4.78,
+          "e": 5.22
+        },
+        {
+          "w": "nights",
+          "s": 5.22,
+          "e": 5.44
+        },
+        {
+          "w": "of",
+          "s": 5.44,
+          "e": 5.6
+        },
+        {
+          "w": "boarding.",
+          "s": 5.6,
+          "e": 5.8
+        },
+        {
+          "w": "In",
+          "s": 6.32,
+          "e": 6.36
+        },
+        {
+          "w": "an",
+          "s": 6.36,
+          "e": 6.46
+        },
+        {
+          "w": "October",
+          "s": 6.46,
+          "e": 6.74
+        },
+        {
+          "w": "2026",
+          "s": 6.74,
+          "e": 7.46
+        },
+        {
+          "w": "review,",
+          "s": 7.46,
+          "e": 7.98
+        },
+        {
+          "w": "the",
+          "s": 8.38,
+          "e": 8.48
+        },
+        {
+          "w": "middle",
+          "s": 8.48,
+          "e": 8.78
+        },
+        {
+          "w": "posted",
+          "s": 8.78,
+          "e": 9.06
+        },
+        {
+          "w": "price",
+          "s": 9.06,
+          "e": 9.46
+        },
+        {
+          "w": "was",
+          "s": 9.46,
+          "e": 9.66
+        },
+        {
+          "w": "$58",
+          "s": 9.66,
+          "e": 10.26
+        },
+        {
+          "w": "a",
+          "s": 10.26,
+          "e": 10.72
+        },
+        {
+          "w": "night.",
+          "s": 10.72,
+          "e": 10.9
+        },
+        {
+          "w": "That's",
+          "s": 11.4,
+          "e": 11.56
+        },
+        {
+          "w": "$406",
+          "s": 11.56,
+          "e": 11.96
+        },
+        {
+          "w": "for",
+          "s": 11.96,
+          "e": 12.82
+        },
+        {
+          "w": "the",
+          "s": 12.82,
+          "e": 12.94
+        },
+        {
+          "w": "week.",
+          "s": 12.94,
+          "e": 13.1
+        },
+        {
+          "w": "Over",
+          "s": 13.78,
+          "e": 14.08
+        },
+        {
+          "w": "12",
+          "s": 14.08,
+          "e": 14.38
+        },
+        {
+          "w": "years,",
+          "s": 14.38,
+          "e": 14.64
+        },
+        {
+          "w": "it's",
+          "s": 15.04,
+          "e": 15.26
+        },
+        {
+          "w": "4872.",
+          "s": 15.26,
+          "e": 17.14
+        }
+      ]
+    },
+    {
+      "wav": "scene_014.wav",
+      "duration": 20.51,
+      "sentences": [
+        {
+          "text": "With insurance back on and every line added up, her total hits thirty thousand seven hundred and eighty-six dollars.",
+          "start": 0.0,
+          "end": 6.019
+        },
+        {
+          "text": "Now say one bad night still costs her eight hundred out of pocket, even with the plan.",
+          "start": 6.279,
+          "end": 11.079
+        },
+        {
+          "text": "That figure is our assumption, not a quote.",
+          "start": 11.339,
+          "end": 12.991
+        },
+        {
+          "text": "The final total is thirty-one thousand five hundred and eighty-six.",
+          "start": 13.251,
+          "end": 18.218
+        },
+        {
+          "text": "Maya goes very quiet.",
+          "start": 18.478,
+          "end": 19.91
+        }
+      ],
+      "id": 14,
+      "words": [
+        {
+          "w": "With",
+          "s": 0.0,
+          "e": 0.12
+        },
+        {
+          "w": "insurance",
+          "s": 0.12,
+          "e": 0.34
+        },
+        {
+          "w": "back",
+          "s": 0.34,
+          "e": 0.76
+        },
+        {
+          "w": "on",
+          "s": 0.76,
+          "e": 1.02
+        },
+        {
+          "w": "and",
+          "s": 1.02,
+          "e": 1.22
+        },
+        {
+          "w": "every",
+          "s": 1.22,
+          "e": 1.46
+        },
+        {
+          "w": "line",
+          "s": 1.46,
+          "e": 1.78
+        },
+        {
+          "w": "added",
+          "s": 1.78,
+          "e": 2.02
+        },
+        {
+          "w": "up,",
+          "s": 2.02,
+          "e": 2.32
+        },
+        {
+          "w": "her",
+          "s": 2.68,
+          "e": 2.86
+        },
+        {
+          "w": "total",
+          "s": 2.86,
+          "e": 3.12
+        },
+        {
+          "w": "hits",
+          "s": 3.12,
+          "e": 3.5
+        },
+        {
+          "w": "$30",
+          "s": 3.5,
+          "e": 4.1
+        },
+        {
+          "w": ",780.",
+          "s": 4.1,
+          "e": 5.02
+        },
+        {
+          "w": "Now",
+          "s": 6.24,
+          "e": 6.42
+        },
+        {
+          "w": "say",
+          "s": 6.42,
+          "e": 6.74
+        },
+        {
+          "w": "one",
+          "s": 6.74,
+          "e": 7.08
+        },
+        {
+          "w": "bad",
+          "s": 7.08,
+          "e": 7.38
+        },
+        {
+          "w": "night",
+          "s": 7.38,
+          "e": 7.6
+        },
+        {
+          "w": "still",
+          "s": 7.6,
+          "e": 7.94
+        },
+        {
+          "w": "costs",
+          "s": 7.94,
+          "e": 8.22
+        },
+        {
+          "w": "her",
+          "s": 8.22,
+          "e": 8.48
+        },
+        {
+          "w": "$800",
+          "s": 8.48,
+          "e": 8.96
+        },
+        {
+          "w": "out",
+          "s": 8.96,
+          "e": 9.46
+        },
+        {
+          "w": "of",
+          "s": 9.46,
+          "e": 9.56
+        },
+        {
+          "w": "pocket,",
+          "s": 9.56,
+          "e": 9.84
+        },
+        {
+          "w": "even",
+          "s": 10.12,
+          "e": 10.42
+        },
+        {
+          "w": "with",
+          "s": 10.42,
+          "e": 10.6
+        },
+        {
+          "w": "the",
+          "s": 10.6,
+          "e": 10.72
+        },
+        {
+          "w": "plan.",
+          "s": 10.72,
+          "e": 10.9
+        },
+        {
+          "w": "That",
+          "s": 11.4,
+          "e": 11.44
+        },
+        {
+          "w": "figure",
+          "s": 11.44,
+          "e": 11.66
+        },
+        {
+          "w": "is",
+          "s": 11.66,
+          "e": 11.92
+        },
+        {
+          "w": "our",
+          "s": 11.92,
+          "e": 12.0
+        },
+        {
+          "w": "assumption,",
+          "s": 12.0,
+          "e": 12.28
+        },
+        {
+          "w": "not",
+          "s": 12.6,
+          "e": 12.74
+        },
+        {
+          "w": "a",
+          "s": 12.74,
+          "e": 12.84
+        },
+        {
+          "w": "quote.",
+          "s": 12.84,
+          "e": 12.94
+        },
+        {
+          "w": "The",
+          "s": 13.8,
+          "e": 14.28
+        },
+        {
+          "w": "final",
+          "s": 14.28,
+          "e": 14.46
+        },
+        {
+          "w": "total",
+          "s": 14.46,
+          "e": 14.76
+        },
+        {
+          "w": "is",
+          "s": 14.76,
+          "e": 15.1
+        },
+        {
+          "w": "$31",
+          "s": 15.1,
+          "e": 15.72
+        },
+        {
+          "w": ",586.",
+          "s": 15.72,
+          "e": 16.8
+        },
+        {
+          "w": "Maya",
+          "s": 18.66,
+          "e": 18.66
+        },
+        {
+          "w": "goes",
+          "s": 18.66,
+          "e": 19.0
+        },
+        {
+          "w": "very",
+          "s": 19.0,
+          "e": 19.38
+        },
+        {
+          "w": "quiet.",
+          "s": 19.38,
+          "e": 19.76
+        }
+      ]
+    },
+    {
+      "wav": "scene_015.wav",
+      "duration": 15.884,
+      "sentences": [
+        {
+          "text": "Now it's time for Jordan's column.",
+          "start": 0.0,
+          "end": 1.191
+        },
+        {
+          "text": "The shelter dog eats, sees the vet, and boards at the same prices here.",
+          "start": 1.451,
+          "end": 4.933
+        },
+        {
+          "text": "We give it the same insurance, the same toys, and the same bad night.",
+          "start": 5.193,
+          "end": 8.498
+        },
+        {
+          "text": "So every line matches except the first one.",
+          "start": 8.758,
+          "end": 11.053
+        },
+        {
+          "text": "His total is twenty-nine thousand two hundred and eighty-six dollars.",
+          "start": 11.313,
+          "end": 15.284
+        }
+      ],
+      "id": 15,
+      "words": [
+        {
+          "w": "Now",
+          "s": 0.0,
+          "e": 0.14
+        },
+        {
+          "w": "it's",
+          "s": 0.14,
+          "e": 0.28
+        },
+        {
+          "w": "time",
+          "s": 0.28,
+          "e": 0.42
+        },
+        {
+          "w": "for",
+          "s": 0.42,
+          "e": 0.56
+        },
+        {
+          "w": "Jordan's",
+          "s": 0.56,
+          "e": 0.88
+        },
+        {
+          "w": "column.",
+          "s": 0.88,
+          "e": 1.0
+        },
+        {
+          "w": "The",
+          "s": 1.5,
+          "e": 1.52
+        },
+        {
+          "w": "shelter",
+          "s": 1.52,
+          "e": 1.66
+        },
+        {
+          "w": "dog",
+          "s": 1.66,
+          "e": 1.96
+        },
+        {
+          "w": "eats,",
+          "s": 1.96,
+          "e": 2.16
+        },
+        {
+          "w": "sees",
+          "s": 2.8,
+          "e": 2.8
+        },
+        {
+          "w": "the",
+          "s": 2.8,
+          "e": 3.0
+        },
+        {
+          "w": "bet,",
+          "s": 3.0,
+          "e": 3.16
+        },
+        {
+          "w": "and",
+          "s": 3.44,
+          "e": 3.44
+        },
+        {
+          "w": "boards",
+          "s": 3.44,
+          "e": 3.72
+        },
+        {
+          "w": "at",
+          "s": 3.72,
+          "e": 3.94
+        },
+        {
+          "w": "the",
+          "s": 3.94,
+          "e": 4.06
+        },
+        {
+          "w": "same",
+          "s": 4.06,
+          "e": 4.2
+        },
+        {
+          "w": "prices",
+          "s": 4.2,
+          "e": 4.44
+        },
+        {
+          "w": "here.",
+          "s": 4.44,
+          "e": 4.76
+        },
+        {
+          "w": "We",
+          "s": 5.18,
+          "e": 5.28
+        },
+        {
+          "w": "give",
+          "s": 5.28,
+          "e": 5.42
+        },
+        {
+          "w": "it",
+          "s": 5.42,
+          "e": 5.52
+        },
+        {
+          "w": "the",
+          "s": 5.52,
+          "e": 5.62
+        },
+        {
+          "w": "same",
+          "s": 5.62,
+          "e": 5.76
+        },
+        {
+          "w": "insurance,",
+          "s": 5.76,
+          "e": 6.04
+        },
+        {
+          "w": "the",
+          "s": 6.5,
+          "e": 6.58
+        },
+        {
+          "w": "same",
+          "s": 6.58,
+          "e": 6.76
+        },
+        {
+          "w": "toys,",
+          "s": 6.76,
+          "e": 6.98
+        },
+        {
+          "w": "and",
+          "s": 7.36,
+          "e": 7.48
+        },
+        {
+          "w": "the",
+          "s": 7.48,
+          "e": 7.6
+        },
+        {
+          "w": "same",
+          "s": 7.6,
+          "e": 7.86
+        },
+        {
+          "w": "bad",
+          "s": 7.86,
+          "e": 8.1
+        },
+        {
+          "w": "night.",
+          "s": 8.1,
+          "e": 8.32
+        },
+        {
+          "w": "So",
+          "s": 8.84,
+          "e": 8.92
+        },
+        {
+          "w": "every",
+          "s": 8.92,
+          "e": 9.36
+        },
+        {
+          "w": "line",
+          "s": 9.36,
+          "e": 9.68
+        },
+        {
+          "w": "matches",
+          "s": 9.68,
+          "e": 10.08
+        },
+        {
+          "w": "except",
+          "s": 10.08,
+          "e": 10.38
+        },
+        {
+          "w": "the",
+          "s": 10.38,
+          "e": 10.66
+        },
+        {
+          "w": "first",
+          "s": 10.66,
+          "e": 10.84
+        },
+        {
+          "w": "one.",
+          "s": 10.84,
+          "e": 11.0
+        },
+        {
+          "w": "His",
+          "s": 11.64,
+          "e": 12.06
+        },
+        {
+          "w": "total",
+          "s": 12.06,
+          "e": 12.3
+        },
+        {
+          "w": "is",
+          "s": 12.3,
+          "e": 12.64
+        },
+        {
+          "w": "$29",
+          "s": 12.64,
+          "e": 13.2
+        },
+        {
+          "w": ",286.",
+          "s": 13.2,
+          "e": 14.46
+        }
+      ]
+    },
+    {
+      "wav": "scene_016.wav",
+      "duration": 21.649,
+      "sentences": [
+        {
+          "text": "So does adopting save money?",
+          "start": 0.0,
+          "end": 1.568
+        },
+        {
+          "text": "Yes, twenty-three hundred dollars, which is real money.",
+          "start": 1.932,
+          "end": 4.89
+        },
+        {
+          "text": "But spread both receipts over about four thousand three hundred and eighty days.",
+          "start": 5.15,
+          "end": 9.152
+        },
+        {
+          "text": "The puppy costs about seven dollars and twenty-one cents a day.",
+          "start": 9.412,
+          "end": 12.211
+        },
+        {
+          "text": "The shelter dog costs about six dollars and sixty-nine cents.",
+          "start": 12.471,
+          "end": 15.209
+        },
+        {
+          "text": "The difference is around fifty cents a day, so the bigger question is whether either dog fits your life.",
+          "start": 15.469,
+          "end": 21.049
+        }
+      ],
+      "id": 16,
+      "words": [
+        {
+          "w": "So",
+          "s": 0.0,
+          "e": 0.18
+        },
+        {
+          "w": "does",
+          "s": 0.18,
+          "e": 0.56
+        },
+        {
+          "w": "adopting",
+          "s": 0.56,
+          "e": 0.84
+        },
+        {
+          "w": "save",
+          "s": 0.84,
+          "e": 1.14
+        },
+        {
+          "w": "money?",
+          "s": 1.14,
+          "e": 1.34
+        },
+        {
+          "w": "Yes,",
+          "s": 2.1,
+          "e": 2.1
+        },
+        {
+          "w": "$2300,",
+          "s": 2.48,
+          "e": 3.22
+        },
+        {
+          "w": "which",
+          "s": 3.8,
+          "e": 3.9
+        },
+        {
+          "w": "is",
+          "s": 3.9,
+          "e": 4.14
+        },
+        {
+          "w": "real",
+          "s": 4.14,
+          "e": 4.4
+        },
+        {
+          "w": "money,",
+          "s": 4.4,
+          "e": 4.7
+        },
+        {
+          "w": "but",
+          "s": 5.06,
+          "e": 5.22
+        },
+        {
+          "w": "spread",
+          "s": 5.22,
+          "e": 5.46
+        },
+        {
+          "w": "both",
+          "s": 5.46,
+          "e": 5.86
+        },
+        {
+          "w": "receipts",
+          "s": 5.86,
+          "e": 6.2
+        },
+        {
+          "w": "over",
+          "s": 6.2,
+          "e": 6.56
+        },
+        {
+          "w": "about",
+          "s": 6.56,
+          "e": 6.84
+        },
+        {
+          "w": "4",
+          "s": 6.84,
+          "e": 7.24
+        },
+        {
+          "w": ",380",
+          "s": 7.24,
+          "e": 7.98
+        },
+        {
+          "w": "days.",
+          "s": 7.98,
+          "e": 8.94
+        },
+        {
+          "w": "The",
+          "s": 9.42,
+          "e": 9.48
+        },
+        {
+          "w": "puppy",
+          "s": 9.48,
+          "e": 9.62
+        },
+        {
+          "w": "costs",
+          "s": 9.62,
+          "e": 9.86
+        },
+        {
+          "w": "about",
+          "s": 9.86,
+          "e": 10.2
+        },
+        {
+          "w": "$7",
+          "s": 10.2,
+          "e": 10.72
+        },
+        {
+          "w": ".21",
+          "s": 10.72,
+          "e": 11.48
+        },
+        {
+          "w": "a",
+          "s": 11.48,
+          "e": 11.7
+        },
+        {
+          "w": "day.",
+          "s": 11.7,
+          "e": 12.04
+        },
+        {
+          "w": "The",
+          "s": 12.52,
+          "e": 12.54
+        },
+        {
+          "w": "shelter",
+          "s": 12.54,
+          "e": 12.68
+        },
+        {
+          "w": "dog",
+          "s": 12.68,
+          "e": 12.96
+        },
+        {
+          "w": "costs",
+          "s": 12.96,
+          "e": 13.26
+        },
+        {
+          "w": "about",
+          "s": 13.26,
+          "e": 13.56
+        },
+        {
+          "w": "$6",
+          "s": 13.56,
+          "e": 13.9
+        },
+        {
+          "w": ".69.",
+          "s": 13.9,
+          "e": 14.64
+        },
+        {
+          "w": "The",
+          "s": 15.73,
+          "e": 16.02
+        },
+        {
+          "w": "difference",
+          "s": 16.02,
+          "e": 16.28
+        },
+        {
+          "w": "is",
+          "s": 16.28,
+          "e": 16.64
+        },
+        {
+          "w": "around",
+          "s": 16.64,
+          "e": 16.82
+        },
+        {
+          "w": "50",
+          "s": 16.82,
+          "e": 17.04
+        },
+        {
+          "w": "cents",
+          "s": 17.04,
+          "e": 17.3
+        },
+        {
+          "w": "a",
+          "s": 17.3,
+          "e": 17.46
+        },
+        {
+          "w": "day.",
+          "s": 17.46,
+          "e": 17.62
+        },
+        {
+          "w": "So",
+          "s": 18.16,
+          "e": 18.26
+        },
+        {
+          "w": "the",
+          "s": 18.26,
+          "e": 18.48
+        },
+        {
+          "w": "bigger",
+          "s": 18.48,
+          "e": 18.66
+        },
+        {
+          "w": "question",
+          "s": 18.66,
+          "e": 18.92
+        },
+        {
+          "w": "is",
+          "s": 18.92,
+          "e": 19.34
+        },
+        {
+          "w": "whether",
+          "s": 19.34,
+          "e": 19.56
+        },
+        {
+          "w": "either",
+          "s": 19.56,
+          "e": 20.02
+        },
+        {
+          "w": "dog",
+          "s": 20.02,
+          "e": 20.3
+        },
+        {
+          "w": "fits",
+          "s": 20.3,
+          "e": 20.5
+        },
+        {
+          "w": "your",
+          "s": 20.5,
+          "e": 20.68
+        },
+        {
+          "w": "life.",
+          "s": 20.68,
+          "e": 20.86
+        }
+      ]
+    },
+    {
+      "wav": "scene_017.wav",
+      "duration": 17.458,
+      "sentences": [
+        {
+          "text": "And this receipt may be low.",
+          "start": 0.0,
+          "end": 1.25
+        },
+        {
+          "text": "In June twenty twenty-six, the pet care company Rover ran its own numbers.",
+          "start": 1.51,
+          "end": 5.55
+        },
+        {
+          "text": "It put a medium dog's lifetime median at thirty-nine thousand three hundred and fifty dollars.",
+          "start": 5.81,
+          "end": 10.098
+        },
+        {
+          "text": "We skipped grooming, training, dog walkers and future price hikes, so treat our total as a starting point, not a ceiling.",
+          "start": 10.358,
+          "end": 16.858
+        }
+      ],
+      "id": 17,
+      "words": [
+        {
+          "w": "And",
+          "s": 0.0,
+          "e": 0.1
+        },
+        {
+          "w": "this",
+          "s": 0.1,
+          "e": 0.22
+        },
+        {
+          "w": "receipt",
+          "s": 0.22,
+          "e": 0.46
+        },
+        {
+          "w": "may",
+          "s": 0.46,
+          "e": 0.88
+        },
+        {
+          "w": "be",
+          "s": 0.88,
+          "e": 1.02
+        },
+        {
+          "w": "low.",
+          "s": 1.02,
+          "e": 1.22
+        },
+        {
+          "w": "In",
+          "s": 2.06,
+          "e": 2.16
+        },
+        {
+          "w": "June,",
+          "s": 2.16,
+          "e": 2.32
+        },
+        {
+          "w": "2026,",
+          "s": 2.44,
+          "e": 3.12
+        },
+        {
+          "w": "the",
+          "s": 3.36,
+          "e": 3.44
+        },
+        {
+          "w": "pet",
+          "s": 3.44,
+          "e": 3.54
+        },
+        {
+          "w": "care",
+          "s": 3.54,
+          "e": 3.7
+        },
+        {
+          "w": "company",
+          "s": 3.7,
+          "e": 4.04
+        },
+        {
+          "w": "Rover",
+          "s": 4.04,
+          "e": 4.24
+        },
+        {
+          "w": "ran",
+          "s": 4.24,
+          "e": 4.74
+        },
+        {
+          "w": "its",
+          "s": 4.74,
+          "e": 4.94
+        },
+        {
+          "w": "own",
+          "s": 4.94,
+          "e": 5.14
+        },
+        {
+          "w": "numbers.",
+          "s": 5.14,
+          "e": 5.38
+        },
+        {
+          "w": "It",
+          "s": 5.84,
+          "e": 5.86
+        },
+        {
+          "w": "put",
+          "s": 5.86,
+          "e": 6.02
+        },
+        {
+          "w": "a",
+          "s": 6.02,
+          "e": 6.1
+        },
+        {
+          "w": "medium",
+          "s": 6.1,
+          "e": 6.36
+        },
+        {
+          "w": "dog's",
+          "s": 6.36,
+          "e": 6.76
+        },
+        {
+          "w": "lifetime",
+          "s": 6.76,
+          "e": 6.9
+        },
+        {
+          "w": "median",
+          "s": 6.9,
+          "e": 7.34
+        },
+        {
+          "w": "at",
+          "s": 7.34,
+          "e": 7.68
+        },
+        {
+          "w": "$39",
+          "s": 7.68,
+          "e": 8.16
+        },
+        {
+          "w": ",350.",
+          "s": 8.16,
+          "e": 8.96
+        },
+        {
+          "w": "We",
+          "s": 10.48,
+          "e": 10.96
+        },
+        {
+          "w": "skipped",
+          "s": 10.96,
+          "e": 11.18
+        },
+        {
+          "w": "grooming,",
+          "s": 11.18,
+          "e": 11.5
+        },
+        {
+          "w": "training,",
+          "s": 11.78,
+          "e": 11.94
+        },
+        {
+          "w": "dog",
+          "s": 12.46,
+          "e": 12.46
+        },
+        {
+          "w": "walkers,",
+          "s": 12.46,
+          "e": 12.86
+        },
+        {
+          "w": "and",
+          "s": 13.08,
+          "e": 13.1
+        },
+        {
+          "w": "future",
+          "s": 13.1,
+          "e": 13.3
+        },
+        {
+          "w": "price",
+          "s": 13.3,
+          "e": 13.58
+        },
+        {
+          "w": "hikes,",
+          "s": 13.58,
+          "e": 13.86
+        },
+        {
+          "w": "so",
+          "s": 14.26,
+          "e": 14.46
+        },
+        {
+          "w": "treat",
+          "s": 14.46,
+          "e": 14.74
+        },
+        {
+          "w": "our",
+          "s": 14.74,
+          "e": 14.9
+        },
+        {
+          "w": "total",
+          "s": 14.9,
+          "e": 15.12
+        },
+        {
+          "w": "as",
+          "s": 15.12,
+          "e": 15.38
+        },
+        {
+          "w": "a",
+          "s": 15.38,
+          "e": 15.46
+        },
+        {
+          "w": "starting",
+          "s": 15.46,
+          "e": 15.72
+        },
+        {
+          "w": "point,",
+          "s": 15.72,
+          "e": 16.08
+        },
+        {
+          "w": "not",
+          "s": 16.08,
+          "e": 16.44
+        },
+        {
+          "w": "a",
+          "s": 16.44,
+          "e": 16.52
+        },
+        {
+          "w": "ceiling.",
+          "s": 16.52,
+          "e": 16.68
+        }
+      ]
+    },
+    {
+      "wav": "scene_018.wav",
+      "duration": 16.354,
+      "sentences": [
+        {
+          "text": "Maya looks at both columns for a long time.",
+          "start": 0.0,
+          "end": 2.08
+        },
+        {
+          "text": "The price tag was never the real decision.",
+          "start": 2.34,
+          "end": 4.388
+        },
+        {
+          "text": "The real question is whether they can carry the yearly costs, about a hundred and ninety-four dollars every month.",
+          "start": 4.648,
+          "end": 10.91
+        },
+        {
+          "text": "Could they do that for twelve years?",
+          "start": 11.17,
+          "end": 12.766
+        },
+        {
+          "text": "And could they still handle a surprise on top?",
+          "start": 13.13,
+          "end": 15.754
+        }
+      ],
+      "id": 18,
+      "words": [
+        {
+          "w": "Maya",
+          "s": 0.0,
+          "e": 0.16
+        },
+        {
+          "w": "looks",
+          "s": 0.16,
+          "e": 0.38
+        },
+        {
+          "w": "at",
+          "s": 0.38,
+          "e": 0.5
+        },
+        {
+          "w": "both",
+          "s": 0.5,
+          "e": 0.66
+        },
+        {
+          "w": "columns",
+          "s": 0.66,
+          "e": 0.88
+        },
+        {
+          "w": "for",
+          "s": 0.88,
+          "e": 1.22
+        },
+        {
+          "w": "a",
+          "s": 1.22,
+          "e": 1.36
+        },
+        {
+          "w": "long",
+          "s": 1.36,
+          "e": 1.56
+        },
+        {
+          "w": "time.",
+          "s": 1.56,
+          "e": 1.9
+        },
+        {
+          "w": "The",
+          "s": 2.4,
+          "e": 2.4
+        },
+        {
+          "w": "price",
+          "s": 2.4,
+          "e": 2.54
+        },
+        {
+          "w": "tag",
+          "s": 2.54,
+          "e": 2.78
+        },
+        {
+          "w": "was",
+          "s": 2.78,
+          "e": 3.04
+        },
+        {
+          "w": "never",
+          "s": 3.04,
+          "e": 3.6
+        },
+        {
+          "w": "the",
+          "s": 3.6,
+          "e": 3.78
+        },
+        {
+          "w": "real",
+          "s": 3.78,
+          "e": 3.92
+        },
+        {
+          "w": "decision.",
+          "s": 3.92,
+          "e": 4.24
+        },
+        {
+          "w": "The",
+          "s": 4.64,
+          "e": 4.68
+        },
+        {
+          "w": "real",
+          "s": 4.68,
+          "e": 4.86
+        },
+        {
+          "w": "question",
+          "s": 4.86,
+          "e": 5.28
+        },
+        {
+          "w": "is",
+          "s": 5.28,
+          "e": 5.66
+        },
+        {
+          "w": "whether",
+          "s": 5.66,
+          "e": 5.84
+        },
+        {
+          "w": "they",
+          "s": 5.84,
+          "e": 6.1
+        },
+        {
+          "w": "can",
+          "s": 6.1,
+          "e": 6.22
+        },
+        {
+          "w": "carry",
+          "s": 6.22,
+          "e": 6.58
+        },
+        {
+          "w": "the",
+          "s": 6.58,
+          "e": 6.84
+        },
+        {
+          "w": "yearly",
+          "s": 6.84,
+          "e": 7.16
+        },
+        {
+          "w": "costs,",
+          "s": 7.16,
+          "e": 7.64
+        },
+        {
+          "w": "about",
+          "s": 8.3,
+          "e": 8.44
+        },
+        {
+          "w": "$194",
+          "s": 8.44,
+          "e": 9.28
+        },
+        {
+          "w": "every",
+          "s": 9.28,
+          "e": 10.38
+        },
+        {
+          "w": "month.",
+          "s": 10.38,
+          "e": 10.72
+        },
+        {
+          "w": "Could",
+          "s": 11.2,
+          "e": 11.26
+        },
+        {
+          "w": "they",
+          "s": 11.26,
+          "e": 11.42
+        },
+        {
+          "w": "do",
+          "s": 11.42,
+          "e": 11.56
+        },
+        {
+          "w": "that",
+          "s": 11.56,
+          "e": 11.68
+        },
+        {
+          "w": "for",
+          "s": 11.68,
+          "e": 11.84
+        },
+        {
+          "w": "12",
+          "s": 11.84,
+          "e": 12.12
+        },
+        {
+          "w": "years?",
+          "s": 12.12,
+          "e": 12.54
+        },
+        {
+          "w": "And",
+          "s": 13.2,
+          "e": 13.38
+        },
+        {
+          "w": "could",
+          "s": 13.38,
+          "e": 13.62
+        },
+        {
+          "w": "they",
+          "s": 13.62,
+          "e": 13.8
+        },
+        {
+          "w": "still",
+          "s": 13.8,
+          "e": 14.06
+        },
+        {
+          "w": "handle",
+          "s": 14.06,
+          "e": 14.46
+        },
+        {
+          "w": "a",
+          "s": 14.46,
+          "e": 14.64
+        },
+        {
+          "w": "surprise",
+          "s": 14.64,
+          "e": 15.0
+        },
+        {
+          "w": "on",
+          "s": 15.0,
+          "e": 15.3
+        },
+        {
+          "w": "top?",
+          "s": 15.3,
+          "e": 15.5
+        }
+      ]
+    },
+    {
+      "wav": "scene_019.wav",
+      "duration": 17.051,
+      "sentences": [
+        {
+          "text": "They talk it over on the floor by the tree, and they decide they can.",
+          "start": 0.0,
+          "end": 3.586
+        },
+        {
+          "text": "Maya cancels the hold, and they choose the shelter dog, a scruffy brown one named Biscuit.",
+          "start": 3.846,
+          "end": 9.003
+        },
+        {
+          "text": "The twenty-three hundred they didn't spend goes into an envelope marked for sock emergencies.",
+          "start": 9.262,
+          "end": 13.767
+        },
+        {
+          "text": "On Christmas morning, Jordan unwraps a leash.",
+          "start": 14.027,
+          "end": 16.451
+        }
+      ],
+      "id": 19,
+      "words": [
+        {
+          "w": "They",
+          "s": 0.0,
+          "e": 0.08
+        },
+        {
+          "w": "talk",
+          "s": 0.08,
+          "e": 0.26
+        },
+        {
+          "w": "it",
+          "s": 0.26,
+          "e": 0.42
+        },
+        {
+          "w": "over",
+          "s": 0.42,
+          "e": 0.62
+        },
+        {
+          "w": "on",
+          "s": 0.62,
+          "e": 0.8
+        },
+        {
+          "w": "the",
+          "s": 0.8,
+          "e": 0.9
+        },
+        {
+          "w": "floor",
+          "s": 0.9,
+          "e": 1.14
+        },
+        {
+          "w": "by",
+          "s": 1.14,
+          "e": 1.32
+        },
+        {
+          "w": "the",
+          "s": 1.32,
+          "e": 1.46
+        },
+        {
+          "w": "tree,",
+          "s": 1.46,
+          "e": 1.68
+        },
+        {
+          "w": "and",
+          "s": 2.32,
+          "e": 2.42
+        },
+        {
+          "w": "they",
+          "s": 2.42,
+          "e": 2.6
+        },
+        {
+          "w": "decide",
+          "s": 2.6,
+          "e": 2.86
+        },
+        {
+          "w": "they",
+          "s": 2.86,
+          "e": 3.06
+        },
+        {
+          "w": "can.",
+          "s": 3.06,
+          "e": 3.36
+        },
+        {
+          "w": "Maya",
+          "s": 3.96,
+          "e": 3.98
+        },
+        {
+          "w": "cancels",
+          "s": 3.98,
+          "e": 4.48
+        },
+        {
+          "w": "the",
+          "s": 4.48,
+          "e": 4.62
+        },
+        {
+          "w": "hold,",
+          "s": 4.62,
+          "e": 4.84
+        },
+        {
+          "w": "and",
+          "s": 5.14,
+          "e": 5.22
+        },
+        {
+          "w": "they",
+          "s": 5.22,
+          "e": 5.4
+        },
+        {
+          "w": "choose",
+          "s": 5.4,
+          "e": 5.6
+        },
+        {
+          "w": "the",
+          "s": 5.6,
+          "e": 5.82
+        },
+        {
+          "w": "shelter",
+          "s": 5.82,
+          "e": 6.0
+        },
+        {
+          "w": "dog.",
+          "s": 6.0,
+          "e": 6.4
+        },
+        {
+          "w": "A",
+          "s": 6.96,
+          "e": 7.0
+        },
+        {
+          "w": "scruffy",
+          "s": 7.0,
+          "e": 7.42
+        },
+        {
+          "w": "brown",
+          "s": 7.42,
+          "e": 7.62
+        },
+        {
+          "w": "one",
+          "s": 7.62,
+          "e": 7.92
+        },
+        {
+          "w": "named",
+          "s": 7.92,
+          "e": 8.24
+        },
+        {
+          "w": "Biscuit.",
+          "s": 8.24,
+          "e": 8.78
+        },
+        {
+          "w": "The",
+          "s": 9.28,
+          "e": 9.36
+        },
+        {
+          "w": "2300",
+          "s": 9.36,
+          "e": 10.04
+        },
+        {
+          "w": "they",
+          "s": 10.04,
+          "e": 10.28
+        },
+        {
+          "w": "didn't",
+          "s": 10.28,
+          "e": 10.64
+        },
+        {
+          "w": "spend",
+          "s": 10.64,
+          "e": 10.86
+        },
+        {
+          "w": "goes",
+          "s": 10.86,
+          "e": 11.18
+        },
+        {
+          "w": "into",
+          "s": 11.18,
+          "e": 11.5
+        },
+        {
+          "w": "an",
+          "s": 11.5,
+          "e": 11.62
+        },
+        {
+          "w": "envelope",
+          "s": 11.62,
+          "e": 11.92
+        },
+        {
+          "w": "marked",
+          "s": 11.92,
+          "e": 12.32
+        },
+        {
+          "w": "for",
+          "s": 12.32,
+          "e": 12.78
+        },
+        {
+          "w": "sock",
+          "s": 12.78,
+          "e": 13.14
+        },
+        {
+          "w": "emergence.",
+          "s": 13.14,
+          "e": 13.5
+        },
+        {
+          "w": "On",
+          "s": 14.08,
+          "e": 14.12
+        },
+        {
+          "w": "Christmas",
+          "s": 14.12,
+          "e": 14.32
+        },
+        {
+          "w": "morning,",
+          "s": 14.32,
+          "e": 14.78
+        },
+        {
+          "w": "Jordan",
+          "s": 15.16,
+          "e": 15.42
+        },
+        {
+          "w": "unwraps",
+          "s": 15.42,
+          "e": 16.02
+        },
+        {
+          "w": "a",
+          "s": 16.02,
+          "e": 16.12
+        },
+        {
+          "w": "leash.",
+          "s": 16.12,
+          "e": 16.26
+        }
+      ]
+    },
+    {
+      "wav": "scene_020.wav",
+      "duration": 18.859,
+      "sentences": [
+        {
+          "text": "So here's the rule.",
+          "start": 0.0,
+          "end": 0.915
+        },
+        {
+          "text": "Before you say yes to any dog, picture about seven dollars a day for twelve years.",
+          "start": 1.175,
+          "end": 5.563
+        },
+        {
+          "text": "Then picture some cash set aside for a bad night.",
+          "start": 5.823,
+          "end": 8.381
+        },
+        {
+          "text": "If both pictures still feel okay, go meet your dog.",
+          "start": 8.641,
+          "end": 11.872
+        },
+        {
+          "text": "The puppy is one day's decision.",
+          "start": 12.132,
+          "end": 13.991
+        },
+        {
+          "text": "The dog is more than four thousand days.",
+          "start": 14.251,
+          "end": 16.455
+        },
+        {
+          "text": "Subscribe for the next receipt.",
+          "start": 16.715,
+          "end": 18.259
+        }
+      ],
+      "id": 20,
+      "words": [
+        {
+          "w": "So",
+          "s": 0.0,
+          "e": 0.14
+        },
+        {
+          "w": "here's",
+          "s": 0.14,
+          "e": 0.44
+        },
+        {
+          "w": "the",
+          "s": 0.44,
+          "e": 0.54
+        },
+        {
+          "w": "rule.",
+          "s": 0.54,
+          "e": 0.74
+        },
+        {
+          "w": "Before",
+          "s": 1.32,
+          "e": 1.32
+        },
+        {
+          "w": "you",
+          "s": 1.32,
+          "e": 1.5
+        },
+        {
+          "w": "say",
+          "s": 1.5,
+          "e": 1.64
+        },
+        {
+          "w": "yes",
+          "s": 1.64,
+          "e": 1.84
+        },
+        {
+          "w": "to",
+          "s": 1.84,
+          "e": 2.04
+        },
+        {
+          "w": "any",
+          "s": 2.04,
+          "e": 2.22
+        },
+        {
+          "w": "dog,",
+          "s": 2.22,
+          "e": 2.5
+        },
+        {
+          "w": "picture",
+          "s": 2.8,
+          "e": 3.04
+        },
+        {
+          "w": "about",
+          "s": 3.04,
+          "e": 3.4
+        },
+        {
+          "w": "$7",
+          "s": 3.4,
+          "e": 3.94
+        },
+        {
+          "w": "a",
+          "s": 3.94,
+          "e": 4.38
+        },
+        {
+          "w": "day",
+          "s": 4.38,
+          "e": 4.56
+        },
+        {
+          "w": "for",
+          "s": 4.56,
+          "e": 4.84
+        },
+        {
+          "w": "12",
+          "s": 4.84,
+          "e": 5.04
+        },
+        {
+          "w": "years.",
+          "s": 5.04,
+          "e": 5.36
+        },
+        {
+          "w": "Then",
+          "s": 5.9,
+          "e": 5.92
+        },
+        {
+          "w": "picture",
+          "s": 5.92,
+          "e": 6.22
+        },
+        {
+          "w": "some",
+          "s": 6.22,
+          "e": 6.56
+        },
+        {
+          "w": "cash",
+          "s": 6.56,
+          "e": 6.8
+        },
+        {
+          "w": "set",
+          "s": 6.8,
+          "e": 7.08
+        },
+        {
+          "w": "aside",
+          "s": 7.08,
+          "e": 7.22
+        },
+        {
+          "w": "for",
+          "s": 7.22,
+          "e": 7.68
+        },
+        {
+          "w": "a",
+          "s": 7.68,
+          "e": 7.8
+        },
+        {
+          "w": "bad",
+          "s": 7.8,
+          "e": 7.94
+        },
+        {
+          "w": "night.",
+          "s": 7.94,
+          "e": 8.22
+        },
+        {
+          "w": "If",
+          "s": 8.7,
+          "e": 8.74
+        },
+        {
+          "w": "both",
+          "s": 8.74,
+          "e": 8.96
+        },
+        {
+          "w": "pictures",
+          "s": 8.96,
+          "e": 9.38
+        },
+        {
+          "w": "still",
+          "s": 9.38,
+          "e": 9.84
+        },
+        {
+          "w": "feel",
+          "s": 9.84,
+          "e": 10.08
+        },
+        {
+          "w": "okay,",
+          "s": 10.08,
+          "e": 10.42
+        },
+        {
+          "w": "go",
+          "s": 10.92,
+          "e": 11.1
+        },
+        {
+          "w": "meet",
+          "s": 11.1,
+          "e": 11.3
+        },
+        {
+          "w": "your",
+          "s": 11.3,
+          "e": 11.44
+        },
+        {
+          "w": "dog.",
+          "s": 11.44,
+          "e": 11.68
+        },
+        {
+          "w": "The",
+          "s": 12.18,
+          "e": 12.2
+        },
+        {
+          "w": "puppy",
+          "s": 12.2,
+          "e": 12.36
+        },
+        {
+          "w": "is",
+          "s": 12.36,
+          "e": 12.8
+        },
+        {
+          "w": "one",
+          "s": 12.8,
+          "e": 13.14
+        },
+        {
+          "w": "day's",
+          "s": 13.14,
+          "e": 13.52
+        },
+        {
+          "w": "decision.",
+          "s": 13.52,
+          "e": 13.8
+        },
+        {
+          "w": "The",
+          "s": 14.28,
+          "e": 14.32
+        },
+        {
+          "w": "dog",
+          "s": 14.32,
+          "e": 14.54
+        },
+        {
+          "w": "is",
+          "s": 14.54,
+          "e": 14.88
+        },
+        {
+          "w": "more",
+          "s": 14.88,
+          "e": 15.1
+        },
+        {
+          "w": "than",
+          "s": 15.1,
+          "e": 15.3
+        },
+        {
+          "w": "4",
+          "s": 15.3,
+          "e": 15.64
+        },
+        {
+          "w": ",000",
+          "s": 15.64,
+          "e": 16.06
+        },
+        {
+          "w": "days.",
+          "s": 16.06,
+          "e": 16.26
+        },
+        {
+          "w": "Subscribe",
+          "s": 16.82,
+          "e": 16.88
+        },
+        {
+          "w": "for",
+          "s": 16.88,
+          "e": 17.56
+        },
+        {
+          "w": "the",
+          "s": 17.56,
+          "e": 17.68
+        },
+        {
+          "w": "next",
+          "s": 17.68,
+          "e": 17.82
+        },
+        {
+          "w": "receipt.",
+          "s": 17.82,
+          "e": 18.08
+        }
+      ]
+    }
+  ],
+  "tts_report": {
+    "engine": "gemini",
+    "voice": "Aoede",
+    "requests": 5,
+    "sentences": 102
+  }
+}

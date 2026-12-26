@@ -1,0 +1,341 @@
+{
+  "scenes": [
+    {
+      "id": 1,
+      "type": "board",
+      "mode": "clip",
+      "clip": "visuals/scene_001/board.mp4",
+      "duration": 11.813,
+      "dir": "visuals/scene_001",
+      "holds": {
+        "longest": 4.8,
+        "at": 0.0,
+        "first": "/home/runner/work/yt-autopilot/yt-autopilot/work/receipt-math/video_0011/art/s001_01.jpg",
+        "first_len": 4.8,
+        "last": "/home/runner/work/yt-autopilot/yt-autopilot/work/receipt-math/video_0011/art/s001_04.jpg",
+        "last_len": 1.61
+      }
+    },
+    {
+      "id": 2,
+      "type": "board",
+      "mode": "clip",
+      "clip": "visuals/scene_002/board.mp4",
+      "duration": 15.964,
+      "dir": "visuals/scene_002",
+      "holds": {
+        "longest": 5.7,
+        "at": 7.88,
+        "first": "/home/runner/work/yt-autopilot/yt-autopilot/work/receipt-math/video_0011/art/s002_00.jpg",
+        "first_len": 4.6,
+        "last": "/home/runner/work/yt-autopilot/yt-autopilot/work/receipt-math/video_0011/art/s002_04.jpg",
+        "last_len": 2.38
+      }
+    },
+    {
+      "id": 3,
+      "type": "board",
+      "mode": "clip",
+      "clip": "visuals/scene_003/board.mp4",
+      "duration": 13.962,
+      "dir": "visuals/scene_003",
+      "holds": {
+        "longest": 3.61,
+        "at": 8.63,
+        "first": "/home/runner/work/yt-autopilot/yt-autopilot/work/receipt-math/video_0011/art/s003_00.jpg",
+        "first_len": 3.4,
+        "last": "/home/runner/work/yt-autopilot/yt-autopilot/work/receipt-math/video_0011/art/s003_04.jpg",
+        "last_len": 1.72
+      }
+    },
+    {
+      "id": 4,
+      "type": "board",
+      "mode": "clip",
+      "clip": "visuals/scene_004/board.mp4",
+      "duration": 17.494,
+      "dir": "visuals/scene_004",
+      "holds": {
+        "longest": 6.23,
+        "at": 11.26,
+        "first": "/home/runner/work/yt-autopilot/yt-autopilot/work/receipt-math/video_0011/art/s004_00.jpg",
+        "first_len": 4.7,
+        "last": "/home/runner/work/yt-autopilot/yt-autopilot/work/receipt-math/video_0011/art/s004_03.jpg",
+        "last_len": 6.23
+      }
+    },
+    {
+      "id": 5,
+      "type": "board",
+      "mode": "clip",
+      "clip": "visuals/scene_005/board.mp4",
+      "duration": 17.031,
+      "dir": "visuals/scene_005",
+      "holds": {
+        "longest": 6.74,
+        "at": 8.24,
+        "first": "/home/runner/work/yt-autopilot/yt-autopilot/work/receipt-math/video_0011/art/s005_00.jpg",
+        "first_len": 1.9,
+        "last": "/home/runner/work/yt-autopilot/yt-autopilot/work/receipt-math/video_0011/art/s005_04.jpg",
+        "last_len": 2.05
+      }
+    },
+    {
+      "id": 6,
+      "type": "board",
+      "mode": "clip",
+      "clip": "visuals/scene_006/board.mp4",
+      "duration": 19.503,
+      "dir": "visuals/scene_006",
+      "holds": {
+        "longest": 6.6,
+        "at": 11.9,
+        "first": "/home/runner/work/yt-autopilot/yt-autopilot/work/receipt-math/video_0011/art/s006_00.jpg",
+        "first_len": 4.44,
+        "last": "/home/runner/work/yt-autopilot/yt-autopilot/work/receipt-math/video_0011/art/s006_04.jpg",
+        "last_len": 1.0
+      }
+    },
+    {
+      "id": 7,
+      "type": "board",
+      "mode": "clip",
+      "clip": "visuals/scene_007/board.mp4",
+      "duration": 16.762,
+      "dir": "visuals/scene_007",
+      "holds": {
+        "longest": 4.97,
+        "at": 10.27,
+        "first": "/home/runner/work/yt-autopilot/yt-autopilot/work/receipt-math/video_0011/art/s007_00.jpg",
+        "first_len": 3.8,
+        "last": "/home/runner/work/yt-autopilot/yt-autopilot/work/receipt-math/video_0011/art/s007_04.jpg",
+        "last_len": 1.52
+      }
+    },
+    {
+      "id": 8,
+      "type": "board",
+      "mode": "clip",
+      "clip": "visuals/scene_008/board.mp4",
+      "duration": 13.868,
+      "dir": "visuals/scene_008",
+      "holds": {
+        "longest": 4.94,
+        "at": 2.12,
+        "first": "/home/runner/work/yt-autopilot/yt-autopilot/work/receipt-math/video_0011/art/s008_00.jpg",
+        "first_len": 2.12,
+        "last": "/home/runner/work/yt-autopilot/yt-autopilot/work/receipt-math/video_0011/art/s008_04.jpg",
+        "last_len": 1.87
+      }
+    },
+    {
+      "id": 9,
+      "type": "board",
+      "mode": "clip",
+      "clip": "visuals/scene_009/board.mp4",
+      "duration": 18.051,
+      "dir": "visuals/scene_009",
+      "holds": {
+        "longest": 7.0,
+        "at": 0.0,
+        "first": "/home/runner/work/yt-autopilot/yt-autopilot/work/receipt-math/video_0011/art/s009_00.jpg",
+        "first_len": 7.0,
+        "last": "/home/runner/work/yt-autopilot/yt-autopilot/work/receipt-math/video_0011/art/s009_04.jpg",
+        "last_len": 4.53
+      }
+    },
+    {
+      "id": 10,
+      "type": "board",
+      "mode": "clip",
+      "clip": "visuals/scene_010/board.mp4",
+      "duration": 18.983,
+      "dir": "visuals/scene_010",
+      "holds": {
+        "longest": 9.86,
+        "at": 7.74,
+        "first": "/home/runner/work/yt-autopilot/yt-autopilot/work/receipt-math/video_0011/art/s010_00.jpg",
+        "first_len": 2.64,
+        "last": "/home/runner/work/yt-autopilot/yt-autopilot/work/receipt-math/video_0011/art/s010_04.jpg",
+        "last_len": 1.38
+      }
+    },
+    {
+      "id": 11,
+      "type": "board",
+      "mode": "clip",
+      "clip": "visuals/scene_011/board.mp4",
+      "duration": 20.891,
+      "dir": "visuals/scene_011",
+      "holds": {
+        "longest": 4.98,
+        "at": 13.08,
+        "first": "/home/runner/work/yt-autopilot/yt-autopilot/work/receipt-math/video_0011/art/s011_00.jpg",
+        "first_len": 3.34,
+        "last": "/home/runner/work/yt-autopilot/yt-autopilot/work/receipt-math/video_0011/art/s011_04.jpg",
+        "last_len": 1.33
+      }
+    },
+    {
+      "id": 12,
+      "type": "board",
+      "mode": "clip",
+      "clip": "visuals/scene_012/board.mp4",
+      "duration": 17.667,
+      "dir": "visuals/scene_012",
+      "holds": {
+        "longest": 6.22,
+        "at": 3.74,
+        "first": "/home/runner/work/yt-autopilot/yt-autopilot/work/receipt-math/video_0011/art/s012_00.jpg",
+        "first_len": 3.74,
+        "last": "/home/runner/work/yt-autopilot/yt-autopilot/work/receipt-math/video_0011/art/s012_05.jpg",
+        "last_len": 1.15
+      }
+    },
+    {
+      "id": 13,
+      "type": "board",
+      "mode": "clip",
+      "clip": "visuals/scene_013/board.mp4",
+      "duration": 17.93,
+      "dir": "visuals/scene_013",
+      "holds": {
+        "longest": 4.79,
+        "at": 4.7,
+        "first": "/home/runner/work/yt-autopilot/yt-autopilot/work/receipt-math/video_0011/art/s013_00.jpg",
+        "first_len": 4.7,
+        "last": "/home/runner/work/yt-autopilot/yt-autopilot/work/receipt-math/video_0011/art/s013_04.jpg",
+        "last_len": 3.36
+      }
+    },
+    {
+      "id": 14,
+      "type": "board",
+      "mode": "clip",
+      "clip": "visuals/scene_014/board.mp4",
+      "duration": 20.51,
+      "dir": "visuals/scene_014",
+      "holds": {
+        "longest": 7.0,
+        "at": 0.0,
+        "first": "/home/runner/work/yt-autopilot/yt-autopilot/work/receipt-math/video_0011/art/s014_00.jpg",
+        "first_len": 7.0,
+        "last": "/home/runner/work/yt-autopilot/yt-autopilot/work/receipt-math/video_0011/art/s014_04.jpg",
+        "last_len": 1.21
+      }
+    },
+    {
+      "id": 15,
+      "type": "board",
+      "mode": "clip",
+      "clip": "visuals/scene_015/board.mp4",
+      "duration": 15.884,
+      "dir": "visuals/scene_015",
+      "holds": {
+        "longest": 4.8,
+        "at": 1.88,
+        "first": "/home/runner/work/yt-autopilot/yt-autopilot/work/receipt-math/video_0011/art/s015_00.jpg",
+        "first_len": 1.88,
+        "last": "/home/runner/work/yt-autopilot/yt-autopilot/work/receipt-math/video_0011/art/s015_04.jpg",
+        "last_len": 4.02
+      }
+    },
+    {
+      "id": 16,
+      "type": "board",
+      "mode": "clip",
+      "clip": "visuals/scene_016/board.mp4",
+      "duration": 21.649,
+      "dir": "visuals/scene_016",
+      "holds": {
+        "longest": 12.32,
+        "at": 7.9,
+        "first": "/home/runner/work/yt-autopilot/yt-autopilot/work/receipt-math/video_0011/art/s016_00.jpg",
+        "first_len": 2.0,
+        "last": "/home/runner/work/yt-autopilot/yt-autopilot/work/receipt-math/video_0011/art/s016_04.jpg",
+        "last_len": 1.43
+      }
+    },
+    {
+      "id": 17,
+      "type": "board",
+      "mode": "clip",
+      "clip": "visuals/scene_017/board.mp4",
+      "duration": 17.458,
+      "dir": "visuals/scene_017",
+      "holds": {
+        "longest": 5.08,
+        "at": 12.38,
+        "first": "/home/runner/work/yt-autopilot/yt-autopilot/work/receipt-math/video_0011/art/s017_00.jpg",
+        "first_len": 3.96,
+        "last": "/home/runner/work/yt-autopilot/yt-autopilot/work/receipt-math/video_0011/art/s017_04.jpg",
+        "last_len": 5.08
+      }
+    },
+    {
+      "id": 18,
+      "type": "board",
+      "mode": "clip",
+      "clip": "visuals/scene_018/board.mp4",
+      "duration": 16.354,
+      "dir": "visuals/scene_018",
+      "holds": {
+        "longest": 9.67,
+        "at": 2.32,
+        "first": "/home/runner/work/yt-autopilot/yt-autopilot/work/receipt-math/video_0011/art/s018_00.jpg",
+        "first_len": 2.32,
+        "last": "/home/runner/work/yt-autopilot/yt-autopilot/work/receipt-math/video_0011/art/s018_04.jpg",
+        "last_len": 1.79
+      }
+    },
+    {
+      "id": 19,
+      "type": "board",
+      "mode": "clip",
+      "clip": "visuals/scene_019/board.mp4",
+      "duration": 17.051,
+      "dir": "visuals/scene_019",
+      "holds": {
+        "longest": 8.16,
+        "at": 0.0,
+        "first": "/home/runner/work/yt-autopilot/yt-autopilot/work/receipt-math/video_0011/art/s019_00.jpg",
+        "first_len": 8.16,
+        "last": "/home/runner/work/yt-autopilot/yt-autopilot/work/receipt-math/video_0011/art/s019_03.jpg",
+        "last_len": 1.01
+      }
+    },
+    {
+      "id": 20,
+      "type": "board",
+      "mode": "clip",
+      "clip": "visuals/scene_020/board.mp4",
+      "duration": 18.859,
+      "dir": "visuals/scene_020",
+      "holds": {
+        "longest": 4.54,
+        "at": 6.48,
+        "first": "/home/runner/work/yt-autopilot/yt-autopilot/work/receipt-math/video_0011/art/s020_00.jpg",
+        "first_len": 3.38,
+        "last": "/home/runner/work/yt-autopilot/yt-autopilot/work/receipt-math/video_0011/art/s020_06.jpg",
+        "last_len": 2.12
+      }
+    }
+  ],
+  "credits": [],
+  "art": {
+    "made": 94,
+    "reused": 0,
+    "failed": 0,
+    "cast": 2,
+    "error": null,
+    "reactions_made": 1,
+    "tally": 2,
+    "react": 2,
+    "checked": 94,
+    "redrawn": 10,
+    "still_bad": 5,
+    "planned": 94,
+    "neurons": 7665.91,
+    "depth": 96
+  }
+}

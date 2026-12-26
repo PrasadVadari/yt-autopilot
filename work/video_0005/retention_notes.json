@@ -1,0 +1,11 @@
+{
+  "changes": [
+    "Scene 1 now opens with the 10-year card total ($10,180) in 14 words, with the number on screen at 0. The old opener was a generic $890 holiday-spend stat.",
+    "Scenes 1-3 total about 68 words. They state the question (where does the extra money go, and who gets it), promise the payoff, and give a small surprise (the same Christmas costs under $9,000 when paid ahead).",
+    "Replaced the 'five or ten thousand' guess versus card in scene 3 with a 'where does the gap go?' stamp, so the answer is no longer given away in sentence 1. Rewrote open_loop to match.",
+    "Added Maya's reactions and viewer questions: 'that's not so bad', 'Can Maya dodge all that?', 'Sound familiar?', 'Ouch'.",
+    "Added short bridging sentences (the twist in scene 10, 'Watch what waiting does' in scene 14) to raise narration to about 790 words.",
+    "Re-anchored beat words to the new narration, and broke up consecutive same-type beats where possible.",
+    "Facts, numbers and sources are unchanged."
+  ]
+}

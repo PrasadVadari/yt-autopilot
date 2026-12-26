@@ -1,0 +1,57 @@
+{
+  "final": "final.mp4",
+  "seconds": 252.59,
+  "captions": "captions_hi.srt",
+  "chapters": [
+    [
+      0.0,
+      "The swipe"
+    ],
+    [
+      26.5,
+      "Line 1: The shop's cut"
+    ],
+    [
+      64.46,
+      "Line 2: Where the fee goes"
+    ],
+    [
+      124.01,
+      "Line 3: Who covers the toll"
+    ],
+    [
+      162.38,
+      "Line 4: The twist"
+    ],
+    [
+      206.63,
+      "The total"
+    ],
+    [
+      232.16,
+      "The takeaway"
+    ]
+  ],
+  "scene_starts": [
+    0.0,
+    8.443,
+    17.584,
+    26.5,
+    39.151,
+    51.712,
+    64.458,
+    74.127,
+    89.165,
+    100.577,
+    111.239,
+    124.007,
+    134.819,
+    148.937,
+    162.377,
+    175.662,
+    191.747,
+    206.626,
+    219.892,
+    232.165
+  ]
+}

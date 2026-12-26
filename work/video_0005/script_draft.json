@@ -1,0 +1,913 @@
+{
+  "working_title": "Christmas Really Costs $10,180 Over 10 Years (I Did the Math)",
+  "summary": "We follow Maya, an ordinary shopper, through one Christmas receipt: gifts, food, decorations, the road trip and the January credit card interest. Then we repeat it for ten years and compare it with setting aside about $74 a month.",
+  "open_loop": "What do ten Christmases really cost Maya: closer to five thousand or ten thousand dollars, and what changes the answer?",
+  "cast": [
+    {
+      "id": "maya",
+      "name": "Maya",
+      "role": "ordinary shopper in her thirties paying for Christmas",
+      "color": "green",
+      "hat": false
+    }
+  ],
+  "scenes": [
+    {
+      "id": 1,
+      "section": "The hook",
+      "narration": "Last year, Americans planned to spend eight hundred ninety dollars each on the holidays. Most of it vanishes in six weeks. Then January sends the real bill.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "number",
+          "value": 890,
+          "from": 0,
+          "prefix": "$",
+          "suffix": "",
+          "unit": "",
+          "label": "Planned holiday spend per person",
+          "camera": "push-in"
+        },
+        {
+          "at": 1,
+          "word": "Most",
+          "type": "scene",
+          "scene": "Top-down shot of a living room floor covered in torn wrapping paper, empty boxes and ribbon on Christmas morning, a decorated tree glowing in the corner, messy and cheerful.",
+          "char": false,
+          "camera": "rise"
+        },
+        {
+          "at": 2,
+          "word": "January",
+          "type": "scene",
+          "scene": "Close-up of a mailbox on a snowy street in January with a thick white envelope sticking out of it, gray morning light, slightly ominous mood.",
+          "char": false,
+          "camera": "push-in"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "section": "The hook",
+      "narration": "Meet Maya. She's thirty-two, and she thinks Christmas costs what the news says it costs. But there's a second price tag, and it arrives in January.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Medium shot of a woman in her early thirties smiling at a kitchen table with a laptop and a small stack of gift boxes, warm holiday lights behind her.",
+          "char": false,
+          "cast": [
+            {
+              "id": "maya",
+              "name_en": "Maya",
+              "look": "32-year-old woman, shoulder-length brown hair, green knit sweater, blue jeans, friendly smile"
+            }
+          ],
+          "camera": "push-in"
+        },
+        {
+          "at": 1,
+          "word": "thinks",
+          "type": "scene",
+          "scene": "Close-up of Maya looking confident with a thought bubble drawn as a single small price tag, cozy kitchen background.",
+          "char": false,
+          "cast": [
+            {
+              "id": "maya",
+              "name_en": "Maya",
+              "look": "32-year-old woman, shoulder-length brown hair, green knit sweater, blue jeans, friendly smile"
+            }
+          ],
+          "camera": "push-in-left"
+        },
+        {
+          "at": 2,
+          "word": "But",
+          "type": "scene",
+          "scene": "The narrator holds up a gift tag and flips it over to reveal a second, larger price tag hidden on the back, raising an eyebrow.",
+          "char": true,
+          "camera": "pull-out"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "section": "The hook",
+      "narration": "By the end, you'll see what ten Christmases really cost her. Guess: five thousand, or ten thousand dollars?",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Wide shot of ten identical decorated Christmas trees in a row stretching into the distance, each one slightly older and more faded than the last.",
+          "char": false,
+          "camera": "pan-right"
+        },
+        {
+          "at": 1,
+          "type": "versus",
+          "title": "Your guess?",
+          "left": {
+            "icon": "coins",
+            "label": "Ten Christmases",
+            "value": "$5,000?"
+          },
+          "right": {
+            "icon": "cash",
+            "label": "Ten Christmases",
+            "value": "$10,000?"
+          },
+          "camera": "push-in"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "section": "The receipt",
+      "narration": "Let's add it up like a receipt. The National Retail Federation, a retail trade group, surveys shoppers every October. Its latest per-person number is from twenty twenty-five: eight hundred ninety dollars and forty-nine cents. I couldn't find a twenty twenty-six average, so we'll use it.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "The narrator stands beside an enormous cartoon paper receipt that unrolls down to the floor, holding a pen and smiling at the viewer.",
+          "char": true,
+          "camera": "pull-out"
+        },
+        {
+          "at": 1,
+          "word": "surveys",
+          "type": "scene",
+          "scene": "Medium shot of a shopper being asked questions by an interviewer holding a clipboard in a bright mall corridor with holiday decorations overhead.",
+          "char": false,
+          "camera": "pan-left"
+        },
+        {
+          "at": 2,
+          "word": "eight",
+          "type": "number",
+          "value": 890.49,
+          "from": 0,
+          "prefix": "$",
+          "suffix": "",
+          "unit": "",
+          "label": "NRF per-person plan, 2025",
+          "camera": "push-in"
+        },
+        {
+          "at": 3,
+          "word": "couldn't",
+          "type": "scene",
+          "scene": "The narrator searches through a pile of papers on a desk, shrugging with a puzzled face, one empty folder open.",
+          "char": true,
+          "camera": "push-in-left"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "section": "The receipt",
+      "narration": "Gifts take six hundred twenty-eight dollars of it. Food, decorations, cards and other seasonal things take two hundred sixty-three. That's Maya's first receipt, and it already looks big. Hang on, though. She hasn't left the house yet.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "bars",
+          "title": "Where the $890 goes",
+          "prefix": "$",
+          "suffix": "",
+          "items": [
+            {
+              "label": "Gifts",
+              "value": 628
+            },
+            {
+              "label": "Food, decor, other",
+              "value": 263
+            }
+          ],
+          "camera": "push-in"
+        },
+        {
+          "at": 1,
+          "word": "Food",
+          "type": "scene",
+          "scene": "Top-down shot of a holiday table with roast turkey, side dishes, pie, a small wreath and string lights piled beside it, warm colors.",
+          "char": false,
+          "camera": "rise"
+        },
+        {
+          "at": 2,
+          "word": "That's",
+          "type": "scene",
+          "scene": "Medium shot of Maya at the kitchen counter holding a long receipt, eyes wide at its length.",
+          "char": false,
+          "cast": [
+            {
+              "id": "maya",
+              "name_en": "Maya",
+              "look": "32-year-old woman, shoulder-length brown hair, green knit sweater, blue jeans, friendly smile"
+            }
+          ],
+          "camera": "push-in"
+        },
+        {
+          "at": 3,
+          "word": "Hang",
+          "type": "scene",
+          "scene": "Wide shot through the front window of a small suburban house, Maya's car in the driveway with an empty roof rack, snow on the lawn.",
+          "char": false,
+          "camera": "pull-out"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "section": "The receipt",
+      "narration": "The same group expects stores to ring up about one trillion dollars this November and December. That's four point two percent more than last year. About half of that growth is simply higher prices, not more presents.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Wide shot of a busy shopping street at dusk with glowing store windows, crowds carrying shopping bags, falling snow.",
+          "char": false,
+          "camera": "pan-left"
+        },
+        {
+          "at": 1,
+          "word": "That's",
+          "type": "stamp",
+          "text": "+4.2%",
+          "sub": "Holiday sales vs. last year",
+          "camera": "push-in"
+        },
+        {
+          "at": 2,
+          "word": "half",
+          "type": "scene",
+          "scene": "Close-up of a supermarket shelf where small tags on identical gift items are being replaced with slightly higher numbers, a hand holding a new tag.",
+          "char": false,
+          "camera": "push-in"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "section": "The trip",
+      "narration": "Now add the trip. Maya's parents live six hours away by car. She's one of about one hundred twenty-one million Americans AAA expects to travel between December twenty-third and January third.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Medium shot of Maya loading suitcases and wrapped presents into a small SUV in a snowy driveway, the narrator-style cartoon mood cheerful.",
+          "char": false,
+          "cast": [
+            {
+              "id": "maya",
+              "name_en": "Maya",
+              "look": "32-year-old woman, shoulder-length brown hair, green knit sweater, blue jeans, friendly smile"
+            }
+          ],
+          "camera": "pan-right"
+        },
+        {
+          "at": 1,
+          "word": "six",
+          "type": "scene",
+          "scene": "Wide shot of a long snowy highway cutting through farmland with a single small car driving toward a distant farmhouse at sunset.",
+          "char": false,
+          "camera": "pull-out"
+        },
+        {
+          "at": 2,
+          "word": "one",
+          "type": "number",
+          "value": 121,
+          "from": 0,
+          "prefix": "",
+          "suffix": "M",
+          "unit": "",
+          "label": "Americans traveling, Dec 23 to Jan 3",
+          "camera": "push-in"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "section": "The trip",
+      "narration": "Most of them, about one hundred eight million, will drive. About eight million will fly. Compared with last year, AAA says gas is up twenty-one percent, and domestic flights are up fourteen percent.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Aerial top-down view of a packed multi-lane highway full of cars at dusk, red taillights streaming ahead, snow at the edges.",
+          "char": false,
+          "camera": "rise"
+        },
+        {
+          "at": 1,
+          "word": "About",
+          "type": "scene",
+          "scene": "Wide shot of a crowded airport terminal with travelers pulling suitcases beside big windows showing airplanes on the tarmac.",
+          "char": false,
+          "camera": "pan-left"
+        },
+        {
+          "at": 2,
+          "word": "gas",
+          "type": "bars",
+          "title": "Price change vs last year",
+          "prefix": "",
+          "suffix": "%",
+          "items": [
+            {
+              "label": "Gas",
+              "value": 21
+            },
+            {
+              "label": "Flights",
+              "value": 14
+            }
+          ],
+          "camera": "push-in"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "section": "The trip",
+      "narration": "Hotels are up twenty-eight percent. Rental cars are up thirty-two percent. AAA doesn't publish one average trip price, so we'll leave that line on Maya's receipt blank. Whatever she fills in comes on top.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Close-up of a hotel front desk with a key card and a small bell, a hand sliding a credit card across the counter, warm lobby lighting.",
+          "char": false,
+          "camera": "push-in"
+        },
+        {
+          "at": 1,
+          "word": "Rental",
+          "type": "bars",
+          "title": "Travel price jumps",
+          "prefix": "",
+          "suffix": "%",
+          "items": [
+            {
+              "label": "Hotels",
+              "value": 28
+            },
+            {
+              "label": "Rental cars",
+              "value": 32
+            }
+          ],
+          "camera": "pull-out"
+        },
+        {
+          "at": 2,
+          "word": "AAA",
+          "type": "scene",
+          "scene": "The narrator holds up a long receipt with one empty line circled in red marker, tilting their head with a thoughtful look.",
+          "char": true,
+          "camera": "push-in-left"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "section": "The January bill",
+      "narration": "Here's the twist. Those surveys count what people plan to spend. They don't count what happens when the credit card statement arrives. Compare dot com surveyed fifteen hundred adults in early October. Among borrowers, fifty-eight percent were still paying off last year's holiday purchases.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Close-up of a credit card statement being pulled out of an envelope on a kitchen table, a coffee mug nearby, tense mood.",
+          "char": false,
+          "camera": "push-in"
+        },
+        {
+          "at": 1,
+          "word": "count",
+          "type": "scene",
+          "scene": "The narrator points at a crossed-out box labeled with a question mark on a whiteboard, one eyebrow raised, calm but knowing.",
+          "char": true,
+          "camera": "pan-right"
+        },
+        {
+          "at": 3,
+          "word": "fifty-eight",
+          "type": "number",
+          "value": 58,
+          "from": 0,
+          "prefix": "",
+          "suffix": "%",
+          "unit": "",
+          "label": "Borrowers still paying last year's holidays",
+          "camera": "push-in"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "section": "The January bill",
+      "narration": "Thirty percent were still making buy now, pay later payments. Those are the tiny installments you click at checkout. Think about it: some people are paying for twenty twenty-five's presents while shopping for this year's.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Close-up of a phone screen showing a checkout button and a row of four small cartoon coins, a thumb about to tap it.",
+          "char": false,
+          "camera": "push-in"
+        },
+        {
+          "at": 1,
+          "word": "tiny",
+          "type": "scene",
+          "scene": "Medium shot of a calendar with small payment tags stuck on several dates across multiple months, a hand adding one more.",
+          "char": false,
+          "camera": "pan-left"
+        },
+        {
+          "at": 2,
+          "word": "Think",
+          "type": "scene",
+          "scene": "The narrator stands between two stacks of gift boxes, one labeled with a faded old tag and one shiny new, looking surprised at the old stack.",
+          "char": true,
+          "camera": "pull-out"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "section": "The January bill",
+      "narration": "Maya isn't careless. She puts the eight hundred ninety dollars on a credit card, plans to pay it off soon, and January gets busy. Compare dot com also found fifty-nine percent of gift-givers plan to carry a balance this season.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Medium shot of Maya at a store checkout handing over a credit card, a cart of gifts behind her, relaxed and cheerful.",
+          "char": false,
+          "cast": [
+            {
+              "id": "maya",
+              "name_en": "Maya",
+              "look": "32-year-old woman, shoulder-length brown hair, green knit sweater, blue jeans, friendly smile"
+            }
+          ],
+          "camera": "push-in"
+        },
+        {
+          "at": 1,
+          "word": "plans",
+          "type": "scene",
+          "scene": "Medium shot of Maya at her kitchen table in January, a pile of mail and a calendar, looking busy and a bit tired.",
+          "char": false,
+          "cast": [
+            {
+              "id": "maya",
+              "name_en": "Maya",
+              "look": "32-year-old woman, shoulder-length brown hair, green knit sweater, blue jeans, friendly smile"
+            }
+          ],
+          "camera": "pan-right"
+        },
+        {
+          "at": 1,
+          "word": "January",
+          "type": "scene",
+          "scene": "Close-up of a wall calendar page for January filled with work meetings and reminders, one date circled with a blank square.",
+          "char": false,
+          "camera": "push-in-left"
+        },
+        {
+          "at": 2,
+          "word": "fifty-nine",
+          "type": "number",
+          "value": 59,
+          "from": 0,
+          "prefix": "",
+          "suffix": "%",
+          "unit": "",
+          "label": "Gift-givers plan to carry a balance",
+          "camera": "push-in"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "section": "The interest",
+      "narration": "So what does soon cost? The Federal Reserve published new numbers on December seventh. In the third quarter of twenty twenty-six, credit card accounts charged interest averaged twenty-two point three six percent.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "The narrator looks at a big cartoon clock ticking next to a credit card with a small price tag hanging from it, curious expression.",
+          "char": true,
+          "camera": "push-in"
+        },
+        {
+          "at": 1,
+          "word": "Federal",
+          "type": "scene",
+          "scene": "Wide shot of a grand government building with stone columns on a clear winter morning, a few people walking up the steps.",
+          "char": false,
+          "camera": "rise"
+        },
+        {
+          "at": 2,
+          "word": "twenty-two",
+          "type": "number",
+          "value": 22.36,
+          "from": 0,
+          "prefix": "",
+          "suffix": "%",
+          "unit": "",
+          "label": "Average card APR, accounts charged interest",
+          "camera": "push-in"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "section": "The interest",
+      "narration": "Now Maya's numbers. This part is our own math, not a survey. She pays seventy-five dollars a month on eight hundred ninety dollars, at that rate, with no new purchases. It takes her about fourteen months to clear it.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "The narrator at a chalkboard with a calculator, rolling up their sleeves with a determined, friendly look.",
+          "char": true,
+          "camera": "pull-out"
+        },
+        {
+          "at": 1,
+          "word": "She",
+          "type": "scene",
+          "scene": "Close-up of Maya's hand transferring a small stack of banknotes to an envelope on her kitchen table, calm and routine.",
+          "char": false,
+          "cast": [
+            {
+              "id": "maya",
+              "name_en": "Maya",
+              "look": "32-year-old woman, shoulder-length brown hair, green knit sweater, blue jeans, friendly smile"
+            }
+          ],
+          "camera": "push-in"
+        },
+        {
+          "at": 2,
+          "word": "fourteen",
+          "type": "number",
+          "value": 14,
+          "from": 0,
+          "prefix": "",
+          "suffix": "",
+          "unit": "",
+          "label": "Months to pay off $890",
+          "camera": "push-in"
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "section": "The interest",
+      "narration": "She pays about one thousand eighteen dollars in total. About one hundred twenty-eight dollars of that is interest. That's a gift, just not one anybody opens.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Top-down shot of a calculator and a receipt with a total circled, a pen resting beside it on a wooden desk.",
+          "char": false,
+          "camera": "push-in"
+        },
+        {
+          "at": 1,
+          "word": "About",
+          "type": "bars",
+          "title": "Maya's one Christmas on a card",
+          "prefix": "$",
+          "suffix": "",
+          "items": [
+            {
+              "label": "Gifts, food etc.",
+              "value": 890
+            },
+            {
+              "label": "Interest",
+              "value": 128
+            }
+          ],
+          "camera": "pull-out"
+        },
+        {
+          "at": 2,
+          "word": "gift",
+          "type": "scene",
+          "scene": "Close-up of a beautifully wrapped gift box with a bank-style coin symbol on the ribbon being carried off by a cartoon hand, humorous mood.",
+          "char": false,
+          "camera": "pan-right"
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "section": "The 10-year bill",
+      "narration": "Now the ten-year bill. Same Christmas, same card, every year. Eight hundred ninety dollars, ten times, is eight thousand nine hundred five dollars. To be fair, this assumes the same spending and the same rate. It's an estimate, not a prediction.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Wide shot of the narrator walking past ten calendar pages stretched across a long wall, each showing December with a small tree drawing.",
+          "char": true,
+          "camera": "pan-right"
+        },
+        {
+          "at": 2,
+          "word": "Eight",
+          "type": "number",
+          "value": 8905,
+          "from": 0,
+          "prefix": "$",
+          "suffix": "",
+          "unit": "",
+          "label": "Ten Christmases at $890",
+          "camera": "push-in"
+        },
+        {
+          "at": 3,
+          "word": "To",
+          "type": "scene",
+          "scene": "The narrator holds up both palms in an honest, apologetic gesture beside a small chart with a wobbling line, friendly face.",
+          "char": true,
+          "camera": "push-in-left"
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "section": "The 10-year bill",
+      "narration": "Add about one thousand two hundred seventy-five dollars in interest. The total is about ten thousand one hundred eighty dollars. And that's before a single mile of travel.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Close-up of a hand dropping ten small coins labeled with percent symbols as small drawings into a growing pile next to a stack of banknotes.",
+          "char": false,
+          "camera": "push-in"
+        },
+        {
+          "at": 1,
+          "word": "total",
+          "type": "number",
+          "value": 10180,
+          "from": 0,
+          "prefix": "$",
+          "suffix": "",
+          "unit": "",
+          "label": "Ten Christmases on a card",
+          "camera": "push-in"
+        },
+        {
+          "at": 2,
+          "word": "And",
+          "type": "scene",
+          "scene": "The narrator looks shocked beside a receipt that has fallen to the floor and rolls out the door, a small car waiting outside the window.",
+          "char": true,
+          "camera": "pull-out"
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "section": "The fix",
+      "narration": "Now rewind to January. Maya sets aside seventy-four dollars a month. By December that's eight hundred ninety dollars, in cash, with no interest. It's the same Christmas, paid for in advance.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Wide shot of a snowy January morning, Maya walking out of her front door in a coat with a coffee, a calm, determined mood.",
+          "char": false,
+          "cast": [
+            {
+              "id": "maya",
+              "name_en": "Maya",
+              "look": "32-year-old woman, shoulder-length brown hair, green knit sweater, blue jeans, friendly smile"
+            }
+          ],
+          "camera": "pan-right"
+        },
+        {
+          "at": 1,
+          "word": "Maya",
+          "type": "scene",
+          "scene": "Close-up of a clear glass jar on a shelf with a few banknotes being slipped in, twelve small calendar marks drawn on the wall behind it.",
+          "char": false,
+          "camera": "push-in"
+        },
+        {
+          "at": 2,
+          "word": "By",
+          "type": "line",
+          "label": "Savings jar through the year",
+          "prefix": "$",
+          "suffix": "",
+          "points": [
+            74,
+            148,
+            223,
+            297,
+            371,
+            445,
+            519,
+            593,
+            668,
+            742,
+            816,
+            890
+          ],
+          "labels": [
+            "Jan",
+            "Feb",
+            "Mar",
+            "Apr",
+            "May",
+            "Jun",
+            "Jul",
+            "Aug",
+            "Sep",
+            "Oct",
+            "Nov",
+            "Dec"
+          ],
+          "camera": "push-in"
+        },
+        {
+          "at": 3,
+          "word": "It's",
+          "type": "scene",
+          "scene": "Medium shot of Maya on Christmas Eve smiling at the tree, wrapped gifts piled around her and a quiet, relaxed look.",
+          "char": false,
+          "cast": [
+            {
+              "id": "maya",
+              "name_en": "Maya",
+              "look": "32-year-old woman, shoulder-length brown hair, green knit sweater, blue jeans, friendly smile"
+            }
+          ],
+          "camera": "pull-out"
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "section": "The payoff",
+      "narration": "Same gifts. Same smiles. Over ten years, about twelve hundred seventy-five dollars stays in her account. So here's the answer to our guess: about ten thousand dollars with the card, under nine thousand without. The Christmas was never the problem. Paying later was.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Medium shot of Maya hugging her parents at their front door, snow falling, gifts in her arms, warm porch light.",
+          "char": false,
+          "cast": [
+            {
+              "id": "maya",
+              "name_en": "Maya",
+              "look": "32-year-old woman, shoulder-length brown hair, green knit sweater, blue jeans, friendly smile"
+            }
+          ],
+          "camera": "push-in"
+        },
+        {
+          "at": 2,
+          "word": "So",
+          "type": "versus",
+          "title": "Ten Christmases",
+          "left": {
+            "icon": "credit-card",
+            "label": "On a card",
+            "value": "$10,180"
+          },
+          "right": {
+            "icon": "pig-money",
+            "label": "Paid ahead",
+            "value": "$8,905"
+          },
+          "camera": "pull-out"
+        },
+        {
+          "at": 3,
+          "word": "The",
+          "type": "scene",
+          "scene": "The narrator sits relaxed on a sofa by a Christmas tree with a mug of cocoa, smiling with relief, soft lights glowing.",
+          "char": true,
+          "camera": "push-in-left"
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "section": "The rule",
+      "narration": "Here's the rule of thumb. Take your holiday budget, divide it by twelve, and start in January. Christmas is a bill you can see coming. This isn't financial advice, just math. Christmas doesn't get expensive in December. It gets expensive in January. If you like honest math, subscribe.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "stamp",
+          "text": "BUDGET ÷ 12",
+          "sub": "Start in January",
+          "camera": "push-in"
+        },
+        {
+          "at": 1,
+          "word": "Take",
+          "type": "scene",
+          "scene": "The narrator writes a big division sign on a chalkboard next to a drawing of a Christmas tree and twelve small boxes, smiling and pointing.",
+          "char": true,
+          "camera": "pan-left"
+        },
+        {
+          "at": 2,
+          "word": "Christmas",
+          "type": "scene",
+          "scene": "Wide shot of a calendar year laid out as twelve small boxes with a tiny tree in the last one, bright and clear.",
+          "char": false,
+          "camera": "pan-right"
+        },
+        {
+          "at": 4,
+          "word": "Christmas",
+          "type": "scene",
+          "scene": "Medium shot of the narrator at the doorway of a snowy house in late evening, looking back at the camera with a warm, knowing smile.",
+          "char": true,
+          "camera": "pull-out"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "NRF: Consumers to Spend Second-Highest Amount on Record, According to NRF Holiday Survey (Oct 16, 2025)",
+      "url": "https://nrf.com/media-center/press-releases/consumers-to-spend-second-highest-amount-on-record-according-to-nrf-holiday-survey",
+      "used_for": "$890.49 per person planned spend in 2025; $627.93 gifts; $262.56 food, decorations and other seasonal items"
+    },
+    {
+      "title": "NRF forecasts 2026 holiday sales growth as consumers remain resilient (Oct 15, 2026)",
+      "url": "https://nrf.com/media-center/press-releases/nrf-forecasts-2026-holiday-sales-growth-as-consumers-remain-resilient",
+      "used_for": "2026 holiday sales forecast of $1.013 trillion, up 4.2%"
+    },
+    {
+      "title": "Federal Reserve G.19 Consumer Credit release (Dec 7, 2026)",
+      "url": "https://www.federalreserve.gov/releases/g19/current/",
+      "used_for": "Q3 2026 credit card interest rate: 22.36% on accounts assessed interest"
+    },
+    {
+      "title": "AAA year-end holiday travel forecast, December 2026 (via press coverage)",
+      "url": "https://mwg.aaa.com/news/press-release/december-9-2026",
+      "used_for": "About 121 million travelers Dec 23 to Jan 3; about 108 million by car; about 8 million by air; gas +21%, flights +14%, hotels +28%, rental cars +32%"
+    },
+    {
+      "title": "Compare.com Holiday Finance Survey 2026",
+      "url": "https://www.compare.com/savings/research/holiday-finance-survey-2026",
+      "used_for": "1,500 adults surveyed Oct 5-12, 2026; 58% of borrowers still paying off 2025 holiday purchases; 30% still making BNPL payments; 59% of gift-givers plan to carry a card balance"
+    }
+  ],
+  "shorts": [
+    {
+      "scene_ids": [
+        13,
+        14,
+        15
+      ],
+      "hook_narration": "One Christmas on a credit card costs about one hundred twenty-eight dollars extra.",
+      "hook_text": "THE JANUARY INTEREST"
+    },
+    {
+      "scene_ids": [
+        16,
+        17,
+        18,
+        19
+      ],
+      "hook_narration": "Ten Christmases on a credit card cost about ten thousand dollars. Here's the math.",
+      "hook_text": "10 CHRISTMASES = $10,180"
+    }
+  ],
+  "thumbnail_idea": {
+    "lines": [
+      {
+        "text": "CHRISTMAS COSTS",
+        "style": "plain"
+      },
+      {
+        "text": "$10,180?",
+        "style": "outline_yellow"
+      },
+      {
+        "text": "NOT $890",
+        "style": "box_red"
+      }
+    ],
+    "scene": "The host looks shocked, hands on cheeks, staring at a receipt that spills across the floor; a giant decorated Christmas present big in the lower left with stacks of cash and a credit card beside it; no written text in the picture.",
+    "sticker": "$890/YR",
+    "arrow": true,
+    "text": "CHRISTMAS COSTS $10,180? NOT $890",
+    "highlight": "$10,180"
+  }
+}

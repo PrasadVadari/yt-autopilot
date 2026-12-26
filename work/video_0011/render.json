@@ -1,0 +1,85 @@
+{
+  "final": "final.mp4",
+  "seconds": 347.77,
+  "captions": "captions_hi.srt",
+  "chapters": [
+    [
+      0.0,
+      "The puppy on hold"
+    ],
+    [
+      41.74,
+      "Setting up the calculator"
+    ],
+    [
+      59.23,
+      "The first lines"
+    ],
+    [
+      76.26,
+      "Food and vet"
+    ],
+    [
+      112.53,
+      "The biggest line"
+    ],
+    [
+      144.45,
+      "Skip the insurance?"
+    ],
+    [
+      163.43,
+      "The bad night"
+    ],
+    [
+      184.32,
+      "The sneaky lines"
+    ],
+    [
+      219.92,
+      "The total"
+    ],
+    [
+      240.43,
+      "The shelter column"
+    ],
+    [
+      256.31,
+      "Per day"
+    ],
+    [
+      277.96,
+      "Is the math fair?"
+    ],
+    [
+      295.42,
+      "The decision"
+    ],
+    [
+      328.82,
+      "The rule"
+    ]
+  ],
+  "scene_starts": [
+    0.0,
+    11.813,
+    27.777,
+    41.739,
+    59.233,
+    76.264,
+    95.767,
+    112.529,
+    126.397,
+    144.448,
+    163.431,
+    184.322,
+    201.989,
+    219.919,
+    240.429,
+    256.313,
+    277.962,
+    295.42,
+    311.774,
+    328.825
+  ]
+}

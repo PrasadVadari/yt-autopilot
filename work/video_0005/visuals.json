@@ -1,0 +1,181 @@
+{
+  "scenes": [
+    {
+      "id": 1,
+      "type": "board",
+      "mode": "clip",
+      "clip": "visuals/scene_001/board.mp4",
+      "duration": 25.745,
+      "dir": "visuals/scene_001"
+    },
+    {
+      "id": 2,
+      "type": "board",
+      "mode": "clip",
+      "clip": "visuals/scene_002/board.mp4",
+      "duration": 22.756,
+      "dir": "visuals/scene_002"
+    },
+    {
+      "id": 3,
+      "type": "board",
+      "mode": "clip",
+      "clip": "visuals/scene_003/board.mp4",
+      "duration": 16.21,
+      "dir": "visuals/scene_003"
+    },
+    {
+      "id": 4,
+      "type": "board",
+      "mode": "clip",
+      "clip": "visuals/scene_004/board.mp4",
+      "duration": 25.532,
+      "dir": "visuals/scene_004"
+    },
+    {
+      "id": 5,
+      "type": "board",
+      "mode": "clip",
+      "clip": "visuals/scene_005/board.mp4",
+      "duration": 22.345,
+      "dir": "visuals/scene_005"
+    },
+    {
+      "id": 6,
+      "type": "board",
+      "mode": "clip",
+      "clip": "visuals/scene_006/board.mp4",
+      "duration": 22.466,
+      "dir": "visuals/scene_006"
+    },
+    {
+      "id": 7,
+      "type": "board",
+      "mode": "clip",
+      "clip": "visuals/scene_007/board.mp4",
+      "duration": 20.049,
+      "dir": "visuals/scene_007"
+    },
+    {
+      "id": 8,
+      "type": "board",
+      "mode": "clip",
+      "clip": "visuals/scene_008/board.mp4",
+      "duration": 24.862,
+      "dir": "visuals/scene_008"
+    },
+    {
+      "id": 9,
+      "type": "board",
+      "mode": "clip",
+      "clip": "visuals/scene_009/board.mp4",
+      "duration": 22.361,
+      "dir": "visuals/scene_009"
+    },
+    {
+      "id": 10,
+      "type": "board",
+      "mode": "clip",
+      "clip": "visuals/scene_010/board.mp4",
+      "duration": 23.919,
+      "dir": "visuals/scene_010"
+    },
+    {
+      "id": 11,
+      "type": "board",
+      "mode": "clip",
+      "clip": "visuals/scene_011/board.mp4",
+      "duration": 23.133,
+      "dir": "visuals/scene_011"
+    },
+    {
+      "id": 12,
+      "type": "board",
+      "mode": "clip",
+      "clip": "visuals/scene_012/board.mp4",
+      "duration": 18.392,
+      "dir": "visuals/scene_012"
+    },
+    {
+      "id": 13,
+      "type": "board",
+      "mode": "clip",
+      "clip": "visuals/scene_013/board.mp4",
+      "duration": 22.471,
+      "dir": "visuals/scene_013"
+    },
+    {
+      "id": 14,
+      "type": "board",
+      "mode": "clip",
+      "clip": "visuals/scene_014/board.mp4",
+      "duration": 24.179,
+      "dir": "visuals/scene_014"
+    },
+    {
+      "id": 15,
+      "type": "board",
+      "mode": "clip",
+      "clip": "visuals/scene_015/board.mp4",
+      "duration": 21.092,
+      "dir": "visuals/scene_015"
+    },
+    {
+      "id": 16,
+      "type": "board",
+      "mode": "clip",
+      "clip": "visuals/scene_016/board.mp4",
+      "duration": 25.764,
+      "dir": "visuals/scene_016"
+    },
+    {
+      "id": 17,
+      "type": "board",
+      "mode": "clip",
+      "clip": "visuals/scene_017/board.mp4",
+      "duration": 23.276,
+      "dir": "visuals/scene_017"
+    },
+    {
+      "id": 18,
+      "type": "board",
+      "mode": "clip",
+      "clip": "visuals/scene_018/board.mp4",
+      "duration": 22.95,
+      "dir": "visuals/scene_018"
+    },
+    {
+      "id": 19,
+      "type": "board",
+      "mode": "clip",
+      "clip": "visuals/scene_019/board.mp4",
+      "duration": 22.245,
+      "dir": "visuals/scene_019"
+    },
+    {
+      "id": 20,
+      "type": "board",
+      "mode": "clip",
+      "clip": "visuals/scene_020/board.mp4",
+      "duration": 22.398,
+      "dir": "visuals/scene_020"
+    }
+  ],
+  "credits": [],
+  "art": {
+    "made": 85,
+    "reused": 0,
+    "failed": 1,
+    "cast": 1,
+    "error": "Cloudflare refused (429): [{'message': \"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like to continue usage. (4ddbdede-728e-42c6-8f5f-3a2fe8a5e6b0)\", 'code': 4006}]",
+    "reactions_made": 3,
+    "tally": 3,
+    "react": 3,
+    "checked": 85,
+    "redrawn": 27,
+    "still_bad": 14,
+    "planned": 102,
+    "neurons": 8316.06,
+    "depth": 87
+  }
+}

@@ -1,0 +1,575 @@
+1
+00:00:00,000 --> 00:00:04,814
+This free iPhone can cost eleven hundred four dollars more than buying
+
+2
+00:00:04,814 --> 00:00:05,020
+it.
+
+3
+00:00:05,280 --> 00:00:08,291
+Grab one this holiday, and that could be your money.
+
+4
+00:00:08,551 --> 00:00:10,122
+So is free really cheaper?
+
+5
+00:00:10,486 --> 00:00:13,311
+We're going to print the whole bill, line by line, and find
+
+6
+00:00:13,311 --> 00:00:13,503
+out.
+
+7
+00:00:14,103 --> 00:00:18,083
+Dana almost said yes: cracked screen, holiday deal, zero dollars.
+
+8
+00:00:18,343 --> 00:00:21,579
+Dana's a dental assistant, not a phone expert, and the sign made
+
+9
+00:00:21,579 --> 00:00:22,236
+it look easy.
+
+10
+00:00:22,496 --> 00:00:25,829
+By the end, you'll know the one monthly price that decides it.
+
+11
+00:00:26,429 --> 00:00:27,173
+First surprise.
+
+12
+00:00:27,433 --> 00:00:28,894
+She's still billed for the phone.
+
+13
+00:00:29,154 --> 00:00:32,741
+A monthly credit cancels each payment, but only if she stays thirty-six
+
+14
+00:00:32,741 --> 00:00:33,095
+months.
+
+15
+00:00:33,355 --> 00:00:36,278
+Think of it as a coupon that arrives in thirty-six tiny pieces.
+
+16
+00:00:36,537 --> 00:00:38,081
+No staying, no more pieces.
+
+17
+00:00:38,681 --> 00:00:42,213
+Here's Dana's offer, T-Mobile's December deal on an iPhone seventeen.
+
+18
+00:00:42,473 --> 00:00:44,674
+The phone is about nine hundred thirty dollars.
+
+19
+00:00:44,934 --> 00:00:47,314
+Credits cover about twenty-six dollars a month.
+
+20
+00:00:47,574 --> 00:00:50,867
+She switches carriers, brings her number, and adds a new line.
+
+21
+00:00:51,127 --> 00:00:51,885
+No trade-in needed.
+
+22
+00:00:52,145 --> 00:00:54,393
+This is the two hundred fifty-six gigabyte model.
+
+23
+00:00:54,653 --> 00:00:57,688
+So on paper, the phone itself really can net out to nothing.
+
+24
+00:00:58,288 --> 00:01:00,519
+But here's the catch, in the smaller print.
+
+25
+00:01:00,779 --> 00:01:04,719
+Her plan must cost at least seventy-five dollars a month, with automatic
+
+26
+00:01:04,719 --> 00:01:05,212
+payments.
+
+27
+00:01:05,472 --> 00:01:07,019
+Dana assumed any plan would do.
+
+28
+00:01:07,279 --> 00:01:07,742
+It won't.
+
+29
+00:01:08,002 --> 00:01:11,130
+That one line of text changes the whole deal, because the phone
+
+30
+00:01:11,130 --> 00:01:12,818
+is only half of what she's buying.
+
+31
+00:01:13,418 --> 00:01:13,867
+Why not?
+
+32
+00:01:14,231 --> 00:01:18,536
+T-Mobile's cheapest new plan, called Saver, is forty-five dollars with automatic payments.
+
+33
+00:01:18,796 --> 00:01:22,956
+But this phone costs two Picks, which are the plan's perk tokens.
+
+34
+00:01:23,216 --> 00:01:24,467
+Saver has zero.
+
+35
+00:01:24,727 --> 00:01:26,607
+So Dana needs the plan called More.
+
+36
+00:01:26,867 --> 00:01:29,880
+Picks are what you'd normally spend on extras, like streaming.
+
+37
+00:01:30,140 --> 00:01:33,180
+Here, they're also the price of admission for the free phone.
+
+38
+00:01:33,780 --> 00:01:36,177
+That's thirty dollars extra, every month.
+
+39
+00:01:36,437 --> 00:01:37,474
+It sounds small, right?
+
+40
+00:01:37,838 --> 00:01:40,892
+But over thirty-six months, it's one thousand eighty dollars.
+
+41
+00:01:41,152 --> 00:01:42,792
+That's more than the whole iPhone.
+
+42
+00:01:43,052 --> 00:01:46,233
+If Saver would have been enough for her, that's the real price
+
+43
+00:01:46,233 --> 00:01:46,643
+of free.
+
+44
+00:01:47,243 --> 00:01:48,408
+And here's a sneaky bit.
+
+45
+00:01:48,668 --> 00:01:51,203
+More gives one line exactly two Picks.
+
+46
+00:01:51,463 --> 00:01:52,484
+The phone eats both.
+
+47
+00:01:52,744 --> 00:01:54,193
+So those streaming perks she pictured?
+
+48
+00:01:54,557 --> 00:01:55,817
+Already spent.
+
+49
+00:01:56,077 --> 00:01:58,897
+Those tokens stay tied up while she's paying off the phone.
+
+50
+00:01:59,157 --> 00:02:01,440
+If she wants a show later, that could come out of her
+
+51
+00:02:01,440 --> 00:02:01,914
+own pocket.
+
+52
+00:02:02,514 --> 00:02:04,414
+So let's print Dana's receipt.
+
+53
+00:02:04,674 --> 00:02:05,725
+Line one is the plan.
+
+54
+00:02:05,985 --> 00:02:09,395
+Seventy-five dollars times twelve months is nine hundred dollars.
+
+55
+00:02:09,655 --> 00:02:11,231
+That's only year one.
+
+56
+00:02:11,491 --> 00:02:12,653
+She's signing up for three.
+
+57
+00:02:12,913 --> 00:02:16,206
+And a phone deal that runs thirty-six months has to be judged
+
+58
+00:02:16,206 --> 00:02:19,553
+over thirty-six months, not over the first exciting afternoon.
+
+59
+00:02:20,153 --> 00:02:23,107
+Three years of that plan comes to two thousand seven hundred dollars.
+
+60
+00:02:23,367 --> 00:02:25,637
+And these new plans have no price guarantee.
+
+61
+00:02:25,897 --> 00:02:28,564
+Her bill could climb, while her phone credit stays the same.
+
+62
+00:02:28,824 --> 00:02:30,357
+Would you feel safe staying that long?
+
+63
+00:02:30,721 --> 00:02:33,381
+Nobody at the counter can promise what she'll pay in year three.
+
+64
+00:02:33,981 --> 00:02:37,873
+Line two is a fee, for something called regulatory programs and telco
+
+65
+00:02:37,873 --> 00:02:38,381
+recovery.
+
+66
+00:02:38,641 --> 00:02:41,860
+It's five dollars and forty-nine cents a month, on top of the
+
+67
+00:02:41,860 --> 00:02:42,441
+plan price.
+
+68
+00:02:42,701 --> 00:02:45,669
+Over three years, that's about one hundred ninety-eight dollars.
+
+69
+00:02:45,929 --> 00:02:49,541
+It's the kind of line people skim past, because five bucks feels
+
+70
+00:02:49,541 --> 00:02:50,049
+harmless.
+
+71
+00:02:50,309 --> 00:02:52,036
+It never shows up on the holiday sign.
+
+72
+00:02:52,636 --> 00:02:55,594
+Line three is a thirty-five dollar device connection charge at checkout.
+
+73
+00:02:55,854 --> 00:03:00,004
+Now Dana's total is two thousand nine hundred thirty-three dollars.
+
+74
+00:03:00,264 --> 00:03:01,169
+Dana stares.
+
+75
+00:03:01,429 --> 00:03:03,209
+For a free phone?
+
+76
+00:03:03,573 --> 00:03:05,867
+And other taxes on the plan would push it even higher.
+
+77
+00:03:06,127 --> 00:03:09,107
+Remember, the phone credits don't touch any of this.
+
+78
+00:03:09,367 --> 00:03:10,666
+They only cancel the phone payment.
+
+79
+00:03:11,266 --> 00:03:13,782
+Then her brother Marcus walks in with a different plan.
+
+80
+00:03:14,042 --> 00:03:17,538
+He'd buy the same iPhone from Apple, unlocked, for nine hundred twenty-nine
+
+81
+00:03:17,538 --> 00:03:17,911
+dollars.
+
+82
+00:03:18,171 --> 00:03:20,819
+Unlocked means he can choose any compatible phone company.
+
+83
+00:03:21,079 --> 00:03:22,168
+It hurts more today.
+
+84
+00:03:22,428 --> 00:03:23,749
+But watch what happens next.
+
+85
+00:03:24,009 --> 00:03:27,294
+No monthly phone payment, no credits to wait for, and no strings
+
+86
+00:03:27,294 --> 00:03:28,629
+tying the phone to a plan.
+
+87
+00:03:29,229 --> 00:03:32,018
+He pairs it with a prepaid plan from Visible, which runs on
+
+88
+00:03:32,018 --> 00:03:32,869
+Verizon's network.
+
+89
+00:03:33,129 --> 00:03:37,189
+The regular price is twenty-five dollars a month, taxes and fees included.
+
+90
+00:03:37,449 --> 00:03:39,391
+Three years of that is nine hundred dollars.
+
+91
+00:03:39,651 --> 00:03:41,199
+No phone credit is holding him there.
+
+92
+00:03:41,459 --> 00:03:44,888
+He pays twenty-five, month after month, and if a better offer shows
+
+93
+00:03:44,888 --> 00:03:45,861
+up, he can take it.
+
+94
+00:03:46,461 --> 00:03:49,806
+Phone plus plan, Marcus pays one thousand eight hundred twenty-nine dollars.
+
+95
+00:03:50,066 --> 00:03:53,656
+Dana pays two thousand nine hundred thirty-three.
+
+96
+00:03:53,916 --> 00:03:56,181
+Phone sales tax hits them both, so we left it out.
+
+97
+00:03:56,441 --> 00:03:58,581
+The gap is eleven hundred four dollars.
+
+98
+00:03:58,841 --> 00:04:01,161
+Her free phone was the expensive one.
+
+99
+00:04:01,421 --> 00:04:05,703
+Month to month, it's about eighty dollars for Dana against twenty-five for
+
+100
+00:04:05,703 --> 00:04:08,249
+Marcus, while his phone is already paid for.
+
+101
+00:04:08,849 --> 00:04:10,555
+To be fair, these plans aren't twins.
+
+102
+00:04:10,815 --> 00:04:14,053
+Dana's includes unlimited premium data and a big hotspot.
+
+103
+00:04:14,313 --> 00:04:17,316
+Marcus's basic plan skips Verizon's fastest 5G.
+
+104
+00:04:17,576 --> 00:04:20,847
+So check coverage where you live, because a weak signal is no
+
+105
+00:04:20,847 --> 00:04:21,276
+bargain.
+
+106
+00:04:21,536 --> 00:04:23,003
+A cheap plan has to work on your couch.
+
+107
+00:04:23,263 --> 00:04:27,298
+If those extras matter to you, they're worth something, and that gap
+
+108
+00:04:27,298 --> 00:04:28,663
+buys more than a phone.
+
+109
+00:04:28,923 --> 00:04:31,553
+If you'd never use them, you're paying for a bigger box than
+
+110
+00:04:31,553 --> 00:04:31,948
+you need.
+
+111
+00:04:32,548 --> 00:04:34,694
+Now say Dana wants out after one year.
+
+112
+00:04:34,954 --> 00:04:35,837
+The credits stop.
+
+113
+00:04:36,097 --> 00:04:39,143
+The rest of the phone comes due, roughly six hundred twenty dollars.
+
+114
+00:04:39,403 --> 00:04:42,723
+That free phone was a three-year commitment all along.
+
+115
+00:04:42,983 --> 00:04:45,357
+And that bill lands on top of everything she's paid.
+
+116
+00:04:45,617 --> 00:04:48,324
+Add what she's already paid, and one year with that free phone
+
+117
+00:04:48,324 --> 00:04:49,852
+runs about sixteen hundred dollars.
+
+118
+00:04:50,112 --> 00:04:53,750
+Marcus, after one year, is at one thousand two hundred twenty-nine, phone
+
+119
+00:04:53,750 --> 00:04:54,199
+included.
+
+120
+00:04:54,799 --> 00:04:56,676
+And this isn't only a T-Mobile thing.
+
+121
+00:04:56,936 --> 00:05:00,274
+A T and T and Verizon also spread their phone credits across
+
+122
+00:05:00,274 --> 00:05:01,276
+thirty-six months.
+
+123
+00:05:01,536 --> 00:05:04,390
+Leave early, and the gift can turn back into a bill.
+
+124
+00:05:04,650 --> 00:05:08,083
+The exact terms differ, so don't assume one company's rules match another's.
+
+125
+00:05:08,343 --> 00:05:10,445
+Find the number of months before you say yes.
+
+126
+00:05:11,045 --> 00:05:12,785
+So can free ever win?
+
+127
+00:05:13,149 --> 00:05:13,468
+Yes.
+
+128
+00:05:13,728 --> 00:05:15,209
+Remember that one monthly price?
+
+129
+00:05:15,573 --> 00:05:18,653
+For Dana, it's about fifty-six dollars, all in.
+
+130
+00:05:18,913 --> 00:05:21,859
+If her other option costs more, the deal wins.
+
+131
+00:05:22,119 --> 00:05:24,290
+If it costs less, buying wins.
+
+132
+00:05:24,550 --> 00:05:27,210
+Even Saver, with its fee, is about fifty.
+
+133
+00:05:27,470 --> 00:05:30,567
+Pair Marcus's move with Saver, and Dana still comes out about one
+
+134
+00:05:30,567 --> 00:05:32,950
+hundred eighty-six dollars ahead over three years.
+
+135
+00:05:33,550 --> 00:05:34,282
+Here's your rule.
+
+136
+00:05:34,542 --> 00:05:38,253
+Add up thirty-six months of the required bill, fees and checkout charges
+
+137
+00:05:38,253 --> 00:05:38,717
+included.
+
+138
+00:05:38,977 --> 00:05:42,512
+Compare that with the phone's price, plus thirty-six months of a cheaper
+
+139
+00:05:42,512 --> 00:05:42,757
+plan.
+
+140
+00:05:43,017 --> 00:05:45,202
+Deals change, so check the terms the day you buy.
+
+141
+00:05:45,462 --> 00:05:47,357
+Do it on a napkin if you have to.
+
+142
+00:05:47,617 --> 00:05:50,131
+It takes five minutes, and it beats three years of guessing.
+
+143
+00:05:50,391 --> 00:05:53,605
+Because zero on the sign can still mean thousands on the receipt.
+
+144
+00:05:53,865 --> 00:05:54,905
+Subscribe for the next one.

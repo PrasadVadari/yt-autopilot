@@ -1,0 +1,15 @@
+{
+  "issues_found": [
+    "Scene 10: \"drops to about 21,500\" did not fit the running total at that point; replaced with $13,278, the total so far without insurance.",
+    "Scene 16: spoken \"six seventy\" and \"seven twenty\" did not match the screen; now $6.69 and $7.21 exactly.",
+    "Scene 14: the $800 emergency was added on top of insurance without explanation; now framed as an assumed out-of-pocket cost.",
+    "Older figures are now dated: 2023 lifespan study, June 2026 emergency costs, 38% survey, October 2026 boarding rate, 2024-2025 premium rise.",
+    "Added or updated on-screen dates for the lifespan, emergency, boarding, survey and insurance figures.",
+    "Scene 11: emergency costs reworded to match Fortune (typical visit about $300, can reach $4,000).",
+    "Scene 20: \"The dog is four thousand more\" was unclear; now \"more than four thousand days\".",
+    "Split sentences over 20 words in scenes 17 and 18.",
+    "Title softened from \"Really Costs\" to \"Could Cost\" with the 12-year frame.",
+    "Added Rover's own press release, which supports the medium-dog median. Its page blocked direct fetching, so it was confirmed through search results.",
+    "Source notes now say the $2,500 and $200 prices are example figures within SoFi's ranges."
+  ]
+}

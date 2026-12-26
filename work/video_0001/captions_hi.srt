@@ -1,0 +1,391 @@
+1
+00:00:00,000 --> 00:00:04,212
+Dana's thousand-dollar swipe earned fifteen dollars back, and she didn't pay it.
+
+2
+00:00:04,472 --> 00:00:05,271
+So who did?
+
+3
+00:00:05,635 --> 00:00:08,023
+Stay to the end and you'll see exactly who.
+
+4
+00:00:08,443 --> 00:00:09,273
+Meet Dana.
+
+5
+00:00:09,533 --> 00:00:12,700
+She pays her card off in full every month, so she never
+
+6
+00:00:12,700 --> 00:00:13,506
+pays interest.
+
+7
+00:00:13,766 --> 00:00:14,821
+She feels smart.
+
+8
+00:00:15,081 --> 00:00:17,164
+But here's the catch: someone is paying.
+
+9
+00:00:17,584 --> 00:00:21,145
+If Dana pays no interest, where does her fifteen dollars come from?
+
+10
+00:00:21,509 --> 00:00:24,513
+If you own a rewards card, it touches your wallet too.
+
+11
+00:00:24,773 --> 00:00:26,080
+Let's add up the receipt.
+
+12
+00:00:26,500 --> 00:00:27,904
+Line one on the receipt.
+
+13
+00:00:28,164 --> 00:00:32,084
+When Dana swipes, Sam's shop does not get the full thousand dollars.
+
+14
+00:00:32,344 --> 00:00:34,229
+It pays a fee called interchange.
+
+15
+00:00:34,489 --> 00:00:37,640
+Think of it as a toll on every card payment, and Sam
+
+16
+00:00:37,640 --> 00:00:38,731
+pays it, not Dana.
+
+17
+00:00:39,151 --> 00:00:40,332
+How big is the toll?
+
+18
+00:00:40,696 --> 00:00:43,721
+Say Sam, the shop owner, pays two and a half percent on
+
+19
+00:00:43,721 --> 00:00:44,271
+this sale.
+
+20
+00:00:44,531 --> 00:00:48,179
+That's a round example, since real rates vary by card and store.
+
+21
+00:00:48,439 --> 00:00:51,292
+On a thousand dollars, that is twenty-five dollars.
+
+22
+00:00:51,712 --> 00:00:55,584
+So Sam gets nine hundred seventy-five dollars, not a thousand.
+
+23
+00:00:55,844 --> 00:00:59,973
+Dana never sees that twenty-five dollars, and Sam winces every time.
+
+24
+00:01:00,233 --> 00:01:02,816
+It is taken before the money reaches the shop.
+
+25
+00:01:03,076 --> 00:01:04,038
+That's line one.
+
+26
+00:01:04,458 --> 00:01:06,405
+So where does the twenty-five dollars go?
+
+27
+00:01:06,769 --> 00:01:09,644
+Most of it goes to the bank that issued Dana's card.
+
+28
+00:01:09,904 --> 00:01:13,707
+A smaller slice goes to the card network and the payment processor.
+
+29
+00:01:14,127 --> 00:01:15,352
+Does that really add up?
+
+30
+00:01:15,716 --> 00:01:16,394
+It does.
+
+31
+00:01:16,654 --> 00:01:17,319
+The St.
+
+32
+00:01:17,579 --> 00:01:19,560
+Louis Fed reported that U.S.
+
+33
+00:01:19,820 --> 00:01:24,523
+banks took in nearly sixty-six billion dollars in interchange fees in twenty
+
+34
+00:01:24,523 --> 00:01:25,266
+twenty-five.
+
+35
+00:01:25,526 --> 00:01:28,745
+That is about eleven percent of their noninterest income.
+
+36
+00:01:29,165 --> 00:01:31,183
+Now back to Dana's fifteen dollars.
+
+37
+00:01:31,443 --> 00:01:34,270
+Suppose her card gives one and a half percent back.
+
+38
+00:01:34,530 --> 00:01:36,845
+That is fifteen dollars, paid out of the fee.
+
+39
+00:01:37,105 --> 00:01:38,880
+Rewards come straight out of the toll.
+
+40
+00:01:39,140 --> 00:01:40,157
+Hold that thought.
+
+41
+00:01:40,577 --> 00:01:42,046
+Here is the first surprise.
+
+42
+00:01:42,306 --> 00:01:44,761
+Dana's cash back is not a gift from the bank.
+
+43
+00:01:45,021 --> 00:01:47,487
+It is a slice of the shop's twenty-five dollars.
+
+44
+00:01:47,747 --> 00:01:50,819
+The bank is just passing it along, and Dana's jaw drops.
+
+45
+00:01:51,239 --> 00:01:52,725
+What about the other ten dollars?
+
+46
+00:01:53,088 --> 00:01:57,173
+In this example, the bank uses it for fraud losses, customer service,
+
+47
+00:01:57,173 --> 00:01:58,831
+and running the card system.
+
+48
+00:01:59,091 --> 00:02:00,735
+Whatever is left is profit.
+
+49
+00:02:00,995 --> 00:02:03,587
+Nobody in this chain is giving anything away.
+
+50
+00:02:04,007 --> 00:02:06,778
+But Sam may not eat that twenty-five dollars forever.
+
+51
+00:02:07,038 --> 00:02:09,149
+He does the math, and he does not like it.
+
+52
+00:02:09,409 --> 00:02:12,863
+A shop owner with thin margins has to put the cost somewhere.
+
+53
+00:02:13,123 --> 00:02:14,399
+Where do you think it ends up?
+
+54
+00:02:14,819 --> 00:02:16,039
+Likely in prices.
+
+55
+00:02:16,299 --> 00:02:20,169
+Most shops post one price for everyone, whether they pay with a
+
+56
+00:02:20,169 --> 00:02:21,889
+credit card, cash, or debit.
+
+57
+00:02:22,149 --> 00:02:24,876
+Think about that: the sofa costs the same for all.
+
+58
+00:02:25,136 --> 00:02:28,517
+So the cost of rewards can get spread across all customers.
+
+59
+00:02:28,937 --> 00:02:32,094
+So a cash shopper may be helping fund Dana's cash back.
+
+60
+00:02:32,354 --> 00:02:34,038
+Debit costs shops far less.
+
+61
+00:02:34,298 --> 00:02:38,383
+The Federal Reserve says the average debit fee in twenty twenty-four was
+
+62
+00:02:38,383 --> 00:02:41,957
+thirty-four cents, about seventy-three hundredths of a percent.
+
+63
+00:02:42,377 --> 00:02:43,782
+Now the second surprise.
+
+64
+00:02:44,042 --> 00:02:45,788
+Shops are not the only ones paying.
+
+65
+00:02:46,048 --> 00:02:49,043
+Banks also earn interest from people who carry a balance.
+
+66
+00:02:49,303 --> 00:02:51,001
+So who really gets the better deal?
+
+67
+00:02:51,365 --> 00:02:54,363
+Let's see how it splits between people who pay in full and
+
+68
+00:02:54,363 --> 00:02:55,242
+people who don't.
+
+69
+00:02:55,662 --> 00:02:59,757
+A twenty twenty-three CFPB report covered twenty twenty-two.
+
+70
+00:03:00,017 --> 00:03:04,812
+Card companies charged about one hundred thirty billion dollars in interest and
+
+71
+00:03:04,812 --> 00:03:05,115
+fees.
+
+72
+00:03:05,375 --> 00:03:09,293
+People who pay in full, called transactors, paid just six percent.
+
+73
+00:03:09,553 --> 00:03:10,162
+Six.
+
+74
+00:03:10,422 --> 00:03:11,327
+Out of a hundred.
+
+75
+00:03:11,747 --> 00:03:12,841
+But here's the catch.
+
+76
+00:03:13,101 --> 00:03:17,909
+At major card companies, those same people earned seventy-three percent of rewards.
+
+77
+00:03:18,169 --> 00:03:22,640
+Balance carriers paid ninety-four percent of interest and fees, yet earned only
+
+78
+00:03:22,640 --> 00:03:24,451
+twenty-seven percent of rewards.
+
+79
+00:03:24,711 --> 00:03:26,206
+That is the hidden transfer.
+
+80
+00:03:26,626 --> 00:03:28,221
+Now add up Dana's receipt.
+
+81
+00:03:28,481 --> 00:03:31,424
+She paid one thousand dollars and got fifteen back.
+
+82
+00:03:31,684 --> 00:03:34,106
+Her cost looks like nine hundred eighty-five.
+
+83
+00:03:34,366 --> 00:03:35,557
+Looks like a win, right?
+
+84
+00:03:35,921 --> 00:03:39,472
+But others helped cover that fifteen, through prices and interest.
+
+85
+00:03:39,892 --> 00:03:40,721
+So who paid?
+
+86
+00:03:41,085 --> 00:03:42,359
+The shop paid the fee.
+
+87
+00:03:42,619 --> 00:03:45,209
+Shoppers across the store may pay through prices.
+
+88
+00:03:45,469 --> 00:03:48,475
+Cardholders who carry balances pay through interest.
+
+89
+00:03:48,735 --> 00:03:50,708
+Dana's free money was never free.
+
+90
+00:03:50,968 --> 00:03:51,745
+It was shared.
+
+91
+00:03:52,165 --> 00:03:53,332
+Remember our question?
+
+92
+00:03:53,696 --> 00:03:55,490
+Who paid Dana's fifteen dollars?
+
+93
+00:03:55,854 --> 00:03:56,618
+Not Dana.
+
+94
+00:03:56,878 --> 00:03:59,865
+Here is the takeaway: rewards always cost someone.
+
+95
+00:04:00,125 --> 00:04:03,886
+In the CFPB's data, people who pay in full gained the most,
+
+96
+00:04:03,886 --> 00:04:06,691
+and people who carry balances paid the most.
+
+97
+00:04:06,951 --> 00:04:08,667
+This is not financial advice.
+
+98
+00:04:08,927 --> 00:04:12,173
+If this receipt surprised you, subscribe for the next one.

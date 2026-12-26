@@ -1,0 +1,630 @@
+{
+  "voice": "af_heart",
+  "total_seconds": 292.31,
+  "scenes": [
+    {
+      "wav": "scene_001.wav",
+      "duration": 8.138,
+      "sentences": [
+        {
+          "text": "A Model Y's forty-one thousand dollar sticker hides a sixty-six thousand dollar bill.",
+          "start": 0.0,
+          "end": 5.13
+        },
+        {
+          "text": "Where do the extra twenty-five thousand go?",
+          "start": 5.39,
+          "end": 7.718
+        }
+      ],
+      "id": 1
+    },
+    {
+      "wav": "scene_002.wav",
+      "duration": 6.844,
+      "sentences": [
+        {
+          "text": "Meet Marcus, forty, fifteen thousand miles a year.",
+          "start": 0.0,
+          "end": 3.144
+        },
+        {
+          "text": "Buy or lease?",
+          "start": 3.404,
+          "end": 4.263
+        },
+        {
+          "text": "Your next car hides the same gap.",
+          "start": 4.627,
+          "end": 6.424
+        }
+      ],
+      "id": 2
+    },
+    {
+      "wav": "scene_003.wav",
+      "duration": 6.709,
+      "sentences": [
+        {
+          "text": "By the end, you'll see his full receipt and who wins.",
+          "start": 0.0,
+          "end": 2.659
+        },
+        {
+          "text": "First surprise: it isn't charging.",
+          "start": 2.918,
+          "end": 5.053
+        },
+        {
+          "text": "It's insurance.",
+          "start": 5.313,
+          "end": 6.289
+        }
+      ],
+      "id": 3
+    },
+    {
+      "wav": "scene_004.wav",
+      "duration": 11.179,
+      "sentences": [
+        {
+          "text": "But a car isn't one payment.",
+          "start": 0.0,
+          "end": 1.627
+        },
+        {
+          "text": "It's five years of small bills.",
+          "start": 1.887,
+          "end": 3.524
+        },
+        {
+          "text": "So Marcus opens one calculator with two columns.",
+          "start": 3.784,
+          "end": 6.727
+        },
+        {
+          "text": "Owning on the left, leasing on the right.",
+          "start": 6.987,
+          "end": 9.104
+        },
+        {
+          "text": "He expects a close race.",
+          "start": 9.364,
+          "end": 10.759
+        }
+      ],
+      "id": 4
+    },
+    {
+      "wav": "scene_005.wav",
+      "duration": 14.758,
+      "sentences": [
+        {
+          "text": "First, the bonus is gone.",
+          "start": 0.0,
+          "end": 1.594
+        },
+        {
+          "text": "The seven thousand five hundred dollar federal credit ended on September thirtieth, twenty twenty-five.",
+          "start": 1.854,
+          "end": 7.664
+        },
+        {
+          "text": "Ouch.",
+          "start": 7.924,
+          "end": 8.508
+        },
+        {
+          "text": "Right after, Tesla raised Model Y lease prices by about fifty to seventy dollars a month.",
+          "start": 8.768,
+          "end": 14.338
+        }
+      ],
+      "id": 5
+    },
+    {
+      "wav": "scene_006.wav",
+      "duration": 13.903,
+      "sentences": [
+        {
+          "text": "Owning first.",
+          "start": 0.0,
+          "end": 0.915
+        },
+        {
+          "text": "The sticker isn't what he'll really pay.",
+          "start": 1.175,
+          "end": 3.076
+        },
+        {
+          "text": "CarEdge says the typical new Model Y costs about fifty thousand dollars with options.",
+          "start": 3.336,
+          "end": 8.691
+        },
+        {
+          "text": "After five years, Marcus could sell it for around nineteen thousand six hundred dollars.",
+          "start": 8.951,
+          "end": 13.483
+        }
+      ],
+      "id": 6
+    },
+    {
+      "wav": "scene_007.wav",
+      "duration": 14.095,
+      "sentences": [
+        {
+          "text": "Line one, depreciation.",
+          "start": 0.0,
+          "end": 1.702
+        },
+        {
+          "text": "That's the value that disappears, about thirty thousand eight hundred dollars.",
+          "start": 1.962,
+          "end": 5.821
+        },
+        {
+          "text": "It's forty-seven percent of his whole bill.",
+          "start": 6.081,
+          "end": 8.272
+        },
+        {
+          "text": "Nobody sends him a check for it, but it's real.",
+          "start": 8.532,
+          "end": 10.966
+        },
+        {
+          "text": "Marcus winces.",
+          "start": 11.226,
+          "end": 12.257
+        },
+        {
+          "text": "He never counted it.",
+          "start": 12.517,
+          "end": 13.675
+        }
+      ],
+      "id": 7
+    },
+    {
+      "wav": "scene_008.wav",
+      "duration": 13.748,
+      "sentences": [
+        {
+          "text": "Line two, interest.",
+          "start": 0.0,
+          "end": 1.28
+        },
+        {
+          "text": "Does the bank take a cut too?",
+          "start": 1.54,
+          "end": 3.053
+        },
+        {
+          "text": "Of course.",
+          "start": 3.417,
+          "end": 4.166
+        },
+        {
+          "text": "Marcus finances with twenty percent down, a six year loan, and six point nine nine percent interest.",
+          "start": 4.426,
+          "end": 10.559
+        },
+        {
+          "text": "That adds about seven thousand nine hundred dollars.",
+          "start": 10.819,
+          "end": 13.328
+        }
+      ],
+      "id": 8
+    },
+    {
+      "wav": "scene_009.wav",
+      "duration": 16.64,
+      "sentences": [
+        {
+          "text": "Line three is the shocker, insurance.",
+          "start": 0.0,
+          "end": 2.238
+        },
+        {
+          "text": "For a forty-year-old with a clean record, CarEdge estimates four thousand six hundred twenty-one dollars a year.",
+          "start": 2.498,
+          "end": 9.025
+        },
+        {
+          "text": "Over five years, that's about twenty-three thousand one hundred dollars.",
+          "start": 9.285,
+          "end": 12.908
+        },
+        {
+          "text": "Marcus freezes.",
+          "start": 13.168,
+          "end": 14.254
+        },
+        {
+          "text": "That's more than half the sticker price.",
+          "start": 14.514,
+          "end": 16.22
+        }
+      ],
+      "id": 9
+    },
+    {
+      "wav": "scene_010.wav",
+      "duration": 10.624,
+      "sentences": [
+        {
+          "text": "Think about it.",
+          "start": 0.0,
+          "end": 0.887
+        },
+        {
+          "text": "Marcus will spend almost seven times more on insurance than on electricity and upkeep combined.",
+          "start": 1.147,
+          "end": 6.853
+        },
+        {
+          "text": "Ask for an insurance quote before you ask for a test drive.",
+          "start": 7.113,
+          "end": 10.204
+        }
+      ],
+      "id": 10
+    },
+    {
+      "wav": "scene_011.wav",
+      "duration": 17.724,
+      "sentences": [
+        {
+          "text": "Now the part everyone argues about: charging.",
+          "start": 0.0,
+          "end": 2.653
+        },
+        {
+          "text": "Line four, power.",
+          "start": 2.913,
+          "end": 4.0
+        },
+        {
+          "text": "At home, the national average was eighteen point one seven cents per kilowatt hour in September twenty twenty-six.",
+          "start": 4.26,
+          "end": 11.236
+        },
+        {
+          "text": "That's from the Energy Information Administration.",
+          "start": 11.496,
+          "end": 13.977
+        },
+        {
+          "text": "A hundred kilowatt hours costs about eighteen dollars.",
+          "start": 14.237,
+          "end": 17.304
+        }
+      ],
+      "id": 11
+    },
+    {
+      "wav": "scene_012.wav",
+      "duration": 14.958,
+      "sentences": [
+        {
+          "text": "But here's the catch: Marcus can't always plug in at home.",
+          "start": 0.0,
+          "end": 3.034
+        },
+        {
+          "text": "A public fast charger averaged about fifty-three cents per kilowatt hour in early twenty twenty-six.",
+          "start": 3.294,
+          "end": 9.541
+        },
+        {
+          "text": "The same hundred kilowatt hours costs fifty-three dollars.",
+          "start": 9.801,
+          "end": 13.172
+        },
+        {
+          "text": "That's nearly triple.",
+          "start": 13.432,
+          "end": 14.538
+        }
+      ],
+      "id": 12
+    },
+    {
+      "wav": "scene_013.wav",
+      "duration": 13.364,
+      "sentences": [
+        {
+          "text": "CarEdge budgets only one thousand nine hundred seventy-five dollars for five years of fuel.",
+          "start": 0.0,
+          "end": 5.244
+        },
+        {
+          "text": "Scale that same energy to public prices, and it becomes nearly six thousand dollars.",
+          "start": 5.504,
+          "end": 10.564
+        },
+        {
+          "text": "A home outlet is the hidden discount.",
+          "start": 10.825,
+          "end": 12.944
+        }
+      ],
+      "id": 13
+    },
+    {
+      "wav": "scene_014.wav",
+      "duration": 11.997,
+      "sentences": [
+        {
+          "text": "Line five, upkeep.",
+          "start": 0.0,
+          "end": 1.257
+        },
+        {
+          "text": "Maintenance and repairs come to one thousand three hundred eighty-seven dollars.",
+          "start": 1.517,
+          "end": 5.85
+        },
+        {
+          "text": "Tires belong in this bucket, but the calculator doesn't split them out.",
+          "start": 6.11,
+          "end": 9.918
+        },
+        {
+          "text": "So we won't invent a number.",
+          "start": 10.178,
+          "end": 11.577
+        }
+      ],
+      "id": 14
+    },
+    {
+      "wav": "scene_015.wav",
+      "duration": 17.324,
+      "sentences": [
+        {
+          "text": "Line six, registration.",
+          "start": 0.0,
+          "end": 1.655
+        },
+        {
+          "text": "Yes, even the state wants a slice.",
+          "start": 1.915,
+          "end": 3.89
+        },
+        {
+          "text": "The Tax Foundation says forty-one states add a yearly fee on electric cars, as of July twenty twenty-six.",
+          "start": 4.15,
+          "end": 11.115
+        },
+        {
+          "text": "The typical fee is about one hundred fifty dollars.",
+          "start": 11.375,
+          "end": 14.234
+        },
+        {
+          "text": "That's seven hundred fifty over five years.",
+          "start": 14.494,
+          "end": 16.904
+        }
+      ],
+      "id": 15
+    },
+    {
+      "wav": "scene_016.wav",
+      "duration": 13.34,
+      "sentences": [
+        {
+          "text": "Now add it up.",
+          "start": 0.0,
+          "end": 0.944
+        },
+        {
+          "text": "Marcus holds his breath.",
+          "start": 1.204,
+          "end": 2.601
+        },
+        {
+          "text": "Depreciation, interest, insurance, power, upkeep, and fees.",
+          "start": 2.861,
+          "end": 6.764
+        },
+        {
+          "text": "His ownership receipt comes to sixty-five thousand eight hundred fifty-four dollars.",
+          "start": 7.024,
+          "end": 11.525
+        },
+        {
+          "text": "Remember that sticker?",
+          "start": 11.785,
+          "end": 12.92
+        }
+      ],
+      "id": 16
+    },
+    {
+      "wav": "scene_017.wav",
+      "duration": 16.135,
+      "sentences": [
+        {
+          "text": "Divide by seventy-five thousand miles.",
+          "start": 0.0,
+          "end": 2.304
+        },
+        {
+          "text": "That's about eighty-eight cents every mile.",
+          "start": 2.564,
+          "end": 4.681
+        },
+        {
+          "text": "For a yardstick, the IRS business mileage rate since July first, twenty twenty-six is seventy-six cents.",
+          "start": 4.941,
+          "end": 11.845
+        },
+        {
+          "text": "It's a tax rate, not a true cost, but it shows how high this is.",
+          "start": 12.105,
+          "end": 15.715
+        }
+      ],
+      "id": 17
+    },
+    {
+      "wav": "scene_018.wav",
+      "duration": 16.812,
+      "sentences": [
+        {
+          "text": "Now the lease column.",
+          "start": 0.0,
+          "end": 1.152
+        },
+        {
+          "text": "Will leasing rescue him?",
+          "start": 1.412,
+          "end": 2.665
+        },
+        {
+          "text": "Say Marcus leases for sixty months at the October twenty twenty-five price.",
+          "start": 3.029,
+          "end": 7.598
+        },
+        {
+          "text": "That was five hundred twenty-nine to five hundred ninety-nine dollars a month.",
+          "start": 7.858,
+          "end": 11.929
+        },
+        {
+          "text": "Payments alone come to about thirty-two to thirty-six thousand dollars.",
+          "start": 12.189,
+          "end": 16.392
+        }
+      ],
+      "id": 18
+    },
+    {
+      "wav": "scene_019.wav",
+      "duration": 13.826,
+      "sentences": [
+        {
+          "text": "But insurance, power, upkeep, and fees still land on him.",
+          "start": 0.0,
+          "end": 3.354
+        },
+        {
+          "text": "That's about twenty-seven thousand two hundred dollars.",
+          "start": 3.614,
+          "end": 6.202
+        },
+        {
+          "text": "So the lease column totals between fifty-nine thousand and sixty-three thousand dollars.",
+          "start": 6.462,
+          "end": 11.55
+        },
+        {
+          "text": "Not the landslide he hoped for.",
+          "start": 11.809,
+          "end": 13.406
+        }
+      ],
+      "id": 19
+    },
+    {
+      "wav": "scene_020.wav",
+      "duration": 16.358,
+      "sentences": [
+        {
+          "text": "So who wins?",
+          "start": 0.0,
+          "end": 0.866
+        },
+        {
+          "text": "On paper, leasing wins by roughly twenty-seven hundred to sixty-nine hundred dollars.",
+          "start": 1.23,
+          "end": 6.564
+        },
+        {
+          "text": "But there's a catch.",
+          "start": 6.824,
+          "end": 7.824
+        },
+        {
+          "text": "Those lease prices are from October twenty twenty-five.",
+          "start": 8.084,
+          "end": 11.178
+        },
+        {
+          "text": "We also don't know the mileage limit or upfront fees.",
+          "start": 11.438,
+          "end": 14.504
+        },
+        {
+          "text": "Check today's offer.",
+          "start": 14.764,
+          "end": 15.938
+        }
+      ],
+      "id": 20
+    },
+    {
+      "wav": "scene_021.wav",
+      "duration": 13.71,
+      "sentences": [
+        {
+          "text": "Here's the rule of thumb.",
+          "start": 0.0,
+          "end": 1.29
+        },
+        {
+          "text": "Ignore the sticker.",
+          "start": 1.55,
+          "end": 2.551
+        },
+        {
+          "text": "Add five years of costs, then divide by miles.",
+          "start": 2.811,
+          "end": 5.704
+        },
+        {
+          "text": "For this Model Y, depreciation and insurance make up about eighty-two percent of the bill.",
+          "start": 5.964,
+          "end": 11.389
+        },
+        {
+          "text": "This isn't financial advice.",
+          "start": 11.649,
+          "end": 13.29
+        }
+      ],
+      "id": 21
+    },
+    {
+      "wav": "scene_022.wav",
+      "duration": 10.124,
+      "sentences": [
+        {
+          "text": "Marcus's sticker said forty-one thousand.",
+          "start": 0.0,
+          "end": 2.398
+        },
+        {
+          "text": "His receipt said sixty-six.",
+          "start": 2.658,
+          "end": 4.295
+        },
+        {
+          "text": "Price tags are the first line, never the total.",
+          "start": 4.555,
+          "end": 7.151
+        },
+        {
+          "text": "If you like receipts like this, subscribe.",
+          "start": 7.411,
+          "end": 9.704
+        }
+      ],
+      "id": 22
+    }
+  ]
+}
