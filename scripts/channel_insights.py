@@ -1,6 +1,9 @@
 """Read-only YouTube Analytics for every channel token: where views come from and how long people watch (last 28 days).
 Analytics data lags 1-3 days. No secret is printed."""
 import json
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import os
 from datetime import date, timedelta
 
@@ -8,7 +11,9 @@ from google.auth.transport.requests import Request
 from google.oauth2.credentials import Credentials
 from googleapiclient.discovery import build
 
-secrets = json.loads(os.environ.get("ALL_SECRETS") or "{}")
+from ytauto.config import cloud_secrets
+
+secrets = cloud_secrets()
 end = date.today().isoformat()
 start = (date.today() - timedelta(days=28)).isoformat()
 for name in sorted(k for k in secrets if k.startswith("YOUTUBE_TOKEN_JSON")):

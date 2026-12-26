@@ -349,6 +349,22 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     return head + body
 
 
+def _hook_picture(scenes: dict, chosen: list) -> str | None:
+    """A striking AI picture for the Short's hook: the first picture of the second chosen scene (so the hook and
+    the first scene do not sit on the same picture), else any other picture of the Short."""
+    pics = []
+    for sid in chosen:
+        for b in scenes[sid].get("beats") or []:
+            img = b.get("img") if isinstance(b, dict) and b.get("type") == "scene" else None
+            if img and Path(img).exists() and img not in pics:
+                pics.append(img)
+    if not pics:
+        return None
+    first = next((b.get("img") for b in scenes[chosen[0]].get("beats") or []
+                  if isinstance(b, dict) and b.get("type") == "scene" and b.get("img")), None) if chosen else None
+    return next((p for p in pics if p != first), pics[0])
+
+
 def _hook_png(cfg, text: str, path: Path, W: int) -> None:
     from .visuals import Fonts, hex_rgb
     f = Fonts(cfg.fonts_dir)
@@ -396,6 +412,7 @@ def render_short(cfg, wd: Path, sh_index: int, short: dict, script: dict, voice:
     visual = str(cfg.get("production.visual", "board"))
     motion_short = visual in ("motion", "cinema")
     sfx_track = None
+    hook_pic = None
     if motion_short:
         # the Short is drawn natively in 9:16 (not a crop of the long video): a hook headline, then the scenes
         from .. import motion, whiteboard
@@ -403,18 +420,28 @@ def render_short(cfg, wd: Path, sh_index: int, short: dict, script: dict, voice:
         scenes = {sc["id"]: sc for sc in script["scenes"]}
         theme = str(cfg.get("look.theme", "paper"))
         parts = []
-        if hook_d > 0:
+        renderer = motion
+        if visual == "cinema":
+            from .. import aiart, cinema
+            aiart.make_shots(cfg, script, wd, attach_only=True)  # pictures of the long video
+            renderer = cinema
+        hook_pic = _hook_picture(scenes, chosen) if visual == "cinema" else None
+        if hook_d > 0 and hook_pic:
+            # 23 Dec (Prasad): the Short opened on a plain gradient. Now the hook plays over an AI picture with a
+            # camera move; the headline (hook.png) is laid on top in the final step.
+            hp = sdir / "v_hook.mp4"
+            cinema.render_scene_clip(cfg.fonts_dir, theme, [{"at": 0, "type": "scene", "img": hook_pic, "scene": "hook",
+                                                             "camera": "push-in", "char": False}],
+                                     [(0.0, hook_d)], hook_d, hp, fps=int(cfg.get("video.fps", 30)),
+                                     encode_args=video_encode_args(cfg), size=(W, H), seed=99)
+            parts.append((hp, hook_d))
+        elif hook_d > 0:
             hp = sdir / "v_hook.mp4"
             motion.render_scene_clip(cfg.fonts_dir, theme, [{"at": 0, "type": "headline",
                                      "text": short.get("hook_narration") or short.get("hook_text", ""),
                                      "highlight": ""}], [(0.0, hook_d)], hook_d, hp, fps=int(cfg.get("video.fps", 30)),
                                      encode_args=video_encode_args(cfg), size=(W, H), seed=99)
             parts.append((hp, hook_d))
-        renderer = motion
-        if visual == "cinema":
-            from .. import aiart, cinema
-            aiart.make_shots(cfg, script, wd, attach_only=True)  # pictures of the long video
-            renderer = cinema
         for sid in chosen:
             sv = vmap[sid]
             vp = sdir / f"v_scene_{sid:03d}.mp4"
@@ -455,8 +482,10 @@ def render_short(cfg, wd: Path, sh_index: int, short: dict, script: dict, voice:
     fontsdir = _posix_rel(cfg.fonts_dir, sdir)
     fg_h = int(W * 9 / 16)
     if motion_short:
-        fc = ("[0:v]format=yuv420p[v2];" + (f"[v2]ass=captions.ass:fontsdir={fontsdir}:shaping=complex,format=yuv420p[v]"
-                                            if burn else "[v2]null[v]"))
+        head = (f"[0:v][1:v]overlay=0:{int(H * 0.08)}:enable='between(t,0,{hook_d:.3f})',format=yuv420p[v2];"
+                if hook_d > 0 and hook_pic else "[0:v]format=yuv420p[v2];")
+        fc = head + (f"[v2]ass=captions.ass:fontsdir={fontsdir}:shaping=complex,format=yuv420p[v]"
+                     if burn else "[v2]null[v]")
     elif str(cfg.get("production.style", "v1")) == "v3":
         # whiteboard: no blurred copy; crop the drawing area (slots sit at x 400-1520 of 1920) and put it large
         # on the same paper colour, so a phone screen shows big drawings instead of a small strip

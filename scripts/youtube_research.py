@@ -7,6 +7,9 @@
 Output goes to research/ (uploaded as a workflow artifact)."""
 import argparse
 import json
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import os
 import re
 from datetime import datetime, timedelta, timezone
@@ -21,7 +24,8 @@ OUT.mkdir(exist_ok=True)
 
 
 def yt():
-    secrets = json.loads(os.environ.get("ALL_SECRETS") or "{}")
+    from ytauto.config import cloud_secrets
+    secrets = cloud_secrets()
     creds = Credentials.from_authorized_user_info(json.loads(secrets["YOUTUBE_TOKEN_JSON"]))
     creds.refresh(Request())
     return build("youtube", "v3", credentials=creds, cache_discovery=False)

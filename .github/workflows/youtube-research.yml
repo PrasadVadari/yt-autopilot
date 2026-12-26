@@ -18,7 +18,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      ALL_SECRETS: ${{ toJSON(secrets) }}
+      # 23 Dec: secrets by name (a public repo holds runs that pass all secrets at once)
+      YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+      YOUTUBE_TOKEN_JSON_MONEY_BEHIND_BRANDS: ${{ secrets.YOUTUBE_TOKEN_JSON_MONEY_BEHIND_BRANDS }}
+      YOUTUBE_TOKEN_JSON_RECEIPT_MATH: ${{ secrets.YOUTUBE_TOKEN_JSON_RECEIPT_MATH }}
+      YOUTUBE_TOKEN_JSON_LAUNCH_LEDGER: ${{ secrets.YOUTUBE_TOKEN_JSON_LAUNCH_LEDGER }}
+      GOOGLE_CLIENT_SECRET_JSON: ${{ secrets.GOOGLE_CLIENT_SECRET_JSON }}
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/setup

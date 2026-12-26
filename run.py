@@ -457,11 +457,8 @@ def cmd_cloud_onboard(cfg) -> int:
 def _write_cloud_secrets(cfg) -> None:
     """GitHub secrets arrive as environment variables; write them where the code expects files."""
     # ALL_SECRETS (toJSON(secrets)) lets each channel pick its own token secret by name.
-    import json as _json
-    try:
-        allsec = _json.loads(os.environ.get("ALL_SECRETS", "") or "{}")
-    except ValueError:
-        allsec = {}
+    from ytauto.config import cloud_secrets
+    allsec = cloud_secrets()
     token_name = cfg.get("auth.youtube_token_secret", "YOUTUBE_TOKEN_JSON")
     client_name = cfg.get("auth.client_secret_secret", "GOOGLE_CLIENT_SECRET_JSON")
     cfg.secrets_dir.mkdir(parents=True, exist_ok=True)

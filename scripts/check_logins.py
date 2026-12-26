@@ -1,12 +1,17 @@
 """Shows which YouTube channel each YOUTUBE_TOKEN_JSON* GitHub secret logs into (no secret is printed)."""
 import json
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import os
 
 from google.auth.transport.requests import Request
 from google.oauth2.credentials import Credentials
 from googleapiclient.discovery import build
 
-secrets = json.loads(os.environ.get("ALL_SECRETS") or "{}")
+from ytauto.config import cloud_secrets
+
+secrets = cloud_secrets()
 names = sorted(k for k in secrets if k.startswith("YOUTUBE_TOKEN_JSON"))
 bad = 0
 for name in names:

@@ -133,3 +133,22 @@ def load_config(path: str | Path | None = None, channel: str | None = None) -> C
     for d in ("work", "data", "logs", "secrets", "output"):
         (ROOT / d).mkdir(exist_ok=True)
     return cfg
+
+
+SECRET_NAMES = ("YOUTUBE_TOKEN_JSON", "YOUTUBE_TOKEN_JSON_MONEY_BEHIND_BRANDS", "YOUTUBE_TOKEN_JSON_RECEIPT_MATH",
+                "YOUTUBE_TOKEN_JSON_LAUNCH_LEDGER", "GOOGLE_CLIENT_SECRET_JSON")
+
+
+def cloud_secrets() -> dict:
+    """23 Dec: a public repo makes GitHub hold every run that passes toJSON(secrets) ("action required"), so the
+    workflows pass the token secrets one by one. ALL_SECRETS is still read if a workflow sets it."""
+    import json as _json
+    import os as _os
+    try:
+        out = _json.loads(_os.environ.get("ALL_SECRETS", "") or "{}")
+    except ValueError:
+        out = {}
+    for k in SECRET_NAMES:
+        if _os.environ.get(k) and not out.get(k):
+            out[k] = _os.environ[k]
+    return out

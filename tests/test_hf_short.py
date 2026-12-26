@@ -104,3 +104,13 @@ def test_graphics_composition_over_clip(tmp_path):
     assert "VS" in html and "$56,221" in html
     assert all(0 <= c["t0"] < c["t1"] <= 4.0 for c in cards)
     assert not hf_graphics.has_cards({"beats": [{"type": "scene"}]})
+
+
+def test_hook_picture_differs_from_first_scene(tmp_path):
+    from ytauto.agents.editor import _hook_picture
+    a, b = tmp_path / "a.jpg", tmp_path / "b.jpg"
+    a.write_bytes(b"x"); b.write_bytes(b"x")
+    scenes = {1: {"beats": [{"type": "scene", "img": str(a)}]}, 2: {"beats": [{"type": "scene", "img": str(b)}]}}
+    assert _hook_picture(scenes, [1, 2]) == str(b)
+    assert _hook_picture({1: {"beats": [{"type": "scene", "img": str(a)}]}}, [1]) == str(a)
+    assert _hook_picture({1: {"beats": [{"type": "number"}]}}, [1]) is None
