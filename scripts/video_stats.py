@@ -21,6 +21,8 @@ yt = build("youtube", "v3", credentials=creds, cache_discovery=False)
 ids = ",".join(sys.argv[1:])
 for v in yt.videos().list(part="snippet,statistics,status", id=ids).execute().get("items", []):
     s = v["statistics"]
+    st = v['status']
+    print(f"{v['id']} | kids={st.get('madeForKids')}/{st.get('selfDeclaredMadeForKids')} synthetic={st.get('containsSyntheticMedia')} upload={st.get('uploadStatus')} | lang={v['snippet'].get('defaultAudioLanguage')} cat={v['snippet'].get('categoryId')}")
     print(f"{v['id']} | {v['snippet']['title'][:60]} | privacy={v['status']['privacyStatus']} | "
           f"views={s.get('viewCount')} likes={s.get('likeCount')} comments={s.get('commentCount')} | "
           f"published={v['snippet'].get('publishedAt')}")
