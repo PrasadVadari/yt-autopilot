@@ -532,6 +532,28 @@ HEAVY_MIN = 15
 HEAVY_WORKFLOWS = ("produce.yml", "remake.yml")
 
 
+def heavy_run_starts(runs: list[dict]) -> list:
+    """27 Dec: START times of finished runs that drew a video's pictures. The next run draws at the same pace as
+    the last one, so neurons come back as fast as it uses them: what matters is starting a day after the last
+    START (counting from the END made every night start ~1 h later until a night was lost, 26 Dec)."""
+    from datetime import datetime
+    out = []
+    for r in runs:
+        if r.get("status") != "completed":
+            continue
+        try:
+            t0 = datetime.fromisoformat(str(r["run_started_at"]).replace("Z", "+00:00"))
+            t1 = datetime.fromisoformat(str(r["updated_at"]).replace("Z", "+00:00"))
+        except (KeyError, ValueError):
+            continue
+        if (t1 - t0).total_seconds() >= HEAVY_MIN * 60:
+            out.append(t0)
+    return out
+
+
+START_TOLERANCE_MIN = 30          # the nightly 22:10 trigger may fire a few minutes earlier than yesterday's start
+
+
 def heavy_run_ends(runs: list[dict]) -> list:
     """End times (UTC datetimes) of finished runs that took long enough to have drawn a video's pictures."""
     from datetime import datetime
@@ -558,11 +580,12 @@ def window_blocker(now=None, runs: list[dict] | None = None) -> str | None:
         runs = _recent_runs()
         if runs is None:
             return None
-    ends = [t for t in heavy_run_ends(runs) if now - t < timedelta(hours=WINDOW_HOURS)]
-    if not ends:
+    gap = timedelta(hours=WINDOW_HOURS) - timedelta(minutes=START_TOLERANCE_MIN)
+    starts = [t for t in heavy_run_starts(runs) if now - t < gap]
+    if not starts:
         return None
-    free = max(ends) + timedelta(hours=WINDOW_HOURS)
-    return (f"Cloudflare 24 h window not free yet (last picture run ended {max(ends):%d %b %H:%M} UTC; "
+    free = max(starts) + gap
+    return (f"Cloudflare 24 h window not free yet (last picture run started {max(starts):%d %b %H:%M} UTC; "
             f"free after {free:%d %b %H:%M} UTC)")
 
 

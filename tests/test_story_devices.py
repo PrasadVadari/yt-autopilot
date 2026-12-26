@@ -292,6 +292,10 @@ def test_window_blocker_waits_24h_after_heavy_run():
         {"status": "in_progress", "run_started_at": "2026-12-22T16:40:00Z", "updated_at": "2026-12-22T16:41:00Z"},
     ]
     at = lambda s: datetime.fromisoformat(s).replace(tzinfo=timezone.utc)
-    assert aiart.window_blocker(at("2026-12-22T16:40:00"), runs)          # 22:10 IST try: wait
-    assert aiart.window_blocker(at("2026-12-22T18:40:00"), runs) is None  # 00:10 IST try: go
+    assert aiart.window_blocker(at("2026-12-22T15:00:00"), runs)          # far less than a day after the start: wait
+    assert aiart.window_blocker(at("2026-12-22T16:40:00"), runs) is None  # next night's 22:10 IST try: go
+    # 26 Dec: a run that started late (02:56 IST) must not cost the next night: 22:10 waits, 00:10 goes
+    late = [{"status": "completed", "run_started_at": "2026-12-25T21:26:00Z", "updated_at": "2026-12-25T22:18:00Z"}]
+    assert aiart.window_blocker(at("2026-12-26T16:40:00"), late)
+    assert aiart.window_blocker(at("2026-12-26T21:00:00"), late) is None
     assert aiart.window_blocker(at("2026-12-22T16:40:00"), []) is None

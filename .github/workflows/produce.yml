@@ -14,6 +14,7 @@ on:
     - cron: "30 16 * * *"
     - cron: "30 18 * * *"
     - cron: "30 20 * * *"
+    - cron: "40 21 * * *"          # 27 Dec: last try 03:10 IST, so one late night (start ~03:00) never costs the next night
   workflow_dispatch:
     inputs:
       channel:
