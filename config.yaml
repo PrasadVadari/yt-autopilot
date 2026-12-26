@@ -97,7 +97,7 @@ shorts:
   height: 1920
   max_seconds: 58
   burn_captions: false
-  engine: classic                   # 22 Dec: "hyperframes" draws the Short with HyperFrames (ytauto/hf_short.py); classic stays the fallback
+  engine: hyperframes               # 27 Dec Prasad: Shorts drawn by HyperFrames (big captions); classic is the automatic fallback
   hf_shadow: true                   # true: also render the HyperFrames Short for review only (not uploaded)
 
 stock:

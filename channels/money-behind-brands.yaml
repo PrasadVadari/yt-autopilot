@@ -91,7 +91,7 @@ auth:
   youtube_token_secret: YOUTUBE_TOKEN_JSON_MONEY_BEHIND_BRANDS
 production:
   style: v3
-  shorts_per_video: 1              # 2 channels a night: 2 long + 2 Shorts fit YouTube's 10,000 API units
+  shorts_per_video: 2              # 27 Dec Prasad: 2 Shorts per video (Shorts bring most new viewers); 1 channel a night fits the API units
   days:                            # 15 Dec Prasad: ONE video a day (channels take turns) -> ~120 pictures, every sentence its own
   - Mon
   - Wed
