@@ -1,0 +1,14 @@
+{
+  "ok": true,
+  "problems": [],
+  "warnings": [],
+  "checks": {
+    "narration": {
+      "longest_silence_s": 0.75,
+      "clipped_share": 0.0,
+      "seconds": 397.0
+    },
+    "longest_picture_hold": 13.8,
+    "final_seconds": 397.1
+  }
+}

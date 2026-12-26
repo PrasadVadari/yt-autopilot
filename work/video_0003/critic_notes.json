@@ -1,0 +1,17 @@
+{
+  "issues_found": [
+    "Title and thumbnail ('Happy When You Stay Home', 'They want you to stay home') claimed company intent that no source supports, so I softened both",
+    "Scene 1 narration said 'twenty-one million' but the screen showed 21.5M, so I made them match",
+    "September 30, 2026 figures are over 60 days old, so I dated them in narration and added a 'check the latest report' note",
+    "The 2025 member count and the per-club math are now dated explicitly",
+    "Removed the '+21% equipment growth' claim and the 2024 data point, which are not in the listed sources, and replaced them with the sourced 23% share of revenue",
+    "Removed 'funds advertising' and the billboard visual, which are not in the sources",
+    "Reworded the 'franchise side' 59% line to say franchise plus equipment, and added that company clubs made up the other 41%",
+    "Scene 18 now says 'if his club is franchised' because 41% of revenue comes from company-owned clubs",
+    "Removed the 'three times a month' threshold and the 'may cost less' hint, which edged toward advice",
+    "Shorts hook claimed 'it's machines, not memberships', which overreached, so I reworded it",
+    "Split sentences over 20 words and fixed number phrasing like 'twenty-six hundred and four'",
+    "Added narration to reach 750+ words",
+    "Edited from the supplied sources only; I did not run web searches, so figures are checked against the listed filings and internal arithmetic only"
+  ]
+}

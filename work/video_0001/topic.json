@@ -1,0 +1,159 @@
+{
+  "chosen": {
+    "topic": "How College Makes Money: The Business Model of a US University",
+    "angle": "Break down a typical university's revenue from tuition, discount rate, endowment income, research grants, athletics, and housing, using NCES and NACUBO data.",
+    "why_now": "A 53-second college business-model short got 4.5M views, and tuition and discount-rate headlines are constant.",
+    "demand": 5,
+    "competition_gap": 4,
+    "data_availability": 5,
+    "evergreen": 5,
+    "advertiser_value": 3,
+    "risk_notes": "Avoid politics around student loans and education policy. Stick to institutional finance data. This is not about a single brand, so it is slightly off-niche.",
+    "key_sources": [
+      "https://nces.ed.gov/ipeds",
+      "https://www.nacubo.org/Research/2024/NACUBO-Tuition-Discounting-Study"
+    ],
+    "score": 4.5,
+    "structure": "the money map: every revenue stream of one company, biggest surprise last"
+  },
+  "candidates": [
+    {
+      "topic": "How Costco Makes Half Its Profit From a $65 Card, Not From Groceries",
+      "angle": "Walk through Costco's income statement line by line: about 2% of revenue (membership fees) produces roughly half of operating income, then show what the Sept 2024 fee hike did and why that boost is now fading.",
+      "why_now": "Costco's fiscal Q4 2026 results showed the fee-hike lift ending, and Costco videos keep drawing views (the Korean Costco video is an outlier at 74x). Holiday bulk shopping peaks now.",
+      "demand": 5,
+      "competition_gap": 3,
+      "data_availability": 5,
+      "evergreen": 4,
+      "advertiser_value": 4,
+      "risk_notes": "Costco does not report the cost of running memberships, so call the fee share a ceiling. Do not frame anything as stock advice.",
+      "key_sources": [
+        "https://www.morningstar.com/news/dow-jones/202609248131/costco-reports-higher-4q-profit-as-sales-membership-fees-rise",
+        "https://investor.costco.com"
+      ]
+    },
+    {
+      "topic": "Why Airlines Make More From Credit Cards Than From Flying",
+      "angle": "Follow the money of a single $1,000 Delta or United ticket versus the miles that Amex or Chase buys in bulk. Cover how Frontier's 2026 mileage overhaul (1 mile per dollar without the card, 11 with it) shows airlines turning into banks.",
+      "why_now": "Airlines are tightening rewards, and Congress is debating swipe-fee and routing rules that could affect card rewards, right in holiday travel season.",
+      "demand": 4,
+      "competition_gap": 4,
+      "data_availability": 4,
+      "evergreen": 4,
+      "advertiser_value": 5,
+      "risk_notes": "Airlines report card payments inconsistently (Skift), so label estimates as estimates. Present the regulatory debate neutrally, with no politics.",
+      "key_sources": [
+        "https://www.deloitte.com/us/en/insights/industry/transportation/airline-loyalty-programs.html",
+        "https://skift.com/?p=849139",
+        "https://thepointsguy.com/loyalty-programs/loyalty-pay-to-play"
+      ]
+    },
+    {
+      "topic": "How All-Inclusive Resorts Make Money When Everything Is 'Free' (US and Caribbean Edition)",
+      "angle": "Build the unit economics of one guest-night: food cost per guest, the share of guests who skip the buffet, upgrade and excursion commissions, and why the wristband pays for itself. Use US-priced resorts and cite hotel industry data instead of repeating the generic explainer.",
+      "why_now": "Competitor videos on this topic hit 1.9M views from a 2.9K-sub channel, and winter-break bookings are happening now.",
+      "demand": 5,
+      "competition_gap": 2,
+      "data_availability": 3,
+      "evergreen": 4,
+      "advertiser_value": 5,
+      "risk_notes": "The topic is crowded, so only the specific unit-economics angle is differentiated. Per-guest costs are mostly industry estimates. Look for STR, CBRE, or Hilton and Marriott filings.",
+      "key_sources": [
+        "https://www.str.com",
+        "https://www.sec.gov/edgar"
+      ]
+    },
+    {
+      "topic": "Why Hotels Give You Free Breakfast and What It Actually Costs Them",
+      "angle": "Break down the cost per breakfast against the booking, loyalty-tier, and rate-premium effects, then show how a brand standard such as Hampton or Holiday Inn Express feeds the franchise fee model.",
+      "why_now": "A 'free breakfast' video got 250K views from an 852-sub channel last week (Dec 5). Holiday road trips are underway.",
+      "demand": 4,
+      "competition_gap": 3,
+      "data_availability": 3,
+      "evergreen": 4,
+      "advertiser_value": 4,
+      "risk_notes": "Cost-per-breakfast figures are scarce, so use ranges with sources and label estimates. Do not assert anything about a specific property's finances.",
+      "key_sources": [
+        "https://www.sec.gov/edgar",
+        "https://ir.hilton.com"
+      ]
+    },
+    {
+      "topic": "How a $1.50 Hot Dog Combo Fits Costco's Math (and the Rotisserie Chicken Loss Leader)",
+      "angle": "Use Costco's roughly 11-14% gross margin and 'loss leader' pricing to show how $1.50 and $4.99 items bring in traffic, then connect them to the membership renewal rate and the food court's role.",
+      "why_now": "Costco's pricing stability has been in the news since the fee increase and tariff coverage. Holiday traffic peaks now.",
+      "demand": 4,
+      "competition_gap": 4,
+      "data_availability": 4,
+      "evergreen": 5,
+      "advertiser_value": 4,
+      "risk_notes": "Costco's per-item cost is not public. Rely on annual-report margins and executive quotes. Keep it distinct from the Costco membership video, or merge the two to avoid overlap.",
+      "key_sources": [
+        "https://investor.costco.com",
+        "https://www.sec.gov/edgar"
+      ]
+    },
+    {
+      "topic": "How Movie Theaters Make Money When Tickets Barely Cover the Film",
+      "angle": "Show the split of ticket revenue with studios, concessions at around 85% margin, and why popcorn pays the rent. Use AMC and Cinemark filings as the data.",
+      "why_now": "The holiday movie season is on, and theaters are a classic 'cheap ticket, rich snack' paradox.",
+      "demand": 4,
+      "competition_gap": 4,
+      "data_availability": 4,
+      "evergreen": 5,
+      "advertiser_value": 4,
+      "risk_notes": "Studio rental splits vary by film. Cite ranges from filings and the NATO trade group. No financial advice about AMC stock.",
+      "key_sources": [
+        "https://investor.amctheatres.com",
+        "https://www.natoonline.org"
+      ]
+    },
+    {
+      "topic": "How Black Friday Deals Work: Who Pays for the 'Doorbuster'",
+      "angle": "Trace how retailers like Walmart, Target, and Best Buy fund doorbusters through vendor allowances, margin trade-offs, and add-on sales. Show real margin data on TVs versus accessories.",
+      "why_now": "Black Friday and Cyber Monday just ended, and Cyber Week sales data is out (Adobe, NRF).",
+      "demand": 4,
+      "competition_gap": 3,
+      "data_availability": 4,
+      "evergreen": 3,
+      "advertiser_value": 5,
+      "risk_notes": "Frame it as explanation, not shopping advice. Do not make claims about specific products being 'scams'.",
+      "key_sources": [
+        "https://nrf.com",
+        "https://business.adobe.com/resources/holiday-shopping-report.html"
+      ]
+    },
+    {
+      "topic": "Why Factory Outlets Exist: How Nike and Adidas Make Money From Outlet Stores",
+      "angle": "Explain the split between true overstock and made-for-outlet products, what outlets do to brand margins, and the numbers from company reports on direct-to-consumer and outlet channels.",
+      "why_now": "A 1-minute outlet-vs-store short got 2.1M views, which shows demand, and no deep explainer with real numbers has followed it. Holiday outlet trips are happening now.",
+      "demand": 4,
+      "competition_gap": 4,
+      "data_availability": 3,
+      "evergreen": 4,
+      "advertiser_value": 4,
+      "risk_notes": "The made-for-outlet share is not consistently disclosed, so use disclosed ranges and say so. Avoid accusing brands of deceiving customers.",
+      "key_sources": [
+        "https://investors.nike.com",
+        "https://www.sec.gov/edgar"
+      ]
+    },
+    {
+      "topic": "How College Makes Money: The Business Model of a US University",
+      "angle": "Break down a typical university's revenue from tuition, discount rate, endowment income, research grants, athletics, and housing, using NCES and NACUBO data.",
+      "why_now": "A 53-second college business-model short got 4.5M views, and tuition and discount-rate headlines are constant.",
+      "demand": 5,
+      "competition_gap": 4,
+      "data_availability": 5,
+      "evergreen": 5,
+      "advertiser_value": 3,
+      "risk_notes": "Avoid politics around student loans and education policy. Stick to institutional finance data. This is not about a single brand, so it is slightly off-niche.",
+      "key_sources": [
+        "https://nces.ed.gov/ipeds",
+        "https://www.nacubo.org/Research/2024/NACUBO-Tuition-Discounting-Study"
+      ],
+      "score": 4.5,
+      "structure": "the money map: every revenue stream of one company, biggest surprise last"
+    }
+  ]
+}

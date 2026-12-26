@@ -1,0 +1,719 @@
+1
+00:00:00,000 --> 00:00:05,172
+Planet Fitness reports twenty-one point five million members, and its own filing
+
+2
+00:00:05,172 --> 00:00:09,051
+admits that a portion of them don't regularly use the clubs.
+
+3
+00:00:09,311 --> 00:00:12,955
+That sounds like a business problem, but it is actually a clue.
+
+4
+00:00:13,215 --> 00:00:17,072
+Meet Danny, a regular guy with a New Year's resolution and a
+
+5
+00:00:17,072 --> 00:00:18,743
+brand new membership card.
+
+6
+00:00:19,003 --> 00:00:23,591
+He just joined on January second, for fifteen dollars a month, and
+
+7
+00:00:23,591 --> 00:00:25,815
+he feels completely unstoppable.
+
+8
+00:00:26,415 --> 00:00:29,558
+Danny has a plan, and it is a good one: he is
+
+9
+00:00:29,558 --> 00:00:32,002
+going to the gym four times a week.
+
+10
+00:00:32,262 --> 00:00:35,239
+He has even picked out which days, and he has laid his
+
+11
+00:00:35,239 --> 00:00:36,231
+shoes by the door.
+
+12
+00:00:36,491 --> 00:00:37,620
+Will he actually keep it up?
+
+13
+00:00:37,984 --> 00:00:41,641
+Stick around, because by the end you'll see who really gets his
+
+14
+00:00:41,641 --> 00:00:43,556
+money, and it may not be his gym.
+
+15
+00:00:43,816 --> 00:00:47,286
+To find out, we are going to follow every dollar the way
+
+16
+00:00:47,286 --> 00:00:49,207
+a detective follows footprints.
+
+17
+00:00:49,807 --> 00:00:52,297
+First clue: the money doesn't stop at the treadmill.
+
+18
+00:00:52,557 --> 00:00:55,947
+Danny pays one place, but his dollars can end up in several
+
+19
+00:00:55,947 --> 00:00:56,407
+pockets.
+
+20
+00:00:56,667 --> 00:01:00,006
+The money takes a few turns before it settles, and each turn
+
+21
+00:01:00,006 --> 00:01:02,455
+belongs to a different part of the business.
+
+22
+00:01:02,715 --> 00:01:05,988
+Think of it like following a package through a delivery network.
+
+23
+00:01:06,248 --> 00:01:08,239
+Let's start with what Danny actually pays.
+
+24
+00:01:08,839 --> 00:01:10,719
+Here's Danny's first year, in plain math.
+
+25
+00:01:10,979 --> 00:01:14,919
+Fifteen dollars a month times twelve months is one hundred eighty dollars.
+
+26
+00:01:15,179 --> 00:01:19,462
+On top of that sits a forty-nine dollar annual fee, billed once
+
+27
+00:01:19,462 --> 00:01:21,637
+a year, which is easy to forget.
+
+28
+00:01:21,897 --> 00:01:25,866
+Add them up and his first year comes to two hundred twenty-nine
+
+29
+00:01:25,866 --> 00:01:26,370
+dollars.
+
+30
+00:01:26,630 --> 00:01:31,580
+Notice that his real first-year price is more than fifteen dollars times
+
+31
+00:01:31,580 --> 00:01:32,061
+twelve.
+
+32
+00:01:32,321 --> 00:01:35,293
+Keep that number in your pocket, because we are about to follow
+
+33
+00:01:35,293 --> 00:01:35,765
+it around.
+
+34
+00:01:36,365 --> 00:01:39,071
+But first, the quiet part.
+
+35
+00:01:39,331 --> 00:01:43,831
+The company's own annual filing says, quote, a portion of our member
+
+36
+00:01:43,831 --> 00:01:46,346
+base does not regularly use our clubs.
+
+37
+00:01:46,606 --> 00:01:49,776
+The filing treats this as a normal fact of the business, and
+
+38
+00:01:49,776 --> 00:01:50,463
+so should we.
+
+39
+00:01:50,723 --> 00:01:54,503
+Danny's January self has no idea he might end up in that
+
+40
+00:01:54,503 --> 00:01:55,043
+portion.
+
+41
+00:01:55,303 --> 00:01:58,779
+And he is not alone, which brings us to the calendar.
+
+42
+00:01:59,379 --> 00:02:01,971
+January is when everyone arrives.
+
+43
+00:02:02,231 --> 00:02:05,832
+The filing says member joins are typically higher in January than in
+
+44
+00:02:05,832 --> 00:02:06,521
+other months.
+
+45
+00:02:06,781 --> 00:02:10,746
+So picture thousands of Dannys, all with the same plan and the
+
+46
+00:02:10,746 --> 00:02:11,961
+same fresh resolve.
+
+47
+00:02:12,221 --> 00:02:15,661
+The front desk is busy, the sign-up forms are flying, and the
+
+48
+00:02:15,661 --> 00:02:18,029
+company is happy to see every one of them.
+
+49
+00:02:18,289 --> 00:02:22,375
+For a few weeks, the whole place feels like a success story.
+
+50
+00:02:22,635 --> 00:02:25,575
+That is the moment the whole business model starts to make sense.
+
+51
+00:02:26,175 --> 00:02:28,379
+So how crowded could a club get?
+
+52
+00:02:28,743 --> 00:02:29,885
+Let's do the division.
+
+53
+00:02:30,145 --> 00:02:33,740
+At the end of twenty twenty-five, twenty point eight million members were
+
+54
+00:02:33,740 --> 00:02:36,597
+spread across two thousand eight hundred ninety-six clubs.
+
+55
+00:02:36,857 --> 00:02:40,419
+That works out to roughly seven thousand two hundred members per club.
+
+56
+00:02:40,679 --> 00:02:43,513
+That is my math, not a company number, so treat it as
+
+57
+00:02:43,513 --> 00:02:44,368
+a rough picture.
+
+58
+00:02:44,628 --> 00:02:48,537
+Nobody is ever going to see seven thousand people in one building,
+
+59
+00:02:48,537 --> 00:02:50,728
+and that gap is the interesting part.
+
+60
+00:02:51,328 --> 00:02:53,577
+If they all came at once, you couldn't move.
+
+61
+00:02:53,837 --> 00:02:54,326
+They don't.
+
+62
+00:02:54,586 --> 00:02:58,366
+Nobody publishes exact no-show numbers, so I won't invent one.
+
+63
+00:02:58,626 --> 00:03:01,748
+What the company does say is that it hasn't needed to put
+
+64
+00:03:01,748 --> 00:03:03,665
+time limits on its cardio machines.
+
+65
+00:03:03,925 --> 00:03:06,645
+That's the gap between signing up and showing up.
+
+66
+00:03:06,905 --> 00:03:10,048
+So the gym can sell far more memberships than it could ever
+
+67
+00:03:10,048 --> 00:03:10,741
+seat at once.
+
+68
+00:03:11,001 --> 00:03:14,844
+Empty treadmills are a quiet clue about how the model works.
+
+69
+00:03:15,444 --> 00:03:17,226
+So where does Danny's money land?
+
+70
+00:03:17,590 --> 00:03:19,945
+Maybe in a club the company owns itself.
+
+71
+00:03:20,205 --> 00:03:24,185
+Those company-owned clubs brought in five hundred forty-six million dollars in twenty
+
+72
+00:03:24,185 --> 00:03:24,747
+twenty-five.
+
+73
+00:03:25,007 --> 00:03:27,954
+Total revenue that year was about one point three billion dollars.
+
+74
+00:03:28,214 --> 00:03:31,314
+That makes company-owned clubs forty-one percent of it.
+
+75
+00:03:31,574 --> 00:03:34,821
+Keep that in mind, because it is only one of three slices.
+
+76
+00:03:35,421 --> 00:03:38,429
+The second slice: the money could land in a franchise club, owned
+
+77
+00:03:38,429 --> 00:03:39,169
+by someone else.
+
+78
+00:03:39,429 --> 00:03:43,608
+Most clubs are franchised: two thousand six hundred four of two thousand
+
+79
+00:03:43,608 --> 00:03:45,059
+eight hundred ninety-six.
+
+80
+00:03:45,319 --> 00:03:49,020
+Think of a franchise like renting a famous brand name, with the
+
+81
+00:03:49,020 --> 00:03:51,604
+local owner running the doors and the floor.
+
+82
+00:03:51,864 --> 00:03:55,633
+In return, the company takes a royalty of seven percent of monthly
+
+83
+00:03:55,633 --> 00:03:56,433
+dues and fees.
+
+84
+00:03:56,693 --> 00:04:01,368
+Seven percent is a small slice, but it repeats every month, at
+
+85
+00:04:01,368 --> 00:04:02,197
+every club.
+
+86
+00:04:02,457 --> 00:04:05,393
+Remember, that is a share of what members pay, not a share
+
+87
+00:04:05,393 --> 00:04:06,557
+of what the club earns.
+
+88
+00:04:07,157 --> 00:04:12,522
+On Danny's two hundred twenty-nine dollars, seven percent is about sixteen dollars,
+
+89
+00:04:12,522 --> 00:04:14,202
+if his club is franchised.
+
+90
+00:04:14,462 --> 00:04:18,140
+That's my calculation from the filing's rate, not a number the company
+
+91
+00:04:18,140 --> 00:04:18,560
+reports.
+
+92
+00:04:18,820 --> 00:04:22,388
+Zoom out, and the franchise segment as a whole brought in four
+
+93
+00:04:22,388 --> 00:04:25,726
+hundred sixty-eight million dollars in twenty twenty-five.
+
+94
+00:04:25,986 --> 00:04:28,096
+That is thirty-five percent of revenue.
+
+95
+00:04:28,356 --> 00:04:31,757
+Small slices like this add up when millions of members pay every
+
+96
+00:04:31,757 --> 00:04:32,076
+month.
+
+97
+00:04:32,676 --> 00:04:36,321
+And here's the third slice: the company also sells the machines.
+
+98
+00:04:36,581 --> 00:04:40,112
+A single club needs rows of treadmills, bikes and weight racks.
+
+99
+00:04:40,372 --> 00:04:43,075
+Those machines are not cheap, and a club has to fill a
+
+100
+00:04:43,075 --> 00:04:44,176
+whole floor with them.
+
+101
+00:04:44,436 --> 00:04:48,060
+Franchisees have to buy their equipment from the company or its required
+
+102
+00:04:48,060 --> 00:04:48,463
+vendors.
+
+103
+00:04:48,723 --> 00:04:52,206
+And the filing says that equipment gets replaced every five to nine
+
+104
+00:04:52,206 --> 00:04:52,518
+years.
+
+105
+00:04:52,778 --> 00:04:56,341
+So the franchise owner is also a repeat customer of the company.
+
+106
+00:04:56,601 --> 00:05:00,124
+Think of it as the company selling the pickaxes while members come
+
+107
+00:05:00,124 --> 00:05:01,031
+looking for gold.
+
+108
+00:05:01,631 --> 00:05:05,761
+Equipment brought in three hundred ten million dollars in twenty twenty-five.
+
+109
+00:05:06,021 --> 00:05:09,774
+That's about twenty-three percent of the company's revenue, nearly a quarter.
+
+110
+00:05:10,034 --> 00:05:13,120
+Read that again: almost a quarter of the business is selling machines.
+
+111
+00:05:13,380 --> 00:05:16,809
+Every new club and every replacement cycle can add to that number.
+
+112
+00:05:17,069 --> 00:05:20,522
+That is a big business hiding behind the sign on the door.
+
+113
+00:05:20,782 --> 00:05:24,464
+Franchise owners treat the machines as a recurring cost of staying open.
+
+114
+00:05:25,064 --> 00:05:27,364
+Now add franchise and equipment together.
+
+115
+00:05:27,624 --> 00:05:32,750
+Almost fifty-nine percent of twenty twenty-five revenue came from those two pieces.
+
+116
+00:05:33,010 --> 00:05:37,160
+Company-owned clubs, where members actually work out, made up the other forty-one
+
+117
+00:05:37,160 --> 00:05:37,570
+percent.
+
+118
+00:05:37,830 --> 00:05:38,608
+Surprised?
+
+119
+00:05:38,972 --> 00:05:41,600
+The money map runs well beyond Danny's treadmill.
+
+120
+00:05:41,860 --> 00:05:44,880
+A lot of this revenue is earned before a member ever steps
+
+121
+00:05:44,880 --> 00:05:45,557
+on a machine.
+
+122
+00:05:45,817 --> 00:05:47,058
+Think about that for a second.
+
+123
+00:05:47,658 --> 00:05:49,093
+So think like a club owner.
+
+124
+00:05:49,353 --> 00:05:52,357
+A member who stays home costs almost nothing.
+
+125
+00:05:52,617 --> 00:05:56,513
+A member who comes costs electricity, wear and a spot on a
+
+126
+00:05:56,513 --> 00:05:57,050
+machine.
+
+127
+00:05:57,310 --> 00:05:59,196
+Same monthly payment, lighter load.
+
+128
+00:05:59,456 --> 00:06:03,527
+That is why a long member list can feel comfortable to an
+
+129
+00:06:03,527 --> 00:06:03,956
+owner.
+
+130
+00:06:04,216 --> 00:06:07,092
+Danny, of course, is not thinking about any of this.
+
+131
+00:06:07,352 --> 00:06:09,752
+That's logic, not a company statement.
+
+132
+00:06:10,352 --> 00:06:12,839
+Meanwhile, is this business still growing?
+
+133
+00:06:13,203 --> 00:06:17,969
+As of September thirtieth, twenty twenty-six, the company reported twenty-one point five
+
+134
+00:06:17,969 --> 00:06:18,836
+million members.
+
+135
+00:06:19,096 --> 00:06:22,625
+That's across two thousand nine hundred sixty-two clubs.
+
+136
+00:06:22,885 --> 00:06:27,192
+Third-quarter revenue was three hundred sixty million dollars, up nine percent from
+
+137
+00:06:27,192 --> 00:06:27,970
+a year earlier.
+
+138
+00:06:28,230 --> 00:06:32,061
+Growth in clubs means more royalties and more equipment orders, by the
+
+139
+00:06:32,061 --> 00:06:33,210
+same logic as before.
+
+140
+00:06:33,470 --> 00:06:37,574
+Those are September numbers, so check the company's latest report for anything
+
+141
+00:06:37,574 --> 00:06:37,890
+newer.
+
+142
+00:06:38,490 --> 00:06:39,089
+Back to Danny.
+
+143
+00:06:39,349 --> 00:06:41,989
+Let's walk through one possible version of his story.
+
+144
+00:06:42,249 --> 00:06:44,006
+It's a made-up example, not data.
+
+145
+00:06:44,266 --> 00:06:45,855
+Week one, he goes four times.
+
+146
+00:06:46,115 --> 00:06:47,492
+Week five, once.
+
+147
+00:06:47,752 --> 00:06:51,037
+By spring, he's part of that portion, and he's still paying fifteen
+
+148
+00:06:51,037 --> 00:06:51,821
+dollars a month.
+
+149
+00:06:52,081 --> 00:06:55,961
+He feels a little guilty each month, but not guilty enough to
+
+150
+00:06:55,961 --> 00:06:56,406
+cancel.
+
+151
+00:06:56,666 --> 00:07:00,121
+Nobody calls him to check in, and nothing about the payment changes.
+
+152
+00:07:00,381 --> 00:07:03,530
+Meanwhile the payment keeps landing like clockwork.
+
+153
+00:07:04,130 --> 00:07:05,896
+So who gets Danny's money?
+
+154
+00:07:06,260 --> 00:07:09,873
+If his club is franchised, it pays the company a royalty.
+
+155
+00:07:10,133 --> 00:07:13,734
+It also buys machines from the company or its required vendors.
+
+156
+00:07:13,994 --> 00:07:16,493
+Danny's no-show doesn't break that chain.
+
+157
+00:07:16,753 --> 00:07:20,564
+The chain keeps moving whether or not he runs a single mile.
+
+158
+00:07:20,824 --> 00:07:25,455
+His club still gets paid, and the company still collects.
+
+159
+00:07:25,715 --> 00:07:29,963
+Follow the dollar and you find a franchise business, not just a
+
+160
+00:07:29,963 --> 00:07:30,233
+gym.
+
+161
+00:07:30,493 --> 00:07:33,611
+So the honest answer is that some stays at the club, and
+
+162
+00:07:33,611 --> 00:07:35,058
+some travels up the chain.
+
+163
+00:07:35,658 --> 00:07:37,008
+Here's what you can do.
+
+164
+00:07:37,268 --> 00:07:41,112
+Put your annual fee date in your calendar, since it's billed once
+
+165
+00:07:41,112 --> 00:07:41,526
+a year.
+
+166
+00:07:41,786 --> 00:07:45,142
+Then be honest about how often you'll really go.
+
+167
+00:07:45,402 --> 00:07:50,213
+And compare what you pay per visit with other options near you.
+
+168
+00:07:50,473 --> 00:07:53,618
+Fees vary by club and plan, so read your own agreement first.
+
+169
+00:07:53,878 --> 00:07:55,149
+This isn't financial advice.
+
+170
+00:07:55,409 --> 00:07:58,449
+It takes five minutes, and it could save you real money.
+
+171
+00:07:59,049 --> 00:08:01,864
+Danny's fifteen dollars bought him an open door.
+
+172
+00:08:02,124 --> 00:08:05,534
+Whether he walks through it four times a week or never, that
+
+173
+00:08:05,534 --> 00:08:08,433
+open door is what the gym business is built around.
+
+174
+00:08:08,693 --> 00:08:12,495
+The rest of the money map, the royalties and the machines, flows
+
+175
+00:08:12,495 --> 00:08:13,148
+from there.
+
+176
+00:08:13,408 --> 00:08:16,896
+The next time a gym offers you a low monthly price, ask
+
+177
+00:08:16,896 --> 00:08:19,370
+who is on the other end of each dollar.
+
+178
+00:08:19,630 --> 00:08:22,745
+I'm Margo, and if you like seeing where the money really goes,
+
+179
+00:08:22,745 --> 00:08:23,248
+subscribe.
+
+180
+00:08:23,508 --> 00:08:24,667
+Thanks for following the money with me.

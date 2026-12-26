@@ -1,0 +1,13 @@
+[
+  {
+    "file": "short_1/short.mp4",
+    "seconds": 45.39,
+    "scene_ids": [
+      6,
+      7
+    ],
+    "hook_text": "THE DESK BEATS THE CAR",
+    "hyperframes": "shadow",
+    "hf_seconds": 90
+  }
+]

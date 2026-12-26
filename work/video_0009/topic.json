@@ -1,0 +1,40 @@
+{
+  "chosen": {
+    "topic": "The real reason casinos give you free drinks",
+    "angle": "Comps are math, not kindness - the house edge times how long you stay pays for every free drink, room and buffet. PROOF THIS FORMAT WORKS: paradox format (Buffets 2.0M, Luxury Hotels 1.0M on small channels). VERIFY WITH CURRENT SOURCES BEFORE USING (use the newest figures; drop any you cannot confirm): house edge of slots; blackjack and roulette from a gaming regulator or university source; Nevada Gaming Control Board gaming win figures for the Las Vegas Strip; how comp value is calculated (theoretical loss x reinvestment %); share of Strip revenue from gaming vs non-gaming",
+    "why_now": "evergreen, Las Vegas trip season",
+    "key_sources": [
+      "https://gaming.nv.gov/"
+    ],
+    "proof": "paradox format (Buffets 2.0M, Luxury Hotels 1.0M on small channels)",
+    "must_check": [
+      "house edge of slots",
+      "blackjack and roulette from a gaming regulator or university source",
+      "Nevada Gaming Control Board gaming win figures for the Las Vegas Strip",
+      "how comp value is calculated (theoretical loss x reinvestment %)",
+      "share of Strip revenue from gaming vs non-gaming"
+    ],
+    "risk_notes": "none",
+    "score": "queued",
+    "structure": "the money map: every revenue stream of one company, biggest surprise last"
+  },
+  "candidates": [
+    {
+      "topic": "The real reason casinos give you free drinks",
+      "angle": "Comps are math, not kindness - the house edge times how long you stay pays for every free drink, room and buffet. PROOF THIS FORMAT WORKS: paradox format (Buffets 2.0M, Luxury Hotels 1.0M on small channels). VERIFY WITH CURRENT SOURCES BEFORE USING (use the newest figures; drop any you cannot confirm): house edge of slots; blackjack and roulette from a gaming regulator or university source; Nevada Gaming Control Board gaming win figures for the Las Vegas Strip; how comp value is calculated (theoretical loss x reinvestment %); share of Strip revenue from gaming vs non-gaming",
+      "why_now": "evergreen, Las Vegas trip season",
+      "key_sources": [
+        "https://gaming.nv.gov/"
+      ],
+      "proof": "paradox format (Buffets 2.0M, Luxury Hotels 1.0M on small channels)",
+      "must_check": [
+        "house edge of slots",
+        "blackjack and roulette from a gaming regulator or university source",
+        "Nevada Gaming Control Board gaming win figures for the Las Vegas Strip",
+        "how comp value is calculated (theoretical loss x reinvestment %)",
+        "share of Strip revenue from gaming vs non-gaming"
+      ],
+      "risk_notes": "none"
+    }
+  ]
+}

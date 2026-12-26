@@ -1,0 +1,16 @@
+{
+  "issues_found": [
+    "I couldn't run web searches in this session, so I checked every figure against the listed sources and the script's own arithmetic. None of it is freshly verified.",
+    "Scene 1: the narration said $9,800 but the screen number was $9,810. I made both $9,810. I also dated the US average price.",
+    "Scene 4: I removed the 3,000-yuan trade-in discount and the 62,900-yuan price. No listed source supports them. Wei now pays the guide price, and the summary and visuals match.",
+    "Scene 12: 3.5% of $10,000 is $350, not $340. I fixed it and made clear the 3.5% is a 2022 share applied hypothetically.",
+    "Scene 11: I dated the Kiel study (April 2024) in the narration, since the data is old.",
+    "Scene 14: the source figure is for non-EV cars, not specifically gas and hybrid cars. I fixed the wording.",
+    "Scene 16: the tariff math now uses $9,810, giving about $19,600.",
+    "Scene 13: I removed the unsupported claim that Chinese EVs are spreading worldwide. I also fixed a duplicate beat timing.",
+    "Scene 19: I softened 'leans on subsidies', since the subsidy share is about 3.5%.",
+    "Shorts hook: it implied Dana's car costs $56K. I changed it to the US average.",
+    "Voice: I split narration sentences over 20 words in scenes 3, 4, 5, 11, 12, 14, 16 and 18, and trimmed filler.",
+    "Advice: the 'not financial advice' line is kept as a short disclaimer. There are no buy/sell calls."
+  ]
+}

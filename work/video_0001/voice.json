@@ -1,0 +1,567 @@
+{
+  "voice": "bm_george",
+  "total_seconds": 320.72,
+  "scenes": [
+    {
+      "wav": "scene_001.wav",
+      "duration": 11.475,
+      "sentences": [
+        {
+          "text": "Private colleges are on track to knock fifty-seven percent off tuition for freshmen.",
+          "start": 0.0,
+          "end": 5.662
+        },
+        {
+          "text": "That's a June twenty twenty-six estimate.",
+          "start": 5.922,
+          "end": 8.669
+        },
+        {
+          "text": "Sounds like a giant sale, right?",
+          "start": 8.929,
+          "end": 11.055
+        }
+      ],
+      "id": 1
+    },
+    {
+      "wav": "scene_002.wav",
+      "duration": 12.158,
+      "sentences": [
+        {
+          "text": "Meet Dana.",
+          "start": 0.0,
+          "end": 1.108
+        },
+        {
+          "text": "Her daughter Ava just opened an acceptance letter with a scary sticker price.",
+          "start": 1.368,
+          "end": 6.309
+        },
+        {
+          "text": "Dana's stomach drops.",
+          "start": 6.569,
+          "end": 8.24
+        },
+        {
+          "text": "Who is really paying, and where does all that money go?",
+          "start": 8.5,
+          "end": 11.738
+        }
+      ],
+      "id": 2
+    },
+    {
+      "wav": "scene_003.wav",
+      "duration": 8.503,
+      "sentences": [
+        {
+          "text": "By the end, you'll see the biggest surprise on the money map.",
+          "start": 0.0,
+          "end": 3.621
+        },
+        {
+          "text": "Small surprise first: almost nobody pays that sticker price.",
+          "start": 3.881,
+          "end": 8.083
+        }
+      ],
+      "id": 3
+    },
+    {
+      "wav": "scene_004.wav",
+      "duration": 22.517,
+      "sentences": [
+        {
+          "text": "Stream one: tuition.",
+          "start": 0.0,
+          "end": 1.644
+        },
+        {
+          "text": "Dana assumes families pay the sticker price.",
+          "start": 1.904,
+          "end": 4.869
+        },
+        {
+          "text": "Wrong.",
+          "start": 5.129,
+          "end": 5.897
+        },
+        {
+          "text": "NACUBO estimates private nonprofit colleges will discount new freshmen's tuition by fifty-seven point one percent for the twenty twenty-five to twenty twenty-six school year.",
+          "start": 6.157,
+          "end": 17.806
+        },
+        {
+          "text": "It's a preliminary number, released in June twenty twenty-six.",
+          "start": 18.066,
+          "end": 22.097
+        }
+      ],
+      "id": 4
+    },
+    {
+      "wav": "scene_005.wav",
+      "duration": 19.181,
+      "sentences": [
+        {
+          "text": "Picture a one hundred dollar sticker price.",
+          "start": 0.0,
+          "end": 2.769
+        },
+        {
+          "text": "A new freshman pays about forty-three dollars.",
+          "start": 3.029,
+          "end": 6.115
+        },
+        {
+          "text": "The college hands back the rest as its own scholarships.",
+          "start": 6.375,
+          "end": 10.084
+        },
+        {
+          "text": "Ninety percent of new freshmen got some of this aid.",
+          "start": 10.344,
+          "end": 13.839
+        },
+        {
+          "text": "Dana lets out a breath.",
+          "start": 14.099,
+          "end": 15.874
+        },
+        {
+          "text": "Maybe the letter isn't the real bill.",
+          "start": 16.134,
+          "end": 18.761
+        }
+      ],
+      "id": 5
+    },
+    {
+      "wav": "scene_006.wav",
+      "duration": 23.33,
+      "sentences": [
+        {
+          "text": "So what do families really pay?",
+          "start": 0.0,
+          "end": 2.217
+        },
+        {
+          "text": "The College Board's newest report says that for twenty twenty-six to twenty twenty-seven, private nonprofit students pay about seventeen thousand three hundred dollars in net tuition and fees.",
+          "start": 2.581,
+          "end": 15.137
+        },
+        {
+          "text": "In-state students at public four-year schools pay about nineteen hundred.",
+          "start": 15.397,
+          "end": 20.313
+        },
+        {
+          "text": "Ava's jaw drops at that gap.",
+          "start": 20.573,
+          "end": 22.91
+        }
+      ],
+      "id": 6
+    },
+    {
+      "wav": "scene_007.wav",
+      "duration": 18.085,
+      "sentences": [
+        {
+          "text": "Here's the catch.",
+          "start": 0.0,
+          "end": 1.167
+        },
+        {
+          "text": "Colleges keep discounting more, yet net tuition revenue per student fell one point nine percent after inflation in twenty twenty-four to twenty twenty-five.",
+          "start": 1.427,
+          "end": 12.08
+        },
+        {
+          "text": "They hand out more and collect less.",
+          "start": 12.34,
+          "end": 14.759
+        },
+        {
+          "text": "So where does the rest of the money come from?",
+          "start": 15.019,
+          "end": 17.665
+        }
+      ],
+      "id": 7
+    },
+    {
+      "wav": "scene_008.wav",
+      "duration": 25.337,
+      "sentences": [
+        {
+          "text": "Stream two: government money.",
+          "start": 0.0,
+          "end": 2.081
+        },
+        {
+          "text": "Dana figures that's the giant one.",
+          "start": 2.341,
+          "end": 4.897
+        },
+        {
+          "text": "At public universities, she's right.",
+          "start": 5.157,
+          "end": 7.559
+        },
+        {
+          "text": "NCES says government grants, contracts and state funding were forty percent of five hundred thirty-nine billion dollars in twenty twenty to twenty twenty-one.",
+          "start": 7.819,
+          "end": 18.351
+        },
+        {
+          "text": "That's its latest full breakdown.",
+          "start": 18.611,
+          "end": 20.626
+        },
+        {
+          "text": "But Ava's school is private.",
+          "start": 20.886,
+          "end": 22.892
+        },
+        {
+          "text": "So what pays the bills there?",
+          "start": 23.152,
+          "end": 24.917
+        }
+      ],
+      "id": 8
+    },
+    {
+      "wav": "scene_009.wav",
+      "duration": 16.857,
+      "sentences": [
+        {
+          "text": "Now private nonprofits.",
+          "start": 0.0,
+          "end": 1.98
+        },
+        {
+          "text": "In that same year, their total revenue was four hundred thirty-eight billion dollars.",
+          "start": 2.24,
+          "end": 7.376
+        },
+        {
+          "text": "Their biggest single source wasn't tuition.",
+          "start": 7.636,
+          "end": 10.436
+        },
+        {
+          "text": "It was investments, at forty-six percent.",
+          "start": 10.696,
+          "end": 13.567
+        },
+        {
+          "text": "Dana freezes.",
+          "start": 13.827,
+          "end": 15.117
+        },
+        {
+          "text": "Think about it.",
+          "start": 15.377,
+          "end": 16.437
+        }
+      ],
+      "id": 9
+    },
+    {
+      "wav": "scene_010.wav",
+      "duration": 17.971,
+      "sentences": [
+        {
+          "text": "Don't picture one giant vault, though.",
+          "start": 0.0,
+          "end": 2.376
+        },
+        {
+          "text": "Investment gains swing wildly from year to year, so one year isn't a rule.",
+          "start": 2.636,
+          "end": 7.585
+        },
+        {
+          "text": "In fiscal twenty twenty-five, endowments covered fifteen point two percent of college operating budgets.",
+          "start": 7.845,
+          "end": 14.73
+        },
+        {
+          "text": "Helpful, but nowhere near the whole bill.",
+          "start": 14.99,
+          "end": 17.551
+        }
+      ],
+      "id": 10
+    },
+    {
+      "wav": "scene_011.wav",
+      "duration": 20.143,
+      "sentences": [
+        {
+          "text": "How much do schools pull out?",
+          "start": 0.0,
+          "end": 1.766
+        },
+        {
+          "text": "NACUBO and Commonfund found they spent about four point nine percent of their endowments that year.",
+          "start": 2.13,
+          "end": 8.405
+        },
+        {
+          "text": "Total withdrawals hit thirty-three point four billion dollars, up eleven percent.",
+          "start": 8.665,
+          "end": 14.035
+        },
+        {
+          "text": "That's an average across six hundred fifty-seven schools.",
+          "start": 14.295,
+          "end": 18.08
+        },
+        {
+          "text": "Yours may differ.",
+          "start": 18.34,
+          "end": 19.723
+        }
+      ],
+      "id": 11
+    },
+    {
+      "wav": "scene_012.wav",
+      "duration": 16.428,
+      "sentences": [
+        {
+          "text": "Stream four: dorms and dining.",
+          "start": 0.0,
+          "end": 2.271
+        },
+        {
+          "text": "NCES calls these auxiliary enterprises.",
+          "start": 2.531,
+          "end": 5.822
+        },
+        {
+          "text": "They're self-supporting businesses, like residence halls and food services.",
+          "start": 6.082,
+          "end": 10.821
+        },
+        {
+          "text": "So Dana's room and board bill isn't a favor.",
+          "start": 11.081,
+          "end": 14.313
+        },
+        {
+          "text": "It's a revenue line.",
+          "start": 14.573,
+          "end": 16.008
+        }
+      ],
+      "id": 12
+    },
+    {
+      "wav": "scene_013.wav",
+      "duration": 17.398,
+      "sentences": [
+        {
+          "text": "Last stream: athletics.",
+          "start": 0.0,
+          "end": 1.91
+        },
+        {
+          "text": "Ava's friend says the football stadium pays for scholarships.",
+          "start": 2.17,
+          "end": 6.413
+        },
+        {
+          "text": "Dana pictures ticket sales, TV deals and bright lights, all printing cash.",
+          "start": 6.673,
+          "end": 11.808
+        },
+        {
+          "text": "Guess how many big-time athletic programs actually earn more than they spend.",
+          "start": 12.069,
+          "end": 16.978
+        }
+      ],
+      "id": 13
+    },
+    {
+      "wav": "scene_014.wav",
+      "duration": 21.057,
+      "sentences": [
+        {
+          "text": "The Government Accountability Office checked twenty twenty-three to twenty twenty-four, in a July twenty twenty-six report.",
+          "start": 0.0,
+          "end": 7.503
+        },
+        {
+          "text": "Division One schools spent twenty point eight billion dollars on athletics.",
+          "start": 7.763,
+          "end": 12.644
+        },
+        {
+          "text": "They generated thirteen point one billion.",
+          "start": 12.904,
+          "end": 15.908
+        },
+        {
+          "text": "Ninety-four percent spent more than they earned.",
+          "start": 16.168,
+          "end": 19.112
+        },
+        {
+          "text": "Not a typo.",
+          "start": 19.372,
+          "end": 20.637
+        }
+      ],
+      "id": 14
+    },
+    {
+      "wav": "scene_015.wav",
+      "duration": 17.648,
+      "sentences": [
+        {
+          "text": "The gap was seven point two billion dollars.",
+          "start": 0.0,
+          "end": 2.879
+        },
+        {
+          "text": "Who covers it?",
+          "start": 3.139,
+          "end": 4.162
+        },
+        {
+          "text": "Colleges, with their own money, which can include student fees.",
+          "start": 4.526,
+          "end": 8.589
+        },
+        {
+          "text": "The typical gap was twenty point six million dollars, up from twelve point three million a decade earlier.",
+          "start": 8.849,
+          "end": 15.68
+        },
+        {
+          "text": "It's getting worse.",
+          "start": 15.94,
+          "end": 17.228
+        }
+      ],
+      "id": 15
+    },
+    {
+      "wav": "scene_016.wav",
+      "duration": 16.906,
+      "sentences": [
+        {
+          "text": "So here's the whole map.",
+          "start": 0.0,
+          "end": 1.641
+        },
+        {
+          "text": "Tuition, discounted by about half.",
+          "start": 1.901,
+          "end": 4.403
+        },
+        {
+          "text": "Government grants.",
+          "start": 4.663,
+          "end": 5.928
+        },
+        {
+          "text": "Investment income.",
+          "start": 6.188,
+          "end": 7.934
+        },
+        {
+          "text": "Dorms and dining.",
+          "start": 8.194,
+          "end": 9.77
+        },
+        {
+          "text": "And athletics, which flows backward: money from the college and its students goes out to fund the games.",
+          "start": 10.03,
+          "end": 16.486
+        }
+      ],
+      "id": 16
+    },
+    {
+      "wav": "scene_017.wav",
+      "duration": 18.795,
+      "sentences": [
+        {
+          "text": "So who really gets the money?",
+          "start": 0.0,
+          "end": 1.848
+        },
+        {
+          "text": "Dana's family pays a discounted price.",
+          "start": 2.212,
+          "end": 5.164
+        },
+        {
+          "text": "Part of it may help fund a stadium Ava never enters.",
+          "start": 5.424,
+          "end": 9.102
+        },
+        {
+          "text": "The glamorous stream isn't a cash machine.",
+          "start": 9.362,
+          "end": 12.15
+        },
+        {
+          "text": "It's a bill.",
+          "start": 12.41,
+          "end": 13.426
+        },
+        {
+          "text": "Remember that giant sale?",
+          "start": 13.686,
+          "end": 15.688
+        },
+        {
+          "text": "Somebody is paying for the lights.",
+          "start": 16.052,
+          "end": 18.375
+        }
+      ],
+      "id": 17
+    },
+    {
+      "wav": "scene_018.wav",
+      "duration": 16.931,
+      "sentences": [
+        {
+          "text": "Your takeaway: ignore the sticker price.",
+          "start": 0.0,
+          "end": 2.771
+        },
+        {
+          "text": "Ask each college for its net price, and ask what athletics fees you pay.",
+          "start": 3.031,
+          "end": 7.618
+        },
+        {
+          "text": "This is education, not financial advice.",
+          "start": 7.878,
+          "end": 11.17
+        },
+        {
+          "text": "Follow the money before you sign.",
+          "start": 11.43,
+          "end": 13.835
+        },
+        {
+          "text": "Subscribe if you want the next map.",
+          "start": 14.095,
+          "end": 16.511
+        }
+      ],
+      "id": 18
+    }
+  ]
+}

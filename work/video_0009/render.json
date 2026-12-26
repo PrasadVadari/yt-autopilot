@@ -1,0 +1,75 @@
+{
+  "final": "final.mp4",
+  "seconds": 397.1,
+  "captions": "captions_hi.srt",
+  "chapters": [
+    [
+      0.0,
+      "The free drink"
+    ],
+    [
+      38.63,
+      "The money map"
+    ],
+    [
+      86.99,
+      "The house edge"
+    ],
+    [
+      130.03,
+      "Dana's math"
+    ],
+    [
+      170.0,
+      "The comp budget"
+    ],
+    [
+      227.28,
+      "Night three"
+    ],
+    [
+      248.49,
+      "MGM wants more"
+    ],
+    [
+      265.8,
+      "The rest of the map"
+    ],
+    [
+      304.36,
+      "Where it goes"
+    ],
+    [
+      326.13,
+      "The hidden line"
+    ],
+    [
+      363.49,
+      "Who pays"
+    ]
+  ],
+  "scene_starts": [
+    0.0,
+    10.758,
+    23.679,
+    38.628,
+    55.151,
+    67.94,
+    86.99,
+    102.272,
+    130.032,
+    150.722,
+    169.996,
+    188.797,
+    207.404,
+    227.276,
+    248.486,
+    265.8,
+    285.225,
+    304.358,
+    326.128,
+    342.008,
+    363.488,
+    389.601
+  ]
+}

@@ -1,0 +1,1308 @@
+{
+  "working_title": "Why America Can't Buy China's $9,810 Electric Car",
+  "summary": "We follow one buyer's money in China, Wei, as he pays about $9,810 for a BYD Seagull. Then we follow Dana, an American shopper, to a tariff wall. Along the way we see who gets a cut: BYD's own battery arm, its scale, and a government check. We also see why the answer to a $10,000 EV has been a tariff, not a cheaper American car.",
+  "open_loop": "Who really gets the money when a car costs under $10,000, and why did the answer to it become a tariff wall instead of a cheaper American EV?",
+  "cast": [
+    {
+      "id": "wei",
+      "name": "Wei",
+      "role": "first-time car buyer in China",
+      "color": "teal",
+      "hat": false
+    },
+    {
+      "id": "dana",
+      "name": "Dana",
+      "role": "nurse shopping for an EV in Ohio",
+      "color": "orange",
+      "hat": false
+    }
+  ],
+  "scenes": [
+    {
+      "id": 1,
+      "section": "The price",
+      "narration": "A brand-new electric car costs nine thousand eight hundred ten dollars in China. In America, the average costs over fifty-six thousand. That is more than five times as much for a car that does the same basic job. Why?",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "hook": true,
+          "char": false,
+          "camera": "push-in",
+          "scene": "Close-up of a small bright blue electric hatchback gleaming on a busy Chinese city street at dusk, neon reflections on its hood."
+        },
+        {
+          "at": 0,
+          "word": "eight",
+          "type": "number",
+          "value": 9810,
+          "from": 0,
+          "prefix": "$",
+          "suffix": "",
+          "unit": "",
+          "label": "SEAGULL PRICE",
+          "tally": true
+        },
+        {
+          "at": 1,
+          "word": "America,",
+          "type": "scene",
+          "scene": "Medium shot of a big American dealership lot with rows of large shiny SUVs and pickup trucks under a gray sky, the narrator looks stunned at the huge size of the vehicles.",
+          "char": true,
+          "camera": "pan-right"
+        },
+        {
+          "at": 1,
+          "type": "scene",
+          "hook": true,
+          "char": false,
+          "camera": "rise",
+          "word": "fifty-six",
+          "scene": "Low-angle close-up of a huge shiny American pickup truck grille towering over the camera, chrome glinting, dramatic sky."
+        },
+        {
+          "at": 2,
+          "word": "That",
+          "type": "scene",
+          "scene": "Close-up of the narrator holding a tiny toy car in one hand and a huge toy truck in the other, comparing them with raised eyebrows.",
+          "char": true,
+          "camera": "push-in"
+        },
+        {
+          "at": 2,
+          "type": "scene",
+          "hook": true,
+          "char": false,
+          "camera": "pan-right",
+          "word": "same",
+          "scene": "Wide shot of a tiny blue hatchback and a huge SUV driving side by side down the same sunny road."
+        },
+        {
+          "at": 3,
+          "word": "Why?",
+          "type": "scene",
+          "scene": "Close-up of the narrator scratching their head with a puzzled look, a large question mark floating in the air beside them.",
+          "char": true,
+          "camera": "push-in-left"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "section": "The price",
+      "narration": "Meet Wei, who just bought one. Meet Dana, who can't. Same planet, same kind of car, wildly different prices. By the end, you'll see who really got Wei's money, and why America built a wall.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Medium shot of Wei beaming and holding up a car key next to a small electric hatchback outside a dealership in a Chinese city, evening light.",
+          "char": false,
+          "cast": [
+            {
+              "id": "wei",
+              "name_en": "Wei",
+              "look": "28-year-old Chinese man, short black hair, gray hoodie, dark jeans, friendly smile"
+            }
+          ],
+          "camera": "push-in"
+        },
+        {
+          "at": 1,
+          "word": "Dana,",
+          "type": "scene",
+          "scene": "Close-up of Dana at a kitchen table in Ohio frowning at a laptop seen from behind its lid, a coffee mug beside her, soft window light.",
+          "char": false,
+          "cast": [
+            {
+              "id": "dana",
+              "name_en": "Dana",
+              "look": "34-year-old woman, shoulder-length brown hair, light blue nurse scrubs, tired but determined expression"
+            }
+          ],
+          "camera": "push-in-left"
+        },
+        {
+          "at": 2,
+          "word": "Same",
+          "type": "scene",
+          "scene": "Split-screen illustration of a busy Chinese street with small electric cars on one side and an American suburban street with large vehicles on the other, the narrator between them gesturing.",
+          "char": true,
+          "camera": "pull-out"
+        },
+        {
+          "at": 3,
+          "word": "By",
+          "type": "scene",
+          "scene": "Wide shot of a tall brick wall rising across a shipping port, containers stacked on one side and a lone car on the other, dramatic sky.",
+          "char": true,
+          "camera": "rise"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "section": "The price",
+      "narration": "First, the car itself, and surprise: it's no toy. Thirty point one kilowatt hours of battery, and about three hundred twenty kilometers of range. Wei checks the specs twice, because he expected a golf cart. Instead he gets a real highway-ready car for city and weekend trips. That battery sits flat under the floor, which keeps the car steady and the cabin roomy.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Close-up of the narrator tapping the hood of a small blue electric hatchback, eyebrows raised, surprised that it feels solid.",
+          "char": true,
+          "camera": "push-in"
+        },
+        {
+          "at": 1,
+          "word": "Thirty",
+          "type": "scene",
+          "scene": "Top-down cutaway illustration of a small electric car showing a flat battery pack under the floor, glowing green, with a dotted line showing a long road ahead.",
+          "char": false,
+          "camera": "pull-out"
+        },
+        {
+          "at": 2,
+          "word": "Wei",
+          "type": "scene",
+          "scene": "Close-up of Wei crouching beside the small blue car, looking at its wheel with a surprised grin.",
+          "char": false,
+          "cast": [
+            {
+              "id": "wei",
+              "name_en": "Wei",
+              "look": "28-year-old Chinese man, short black hair, gray hoodie, dark jeans, friendly smile"
+            }
+          ],
+          "camera": "push-in"
+        },
+        {
+          "at": 3,
+          "word": "Instead",
+          "type": "scene",
+          "scene": "Medium shot of Wei driving a small blue electric hatchback along an open highway at golden hour, relaxed and smiling.",
+          "char": false,
+          "cast": [
+            {
+              "id": "wei",
+              "name_en": "Wei",
+              "look": "28-year-old Chinese man, short black hair, gray hoodie, dark jeans, friendly smile"
+            }
+          ],
+          "camera": "pan-right"
+        },
+        {
+          "at": 4,
+          "word": "That",
+          "type": "scene",
+          "scene": "Side-view cutaway of a small electric car with a flat floor battery and a spacious cabin, passengers sitting comfortably, clean illustration.",
+          "char": true,
+          "camera": "push-in-left"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "section": "The price",
+      "narration": "This is the second-generation Seagull, announced October twentieth, twenty twenty-six. Wei paid exactly the sticker price: sixty-five thousand nine hundred yuan. He still can't quite believe it. Dealers there have been in a fierce price war for years, so a low sticker is the norm, not a trick.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Wide shot of a launch event stage in a Chinese city with a small electric car on a rotating platform under spotlights, audience clapping, confetti.",
+          "char": false,
+          "camera": "pan-left"
+        },
+        {
+          "at": 1,
+          "word": "Wei",
+          "type": "scene",
+          "scene": "Medium shot of Wei shaking hands with a smiling dealership clerk across a counter, relieved smile, small blue car behind them.",
+          "char": false,
+          "cast": [
+            {
+              "id": "wei",
+              "name_en": "Wei",
+              "look": "28-year-old Chinese man, short black hair, gray hoodie, dark jeans, friendly smile"
+            }
+          ],
+          "camera": "push-in"
+        },
+        {
+          "at": 2,
+          "word": "He",
+          "type": "scene",
+          "scene": "Close-up of Wei beaming with a new car key in one hand, the small blue car blurred behind him.",
+          "char": false,
+          "cast": [
+            {
+              "id": "wei",
+              "name_en": "Wei",
+              "look": "28-year-old Chinese man, short black hair, gray hoodie, dark jeans, friendly smile"
+            }
+          ],
+          "camera": "push-in-left"
+        },
+        {
+          "at": 3,
+          "word": "Dealers",
+          "type": "scene",
+          "scene": "Wide shot of a busy Chinese car showroom row with several dealerships side by side, rows of small electric cars and colorful balloons.",
+          "char": false,
+          "camera": "pan-right"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "section": "The price",
+      "narration": "Wei's trim skips flash charging. Pay about ten thousand yuan more, seventy-five thousand nine hundred, and the battery grows. Range hits about four hundred twenty kilometers, with flash charging. So part of the price is a choice: strip features, keep the sticker low. Buyers in China can pick whichever trade-off fits their budget.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Medium shot of a small electric car plugged into an ordinary slow charger in a parking garage, Wei waiting patiently on a bench with a cup of tea.",
+          "char": false,
+          "cast": [
+            {
+              "id": "wei",
+              "name_en": "Wei",
+              "look": "28-year-old Chinese man, short black hair, gray hoodie, dark jeans, friendly smile"
+            }
+          ],
+          "camera": "pan-right"
+        },
+        {
+          "at": 1,
+          "word": "Pay",
+          "type": "scene",
+          "scene": "Illustration of a small battery pack beside a noticeably bigger battery pack with a glowing lightning bolt, clean studio light.",
+          "char": true,
+          "camera": "pull-out"
+        },
+        {
+          "at": 2,
+          "word": "Range",
+          "type": "scene",
+          "scene": "Close-up of a car dashboard gauge with a long glowing bar stretching across it, a lightning bolt icon beside it, no numbers or text.",
+          "char": false,
+          "camera": "push-in"
+        },
+        {
+          "at": 3,
+          "word": "So",
+          "type": "scene",
+          "scene": "Close-up of a basic small car interior with plain cloth seats and a simple dashboard, nothing fancy, clean light.",
+          "char": true,
+          "camera": "push-in"
+        },
+        {
+          "at": 4,
+          "word": "Buyers",
+          "type": "scene",
+          "scene": "Medium shot of two shoppers in a showroom choosing between a basic small car and a fancier version, the narrator watching with a shrug.",
+          "char": true,
+          "camera": "push-in-left"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "section": "Follow the money",
+      "narration": "Now let's follow Wei's money. Fair warning: BYD doesn't publish a per-car split, so nobody outside can see where each yuan lands. But the big pieces are public, and they all point the same way. Think of it as detective work with public clues instead of a confession. Stay with me.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Top-down illustration of a single gold coin sliding along a path on a simple money map toward a factory building, a bank building and a government building, each as plain labeled-less buildings.",
+          "char": true,
+          "camera": "push-in"
+        },
+        {
+          "at": 1,
+          "word": "Fair",
+          "type": "scene",
+          "scene": "Medium shot of the narrator in front of a closed office door, hands in pockets, a puzzled, apologetic face.",
+          "char": true,
+          "camera": "push-in-left"
+        },
+        {
+          "at": 2,
+          "word": "But",
+          "type": "scene",
+          "scene": "Wide shot of three arrows on a map all pointing toward one large factory building, the narrator nodding.",
+          "char": true,
+          "camera": "pull-out"
+        },
+        {
+          "at": 3,
+          "word": "Think",
+          "type": "scene",
+          "scene": "Close-up of the narrator in a detective hat studying a corkboard of small photos of a factory, a battery and a bank linked by red string, curious expression.",
+          "char": true,
+          "camera": "push-in"
+        },
+        {
+          "at": 4,
+          "word": "Stay",
+          "type": "scene",
+          "scene": "Medium shot of the narrator giving a friendly beckoning wave toward the viewer with a follow-me gesture, warm light.",
+          "char": true,
+          "camera": "push-in-left"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "section": "Follow the money",
+      "narration": "Piece one: the battery. It's one of the most expensive parts of any electric car. Most carmakers buy it from a supplier, who adds a profit. BYD's battery arm, FinDreams, makes BYD's batteries in-house. That supplier markup can add up to a real chunk of a car's cost, and most carmakers have to pay it.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Close-up of a big battery pack being lifted by a robot arm in a bright factory, glowing green cells visible.",
+          "char": false,
+          "camera": "push-in"
+        },
+        {
+          "at": 1,
+          "word": "It's",
+          "type": "scene",
+          "scene": "Cutaway of an electric car chassis with the battery pack glowing and a large coin stack resting on top of it, clean illustration.",
+          "char": true,
+          "camera": "pull-out"
+        },
+        {
+          "at": 2,
+          "word": "Most",
+          "type": "scene",
+          "scene": "Medium shot of a truck delivering battery crates from a separate supplier building to a carmaker building, a small coin pile attached to the truck.",
+          "char": false,
+          "camera": "pan-left"
+        },
+        {
+          "at": 3,
+          "word": "BYD's",
+          "type": "scene",
+          "scene": "Wide shot of a single factory campus where the battery building and the car assembly building are side by side connected by a short conveyor.",
+          "char": false,
+          "camera": "pan-right"
+        },
+        {
+          "at": 4,
+          "word": "That",
+          "type": "scene",
+          "scene": "Close-up of a coin stack growing taller as it passes from a supplier building to a carmaker building, the narrator watching with raised eyebrows.",
+          "char": true,
+          "camera": "push-in-left"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "section": "Follow the money",
+      "narration": "So when Wei's yuan reaches the battery, it never leaves the building. A supplier's profit becomes BYD's own. That's one cut an outsider never gets. Think of it as paying yourself instead of a middleman. Rivals without that setup have to negotiate every price.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Top-down money-map shot: a gold coin travels along a conveyor from the car assembly building into the battery building and loops back, all inside one fence.",
+          "char": true,
+          "camera": "push-in"
+        },
+        {
+          "at": 1,
+          "word": "A",
+          "type": "scene",
+          "scene": "Close-up of a coin sliding into a pocket of the same factory building rather than a separate supplier building, narrator smiling knowingly.",
+          "char": true,
+          "camera": "push-in-left"
+        },
+        {
+          "at": 2,
+          "word": "That's",
+          "type": "scene",
+          "scene": "Medium shot of an outsider supplier representative standing outside a locked factory fence holding an empty hand out, mild mood.",
+          "char": false,
+          "camera": "pull-out"
+        },
+        {
+          "at": 3,
+          "word": "Think",
+          "type": "scene",
+          "scene": "Close-up of the narrator passing a coin from the left hand to the right hand with a playful grin, no middleman in sight.",
+          "char": true,
+          "camera": "push-in"
+        },
+        {
+          "at": 4,
+          "word": "Rivals",
+          "type": "scene",
+          "scene": "Medium shot of a rival carmaker manager at a table haggling with a supplier over a stack of battery crates, tense but polite.",
+          "char": false,
+          "camera": "pan-left"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "section": "Follow the money",
+      "narration": "But that's the small trick. Piece two, the bigger one, is scale. In twenty twenty-five, BYD sold about two point two five million pure electric cars worldwide. Tesla delivered about one point six four million. BYD sold more than six hundred thousand extra. Volume like that gives BYD huge buying power over every part it needs.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Close-up of the narrator raising a finger with a mischievous grin in front of a huge factory floor that stretches into the distance.",
+          "char": true,
+          "camera": "push-in"
+        },
+        {
+          "at": 1,
+          "word": "The",
+          "type": "scene",
+          "scene": "Wide aerial view of an enormous car factory complex with hundreds of finished small electric cars parked in neat rows.",
+          "char": false,
+          "camera": "rise"
+        },
+        {
+          "at": 2,
+          "word": "In",
+          "type": "bars",
+          "title": "2025 pure EV sales (thousands)",
+          "prefix": "",
+          "suffix": "K",
+          "items": [
+            {
+              "label": "BYD",
+              "value": 2255
+            },
+            {
+              "label": "Tesla",
+              "value": 1636
+            }
+          ],
+          "react": "shock"
+        },
+        {
+          "at": 3,
+          "word": "Tesla",
+          "type": "scene",
+          "scene": "Medium shot of a shipping port loading dock with a line of electric cars rolling toward a cargo ship, workers in vests directing.",
+          "char": false,
+          "camera": "pan-left"
+        },
+        {
+          "at": 4,
+          "word": "BYD",
+          "type": "scene",
+          "scene": "Medium shot of the narrator standing beside two stacks of toy cars, one much taller than the other, looking impressed.",
+          "char": true,
+          "camera": "pull-out"
+        },
+        {
+          "at": 5,
+          "word": "Volume",
+          "type": "scene",
+          "scene": "Wide shot of a huge warehouse of identical parts, wheels and seats and motors stacked to the ceiling, a buyer in a vest looking confident.",
+          "char": false,
+          "camera": "push-in"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "section": "Follow the money",
+      "narration": "Why does that matter? Think of a pizza shop. Baking a thousand pies a day costs less per pie than baking a hundred. Same oven, same rent, spread thinner. Car factories work the same way. Every extra car makes the fixed costs of the factory weigh less on each one.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Close-up of the narrator tilting their head with a curious expression, warm light.",
+          "char": true,
+          "camera": "push-in"
+        },
+        {
+          "at": 1,
+          "word": "Think",
+          "type": "scene",
+          "scene": "Medium shot inside a small pizza shop with a brick oven, a chef sliding out a single pizza, warm lighting.",
+          "char": false,
+          "camera": "pan-right"
+        },
+        {
+          "at": 2,
+          "word": "Baking",
+          "type": "scene",
+          "scene": "Wide shot of a pizza shop with hundreds of pizza boxes stacked high on one side and just a few on the other, the chef sweating happily.",
+          "char": false,
+          "camera": "pull-out"
+        },
+        {
+          "at": 3,
+          "word": "Same",
+          "type": "scene",
+          "scene": "Close-up of one brick oven with a few pizzas on one side and a huge pile of pizzas on the other, a single rent key hanging above, the narrator pointing.",
+          "char": true,
+          "camera": "push-in"
+        },
+        {
+          "at": 4,
+          "word": "Car",
+          "type": "scene",
+          "scene": "Medium shot of a car assembly line running at full speed, cars moving on a belt in a smooth rhythm, the narrator watching with approval.",
+          "char": true,
+          "camera": "push-in-left"
+        },
+        {
+          "at": 5,
+          "word": "Every",
+          "type": "scene",
+          "scene": "Illustration of a single big factory cost block being sliced into thinner and thinner pieces, each piece sitting under a small car, the narrator nodding.",
+          "char": true,
+          "camera": "pull-out"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "section": "Follow the money",
+      "narration": "Piece three is the government. A Kiel Institute study, published in April twenty twenty-four, looked at BYD's aid. It found at least three point seven billion dollars in direct subsidies from twenty eighteen to twenty twenty-two. In twenty twenty-two, that was three point five percent of its revenue.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Wide shot of a grand government office building with columns, a thin stream of coins flowing from its doors toward a factory across the street.",
+          "char": true,
+          "camera": "pan-left"
+        },
+        {
+          "at": 1,
+          "word": "A",
+          "type": "scene",
+          "scene": "Medium shot of a library table with a thick closed bound report under a lamp, a magnifying glass resting on top, quiet study mood.",
+          "char": false,
+          "camera": "push-in"
+        },
+        {
+          "at": 2,
+          "word": "It",
+          "type": "number",
+          "value": 3.7,
+          "from": 0,
+          "prefix": "$",
+          "suffix": "",
+          "unit": "B",
+          "label": "BYD aid (Kiel est.)",
+          "react": "eyebrow"
+        },
+        {
+          "at": 3,
+          "word": "In",
+          "type": "scene",
+          "scene": "Close-up of a big golden pie on a plate with one thin slice cut out, the narrator looking at it with interest.",
+          "char": true,
+          "camera": "push-in"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "section": "Follow the money",
+      "narration": "That's a researcher's estimate, not BYD's own number. Size matters too. If that same three point five percent applied to a ten thousand dollar car, it'd be about three hundred fifty dollars. Real money, but nowhere near the whole story. BYD's actual advantage comes from several places at once.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Medium shot of a researcher in glasses at a desk, chin on hand, thinking carefully, bookshelves behind.",
+          "char": false,
+          "camera": "push-in"
+        },
+        {
+          "at": 1,
+          "word": "Size",
+          "type": "scene",
+          "scene": "Close-up of the narrator holding a small coin up beside a large car model for scale, one eyebrow raised.",
+          "char": true,
+          "camera": "pull-out"
+        },
+        {
+          "at": 2,
+          "word": "If",
+          "type": "scene",
+          "scene": "Close-up of a small stack of bills next to a small electric car model, the stack tiny compared to the car.",
+          "char": true,
+          "camera": "pull-out"
+        },
+        {
+          "at": 3,
+          "word": "Real",
+          "type": "scene",
+          "scene": "Medium shot of the narrator shrugging with a balanced expression, a small coin on one side of a scale and a big gear on the other.",
+          "char": true,
+          "camera": "push-in-left"
+        },
+        {
+          "at": 4,
+          "word": "BYD's",
+          "type": "scene",
+          "scene": "Wide shot of several arrows from a battery building, a huge factory, and a government building all pointing at one small car, the narrator nodding.",
+          "char": true,
+          "camera": "pan-right"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "section": "The wall",
+      "narration": "Now the twist: Wei's price tag doesn't travel. So let's follow the dollar across the ocean to Dana, a nurse in Ohio, who's shopping for her first electric car. Dana is not looking for luxury. She just wants a reliable car to get her to night shifts.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Wide shot of the narrator standing at a pier watching a huge car carrier ship sail toward the horizon, dramatic orange sunset.",
+          "char": true,
+          "camera": "pan-right"
+        },
+        {
+          "at": 1,
+          "word": "So",
+          "type": "scene",
+          "scene": "Top-down money-map shot of a gold coin flying across an ocean from an Asian coast building toward a small American house.",
+          "char": true,
+          "camera": "pull-out"
+        },
+        {
+          "at": 2,
+          "word": "Dana",
+          "type": "scene",
+          "scene": "Medium shot of Dana walking into a bright American EV dealership in Ohio, looking hopeful, rows of electric cars behind her.",
+          "char": false,
+          "cast": [
+            {
+              "id": "dana",
+              "name_en": "Dana",
+              "look": "34-year-old woman, shoulder-length brown hair, light blue nurse scrubs, tired but determined expression"
+            }
+          ],
+          "camera": "push-in"
+        },
+        {
+          "at": 3,
+          "word": "She",
+          "type": "scene",
+          "scene": "Medium shot of Dana at a quiet bus stop at dawn, looking at a worn old sedan with a dented fender parked nearby, tired but hopeful.",
+          "char": false,
+          "cast": [
+            {
+              "id": "dana",
+              "name_en": "Dana",
+              "look": "34-year-old woman, shoulder-length brown hair, light blue nurse scrubs, tired but determined expression"
+            }
+          ],
+          "camera": "pan-left"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "section": "The wall",
+      "narration": "In October twenty twenty-six, Kelley Blue Book says the average new electric car in America sold for fifty-six thousand, two hundred twenty-one dollars. Non-electric cars averaged about fifty thousand nine hundred. Dana winces, because that's more than five times Wei's Seagull. Many shoppers see those numbers and simply walk away.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Close-up of Dana looking at a large shiny electric SUV in a showroom, her eyes widening in shock.",
+          "char": false,
+          "cast": [
+            {
+              "id": "dana",
+              "name_en": "Dana",
+              "look": "34-year-old woman, shoulder-length brown hair, light blue nurse scrubs, tired but determined expression"
+            }
+          ],
+          "camera": "push-in"
+        },
+        {
+          "at": 1,
+          "word": "Non-electric",
+          "type": "scene",
+          "scene": "Medium shot of a row of gas and hybrid sedans and crossovers on a lot, the narrator walking along them, neutral expression.",
+          "char": true,
+          "camera": "pan-left"
+        },
+        {
+          "at": 2,
+          "word": "Dana",
+          "type": "versus",
+          "title": "Average new EV price",
+          "left": {
+            "icon": "car",
+            "label": "Wei's Seagull",
+            "value": "$9,810"
+          },
+          "right": {
+            "icon": "car",
+            "label": "US average EV",
+            "value": "$56,221"
+          },
+          "react": "shock"
+        },
+        {
+          "at": 3,
+          "word": "Many",
+          "type": "scene",
+          "scene": "Wide shot of several shoppers glancing at cars on a dealership lot, then turning and walking away empty-handed, quiet mood.",
+          "char": false,
+          "camera": "pull-out"
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "section": "The wall",
+      "narration": "Dana checks used listings instead. The average used electric car listing was thirty-six thousand, five hundred eighty-two dollars. Still nearly four times Wei's new car. She closes the laptop and sighs. Used prices have come down, but they are still far from Wei's world.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Medium shot of Dana at her kitchen table with a laptop seen from behind its lid, scrolling with a hopeful look.",
+          "char": false,
+          "cast": [
+            {
+              "id": "dana",
+              "name_en": "Dana",
+              "look": "34-year-old woman, shoulder-length brown hair, light blue nurse scrubs, tired but determined expression"
+            }
+          ],
+          "camera": "push-in-left"
+        },
+        {
+          "at": 1,
+          "word": "The",
+          "type": "scene",
+          "scene": "Top-down view of a used car lot at dusk with dozens of used electric cars in rows, a few with dust on windshields.",
+          "char": false,
+          "camera": "rise"
+        },
+        {
+          "at": 1,
+          "type": "number",
+          "value": 36582,
+          "from": 0,
+          "prefix": "$",
+          "label": "average used EV",
+          "word": "thirty-six"
+        },
+        {
+          "at": 2,
+          "word": "Still",
+          "type": "scene",
+          "scene": "Close-up of a small toy car next to a much larger stack of coins on a table, the stack nearly four times the height of the car.",
+          "char": true,
+          "camera": "push-in"
+        },
+        {
+          "at": 3,
+          "word": "She",
+          "type": "scene",
+          "scene": "Close-up of Dana closing her laptop with a long sigh, resting her chin on her hand, soft evening light.",
+          "char": false,
+          "cast": [
+            {
+              "id": "dana",
+              "name_en": "Dana",
+              "look": "34-year-old woman, shoulder-length brown hair, light blue nurse scrubs, tired but determined expression"
+            }
+          ],
+          "camera": "pull-out"
+        },
+        {
+          "at": 4,
+          "word": "Used",
+          "type": "scene",
+          "scene": "Wide shot of a long road with a tiny bright car far in the distance and Dana standing at the near end looking toward it, a gap between them.",
+          "char": false,
+          "cast": [
+            {
+              "id": "dana",
+              "name_en": "Dana",
+              "look": "34-year-old woman, shoulder-length brown hair, light blue nurse scrubs, tired but determined expression"
+            }
+          ],
+          "camera": "pan-right"
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "section": "The wall",
+      "narration": "So why can't Dana just buy Wei's car? A wall. Since September twenty-seventh, twenty twenty-four, America has put a hundred percent tariff on Chinese electric vehicles. On paper, a nine thousand eight hundred ten dollar car becomes about nineteen thousand six hundred, before other fees. Importers pay that tax at the port, and buyers usually end up covering it.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Medium shot of the narrator and Dana at a port gate looking at a closed barrier with a car on the other side, Dana confused.",
+          "char": true,
+          "cast": [
+            {
+              "id": "dana",
+              "name_en": "Dana",
+              "look": "34-year-old woman, shoulder-length brown hair, light blue nurse scrubs, tired but determined expression"
+            }
+          ],
+          "camera": "push-in"
+        },
+        {
+          "at": 1,
+          "word": "A",
+          "type": "scene",
+          "scene": "Wide shot of a giant wall of stacked shipping containers blocking a dock, small electric cars waiting behind it, stern mood.",
+          "char": false,
+          "camera": "rise"
+        },
+        {
+          "at": 2,
+          "word": "Since",
+          "type": "scene",
+          "scene": "Medium shot of a customs officer at a port gate raising a hand to stop a car carrier truck, stern but polite.",
+          "char": false,
+          "camera": "push-in-left"
+        },
+        {
+          "at": 3,
+          "word": "On",
+          "type": "scene",
+          "scene": "Medium shot of a blank red price tag hanging on a small electric car swelling to double its size, the narrator staring at it.",
+          "char": true,
+          "camera": "pull-out"
+        },
+        {
+          "at": 3,
+          "type": "number",
+          "tally": true,
+          "label": "SEAGULL PRICE",
+          "value": 19600,
+          "prefix": "$",
+          "word": "nineteen",
+          "react": "facepalm"
+        },
+        {
+          "at": 4,
+          "word": "Importers",
+          "type": "scene",
+          "scene": "Medium shot of an importer handing a heavy bag of coins to a port official at a dock, stern mood.",
+          "char": false,
+          "camera": "pan-left"
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "section": "The wall",
+      "narration": "And more may come. On November twenty-fifth, the American trade office proposed up to twenty percent extra on Chinese vehicles, batteries and parts. It has not taken effect. Public comments are due January fifth. Until then, nothing changes at the dealership.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Wide shot of a government hearing room with rows of empty chairs and a long table, papers stacked, quiet mood.",
+          "char": false,
+          "camera": "pan-right"
+        },
+        {
+          "at": 1,
+          "word": "On",
+          "type": "number",
+          "value": 20,
+          "from": 0,
+          "prefix": "up to ",
+          "suffix": "%",
+          "unit": "",
+          "label": "proposed, not in effect"
+        },
+        {
+          "at": 2,
+          "word": "It",
+          "type": "scene",
+          "scene": "Close-up of a big red pause button glowing on a desk in an empty office, nobody touching it.",
+          "char": false,
+          "camera": "push-in-left"
+        },
+        {
+          "at": 3,
+          "word": "Public",
+          "type": "scene",
+          "scene": "Close-up of a snowy window in early January with a steaming mug on the sill, quiet waiting mood.",
+          "char": false,
+          "camera": "push-in"
+        },
+        {
+          "at": 4,
+          "word": "Until",
+          "type": "scene",
+          "scene": "Medium shot of a quiet dealership showroom with the same cars and prices as before, a salesperson shrugging with a calm face.",
+          "char": false,
+          "camera": "pull-out"
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "section": "The wall",
+      "narration": "So why tariffs, not a ten thousand dollar American car? Nobody has given one official reason, so here's my read. A cheap EV needs cheap batteries, huge volume and public support, all at once. BYD spent years building that. A tariff buys time. Building that mix from scratch takes years, and no carmaker can copy it overnight. That is the bet behind the wall.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Medium shot of the narrator standing between a tiny cheap car and a huge expensive SUV in an empty lot, curious look.",
+          "char": true,
+          "camera": "push-in"
+        },
+        {
+          "at": 1,
+          "word": "Nobody",
+          "type": "scene",
+          "scene": "Close-up of the narrator shrugging with open palms in front of an empty podium, honest expression.",
+          "char": true,
+          "camera": "push-in-left"
+        },
+        {
+          "at": 2,
+          "word": "A",
+          "type": "scene",
+          "scene": "Illustration of three big metal gears locking together, one shaped like a battery, one like a factory, one like a coin.",
+          "char": true,
+          "camera": "pull-out"
+        },
+        {
+          "at": 3,
+          "word": "BYD",
+          "type": "scene",
+          "scene": "Timelapse-style wide shot of a factory campus growing over years, new buildings appearing, cranes in the sky.",
+          "char": false,
+          "camera": "rise"
+        },
+        {
+          "at": 4,
+          "word": "A",
+          "type": "scene",
+          "scene": "Close-up of a clock face with a hand paused by a small brick wall, the narrator looking thoughtful beside it.",
+          "char": true,
+          "camera": "push-in"
+        },
+        {
+          "at": 5,
+          "word": "Building",
+          "type": "scene",
+          "scene": "Medium shot of an empty lot with a few blueprints and a lone crane, a distant finished campus barely visible on the horizon, long road between.",
+          "char": false,
+          "camera": "pan-right"
+        },
+        {
+          "at": 6,
+          "word": "That",
+          "type": "scene",
+          "scene": "Close-up of the narrator placing a bet token on a small wall model with a confident, curious smile.",
+          "char": true,
+          "camera": "push-in-left"
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "section": "The payoff",
+      "narration": "Dana feels the other side of that wall. Tariffs protect American factories, but they also keep the cheapest options off her list. Wei's low price owes a little to subsidies. Dana's protection leans on taxes. Neither is free. That trade-off lands on shoppers every single time they compare prices.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Medium shot of Dana standing on the American side of a tall wall, looking up at it thoughtfully, evening light.",
+          "char": false,
+          "cast": [
+            {
+              "id": "dana",
+              "name_en": "Dana",
+              "look": "34-year-old woman, shoulder-length brown hair, light blue nurse scrubs, tired but determined expression"
+            }
+          ],
+          "camera": "push-in"
+        },
+        {
+          "at": 1,
+          "word": "Tariffs",
+          "type": "scene",
+          "scene": "Wide shot of an American car factory with workers on a busy assembly line, the narrator nodding and looking fair-minded.",
+          "char": true,
+          "camera": "pan-left"
+        },
+        {
+          "at": 2,
+          "word": "Wei's",
+          "type": "scene",
+          "scene": "Close-up of a coin falling from a government building into a small car on a sunny street in a Chinese city, the narrator watching.",
+          "char": true,
+          "camera": "push-in"
+        },
+        {
+          "at": 3,
+          "word": "Dana's",
+          "type": "scene",
+          "scene": "Close-up of a coin from a tax booth being placed on top of a car price tag in an American showroom, the narrator watching.",
+          "char": true,
+          "camera": "push-in-left"
+        },
+        {
+          "at": 4,
+          "word": "Neither",
+          "type": "scene",
+          "scene": "Close-up of a balance scale with a gold coin on each side, perfectly level, the narrator watching.",
+          "char": true,
+          "camera": "pull-out"
+        },
+        {
+          "at": 5,
+          "word": "That",
+          "type": "scene",
+          "scene": "Medium shot of a shopper in an American showroom looking between two cars with a thoughtful frown.",
+          "char": true,
+          "camera": "pan-right"
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "section": "The payoff",
+      "narration": "So who really got Wei's money? Mostly BYD itself: its battery arm, its factories, its volume. A slice may trace back to a government check. Fewer outside suppliers took a cut. That is the pattern behind the price, even if the exact split stays hidden.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Top-down final money map: a single gold coin at the center with arrows to a battery building, a factory building and a small government building, narrator pointing at each.",
+          "char": true,
+          "camera": "pull-out"
+        },
+        {
+          "at": 1,
+          "word": "Mostly",
+          "type": "scene",
+          "scene": "Close-up of the big arrow thickly pointing into a single campus with a battery building and factory side by side, bright gold highlight.",
+          "char": false,
+          "camera": "push-in"
+        },
+        {
+          "at": 2,
+          "word": "A",
+          "type": "scene",
+          "scene": "Close-up of a thin arrow from a small government building reaching a car, a single gold coin traveling along it.",
+          "char": false,
+          "camera": "push-in-left"
+        },
+        {
+          "at": 3,
+          "word": "Fewer",
+          "type": "scene",
+          "scene": "Medium shot of a few supplier trucks parked idle outside the closed factory fence, drivers shrugging.",
+          "char": false,
+          "camera": "pan-right"
+        },
+        {
+          "at": 4,
+          "word": "That",
+          "type": "scene",
+          "scene": "Close-up of the narrator lifting a thin veil over a money map to reveal a partly hidden pattern of arrows, curious expression.",
+          "char": true,
+          "camera": "pull-out"
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "section": "The payoff",
+      "narration": "Here's what you can use. Next time you see a sticker price, ask who owns the battery, the factory and the supply chain. That answer explains the price better than the car does. Follow that chain, and the mystery starts to look like simple math. This is explanation, not financial advice.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Medium shot of the narrator facing the viewer with a friendly smile in a car showroom aisle, hands relaxed.",
+          "char": true,
+          "camera": "push-in"
+        },
+        {
+          "at": 1,
+          "word": "Next",
+          "type": "scene",
+          "scene": "Close-up of a magnifying glass over a small car revealing glowing icons of a battery, a factory and a ship inside it.",
+          "char": true,
+          "camera": "push-in-left"
+        },
+        {
+          "at": 2,
+          "word": "That",
+          "type": "scene",
+          "scene": "Close-up of a blank price tag with a glowing chain of icons behind it, a battery, a factory, a ship.",
+          "char": true,
+          "camera": "push-in"
+        },
+        {
+          "at": 3,
+          "word": "Follow",
+          "type": "scene",
+          "scene": "Medium shot of the narrator following a glowing chain of links along a showroom floor toward a small car, relaxed smile.",
+          "char": true,
+          "camera": "pan-right"
+        },
+        {
+          "at": 4,
+          "word": "This",
+          "type": "scene",
+          "scene": "Medium shot of the narrator with a calm reassuring smile, a simple glowing shield floating beside her.",
+          "char": true,
+          "camera": "pull-out"
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "section": "The payoff",
+      "narration": "Dana, meanwhile, keeps shopping. A price isn't just a number. It's a map of who gets paid. I'm Margo, and if you like following the money, subscribe.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Wide shot of Dana walking down a dealership aisle comparing cars, hopeful, golden hour light.",
+          "char": false,
+          "cast": [
+            {
+              "id": "dana",
+              "name_en": "Dana",
+              "look": "34-year-old woman, shoulder-length brown hair, light blue nurse scrubs, tired but determined expression"
+            }
+          ],
+          "camera": "pan-right"
+        },
+        {
+          "at": 1,
+          "word": "A",
+          "type": "scene",
+          "scene": "Top-down view of a car price tag on the ground with a glowing money map of coins and arrows spreading out from it.",
+          "char": true,
+          "camera": "rise"
+        },
+        {
+          "at": 2,
+          "word": "It's",
+          "type": "scene",
+          "scene": "Close-up of a hand-drawn map with coin-shaped markers and arrows pointing from a car to many small buildings, the narrator tracing a route with a finger.",
+          "char": true,
+          "camera": "push-in-left"
+        },
+        {
+          "at": 3,
+          "word": "I'm",
+          "type": "scene",
+          "scene": "Close-up of the narrator waving warmly at the viewer in front of a small plain storefront, smiling.",
+          "char": true,
+          "camera": "push-in"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "CnEVPost: BYD launches second-gen Seagull (Oct 20, 2026)",
+      "url": "https://cnevpost.com/2026/10/20/byd-launches-second-gen-seagull/",
+      "used_for": "65,900 yuan (about $9,810) starting price, variants, battery sizes, ranges, launch date"
+    },
+    {
+      "title": "Electrek: BYD crushes Tesla in all-electric sales for 2025 (Jan 2, 2026)",
+      "url": "https://electrek.co/2026/01/02/byd-crushes-tesla-all-electric-sales-for-2025-secures-global-bev-crown/",
+      "used_for": "BYD 2,254,714 BEVs vs Tesla 1,636,129 deliveries in 2025"
+    },
+    {
+      "title": "Kelley Blue Book: EV market sent mixed signals in October (Nov 17, 2026)",
+      "url": "https://www.kbb.com/car-news/electric-vehicle-market-sent-mixed-signals-in-october/",
+      "used_for": "Average new EV $56,221, non-EV $50,915, used EV listing $36,582 (October 2026)"
+    },
+    {
+      "title": "EcoVadis: Section 301 China tariffs (Nov 3, 2026)",
+      "url": "https://ecovadis.com/blog/section-301-china-tariffs/",
+      "used_for": "100% Section 301 tariff on Chinese EVs effective Sept 27, 2024"
+    },
+    {
+      "title": "China EV Home: US weighs new tariffs on Chinese goods (Nov 26, 2026)",
+      "url": "https://chinaevhome.com/2026/11/26/u-s-weighs-new-tariffs-on-chinese-goods-puts-auto-industry-in-focus/",
+      "used_for": "Nov 25, 2026 USTR proposal of up to 20% on vehicles, batteries, parts; not in effect; comments due Jan 5"
+    },
+    {
+      "title": "Electrek: China gave BYD $3.7 billion (Kiel Institute study, April 2024)",
+      "url": "https://electrek.co/2024/04/12/china-gave-byd-an-incredible-3-7-billion-to-win-the-ev-race/",
+      "used_for": "At least $3.7B direct subsidies 2018-2022; 3.5% of revenue in 2022"
+    },
+    {
+      "title": "The Truth About Cars: BYD Is a Battery Company That Happens to Build Cars (Oct 14, 2026)",
+      "url": "https://www.thetruthaboutcars.com/cars/news-blog/byd-is-a-battery-company-that-happens-to-build-cars-45136732",
+      "used_for": "BYD makes its own batteries via FinDreams"
+    }
+  ],
+  "shorts": [
+    {
+      "scene_ids": [
+        7,
+        8,
+        9,
+        10
+      ],
+      "hook_narration": "BYD's secret to a ten thousand dollar EV starts inside its own battery factory.",
+      "hook_text": "WHY BYD IS SO CHEAP",
+      "hook_audio": {
+        "wav": "short_hook_1.wav",
+        "duration": 5.312,
+        "sentences": [
+          {
+            "text": "BYD's secret to a ten thousand dollar EV starts inside its own battery factory.",
+            "start": 0.0,
+            "end": 4.712
+          }
+        ]
+      }
+    },
+    {
+      "scene_ids": [
+        14,
+        15,
+        16
+      ],
+      "hook_narration": "Wei's electric car costs under ten thousand dollars. The average new EV in America costs over fifty-six thousand.",
+      "hook_text": "A $10K EV AMERICA CAN'T BUY",
+      "hook_audio": {
+        "wav": "short_hook_2.wav",
+        "duration": 6.041,
+        "sentences": [
+          {
+            "text": "Wei's electric car costs under ten thousand dollars.",
+            "start": 0.0,
+            "end": 2.419
+          },
+          {
+            "text": "The average new EV in America costs over fifty-six thousand.",
+            "start": 2.679,
+            "end": 5.441
+          }
+        ]
+      }
+    }
+  ],
+  "thumbnail_idea": {
+    "lines": [
+      {
+        "text": "$10K EV",
+        "style": "plain"
+      },
+      {
+        "text": "AMERICA CAN'T BUY",
+        "style": "box_red"
+      }
+    ],
+    "scene": "The narrator looks shocked and points at a small bright blue electric hatchback in the lower left, a tall brick wall rising behind it across a shipping port, dramatic sky, no written text.",
+    "text": "THE EV AMERICA CAN'T BUY",
+    "highlight": "CAN'T"
+  }
+}

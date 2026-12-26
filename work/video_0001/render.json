@@ -1,0 +1,59 @@
+{
+  "final": "final.mp4",
+  "seconds": 320.73,
+  "captions": "captions_hi.srt",
+  "chapters": [
+    [
+      0.0,
+      "The Letter"
+    ],
+    [
+      32.14,
+      "Stream 1: Tuition"
+    ],
+    [
+      115.25,
+      "Stream 2: Government"
+    ],
+    [
+      140.59,
+      "Stream 3: Investments"
+    ],
+    [
+      195.56,
+      "Stream 4: Housing"
+    ],
+    [
+      211.98,
+      "Stream 5: Athletics"
+    ],
+    [
+      268.09,
+      "The Full Map"
+    ],
+    [
+      303.79,
+      "Takeaway"
+    ]
+  ],
+  "scene_starts": [
+    0.0,
+    11.475,
+    23.633,
+    32.136,
+    54.653,
+    73.834,
+    97.164,
+    115.249,
+    140.586,
+    157.443,
+    175.414,
+    195.557,
+    211.985,
+    229.383,
+    250.44,
+    268.088,
+    284.994,
+    303.789
+  ]
+}

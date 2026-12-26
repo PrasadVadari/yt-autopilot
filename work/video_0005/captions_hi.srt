@@ -1,0 +1,559 @@
+1
+00:00:00,000 --> 00:00:03,770
+A brand-new electric car costs nine thousand eight hundred ten dollars in
+
+2
+00:00:03,770 --> 00:00:04,080
+China.
+
+3
+00:00:04,340 --> 00:00:06,843
+In America, the average costs over fifty-six thousand.
+
+4
+00:00:07,103 --> 00:00:09,859
+That is more than five times as much for a car that
+
+5
+00:00:09,859 --> 00:00:11,156
+does the same basic job.
+
+6
+00:00:11,416 --> 00:00:11,726
+Why?
+
+7
+00:00:12,326 --> 00:00:13,814
+Meet Wei, who just bought one.
+
+8
+00:00:14,074 --> 00:00:15,447
+Meet Dana, who can't.
+
+9
+00:00:15,707 --> 00:00:19,117
+Same planet, same kind of car, wildly different prices.
+
+10
+00:00:19,377 --> 00:00:22,637
+By the end, you'll see who really got Wei's money, and why
+
+11
+00:00:22,637 --> 00:00:23,817
+America built a wall.
+
+12
+00:00:24,417 --> 00:00:27,717
+First, the car itself, and surprise: it's no toy.
+
+13
+00:00:27,977 --> 00:00:31,992
+Thirty point one kilowatt hours of battery, and about three hundred twenty
+
+14
+00:00:31,992 --> 00:00:33,077
+kilometers of range.
+
+15
+00:00:33,337 --> 00:00:36,302
+Wei checks the specs twice, because he expected a golf cart.
+
+16
+00:00:36,562 --> 00:00:40,330
+Instead he gets a real highway-ready car for city and weekend trips.
+
+17
+00:00:40,590 --> 00:00:43,926
+That battery sits flat under the floor, which keeps the car steady
+
+18
+00:00:43,926 --> 00:00:44,937
+and the cabin roomy.
+
+19
+00:00:45,537 --> 00:00:49,757
+This is the second-generation Seagull, announced October twentieth, twenty twenty-six.
+
+20
+00:00:50,017 --> 00:00:54,104
+Wei paid exactly the sticker price: sixty-five thousand nine hundred yuan.
+
+21
+00:00:54,364 --> 00:00:55,749
+He still can't quite believe it.
+
+22
+00:00:56,009 --> 00:00:59,128
+Dealers there have been in a fierce price war for years, so
+
+23
+00:00:59,128 --> 00:01:01,189
+a low sticker is the norm, not a trick.
+
+24
+00:01:01,789 --> 00:01:03,535
+Wei's trim skips flash charging.
+
+25
+00:01:03,795 --> 00:01:07,671
+Pay about ten thousand yuan more, seventy-five thousand nine hundred, and the
+
+26
+00:01:07,671 --> 00:01:08,376
+battery grows.
+
+27
+00:01:08,635 --> 00:01:12,035
+Range hits about four hundred twenty kilometers, with flash charging.
+
+28
+00:01:12,295 --> 00:01:15,492
+So part of the price is a choice: strip features, keep the
+
+29
+00:01:15,492 --> 00:01:16,153
+sticker low.
+
+30
+00:01:16,413 --> 00:01:19,284
+Buyers in China can pick whichever trade-off fits their budget.
+
+31
+00:01:19,884 --> 00:01:21,309
+Now let's follow Wei's money.
+
+32
+00:01:21,569 --> 00:01:26,538
+Fair warning: BYD doesn't publish a per-car split, so nobody outside can
+
+33
+00:01:26,538 --> 00:01:28,332
+see where each yuan lands.
+
+34
+00:01:28,592 --> 00:01:32,099
+But the big pieces are public, and they all point the same
+
+35
+00:01:32,099 --> 00:01:32,341
+way.
+
+36
+00:01:32,601 --> 00:01:35,811
+Think of it as detective work with public clues instead of a
+
+37
+00:01:35,811 --> 00:01:36,399
+confession.
+
+38
+00:01:36,659 --> 00:01:37,566
+Stay with me.
+
+39
+00:01:38,166 --> 00:01:39,486
+Piece one: the battery.
+
+40
+00:01:39,746 --> 00:01:42,279
+It's one of the most expensive parts of any electric car.
+
+41
+00:01:42,539 --> 00:01:45,673
+Most carmakers buy it from a supplier, who adds a profit.
+
+42
+00:01:45,933 --> 00:01:49,853
+BYD's battery arm, FinDreams, makes BYD's batteries in-house.
+
+43
+00:01:50,113 --> 00:01:53,297
+That supplier markup can add up to a real chunk of a
+
+44
+00:01:53,297 --> 00:01:56,113
+car's cost, and most carmakers have to pay it.
+
+45
+00:01:56,713 --> 00:02:00,283
+So when Wei's yuan reaches the battery, it never leaves the building.
+
+46
+00:02:00,543 --> 00:02:03,129
+A supplier's profit becomes BYD's own.
+
+47
+00:02:03,389 --> 00:02:05,556
+That's one cut an outsider never gets.
+
+48
+00:02:05,816 --> 00:02:08,378
+Think of it as paying yourself instead of a middleman.
+
+49
+00:02:08,638 --> 00:02:11,935
+Rivals without that setup have to negotiate every price.
+
+50
+00:02:12,535 --> 00:02:13,547
+But that's the small trick.
+
+51
+00:02:13,807 --> 00:02:16,627
+Piece two, the bigger one, is scale.
+
+52
+00:02:16,887 --> 00:02:21,080
+In twenty twenty-five, BYD sold about two point two five million pure
+
+53
+00:02:21,080 --> 00:02:22,539
+electric cars worldwide.
+
+54
+00:02:22,799 --> 00:02:25,077
+Tesla delivered about one point six four million.
+
+55
+00:02:25,337 --> 00:02:28,276
+BYD sold more than six hundred thousand extra.
+
+56
+00:02:28,536 --> 00:02:32,647
+Volume like that gives BYD huge buying power over every part it
+
+57
+00:02:32,647 --> 00:02:33,039
+needs.
+
+58
+00:02:33,639 --> 00:02:34,460
+Why does that matter?
+
+59
+00:02:34,824 --> 00:02:35,697
+Think of a pizza shop.
+
+60
+00:02:35,957 --> 00:02:39,225
+Baking a thousand pies a day costs less per pie than baking
+
+61
+00:02:39,225 --> 00:02:39,779
+a hundred.
+
+62
+00:02:40,039 --> 00:02:42,719
+Same oven, same rent, spread thinner.
+
+63
+00:02:42,979 --> 00:02:44,261
+Car factories work the same way.
+
+64
+00:02:44,521 --> 00:02:48,072
+Every extra car makes the fixed costs of the factory weigh less
+
+65
+00:02:48,072 --> 00:02:48,748
+on each one.
+
+66
+00:02:49,348 --> 00:02:51,212
+Piece three is the government.
+
+67
+00:02:51,472 --> 00:02:55,993
+A Kiel Institute study, published in April twenty twenty-four, looked at BYD's
+
+68
+00:02:55,993 --> 00:02:56,225
+aid.
+
+69
+00:02:56,485 --> 00:02:59,799
+It found at least three point seven billion dollars in direct subsidies
+
+70
+00:02:59,799 --> 00:03:01,760
+from twenty eighteen to twenty twenty-two.
+
+71
+00:03:02,020 --> 00:03:06,360
+In twenty twenty-two, that was three point five percent of its revenue.
+
+72
+00:03:06,960 --> 00:03:09,612
+That's a researcher's estimate, not BYD's own number.
+
+73
+00:03:09,872 --> 00:03:10,803
+Size matters too.
+
+74
+00:03:11,063 --> 00:03:14,555
+If that same three point five percent applied to a ten thousand
+
+75
+00:03:14,555 --> 00:03:17,548
+dollar car, it'd be about three hundred fifty dollars.
+
+76
+00:03:17,808 --> 00:03:20,182
+Real money, but nowhere near the whole story.
+
+77
+00:03:20,442 --> 00:03:23,514
+BYD's actual advantage comes from several places at once.
+
+78
+00:03:24,114 --> 00:03:27,314
+Now the twist: Wei's price tag doesn't travel.
+
+79
+00:03:27,574 --> 00:03:31,123
+So let's follow the dollar across the ocean to Dana, a nurse
+
+80
+00:03:31,123 --> 00:03:34,139
+in Ohio, who's shopping for her first electric car.
+
+81
+00:03:34,399 --> 00:03:35,768
+Dana is not looking for luxury.
+
+82
+00:03:36,028 --> 00:03:38,353
+She just wants a reliable car to get her to night shifts.
+
+83
+00:03:38,953 --> 00:03:43,183
+In October twenty twenty-six, Kelley Blue Book says the average new electric
+
+84
+00:03:43,183 --> 00:03:47,358
+car in America sold for fifty-six thousand, two hundred twenty-one dollars.
+
+85
+00:03:47,618 --> 00:03:52,708
+Non-electric cars averaged about fifty thousand nine hundred.
+
+86
+00:03:52,968 --> 00:03:56,109
+Dana winces, because that's more than five times Wei's Seagull.
+
+87
+00:03:56,369 --> 00:03:58,729
+Many shoppers see those numbers and simply walk away.
+
+88
+00:03:59,328 --> 00:04:00,908
+Dana checks used listings instead.
+
+89
+00:04:01,168 --> 00:04:04,705
+The average used electric car listing was thirty-six thousand, five hundred eighty-two
+
+90
+00:04:04,705 --> 00:04:05,034
+dollars.
+
+91
+00:04:05,294 --> 00:04:07,459
+Still nearly four times Wei's new car.
+
+92
+00:04:07,719 --> 00:04:09,721
+She closes the laptop and sighs.
+
+93
+00:04:09,981 --> 00:04:13,603
+Used prices have come down, but they are still far from Wei's
+
+94
+00:04:13,603 --> 00:04:13,959
+world.
+
+95
+00:04:14,559 --> 00:04:16,849
+So why can't Dana just buy Wei's car?
+
+96
+00:04:17,213 --> 00:04:17,780
+A wall.
+
+97
+00:04:18,040 --> 00:04:22,784
+Since September twenty-seventh, twenty twenty-four, America has put a hundred percent tariff
+
+98
+00:04:22,784 --> 00:04:24,279
+on Chinese electric vehicles.
+
+99
+00:04:24,539 --> 00:04:28,380
+On paper, a nine thousand eight hundred ten dollar car becomes about
+
+100
+00:04:28,380 --> 00:04:31,147
+nineteen thousand six hundred, before other fees.
+
+101
+00:04:31,407 --> 00:04:34,872
+Importers pay that tax at the port, and buyers usually end up
+
+102
+00:04:34,872 --> 00:04:35,554
+covering it.
+
+103
+00:04:36,154 --> 00:04:37,361
+And more may come.
+
+104
+00:04:37,621 --> 00:04:41,917
+On November twenty-fifth, the American trade office proposed up to twenty percent
+
+105
+00:04:41,917 --> 00:04:44,410
+extra on Chinese vehicles, batteries and parts.
+
+106
+00:04:44,670 --> 00:04:45,793
+It has not taken effect.
+
+107
+00:04:46,053 --> 00:04:47,612
+Public comments are due January fifth.
+
+108
+00:04:47,872 --> 00:04:49,690
+Until then, nothing changes at the dealership.
+
+109
+00:04:50,290 --> 00:04:53,527
+So why tariffs, not a ten thousand dollar American car?
+
+110
+00:04:53,891 --> 00:04:57,279
+Nobody has given one official reason, so here's my read.
+
+111
+00:04:57,539 --> 00:05:02,419
+A cheap EV needs cheap batteries, huge volume and public support, all
+
+112
+00:05:02,419 --> 00:05:02,985
+at once.
+
+113
+00:05:03,245 --> 00:05:05,369
+BYD spent years building that.
+
+114
+00:05:05,629 --> 00:05:07,110
+A tariff buys time.
+
+115
+00:05:07,371 --> 00:05:11,009
+Building that mix from scratch takes years, and no carmaker can copy
+
+116
+00:05:11,009 --> 00:05:11,705
+it overnight.
+
+117
+00:05:11,965 --> 00:05:13,487
+That is the bet behind the wall.
+
+118
+00:05:14,087 --> 00:05:15,743
+Dana feels the other side of that wall.
+
+119
+00:05:16,003 --> 00:05:19,798
+Tariffs protect American factories, but they also keep the cheapest options off
+
+120
+00:05:19,798 --> 00:05:20,230
+her list.
+
+121
+00:05:20,490 --> 00:05:22,468
+Wei's low price owes a little to subsidies.
+
+122
+00:05:22,728 --> 00:05:24,195
+Dana's protection leans on taxes.
+
+123
+00:05:24,455 --> 00:05:25,362
+Neither is free.
+
+124
+00:05:25,622 --> 00:05:29,352
+That trade-off lands on shoppers every single time they compare prices.
+
+125
+00:05:29,952 --> 00:05:31,772
+So who really got Wei's money?
+
+126
+00:05:32,136 --> 00:05:36,656
+Mostly BYD itself: its battery arm, its factories, its volume.
+
+127
+00:05:36,916 --> 00:05:39,095
+A slice may trace back to a government check.
+
+128
+00:05:39,355 --> 00:05:41,504
+Fewer outside suppliers took a cut.
+
+129
+00:05:41,764 --> 00:05:44,898
+That is the pattern behind the price, even if the exact split
+
+130
+00:05:44,898 --> 00:05:45,566
+stays hidden.
+
+131
+00:05:46,166 --> 00:05:47,110
+Here's what you can use.
+
+132
+00:05:47,370 --> 00:05:50,973
+Next time you see a sticker price, ask who owns the battery,
+
+133
+00:05:50,973 --> 00:05:52,955
+the factory and the supply chain.
+
+134
+00:05:53,215 --> 00:05:56,775
+That answer explains the price better than the car does.
+
+135
+00:05:57,035 --> 00:06:00,589
+Follow that chain, and the mystery starts to look like simple math.
+
+136
+00:06:00,849 --> 00:06:03,689
+This is explanation, not financial advice.
+
+137
+00:06:04,289 --> 00:06:05,949
+Dana, meanwhile, keeps shopping.
+
+138
+00:06:06,209 --> 00:06:08,169
+A price isn't just a number.
+
+139
+00:06:08,429 --> 00:06:10,063
+It's a map of who gets paid.
+
+140
+00:06:10,323 --> 00:06:13,121
+I'm Margo, and if you like following the money, subscribe.

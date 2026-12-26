@@ -1,0 +1,15 @@
+{
+  "ok": false,
+  "problems": [
+    "board: scene 15: texts overlap: 'gap covered by colleges: $7.2B' / 'college funds & fees'"
+  ],
+  "warnings": [],
+  "checks": {
+    "narration": {
+      "longest_silence_s": 0.5,
+      "clipped_share": 0.0,
+      "seconds": 320.7
+    },
+    "final_seconds": 320.7
+  }
+}

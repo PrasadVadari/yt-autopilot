@@ -1,0 +1,1323 @@
+{
+  "working_title": "This Car Dealer Kept 4 Cents per New-Car Dollar. So Where's the Money?",
+  "summary": "Dana buys a $45,000 SUV at a year-end sale, thinking the dealer's profit is all in the price. Using AutoNation's filing for July through September 2026, we follow the money into the finance office, the trade-in and the service bay that produced about half the gross profit.",
+  "open_loop": "If the new car earns so little, how much can a dealer really make on a buyer like Dana, and where does it come from?",
+  "cast": [
+    {
+      "id": "dana",
+      "name": "Dana",
+      "name_en": "Dana",
+      "role": "car buyer",
+      "color": "teal",
+      "hat": false,
+      "look": "woman in her early thirties, shoulder-length curly brown hair, mustard sweater, blue jeans, white sneakers"
+    },
+    {
+      "id": "sam",
+      "name": "Sam",
+      "name_en": "Sam",
+      "role": "car salesperson",
+      "color": "blue",
+      "hat": false,
+      "look": "man in his forties, short black hair, trimmed beard, light blue button shirt, gray trousers"
+    },
+    {
+      "id": "lou",
+      "name": "Lou",
+      "name_en": "Lou",
+      "role": "finance manager",
+      "color": "purple",
+      "hat": false,
+      "look": "person in their fifties, short silver hair, round glasses, plum cardigan over a white shirt, dark trousers"
+    }
+  ],
+  "scenes": [
+    {
+      "id": 1,
+      "section": "Four cents",
+      "narration": "Car giant AutoNation kept about four cents per new-car dollar, before expenses. So where does a dealer really make money off you? Follow Dana's forty-five thousand dollars. By the end, you'll see every door it comes through.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Dramatic close-up of a gleaming new SUV with a huge red bow in a bright dealership showroom, four tiny coins sitting on its hood, festive winter mood",
+          "camera": "push-in"
+        },
+        {
+          "at": 0,
+          "word": "four",
+          "type": "number",
+          "value": 4.2,
+          "from": 0,
+          "prefix": "",
+          "suffix": "%",
+          "unit": "",
+          "label": "new-car gross margin, Q3 2026"
+        },
+        {
+          "at": 1,
+          "word": "So",
+          "type": "scene",
+          "hook": true,
+          "scene": "Medium shot of the narrator shrugging with both palms up, puzzled face, standing between rows of new cars on a dealership lot",
+          "char": true,
+          "camera": "pan-right"
+        },
+        {
+          "at": 2,
+          "word": "Follow",
+          "type": "scene",
+          "scene": "Medium shot of Dana walking onto the dealership lot holding a folder with both hands, hopeful smile, strings of holiday lights overhead",
+          "cast": [
+            "dana"
+          ],
+          "camera": "push-in"
+        },
+        {
+          "at": 2,
+          "word": "forty-five",
+          "type": "scene",
+          "scene": "Close-up of Dana's hands holding a thick envelope of banknotes beside the fender of a new SUV",
+          "cast": [
+            "dana"
+          ],
+          "camera": "push-in-left"
+        },
+        {
+          "at": 3,
+          "word": "door",
+          "type": "scene",
+          "hook": true,
+          "scene": "Wide shot of a modern car dealership building at dusk with glowing showroom windows and a long service garage with open bay doors",
+          "camera": "pull-out"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "section": "The assumption",
+      "narration": "It's year-end sale week. Dana figures the profit hides in the price. Haggle hard and you win, right? At least, that's how it feels.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Wide shot of a busy car lot in late December, balloons and bows on new SUVs, Dana looking around at them",
+          "cast": [
+            "dana"
+          ],
+          "camera": "pan-left"
+        },
+        {
+          "at": 1,
+          "word": "Dana",
+          "type": "scene",
+          "scene": "Close-up of Dana squinting suspiciously at the blank window sticker of an SUV, one hand on chin, other hand in pocket",
+          "cast": [
+            "dana"
+          ],
+          "camera": "push-in"
+        },
+        {
+          "at": 2,
+          "word": "Haggle",
+          "type": "scene",
+          "scene": "Medium shot across a desk, Dana and Sam leaning toward each other like arm wrestlers, both with determined friendly faces",
+          "cast": [
+            "dana",
+            "sam"
+          ],
+          "camera": "push-in-left"
+        },
+        {
+          "at": 3,
+          "word": "feels",
+          "type": "scene",
+          "scene": "Medium shot of Dana flexing one arm proudly beside an SUV, confident grin",
+          "cast": [
+            "dana"
+          ],
+          "camera": "rise"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "section": "The assumption",
+      "narration": "Here's the catch. Last summer, its finance desk earned more per car than the new car. The deal has more than one part.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Wide shot of a showroom hallway with three closed doors in a row, the narrator opening one with one hand, curious face",
+          "char": true,
+          "camera": "push-in"
+        },
+        {
+          "at": 1,
+          "word": "desk",
+          "type": "scene",
+          "scene": "Close-up of a small quiet office with a desk, a pen and a neat stack of contracts glowing under a warm lamp",
+          "camera": "push-in"
+        },
+        {
+          "at": 1,
+          "word": "more",
+          "type": "scene",
+          "scene": "Medium shot of an office desk piled high with cash, towering over a small toy car beside it",
+          "camera": "rise"
+        },
+        {
+          "at": 2,
+          "word": "part",
+          "type": "scene",
+          "scene": "Top-down view of a few large jigsaw puzzle pieces on a table around a toy car",
+          "camera": "pull-out"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "section": "The car",
+      "narration": "Door number one: the car itself. In November, the average new vehicle in America sold for about fifty-one thousand dollars, says Kelley Blue Book. So Dana's forty-five thousand dollar SUV is actually below average. Guess how many dollars the dealer keeps.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Medium shot of Dana and Sam walking around a new SUV in the showroom, Sam gesturing at it with one open hand",
+          "cast": [
+            "dana",
+            "sam"
+          ],
+          "camera": "pan-left"
+        },
+        {
+          "at": 1,
+          "word": "November",
+          "type": "scene",
+          "scene": "Wide shot of a huge lot filled with new pickups, sedans and SUVs under a crisp autumn sky",
+          "camera": "pull-out"
+        },
+        {
+          "at": 1,
+          "word": "fifty-one",
+          "type": "scene",
+          "scene": "Medium shot of a large pickup and an SUV side by side, each with a big stack of banknotes on its hood",
+          "camera": "pan-right"
+        },
+        {
+          "at": 2,
+          "word": "Dana's",
+          "type": "scene",
+          "scene": "Medium shot of Dana patting the roof of a mid-size SUV with one hand, pleased and a little proud",
+          "cast": [
+            "dana"
+          ],
+          "camera": "push-in"
+        },
+        {
+          "at": 3,
+          "word": "Guess",
+          "type": "scene",
+          "scene": "Close-up of the narrator tapping their chin with one finger, playful challenging look at the viewer",
+          "char": true,
+          "camera": "push-in"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "section": "The car",
+      "narration": "Open AutoNation's filing for July through September of twenty twenty-six. On new cars, it took in about three point three billion dollars. After paying for the cars themselves, it had about one hundred thirty-nine million left. Billions in, and that's all? Most of it simply passes through to pay for the vehicles.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Over-the-shoulder shot of the narrator reading a thick company report with both hands at a desk, a plain bar chart on its page",
+          "char": true,
+          "camera": "push-in-left"
+        },
+        {
+          "at": 1,
+          "word": "cars",
+          "type": "scene",
+          "scene": "Wide shot of car carrier trucks unloading rows of new vehicles behind a dealership, a huge pile of cash beside them",
+          "camera": "pan-right"
+        },
+        {
+          "at": 1,
+          "word": "three",
+          "type": "scene",
+          "scene": "Medium shot of an enormous mountain of banknotes filling a showroom floor between new cars",
+          "camera": "rise"
+        },
+        {
+          "at": 2,
+          "word": "After",
+          "type": "scene",
+          "scene": "Top-down view of a giant mountain of banknotes mostly sliding toward a car factory, leaving a small pile on a dealer's desk",
+          "camera": "pull-out"
+        },
+        {
+          "at": 3,
+          "word": "Billions",
+          "type": "scene",
+          "scene": "Close-up of the narrator staring at a very small stack of banknotes, eyebrows raised",
+          "char": true,
+          "camera": "push-in"
+        },
+        {
+          "at": 4,
+          "word": "passes",
+          "type": "scene",
+          "scene": "Wide shot of a conveyor belt carrying bundles of cash through a dealership and out toward a car factory",
+          "camera": "pan-right"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "section": "The car",
+      "narration": "That leftover is called gross profit, the price minus what the dealer paid. Last summer, AutoNation averaged about twenty-two hundred dollars of it per new car. Say Dana's SUV earns exactly that. And that's before the salesperson, the lights or the rent. So this isn't pure profit. If Dana negotiates the price down, this slice gets thinner.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Close-up of hands cutting a thin slice from a large round cake shaped like a car, one hand holding the plate, the other the knife",
+          "camera": "push-in"
+        },
+        {
+          "at": 1,
+          "word": "twenty-two",
+          "type": "number",
+          "tally": true,
+          "label": "Gross profit, Q3 2026 avgs",
+          "value": 2176,
+          "prefix": "$"
+        },
+        {
+          "at": 2,
+          "word": "Dana's",
+          "type": "scene",
+          "scene": "Medium shot of Dana beside the new SUV, a small stack of cash resting on its hood, Dana looking surprised",
+          "cast": [
+            "dana"
+          ],
+          "camera": "push-in-left"
+        },
+        {
+          "at": 3,
+          "word": "salesperson",
+          "type": "scene",
+          "scene": "Wide shot of a brightly lit showroom at night, Sam at a desk, big lamps overhead and many polished cars around",
+          "cast": [
+            "sam"
+          ],
+          "camera": "pull-out"
+        },
+        {
+          "at": 4,
+          "word": "pure",
+          "type": "scene",
+          "scene": "Close-up of a small stack of cash on a desk with several blank bills and receipts sliding on top of it",
+          "camera": "pan-left"
+        },
+        {
+          "at": 5,
+          "word": "negotiates",
+          "type": "scene",
+          "scene": "Close-up of Dana and Sam at a desk as a small slice of car-shaped cake on a plate is trimmed even thinner",
+          "cast": [
+            "dana",
+            "sam"
+          ],
+          "camera": "push-in"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "section": "The finance office",
+      "narration": "So Dana shakes hands with Sam, feeling like a champion. Game over, right? Not quite. Sam walks Dana down the hall to meet Lou, the finance manager. Lou has coffee, a warm smile and a very comfortable chair. Welcome to door number two. The price is settled, so it's easy to relax. But the paperwork is still ahead.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Medium shot of Dana and Sam shaking hands beside the SUV, Dana grinning triumphantly",
+          "cast": [
+            "dana",
+            "sam"
+          ],
+          "camera": "push-in"
+        },
+        {
+          "at": 1,
+          "word": "Game",
+          "type": "scene",
+          "scene": "Medium shot of Dana raising both arms in victory on the showroom floor beside the SUV",
+          "cast": [
+            "dana"
+          ],
+          "camera": "rise"
+        },
+        {
+          "at": 2,
+          "word": "quite",
+          "type": "scene",
+          "scene": "Close-up of the narrator wagging one finger with a sly smile in the showroom",
+          "char": true,
+          "camera": "push-in"
+        },
+        {
+          "at": 3,
+          "word": "Sam",
+          "type": "scene",
+          "scene": "Wide shot of Sam leading Dana down a quiet dealership hallway toward a small office with a warm light",
+          "cast": [
+            "sam",
+            "dana"
+          ],
+          "camera": "pan-right"
+        },
+        {
+          "at": 4,
+          "word": "Lou",
+          "type": "scene",
+          "scene": "Medium shot of Lou smiling behind a tidy desk, offering a cup of coffee with both hands, a plush empty chair opposite",
+          "cast": [
+            "lou"
+          ],
+          "camera": "push-in"
+        },
+        {
+          "at": 5,
+          "word": "two",
+          "type": "scene",
+          "scene": "Wide shot of an open office door in a dealership hallway with warm light spilling out",
+          "camera": "push-in"
+        },
+        {
+          "at": 6,
+          "word": "relax",
+          "type": "scene",
+          "scene": "Medium shot of Dana sinking back into a comfortable office chair with a cup of coffee, eyes closed and content",
+          "cast": [
+            "dana"
+          ],
+          "camera": "pull-out"
+        },
+        {
+          "at": 7,
+          "word": "paperwork",
+          "type": "scene",
+          "scene": "Close-up of a tall neat stack of blank forms and a pen waiting on a desk, Dana settling into the chair",
+          "cast": [
+            "dana"
+          ],
+          "camera": "push-in-left"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "section": "The finance office",
+      "narration": "Lou arranges the loan and offers protection plans. Last summer, that desk averaged about twenty-seven hundred dollars of gross profit per car at AutoNation. Remember the catch? That's more than the new SUV made. Cash buyers are in that average, too. Dana's total is now about forty-nine hundred dollars. These are averages, so one person's deal can land well above or below them.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Over-the-shoulder shot from behind Dana as Lou slides a contract across the desk with one hand, a small shield icon on a brochure",
+          "cast": [
+            "lou",
+            "dana"
+          ],
+          "camera": "push-in-left"
+        },
+        {
+          "at": 1,
+          "word": "twenty-seven",
+          "type": "number",
+          "value": 2698,
+          "from": 0,
+          "prefix": "$",
+          "suffix": "",
+          "unit": "",
+          "label": "finance gross profit per vehicle, Q3 2026"
+        },
+        {
+          "at": 2,
+          "word": "Remember",
+          "type": "scene",
+          "scene": "Close-up of a modest office desk with a calculator, a pen and a surprisingly tall stack of cash",
+          "camera": "push-in"
+        },
+        {
+          "at": 3,
+          "word": "more",
+          "type": "scene",
+          "scene": "Medium shot of the narrator holding a balance scale, the side with a paper folder dropping lower than the side with a toy car, shocked face",
+          "char": true,
+          "camera": "rise"
+        },
+        {
+          "at": 4,
+          "word": "Cash",
+          "type": "scene",
+          "scene": "Close-up of a buyer's hands placing a stack of banknotes on the finance desk beside a car key",
+          "camera": "pan-right"
+        },
+        {
+          "at": 5,
+          "word": "forty-nine",
+          "type": "number",
+          "tally": true,
+          "label": "Gross profit, Q3 2026 avgs",
+          "value": 4874,
+          "prefix": "$",
+          "react": "shock"
+        },
+        {
+          "at": 6,
+          "word": "averages",
+          "type": "scene",
+          "scene": "Wide shot of several different buyers at separate desks, each with a cash stack of a different height",
+          "camera": "pan-left"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "section": "The finance office",
+      "narration": "How does a desk make that much? Part of it is the loan. The Federal Trade Commission says the rate a dealer offers usually includes money for handling the financing. So a slightly higher rate can follow you for years. It's not on the window sticker. You might see a monthly payment that looks comfortable. But a longer loan can shrink that payment while you pay more interest overall. So look at the rate, the length and the total.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Close-up of the narrator leaning over a small desk, peering at it with a magnifying glass held in one hand",
+          "char": true,
+          "camera": "push-in"
+        },
+        {
+          "at": 1,
+          "word": "loan",
+          "type": "scene",
+          "scene": "Close-up of a loan folder on a desk with a car key and a few coins on top",
+          "camera": "push-in-left"
+        },
+        {
+          "at": 2,
+          "word": "Federal",
+          "type": "scene",
+          "scene": "Medium shot of a bank building and a dealership office side by side, a stream of coins flowing from the bank to the dealer's desk",
+          "camera": "pan-left"
+        },
+        {
+          "at": 3,
+          "word": "slightly",
+          "type": "scene",
+          "scene": "Wide shot of Dana driving along a long road with many plain calendar pages floating behind, each with a small coin",
+          "cast": [
+            "dana"
+          ],
+          "camera": "pull-out"
+        },
+        {
+          "at": 4,
+          "word": "sticker",
+          "type": "scene",
+          "scene": "Close-up of a blank window sticker on an SUV, the narrator pointing at its empty bottom corner",
+          "char": true,
+          "camera": "push-in"
+        },
+        {
+          "at": 5,
+          "word": "payment",
+          "type": "scene",
+          "scene": "Medium shot of Dana relaxing in the office chair, looking at a single small stack of bills on the desk",
+          "cast": [
+            "dana"
+          ],
+          "camera": "pan-right"
+        },
+        {
+          "at": 6,
+          "word": "longer",
+          "type": "scene",
+          "scene": "Top-down view of a long winding row of many small coin stacks stretching across a wide table",
+          "camera": "pull-out"
+        },
+        {
+          "at": 7,
+          "word": "total",
+          "type": "scene",
+          "scene": "Close-up of the narrator holding up three fingers beside a calculator, attentive face",
+          "char": true,
+          "camera": "push-in"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "section": "The finance office",
+      "narration": "The other part is add-ons, like service contracts and other protection plans. Last summer, AutoNation sold about two of these products with each new car. Do you have to take them? No, they're optional, and they add to what you pay. The government's consumer finance bureau says you can cancel a service contract at any time. Refund terms depend on the contract, so read them first. And if an add-on goes into the loan, you can end up paying interest on it, too.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Top-down view of a desk with small icons on cards: a shield, a tire, a wrench and an umbrella, Lou's hands arranging them",
+          "camera": "push-in"
+        },
+        {
+          "at": 1,
+          "word": "two",
+          "type": "scene",
+          "scene": "Close-up of a new car key on a desk beside a shield card and a wrench card",
+          "camera": "push-in-left"
+        },
+        {
+          "at": 2,
+          "word": "Do",
+          "type": "scene",
+          "scene": "Medium shot of Lou holding two plain brochures, one in each hand, smiling politely at Dana",
+          "cast": [
+            "lou",
+            "dana"
+          ],
+          "camera": "pan-right"
+        },
+        {
+          "at": 3,
+          "word": "optional",
+          "type": "scene",
+          "scene": "Close-up of Dana raising one open palm in a calm polite no, relaxed confident face",
+          "cast": [
+            "dana"
+          ],
+          "camera": "push-in"
+        },
+        {
+          "at": 4,
+          "word": "cancel",
+          "type": "scene",
+          "scene": "Medium shot of the narrator cheerfully snipping a paper contract with scissors, holding the paper in one hand",
+          "char": true,
+          "camera": "rise"
+        },
+        {
+          "at": 5,
+          "word": "Refund",
+          "type": "scene",
+          "scene": "Close-up of Dana carefully reading a contract with a finger tracing the lines",
+          "cast": [
+            "dana"
+          ],
+          "camera": "push-in"
+        },
+        {
+          "at": 6,
+          "word": "interest",
+          "type": "scene",
+          "scene": "Medium shot of a brochure with a shield icon tucked into a loan folder, small coins piling up beside it",
+          "camera": "pan-left"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "section": "The trade-in",
+      "narration": "But Dana isn't finished. There's an old hatchback in the parking lot, and Sam would love to take it. That's door number three, the trade-in. Handing it over feels like getting rid of a problem. But for Sam, that old car isn't a problem. It's something to sell.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Medium shot of Dana leaving the office holding keys, pausing to look out a big window",
+          "cast": [
+            "dana"
+          ],
+          "camera": "pan-left"
+        },
+        {
+          "at": 1,
+          "word": "old",
+          "type": "scene",
+          "scene": "Wide shot of a faded old hatchback with a dented door parked alone among shiny new SUVs, Sam looking at it with interest",
+          "cast": [
+            "sam"
+          ],
+          "camera": "push-in"
+        },
+        {
+          "at": 2,
+          "word": "three",
+          "type": "scene",
+          "scene": "Medium shot of an open garage-style door revealing the old hatchback bathed in warm light",
+          "camera": "push-in"
+        },
+        {
+          "at": 3,
+          "word": "Handing",
+          "type": "scene",
+          "scene": "Close-up of Dana dropping an old car key into Sam's open hand, Dana looking relieved",
+          "cast": [
+            "dana",
+            "sam"
+          ],
+          "camera": "push-in-left"
+        },
+        {
+          "at": 4,
+          "word": "problem",
+          "type": "scene",
+          "scene": "Close-up of Sam's face lighting up with a knowing smile while holding the old car key",
+          "cast": [
+            "sam"
+          ],
+          "camera": "push-in"
+        },
+        {
+          "at": 5,
+          "word": "sell",
+          "type": "scene",
+          "scene": "Medium shot of Sam smiling and studying the old hatchback, one hand on its roof",
+          "cast": [
+            "sam"
+          ],
+          "camera": "pan-right"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "section": "The trade-in",
+      "narration": "For the dealer, it's fresh inventory. In twenty twenty-five, AutoNation got over ninety percent of its used cars from trade-ins and other direct sources. Last summer, each used car it retailed averaged about fifteen hundred dollars of gross profit. Not every trade-in gets resold on the lot. If Dana's does, the running total is about sixty-four hundred.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Medium shot of a worker washing and polishing the old hatchback in a detailing bay until it shines, soap foam flying",
+          "camera": "pan-right"
+        },
+        {
+          "at": 1,
+          "word": "AutoNation",
+          "type": "scene",
+          "scene": "Wide shot of a used car lot filling up as cars roll in from a driveway, a service lane and a dealership entrance",
+          "camera": "pull-out"
+        },
+        {
+          "at": 1,
+          "word": "ninety",
+          "type": "scene",
+          "scene": "Top-down view of a used car lot packed with cars, nearly all arriving from customers' driveways",
+          "camera": "rise"
+        },
+        {
+          "at": 2,
+          "word": "used",
+          "type": "scene",
+          "scene": "Medium shot of a young couple's silhouettes admiring the freshly shined hatchback on the used lot, a blank price tag on the mirror",
+          "camera": "push-in"
+        },
+        {
+          "at": 2,
+          "word": "fifteen",
+          "type": "scene",
+          "scene": "Close-up of a modest stack of banknotes resting on the polished hood of the old hatchback",
+          "camera": "push-in-left"
+        },
+        {
+          "at": 3,
+          "word": "Not",
+          "type": "scene",
+          "scene": "Wide shot of a car transporter carrying a few older cars away from the dealership lot",
+          "camera": "pan-left"
+        },
+        {
+          "at": 4,
+          "word": "sixty-four",
+          "type": "number",
+          "tally": true,
+          "label": "Gross profit, Q3 2026 avgs",
+          "value": 6398,
+          "prefix": "$",
+          "react": "eyebrow"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "section": "The engine",
+      "narration": "And here's the twist. Dana hasn't even had a single oil change. Walk past the shiny showroom to the back of the building: lifts, mechanics, parts shelves. This quiet corner is the engine of the whole business. Brakes, batteries and crash repairs all happen back here.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Medium shot of Dana driving the new SUV off the lot, waving happily from the open window",
+          "cast": [
+            "dana"
+          ],
+          "camera": "pan-left"
+        },
+        {
+          "at": 1,
+          "word": "oil",
+          "type": "scene",
+          "scene": "Close-up of an unopened can of motor oil on a clean shelf beside a new car key",
+          "camera": "push-in"
+        },
+        {
+          "at": 2,
+          "word": "Walk",
+          "type": "scene",
+          "scene": "Over-the-shoulder shot of the narrator pushing open a swinging door from a bright showroom into a busy repair garage",
+          "char": true,
+          "camera": "push-in"
+        },
+        {
+          "at": 2,
+          "word": "lifts",
+          "type": "scene",
+          "scene": "Wide shot of a large dealership service garage with cars raised on lifts, mechanics working and tall shelves of parts",
+          "camera": "pan-right"
+        },
+        {
+          "at": 3,
+          "word": "quiet",
+          "type": "scene",
+          "scene": "Low close-up of a mechanic's gloved hands tightening a bolt under a car with a wrench, warm work light",
+          "camera": "rise"
+        },
+        {
+          "at": 4,
+          "word": "Brakes",
+          "type": "scene",
+          "scene": "Medium shot of mechanics changing a brake disc and lifting a car battery beside a car with a crumpled fender",
+          "camera": "pan-left"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "section": "The money map",
+      "narration": "Here's the company's money map for July through September. New cars brought in nearly half of all sales. So they made most of the profit? Not even close. They produced less than twelve percent of gross profit. Finance and insurance made almost twenty-nine percent. Repairs, parts and body work produced about fifty-one percent.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Top-down view of a simple tabletop model town: a dealership building with four paths of coins flowing from a showroom, used lot, office and garage",
+          "camera": "pull-out"
+        },
+        {
+          "at": 1,
+          "word": "nearly",
+          "type": "scene",
+          "scene": "Medium shot of a very wide river of banknotes pouring into the front showroom door among new cars",
+          "camera": "push-in"
+        },
+        {
+          "at": 2,
+          "word": "profit",
+          "type": "scene",
+          "scene": "Medium shot of Dana scratching their head beside a new car, curious face",
+          "cast": [
+            "dana"
+          ],
+          "camera": "pan-left"
+        },
+        {
+          "at": 3,
+          "word": "close",
+          "type": "scene",
+          "scene": "Close-up of the narrator wagging one finger with a knowing look beside a new car",
+          "char": true,
+          "camera": "push-in"
+        },
+        {
+          "at": 4,
+          "word": "twelve",
+          "type": "scene",
+          "scene": "Close-up of the narrator holding a tiny coin pouch with both hands, unimpressed face, new cars behind",
+          "char": true,
+          "camera": "push-in-left"
+        },
+        {
+          "at": 5,
+          "word": "twenty-nine",
+          "type": "scene",
+          "scene": "Medium shot of a finance office desk with a fat coin pouch beside a folder",
+          "camera": "pan-right"
+        },
+        {
+          "at": 6,
+          "word": "fifty-one",
+          "type": "bars",
+          "title": "Gross profit share, Q3 2026",
+          "prefix": "",
+          "suffix": "%",
+          "items": [
+            {
+              "label": "New cars",
+              "value": 11.5
+            },
+            {
+              "label": "Used cars",
+              "value": 8.6
+            },
+            {
+              "label": "Finance, insurance",
+              "value": 28.9
+            },
+            {
+              "label": "Service, parts",
+              "value": 51.1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "section": "The money map",
+      "narration": "Why is the garage so powerful? On every dollar of service and parts, AutoNation kept almost forty-eight cents as gross profit. On a new car? About four. That's more than eleven times as much. Cars get old, things break, and people come back. A new car is bought once, but it needs care for as long as somebody drives it.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Medium shot of the narrator standing in the garage, arms spread wide toward the busy lifts, amazed face",
+          "char": true,
+          "camera": "pull-out"
+        },
+        {
+          "at": 1,
+          "word": "forty-eight",
+          "type": "number",
+          "value": 47.8,
+          "from": 0,
+          "prefix": "",
+          "suffix": "%",
+          "unit": "",
+          "label": "service, parts margin, Q3 2026",
+          "react": "nod"
+        },
+        {
+          "at": 2,
+          "word": "new",
+          "type": "scene",
+          "scene": "Close-up of a service counter where a dollar bill is split nearly in half, one half sliding into a cash drawer",
+          "camera": "push-in"
+        },
+        {
+          "at": 3,
+          "word": "four",
+          "type": "scene",
+          "scene": "Close-up of four small coins lined up on the hood of a new car",
+          "camera": "push-in-left"
+        },
+        {
+          "at": 4,
+          "word": "eleven",
+          "type": "scene",
+          "scene": "Medium shot of a tall coin stack by a wrench towering over a tiny coin stack by a toy car",
+          "camera": "rise"
+        },
+        {
+          "at": 5,
+          "word": "old",
+          "type": "scene",
+          "scene": "Wide shot of a line of older cars waiting at the service lane entrance on a rainy morning",
+          "camera": "pan-left"
+        },
+        {
+          "at": 6,
+          "word": "once",
+          "type": "scene",
+          "scene": "Medium shot of the same SUV shown in a garage, a little dusty and worn, a mechanic checking a tire",
+          "camera": "push-in"
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "section": "The money map",
+      "narration": "So the new car works like an invitation. It brings Dana through the door once. The loan and the plans can earn money right away. The old hatchback can earn when it's resold. And the service bay? It can keep earning for years. Of course, Dana can take the SUV to any shop. The dealer is hoping it comes back here.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Close-up of a shiny car key resting on an open blank invitation card with a red ribbon",
+          "camera": "push-in"
+        },
+        {
+          "at": 1,
+          "word": "door",
+          "type": "scene",
+          "scene": "Wide shot of Dana stepping through the glass doors of the showroom toward a gleaming SUV",
+          "cast": [
+            "dana"
+          ],
+          "camera": "push-in"
+        },
+        {
+          "at": 2,
+          "word": "loan",
+          "type": "scene",
+          "scene": "Medium shot of Lou and Sam at a desk with a folder, a shield brochure and an old car key between them",
+          "cast": [
+            "lou",
+            "sam"
+          ],
+          "camera": "pan-right"
+        },
+        {
+          "at": 3,
+          "word": "hatchback",
+          "type": "scene",
+          "scene": "Medium shot of the polished old hatchback driving off the used lot with a happy new owner at the wheel",
+          "camera": "pull-out"
+        },
+        {
+          "at": 4,
+          "word": "service",
+          "type": "scene",
+          "scene": "Medium shot of Dana, a little more tired, handing the SUV key to a mechanic at the service lane, seasons changing outside",
+          "cast": [
+            "dana"
+          ],
+          "camera": "pan-left"
+        },
+        {
+          "at": 5,
+          "word": "years",
+          "type": "scene",
+          "scene": "Wide shot of the service garage with blank calendar pages drifting past the busy lifts",
+          "camera": "pull-out"
+        },
+        {
+          "at": 6,
+          "word": "shop",
+          "type": "scene",
+          "scene": "Wide shot of Dana in the SUV pausing at a street corner between a small independent garage and the dealership",
+          "cast": [
+            "dana"
+          ],
+          "camera": "pan-right"
+        },
+        {
+          "at": 7,
+          "word": "hoping",
+          "type": "scene",
+          "scene": "Medium shot of Sam standing at the open service bay door, waving warmly in welcome",
+          "cast": [
+            "sam"
+          ],
+          "camera": "push-in"
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "section": "The catch",
+      "narration": "But dealers have a catch of their own. About seventy cents of each gross profit dollar went to selling and running costs, like pay, ads and buildings. After everything, AutoNation's net income that quarter was just over two cents per sales dollar. So no, they aren't swimming in gold. Showrooms, technicians and inventory all cost money.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Wide shot of a dealership at night with staff, bright lights and a tow truck",
+          "camera": "pull-out"
+        },
+        {
+          "at": 1,
+          "word": "seventy",
+          "type": "scene",
+          "scene": "Close-up of a stack of coins on a desk with most of it being pushed away toward a pile of bills and receipts",
+          "camera": "push-in"
+        },
+        {
+          "at": 1,
+          "word": "pay",
+          "type": "scene",
+          "scene": "Medium shot of stacks of bills flying from a dealer's desk to workers, a billboard and a building",
+          "camera": "pan-right"
+        },
+        {
+          "at": 2,
+          "word": "two",
+          "type": "number",
+          "value": 2.3,
+          "from": 0,
+          "prefix": "",
+          "suffix": "%",
+          "unit": "",
+          "label": "net income per sales $, Q3 2026"
+        },
+        {
+          "at": 3,
+          "word": "gold",
+          "type": "scene",
+          "scene": "Medium shot of the narrator in swim goggles standing in a very shallow kiddie pool with only a few coins, deadpan face",
+          "char": true,
+          "camera": "push-in"
+        },
+        {
+          "at": 4,
+          "word": "Showrooms",
+          "type": "scene",
+          "scene": "Wide shot of a brightly lit showroom, technicians in the background and long rows of parked inventory outside",
+          "camera": "pan-left"
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "section": "The payoff",
+      "narration": "So, where's the money in Dana's deal? Using last summer's company averages, the gross profit adds up to about sixty-four hundred dollars. That counts reselling the old hatchback, but no service visits. The new SUV, the thing Dana haggled over, is only about a third. The rest comes through the other doors. And that's gross profit, not money the dealer takes home.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Medium shot of Dana at a kitchen table looking thoughtfully at the car key and a folder of papers",
+          "cast": [
+            "dana"
+          ],
+          "camera": "push-in"
+        },
+        {
+          "at": 1,
+          "word": "sixty-four",
+          "type": "scene",
+          "scene": "Close-up of a large combined stack of banknotes on the kitchen table beside the new car key",
+          "camera": "rise"
+        },
+        {
+          "at": 2,
+          "word": "counts",
+          "type": "scene",
+          "scene": "Top-down view of three piles of cash on a table beside a toy SUV, a folder and an old car key",
+          "camera": "rise"
+        },
+        {
+          "at": 3,
+          "word": "third",
+          "type": "scene",
+          "scene": "Close-up of a round pie on the table with one of three equal slices pulled out beside a toy SUV",
+          "camera": "push-in-left"
+        },
+        {
+          "at": 4,
+          "word": "rest",
+          "type": "scene",
+          "scene": "Wide shot of three open doors in a dealership hallway with warm light and coins spilling out of each",
+          "camera": "pull-out"
+        },
+        {
+          "at": 5,
+          "word": "home",
+          "type": "scene",
+          "scene": "Medium shot of a dealer's desk where bills and receipts crowd around a pile of cash",
+          "camera": "pan-right"
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "section": "Your move",
+      "narration": "So what can you do? Your numbers will differ, but the Federal Trade Commission has tips for keeping these deals separate. A loan preapproval gives you a rate to compare. The agency also suggests settling the car's price before talking trade-in. Treat the price, the loan and the trade-in as their own decisions. Then a great number in one place can't quietly hide a weak one somewhere else.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Medium shot of the narrator facing the viewer on the dealership lot, one hand raised in a friendly explaining gesture",
+          "char": true,
+          "camera": "push-in"
+        },
+        {
+          "at": 1,
+          "word": "separate",
+          "type": "scene",
+          "scene": "Top-down view of three separate neat folders on a table, with a car icon, a coin icon and a key icon",
+          "camera": "pan-right"
+        },
+        {
+          "at": 2,
+          "word": "preapproval",
+          "type": "scene",
+          "scene": "Medium shot of Dana shaking hands with a teller at a bank branch counter, holding a folder under one arm",
+          "cast": [
+            "dana"
+          ],
+          "camera": "push-in-left"
+        },
+        {
+          "at": 3,
+          "word": "price",
+          "type": "scene",
+          "scene": "Medium shot of Dana and Sam agreeing at a desk beside a toy SUV, the old car key kept in Dana's closed fist",
+          "cast": [
+            "dana",
+            "sam"
+          ],
+          "camera": "push-in"
+        },
+        {
+          "at": 4,
+          "word": "decisions",
+          "type": "scene",
+          "scene": "Close-up of Dana laying three folders side by side and tapping the first one",
+          "cast": [
+            "dana"
+          ],
+          "camera": "push-in"
+        },
+        {
+          "at": 5,
+          "word": "hide",
+          "type": "scene",
+          "scene": "Medium shot of the narrator lifting a shiny folder to reveal a second folder hidden underneath, raised eyebrow",
+          "char": true,
+          "camera": "rise"
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "section": "Your move",
+      "narration": "And the agency says it's okay to ask the price of add-ons. It's fine to say no. Ask for the total cost in writing before you sign, and take your time reading it. The car was the famous product, but the garage was the quiet one paying the bills. I'm Margo, and if you like following the money, subscribe.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Medium shot of Dana sitting upright across from Lou, pointing at one brochure with one finger, confident face",
+          "cast": [
+            "dana",
+            "lou"
+          ],
+          "camera": "push-in"
+        },
+        {
+          "at": 1,
+          "word": "fine",
+          "type": "scene",
+          "scene": "Close-up of Dana smiling and gently pushing a brochure back across the desk with one hand",
+          "cast": [
+            "dana"
+          ],
+          "camera": "push-in-left"
+        },
+        {
+          "at": 2,
+          "word": "total",
+          "type": "scene",
+          "scene": "Over-the-shoulder shot of Dana calmly reading a printed sheet of paper at the desk, pen resting unused",
+          "cast": [
+            "dana"
+          ],
+          "camera": "push-in"
+        },
+        {
+          "at": 3,
+          "word": "famous",
+          "type": "scene",
+          "scene": "Wide shot of the dealership at sunset, a spotlit SUV in front and the busy glowing service garage behind",
+          "camera": "pull-out"
+        },
+        {
+          "at": 4,
+          "word": "Margo",
+          "type": "scene",
+          "scene": "Medium shot of the narrator waving goodbye with one hand beside the open garage door, warm smile",
+          "char": true,
+          "camera": "push-in"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "AutoNation, Inc. Form 10-Q for the quarter ended September 30, 2026 (SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/0000350698/000162828026068579/an-20260930.htm",
+      "used_for": "Revenue and gross profit by business line, SG&A, net income; margins and shares calculated from these figures"
+    },
+    {
+      "title": "AutoNation Q3 2026 Earnings Call Transcript (The Motley Fool)",
+      "url": "https://www.fool.com/earnings/call-transcripts/2026/10/30/autonation-an-q3-2026-earnings-call-transcript/",
+      "used_for": "Gross profit per new vehicle ($2,176), per used vehicle ($1,524) and finance per vehicle ($2,698), after-sales margin 47.8%, products per new vehicle"
+    },
+    {
+      "title": "Kelley Blue Book November 2026 new-vehicle transaction price report (Cox Automotive)",
+      "url": "https://www.coxautoinc.com/insights/nov-2026-atp-report/",
+      "used_for": "Average new vehicle transaction price of $51,091 in November 2026"
+    },
+    {
+      "title": "FTC: Financing or Leasing a Car",
+      "url": "https://consumer.ftc.gov/articles/financing-or-leasing-car",
+      "used_for": "Dealer compensation in the APR, preapproval, loan length and total cost, optional add-ons, trade-in timing"
+    },
+    {
+      "title": "CFPB: What is an extended warranty or vehicle service contract?",
+      "url": "https://www.consumerfinance.gov/ask-cfpb/what-is-an-extended-warranty-or-vehicle-service-contract-en-729/",
+      "used_for": "Right to cancel a service contract at any time"
+    },
+    {
+      "title": "WardsAuto: AutoNation wants cheaper used cars, but not too cheap",
+      "url": "https://www.wardsauto.com/news/autonation-wants-cheaper-used-cars-but-not-too-cheap/812384/",
+      "used_for": "More than 90% of used inventory self-sourced in 2025, including trade-ins"
+    }
+  ],
+  "shorts": [
+    {
+      "scene_ids": [
+        6,
+        7,
+        8
+      ],
+      "hook_narration": "At one giant dealer, the finance desk out-earned the new car.",
+      "hook_text": "THE DESK BEATS THE CAR",
+      "hook_audio": {
+        "wav": "short_hook_1.wav",
+        "duration": 4.238,
+        "sentences": [
+          {
+            "text": "At one giant dealer, the finance desk out-earned the new car.",
+            "start": 0.0,
+            "end": 3.638
+          }
+        ]
+      }
+    },
+    {
+      "scene_ids": [
+        13,
+        14,
+        15
+      ],
+      "hook_narration": "Last summer, half of this dealer's gross profit came from the back.",
+      "hook_text": "THE REAL ENGINE IS HIDDEN",
+      "hook_audio": {
+        "wav": "short_hook_2.wav",
+        "duration": 4.641,
+        "sentences": [
+          {
+            "text": "Last summer, half of this dealer's gross profit came from the back.",
+            "start": 0.0,
+            "end": 4.041
+          }
+        ]
+      }
+    }
+  ],
+  "thumbnail_idea": {
+    "lines": [
+      {
+        "text": "NOT THE CAR",
+        "style": "plain"
+      },
+      {
+        "text": "THAT PAYS",
+        "style": "box_red"
+      }
+    ],
+    "scene": "The narrator looks shocked with wide eyes and open mouth, pointing with one hand at a busy dealership repair garage, a shiny new SUV with a red bow big in the lower left",
+    "text": "NOT THE CAR THAT PAYS",
+    "highlight": "PAYS",
+    "doodle": "car"
+  }
+}

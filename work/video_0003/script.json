@@ -1,0 +1,1347 @@
+{
+  "working_title": "How Planet Fitness Makes Money When You Skip the Gym",
+  "summary": "Danny joins a Planet Fitness-style gym on January second with big plans. We follow his $229 first-year payment through the company's real money map: club dues, franchise royalties and the equipment sold to franchisees. The video shows how the January rush and members who stop coming fit into the business model.",
+  "open_loop": "Who really gets Danny's money if he stops going, and why does the gym business still work?",
+  "cast": [
+    {
+      "id": "danny",
+      "role": "first-time gym member who joins on January 2",
+      "color": "blue",
+      "hat": false
+    }
+  ],
+  "scenes": [
+    {
+      "id": 1,
+      "section": "The January Promise",
+      "narration": "Planet Fitness reports twenty-one point five million members, and its own filing admits that a portion of them don't regularly use the clubs. That sounds like a business problem, but it is actually a clue. Meet Danny, a regular guy with a New Year's resolution and a brand new membership card. He just joined on January second, for fifteen dollars a month, and he feels completely unstoppable.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "hook": true,
+          "char": false,
+          "scene": "A huge modern gym building at night with glowing windows and a giant crowd of tiny members streaming inside, wide shot.",
+          "camera": "push-in"
+        },
+        {
+          "at": 0,
+          "type": "number",
+          "value": 21.5,
+          "from": 0,
+          "prefix": "",
+          "suffix": "M",
+          "unit": "",
+          "label": "members (Sept 2026)",
+          "word": "million"
+        },
+        {
+          "at": 0,
+          "type": "scene",
+          "hook": true,
+          "char": false,
+          "scene": "A thick annual report lying closed on a desk under a warm lamp, a highlighter beside it, nothing readable, close-up.",
+          "camera": "pan-right",
+          "word": "filing"
+        },
+        {
+          "at": 0,
+          "type": "scene",
+          "hook": true,
+          "char": false,
+          "scene": "Rows of empty treadmills in a dim gym at night, one small light on, quiet and eerie, wide shot.",
+          "camera": "pan-left",
+          "word": "regularly"
+        },
+        {
+          "at": 1,
+          "type": "scene",
+          "scene": "Wide shot of a big-box gym with rows of treadmills and bikes, one side nearly empty, bright morning light, a calm and slightly mysterious mood.",
+          "char": true,
+          "camera": "pull-out"
+        },
+        {
+          "at": 1,
+          "type": "scene",
+          "hook": true,
+          "char": false,
+          "scene": "A detective's magnifying glass hovering over a blank gym membership card on a table, dramatic light, close-up.",
+          "camera": "push-in",
+          "word": "but"
+        },
+        {
+          "at": 2,
+          "type": "scene",
+          "scene": "Medium shot of Danny walking through a gym entrance in a winter coat, smiling and hopeful, snow visible through glass doors behind him.",
+          "char": false,
+          "cast": [
+            {
+              "id": "danny",
+              "name_en": "Danny",
+              "look": "man about 29, short brown hair, gray hoodie under winter coat, jeans, white sneakers"
+            }
+          ],
+          "camera": "push-in"
+        },
+        {
+          "at": 2,
+          "type": "scene",
+          "hook": true,
+          "char": false,
+          "scene": "Fireworks over a snowy city skyline at midnight with a small gym sign glowing below, New Year mood.",
+          "camera": "rise",
+          "word": "resolution"
+        },
+        {
+          "at": 3,
+          "type": "scene",
+          "scene": "Close-up of Danny holding a brand new blank membership card with both hands, grinning, a cozy apartment behind him.",
+          "char": false,
+          "cast": [
+            {
+              "id": "danny",
+              "name_en": "Danny",
+              "look": "man about 29, short brown hair, gray hoodie, jeans, white sneakers"
+            }
+          ],
+          "camera": "push-in-left"
+        },
+        {
+          "at": 3,
+          "type": "scene",
+          "hook": true,
+          "char": false,
+          "scene": "Danny jumping in the air with both fists raised in triumph outside a gym at sunrise, full of energy.",
+          "camera": "push-in-left",
+          "word": "month",
+          "cast": [
+            {
+              "id": "danny",
+              "name_en": "Danny",
+              "look": "man about 29, short brown hair, gray hoodie, jeans, white sneakers"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "section": "The January Promise",
+      "narration": "Danny has a plan, and it is a good one: he is going to the gym four times a week. He has even picked out which days, and he has laid his shoes by the door. Will he actually keep it up? Stick around, because by the end you'll see who really gets his money, and it may not be his gym. To find out, we are going to follow every dollar the way a detective follows footprints.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Medium shot of Danny at his kitchen table holding a coffee mug with both hands, a small stack of dollar bills beside it, pleased expression.",
+          "char": false,
+          "cast": [
+            {
+              "id": "danny",
+              "name_en": "Danny",
+              "look": "man about 29, short brown hair, gray hoodie, jeans, white sneakers"
+            }
+          ],
+          "camera": "push-in"
+        },
+        {
+          "at": 1,
+          "type": "scene",
+          "scene": "A pair of brand new sneakers waiting by an apartment door next to a packed gym bag, morning light, determined mood.",
+          "char": false,
+          "cast": [
+            {
+              "id": "danny",
+              "name_en": "Danny",
+              "look": "man about 29, short brown hair, gray hoodie, jeans, white sneakers"
+            }
+          ],
+          "camera": "pan-right"
+        },
+        {
+          "at": 2,
+          "type": "stamp",
+          "text": "WILL HE?",
+          "sub": "The open question"
+        },
+        {
+          "at": 3,
+          "type": "scene",
+          "scene": "The narrator stands in front of a simple money map drawing of a building with arrows of cash flowing out, looking intrigued and raising one finger.",
+          "char": true,
+          "camera": "pull-out"
+        },
+        {
+          "at": 4,
+          "type": "scene",
+          "scene": "The narrator crouching in a detective pose following a trail of cartoon coin footprints across a floor, magnifying glass in hand.",
+          "char": true,
+          "camera": "pan-right"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "section": "The January Promise",
+      "narration": "First clue: the money doesn't stop at the treadmill. Danny pays one place, but his dollars can end up in several pockets. The money takes a few turns before it settles, and each turn belongs to a different part of the business. Think of it like following a package through a delivery network. Let's start with what Danny actually pays.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Close-up of a treadmill with a big cartoon question mark floating above it, the narrator peeking from behind it with a sly smile.",
+          "char": true,
+          "camera": "push-in"
+        },
+        {
+          "at": 1,
+          "type": "scene",
+          "scene": "A single coin splitting into several small coins that fly into the pockets of different cartoon buildings, playful and clear.",
+          "char": false,
+          "camera": "rise"
+        },
+        {
+          "at": 2,
+          "type": "scene",
+          "scene": "Wide shot of a plain gym building on a suburban street corner with an arrow of coins leaving it toward a distant glass office tower.",
+          "char": false,
+          "camera": "pan-left"
+        },
+        {
+          "at": 3,
+          "type": "scene",
+          "scene": "A cartoon package riding along a conveyor belt that passes through three different small buildings, bright and tidy.",
+          "char": false,
+          "camera": "pan-right"
+        },
+        {
+          "at": 4,
+          "type": "scene",
+          "scene": "Medium shot of Danny at a gym front desk handing over his card with one hand, the other hand in his pocket, the narrator watching beside him.",
+          "char": true,
+          "cast": [
+            {
+              "id": "danny",
+              "name_en": "Danny",
+              "look": "man about 29, short brown hair, gray hoodie, jeans, white sneakers"
+            }
+          ],
+          "camera": "push-in"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "section": "Danny's Bill",
+      "narration": "Here's Danny's first year, in plain math. Fifteen dollars a month times twelve months is one hundred eighty dollars. On top of that sits a forty-nine dollar annual fee, billed once a year, which is easy to forget. Add them up and his first year comes to two hundred twenty-nine dollars. Notice that his real first-year price is more than fifteen dollars times twelve. Keep that number in your pocket, because we are about to follow it around.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Medium shot of the narrator in a bright studio holding a marker with both hands in front of a whiteboard with simple coin drawings, friendly and confident.",
+          "char": true,
+          "camera": "push-in"
+        },
+        {
+          "at": 1,
+          "type": "number",
+          "tally": true,
+          "label": "DANNY HAS PAID",
+          "value": 180,
+          "prefix": "$",
+          "word": "eighty"
+        },
+        {
+          "at": 2,
+          "type": "scene",
+          "scene": "Close-up of a single gold coin dropping from above into a small open envelope on a desk, once-a-year feeling, warm light.",
+          "char": false,
+          "camera": "push-in-left"
+        },
+        {
+          "at": 3,
+          "type": "number",
+          "value": 229,
+          "from": 0,
+          "prefix": "$",
+          "label": "DANNY HAS PAID",
+          "tally": true,
+          "react": "facepalm",
+          "word": "twenty-nine"
+        },
+        {
+          "at": 4,
+          "type": "scene",
+          "scene": "Two coin stacks side by side on a table, a small one and a clearly taller one, close-up.",
+          "char": false,
+          "camera": "pan-left",
+          "word": "price"
+        },
+        {
+          "at": 5,
+          "type": "scene",
+          "scene": "Danny tucking a folded paper into his jacket pocket with a satisfied nod.",
+          "char": true,
+          "cast": [
+            {
+              "id": "danny",
+              "name_en": "Danny",
+              "look": "man about 29, short brown hair, gray hoodie, jeans, white sneakers"
+            }
+          ],
+          "camera": "push-in-left"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "section": "Danny's Bill",
+      "narration": "But first, the quiet part. The company's own annual filing says, quote, a portion of our member base does not regularly use our clubs. The filing treats this as a normal fact of the business, and so should we. Danny's January self has no idea he might end up in that portion. And he is not alone, which brings us to the calendar.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Medium shot of the narrator leaning toward the camera and lowering their voice, a shadowy half-lit gym behind them, conspiratorial mood.",
+          "char": true,
+          "camera": "push-in"
+        },
+        {
+          "at": 1,
+          "type": "scene",
+          "scene": "Close-up of a thick closed annual report on a desk with a yellow highlighter lying on top, nothing readable.",
+          "char": false,
+          "camera": "push-in-left"
+        },
+        {
+          "at": 2,
+          "type": "scene",
+          "scene": "The narrator calmly shrugging with both palms up beside a stack of plain closed folders, relaxed and matter-of-fact.",
+          "char": true,
+          "camera": "pan-right"
+        },
+        {
+          "at": 3,
+          "type": "scene",
+          "scene": "Danny jogging happily in place in his living room in gym clothes, while behind him a faint ghost version of him sits on the sofa.",
+          "char": false,
+          "cast": [
+            {
+              "id": "danny",
+              "name_en": "Danny",
+              "look": "man about 29, short brown hair, gray hoodie, jeans, white sneakers"
+            }
+          ],
+          "camera": "pull-out"
+        },
+        {
+          "at": 4,
+          "type": "scene",
+          "scene": "A crowd of small cartoon people in winter coats walking toward a glowing gym entrance on a snowy January evening.",
+          "char": false,
+          "camera": "rise"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "section": "The January Rush",
+      "narration": "January is when everyone arrives. The filing says member joins are typically higher in January than in other months. So picture thousands of Dannys, all with the same plan and the same fresh resolve. The front desk is busy, the sign-up forms are flying, and the company is happy to see every one of them. For a few weeks, the whole place feels like a success story. That is the moment the whole business model starts to make sense.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Wide shot of a gym front desk crowded with people in a long line holding water bottles, energetic New Year mood.",
+          "char": false,
+          "camera": "pan-right"
+        },
+        {
+          "at": 1,
+          "type": "stamp",
+          "text": "JANUARY",
+          "sub": "Joins run highest this month"
+        },
+        {
+          "at": 2,
+          "type": "scene",
+          "scene": "Top-down view of many identical pairs of new sneakers lined up across a floor like a pattern.",
+          "char": true,
+          "camera": "rise"
+        },
+        {
+          "at": 3,
+          "type": "scene",
+          "scene": "Close-up of a smiling front-desk worker handing a blank membership card to a new member, a line of smiling people behind.",
+          "char": false,
+          "camera": "push-in"
+        },
+        {
+          "at": 4,
+          "type": "scene",
+          "scene": "Wide shot of a bright gym full of cheerful people on every machine, confetti-like sparkles, a celebratory mood.",
+          "char": false,
+          "camera": "pull-out"
+        },
+        {
+          "at": 5,
+          "type": "scene",
+          "scene": "The narrator raising one finger with a light-bulb icon floating above their head in the busy gym.",
+          "char": true,
+          "camera": "push-in-left"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "section": "The January Rush",
+      "narration": "So how crowded could a club get? Let's do the division. At the end of twenty twenty-five, twenty point eight million members were spread across two thousand eight hundred ninety-six clubs. That works out to roughly seven thousand two hundred members per club. That is my math, not a company number, so treat it as a rough picture. Nobody is ever going to see seven thousand people in one building, and that gap is the interesting part.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Wide shot inside a large gym of about twenty thousand square feet, narrator standing among machines looking around with raised eyebrows.",
+          "char": true,
+          "camera": "pan-left"
+        },
+        {
+          "at": 1,
+          "type": "scene",
+          "scene": "Close-up of the narrator holding a calculator with both hands, thoughtful expression.",
+          "char": true,
+          "camera": "push-in"
+        },
+        {
+          "at": 2,
+          "type": "scene",
+          "scene": "A wide map of many gym buildings across a country with tiny person icons floating above each one like clouds.",
+          "char": false,
+          "camera": "rise"
+        },
+        {
+          "at": 3,
+          "type": "number",
+          "value": 7200,
+          "from": 0,
+          "prefix": "",
+          "suffix": "",
+          "unit": "",
+          "label": "members per club (est.)",
+          "react": "shock"
+        },
+        {
+          "at": 4,
+          "type": "scene",
+          "scene": "Medium shot of the narrator shrugging with both palms up and a small apologetic smile.",
+          "char": true,
+          "camera": "push-in-left"
+        },
+        {
+          "at": 5,
+          "type": "scene",
+          "scene": "One gym building with a faint, enormous crowd outline fading out above it while only a handful of people stand inside.",
+          "char": false,
+          "camera": "pull-out"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "section": "The January Rush",
+      "narration": "If they all came at once, you couldn't move. They don't. Nobody publishes exact no-show numbers, so I won't invent one. What the company does say is that it hasn't needed to put time limits on its cardio machines. That's the gap between signing up and showing up. So the gym can sell far more memberships than it could ever seat at once. Empty treadmills are a quiet clue about how the model works.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Humorous wide shot of a tightly packed gym with cartoon people squeezed between treadmills, comedic exaggeration.",
+          "char": true,
+          "camera": "pull-out"
+        },
+        {
+          "at": 1,
+          "type": "scene",
+          "scene": "Same gym now calm, only a few people exercising, rows of empty treadmills in warm afternoon light.",
+          "char": false,
+          "camera": "pan-right"
+        },
+        {
+          "at": 2,
+          "type": "stamp",
+          "text": "NO DATA",
+          "sub": "No official no-show number"
+        },
+        {
+          "at": 3,
+          "type": "scene",
+          "scene": "Close-up of an empty treadmill with a small clock beside it and no queue, quiet mood.",
+          "char": false,
+          "camera": "push-in"
+        },
+        {
+          "at": 4,
+          "type": "scene",
+          "scene": "A wide gap between a busy entrance door on the left and an empty workout floor on the right, a dotted line bridging them.",
+          "char": false,
+          "camera": "pan-left"
+        },
+        {
+          "at": 5,
+          "type": "scene",
+          "scene": "A gym building with a long scroll of member names flowing out of its roof while only a few chairs sit inside.",
+          "char": false,
+          "camera": "rise"
+        },
+        {
+          "at": 6,
+          "type": "scene",
+          "scene": "Close-up of a row of empty treadmills with a faint spotlight on one, the narrator leaning in, curious.",
+          "char": true,
+          "camera": "push-in-left"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "section": "Where the Dollar Goes",
+      "narration": "So where does Danny's money land? Maybe in a club the company owns itself. Those company-owned clubs brought in five hundred forty-six million dollars in twenty twenty-five. Total revenue that year was about one point three billion dollars. That makes company-owned clubs forty-one percent of it. Keep that in mind, because it is only one of three slices.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Top-down cartoon city map with a single coin dropping between two buildings, one with a blue flag and one with a red flag.",
+          "char": true,
+          "camera": "rise"
+        },
+        {
+          "at": 1,
+          "type": "scene",
+          "scene": "Medium shot of one gym building with a blue flag on its roof and a stream of coins flowing into its door, clean illustration.",
+          "char": false,
+          "camera": "push-in"
+        },
+        {
+          "at": 2,
+          "type": "number",
+          "value": 546,
+          "from": 0,
+          "prefix": "$",
+          "suffix": "M",
+          "unit": "",
+          "label": "company-owned clubs"
+        },
+        {
+          "at": 3,
+          "type": "scene",
+          "scene": "A towering pile of gold coins next to a small blue-flag gym building, showing a very large total in scale, no text.",
+          "char": false,
+          "camera": "pull-out"
+        },
+        {
+          "at": 4,
+          "type": "stamp",
+          "text": "41%",
+          "sub": "of 2025 revenue"
+        },
+        {
+          "at": 5,
+          "type": "scene",
+          "scene": "A round pie with three slices, only the blue slice glowing, the other two softly dimmed, clean simple style.",
+          "char": false,
+          "camera": "push-in-left"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "section": "Where the Dollar Goes",
+      "narration": "The second slice: the money could land in a franchise club, owned by someone else. Most clubs are franchised: two thousand six hundred four of two thousand eight hundred ninety-six. Think of a franchise like renting a famous brand name, with the local owner running the doors and the floor. In return, the company takes a royalty of seven percent of monthly dues and fees. Seven percent is a small slice, but it repeats every month, at every club. Remember, that is a share of what members pay, not a share of what the club earns.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Medium shot of a gym building with a red flag and a friendly local owner in a polo shirt standing in the doorway with arms crossed, proud expression.",
+          "char": false,
+          "camera": "push-in"
+        },
+        {
+          "at": 1,
+          "type": "bars",
+          "title": "Clubs, Dec 2025",
+          "prefix": "",
+          "suffix": "",
+          "items": [
+            {
+              "label": "Franchise",
+              "value": 2604
+            },
+            {
+              "label": "Company",
+              "value": 292
+            }
+          ]
+        },
+        {
+          "at": 2,
+          "type": "scene",
+          "scene": "A proud local owner standing in front of his gym door with both hands on his hips, the narrator nodding beside him.",
+          "char": true,
+          "camera": "pull-out"
+        },
+        {
+          "at": 3,
+          "type": "stamp",
+          "text": "7%",
+          "sub": "royalty rate in the 2025 filing"
+        },
+        {
+          "at": 4,
+          "type": "scene",
+          "scene": "Wide shot of a long row of identical gym buildings with red flags stretching along a highway at sunset.",
+          "char": true,
+          "camera": "pan-left"
+        },
+        {
+          "at": 5,
+          "type": "scene",
+          "scene": "Close-up of a hand slicing a small piece off a stack of dollar bills and sliding it into a small slot of a distant office building.",
+          "char": false,
+          "camera": "push-in-left"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "section": "Where the Dollar Goes",
+      "narration": "On Danny's two hundred twenty-nine dollars, seven percent is about sixteen dollars, if his club is franchised. That's my calculation from the filing's rate, not a number the company reports. Zoom out, and the franchise segment as a whole brought in four hundred sixty-eight million dollars in twenty twenty-five. That is thirty-five percent of revenue. Small slices like this add up when millions of members pay every month.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Close-up of Danny's two hundred twenty-nine dollars as a small bundle of cash, a small portion peeling off toward a corporate office icon, narrator watching with interest.",
+          "char": true,
+          "cast": [
+            {
+              "id": "danny",
+              "name_en": "Danny",
+              "look": "man about 29, short brown hair, gray hoodie, jeans, white sneakers"
+            }
+          ],
+          "camera": "push-in"
+        },
+        {
+          "at": 1,
+          "type": "scene",
+          "scene": "The narrator at a desk tapping a calculator with one finger, the other hand resting on the desk, focused expression.",
+          "char": true,
+          "camera": "push-in-left"
+        },
+        {
+          "at": 2,
+          "type": "number",
+          "value": 468,
+          "from": 0,
+          "prefix": "$",
+          "suffix": "M",
+          "unit": "",
+          "label": "franchise segment"
+        },
+        {
+          "at": 3,
+          "type": "stamp",
+          "text": "35%",
+          "sub": "of 2025 revenue"
+        },
+        {
+          "at": 4,
+          "type": "scene",
+          "scene": "Wide shot of many thin streams of coins from many gym buildings pouring into one glass office tower, forming a big river.",
+          "char": false,
+          "camera": "pull-out"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "section": "The Quiet Engine",
+      "narration": "And here's the third slice: the company also sells the machines. A single club needs rows of treadmills, bikes and weight racks. Those machines are not cheap, and a club has to fill a whole floor with them. Franchisees have to buy their equipment from the company or its required vendors. And the filing says that equipment gets replaced every five to nine years. So the franchise owner is also a repeat customer of the company. Think of it as the company selling the pickaxes while members come looking for gold.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Medium shot of the narrator whispering with a finger to lips beside a glowing gear icon hidden behind a gym wall, dramatic reveal mood.",
+          "char": true,
+          "camera": "push-in"
+        },
+        {
+          "at": 1,
+          "type": "scene",
+          "scene": "Wide shot of a warehouse stacked with new treadmills, ellipticals and weight racks wrapped in plastic, forklift moving a pallet.",
+          "char": false,
+          "camera": "pan-right"
+        },
+        {
+          "at": 2,
+          "type": "scene",
+          "scene": "Wide shot of an empty gym floor being filled with rows of shiny new machines, workers wheeling them in.",
+          "char": false,
+          "camera": "pull-out"
+        },
+        {
+          "at": 3,
+          "type": "scene",
+          "scene": "A worried gym owner at a desk holding a pen with one hand, a tall stack of closed machine catalogs beside him.",
+          "char": false,
+          "camera": "rise"
+        },
+        {
+          "at": 4,
+          "type": "scene",
+          "scene": "Medium shot of an old worn treadmill being rolled out of a door while a shiny new one rolls in.",
+          "char": false,
+          "camera": "pan-left"
+        },
+        {
+          "at": 5,
+          "type": "scene",
+          "scene": "A gym owner shaking hands with a delivery driver at the door, new machines in boxes behind them.",
+          "char": false,
+          "camera": "push-in-left"
+        },
+        {
+          "at": 6,
+          "type": "scene",
+          "scene": "A cartoon stand selling shiny pickaxes and shovels next to a stream where people in gym clothes pan for gold, playful tone.",
+          "char": true,
+          "camera": "pull-out"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "section": "The Quiet Engine",
+      "narration": "Equipment brought in three hundred ten million dollars in twenty twenty-five. That's about twenty-three percent of the company's revenue, nearly a quarter. Read that again: almost a quarter of the business is selling machines. Every new club and every replacement cycle can add to that number. That is a big business hiding behind the sign on the door. Franchise owners treat the machines as a recurring cost of staying open.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "number",
+          "value": 310,
+          "from": 0,
+          "prefix": "$",
+          "suffix": "M",
+          "unit": "",
+          "label": "equipment revenue",
+          "react": "eyebrow"
+        },
+        {
+          "at": 1,
+          "type": "stamp",
+          "text": "23%",
+          "sub": "of 2025 revenue was equipment"
+        },
+        {
+          "at": 2,
+          "type": "scene",
+          "scene": "The narrator with wide eyes standing next to a giant quarter slice of a pie made of shiny treadmills.",
+          "char": true,
+          "camera": "push-in"
+        },
+        {
+          "at": 3,
+          "type": "scene",
+          "scene": "Wide shot of a shipping dock with trucks loading gym machines at sunrise.",
+          "char": false,
+          "camera": "pull-out"
+        },
+        {
+          "at": 4,
+          "type": "scene",
+          "scene": "A friendly gym storefront door that opens to reveal a giant warehouse behind it, the narrator peeking through the gap.",
+          "char": true,
+          "camera": "push-in-left"
+        },
+        {
+          "at": 5,
+          "type": "scene",
+          "scene": "A gym owner walking along a row of machines checking them with a clipboard held in both hands, calm business mood.",
+          "char": false,
+          "camera": "pan-right"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "section": "The Quiet Engine",
+      "narration": "Now add franchise and equipment together. Almost fifty-nine percent of twenty twenty-five revenue came from those two pieces. Company-owned clubs, where members actually work out, made up the other forty-one percent. Surprised? The money map runs well beyond Danny's treadmill. A lot of this revenue is earned before a member ever steps on a machine. Think about that for a second.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Medium shot of two stacks of coins merging into one tall stack on a table, the narrator watching with arms crossed and a satisfied expression.",
+          "char": true,
+          "camera": "push-in"
+        },
+        {
+          "at": 1,
+          "type": "stamp",
+          "text": "59%",
+          "sub": "franchise plus equipment, 2025",
+          "react": "shock"
+        },
+        {
+          "at": 2,
+          "type": "scene",
+          "scene": "A busy gym floor with members lifting weights and running, a blue flag visible outside the window.",
+          "char": false,
+          "camera": "pan-right"
+        },
+        {
+          "at": 3,
+          "type": "scene",
+          "scene": "The narrator with a surprised eyebrow raise and a small question mark above their head.",
+          "char": true,
+          "camera": "push-in-left"
+        },
+        {
+          "at": 4,
+          "type": "scene",
+          "scene": "Wide money map showing a gym, an office tower and a warehouse, all connected by glowing coin arrows, far bigger than one treadmill.",
+          "char": false,
+          "camera": "rise"
+        },
+        {
+          "at": 5,
+          "type": "scene",
+          "scene": "Brand new machines being unwrapped and installed in an empty club before opening day, ribbon waiting at the door.",
+          "char": false,
+          "camera": "pull-out"
+        },
+        {
+          "at": 6,
+          "type": "scene",
+          "scene": "Close-up of an unused treadmill belt with a tiny dust bunny blowing across it, calm and funny.",
+          "char": false,
+          "camera": "push-in"
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "section": "The Quiet Engine",
+      "narration": "So think like a club owner. A member who stays home costs almost nothing. A member who comes costs electricity, wear and a spot on a machine. Same monthly payment, lighter load. That is why a long member list can feel comfortable to an owner. Danny, of course, is not thinking about any of this. That's logic, not a company statement.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Medium shot of a franchise club owner at a small office desk with a calculator and coffee, thoughtful, gym floor visible behind glass.",
+          "char": false,
+          "camera": "push-in"
+        },
+        {
+          "at": 1,
+          "type": "scene",
+          "scene": "Split view: one side Danny asleep in bed, a small coin floating from his phone to the gym; the other side an empty gym with lights dimmed.",
+          "char": false,
+          "cast": [
+            {
+              "id": "danny",
+              "name_en": "Danny",
+              "look": "man about 29, short brown hair, gray hoodie, jeans, white sneakers"
+            }
+          ],
+          "camera": "pan-right"
+        },
+        {
+          "at": 2,
+          "type": "scene",
+          "scene": "Close-up of a treadmill belt with a worn rubber surface, a small electricity icon, and sweaty towel beside it.",
+          "char": false,
+          "camera": "push-in-left"
+        },
+        {
+          "at": 3,
+          "type": "scene",
+          "scene": "A balance scale with the same coin on both sides but one side lifted high and light, the other weighed with towels and machines.",
+          "char": false,
+          "camera": "pull-out"
+        },
+        {
+          "at": 4,
+          "type": "scene",
+          "scene": "The club owner relaxed in a chair looking at a long scroll of member names, with a calm smile, empty gym behind him.",
+          "char": false,
+          "camera": "pan-left"
+        },
+        {
+          "at": 5,
+          "type": "scene",
+          "scene": "Danny whistling and walking past his gym building with a coffee, completely unaware of the money map above his head.",
+          "char": false,
+          "cast": [
+            {
+              "id": "danny",
+              "name_en": "Danny",
+              "look": "man about 29, short brown hair, gray hoodie, jeans, white sneakers"
+            }
+          ],
+          "camera": "push-in"
+        },
+        {
+          "at": 6,
+          "type": "stamp",
+          "text": "MY LOGIC",
+          "sub": "Not a company statement"
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "section": "Today's Numbers",
+      "narration": "Meanwhile, is this business still growing? As of September thirtieth, twenty twenty-six, the company reported twenty-one point five million members. That's across two thousand nine hundred sixty-two clubs. Third-quarter revenue was three hundred sixty million dollars, up nine percent from a year earlier. Growth in clubs means more royalties and more equipment orders, by the same logic as before. Those are September numbers, so check the company's latest report for anything newer.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Wide establishing shot of a city skyline at dusk with several gym buildings glowing along main streets, narrator on a rooftop looking out.",
+          "char": true,
+          "camera": "pull-out"
+        },
+        {
+          "at": 1,
+          "type": "scene",
+          "scene": "A huge crowd of small cartoon people gathered beneath a giant glowing blank membership card, optimistic mood.",
+          "char": false,
+          "camera": "rise"
+        },
+        {
+          "at": 2,
+          "type": "number",
+          "value": 2962,
+          "from": 0,
+          "prefix": "",
+          "suffix": "",
+          "unit": "",
+          "label": "clubs (Sept 2026)"
+        },
+        {
+          "at": 3,
+          "type": "bars",
+          "title": "Q3 2026 revenue by segment",
+          "prefix": "$",
+          "suffix": "M",
+          "items": [
+            {
+              "label": "Franchise",
+              "value": 130
+            },
+            {
+              "label": "Equipment",
+              "value": 88
+            },
+            {
+              "label": "Company clubs",
+              "value": 143
+            }
+          ]
+        },
+        {
+          "at": 4,
+          "type": "scene",
+          "scene": "A new gym opening with a ribbon-cutting and a delivery truck of machines parked beside it, celebratory mood.",
+          "char": false,
+          "camera": "pan-right"
+        },
+        {
+          "at": 5,
+          "type": "scene",
+          "scene": "The narrator holding a tablet with both hands, its screen showing a simple rising bar icon, smiling helpfully.",
+          "char": true,
+          "camera": "push-in"
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "section": "Danny's Choice",
+      "narration": "Back to Danny. Let's walk through one possible version of his story. It's a made-up example, not data. Week one, he goes four times. Week five, once. By spring, he's part of that portion, and he's still paying fifteen dollars a month. He feels a little guilty each month, but not guilty enough to cancel. Nobody calls him to check in, and nothing about the payment changes. Meanwhile the payment keeps landing like clockwork.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Medium shot of Danny looking at his phone held in one hand, eyes wide, in a tidy bedroom.",
+          "char": false,
+          "cast": [
+            {
+              "id": "danny",
+              "name_en": "Danny",
+              "look": "man about 29, short brown hair, gray hoodie, jeans, white sneakers"
+            }
+          ],
+          "camera": "push-in"
+        },
+        {
+          "at": 1,
+          "type": "scene",
+          "scene": "The narrator turning the page of a big storybook with a storyteller's grin, winter turning to spring behind her.",
+          "char": true,
+          "camera": "pan-right"
+        },
+        {
+          "at": 2,
+          "type": "stamp",
+          "text": "MADE-UP EXAMPLE",
+          "sub": "Not real data"
+        },
+        {
+          "at": 3,
+          "type": "line",
+          "label": "visits per week (example)",
+          "prefix": "",
+          "suffix": "",
+          "points": [
+            4,
+            3,
+            2,
+            1,
+            1
+          ],
+          "labels": [
+            "Wk 1",
+            "Wk 2",
+            "Wk 3",
+            "Wk 5",
+            "Spring"
+          ]
+        },
+        {
+          "at": 4,
+          "type": "scene",
+          "scene": "Danny lifting a single dumbbell with one hand alone in a nearly empty gym.",
+          "char": false,
+          "cast": [
+            {
+              "id": "danny",
+              "name_en": "Danny",
+              "look": "man about 29, short brown hair, gray hoodie, jeans, white sneakers"
+            }
+          ],
+          "camera": "push-in-left"
+        },
+        {
+          "at": 5,
+          "type": "scene",
+          "scene": "Wide shot of Danny on a sofa in spring light, gym bag in the corner gathering dust, small coins floating from his phone to a distant gym building.",
+          "char": false,
+          "cast": [
+            {
+              "id": "danny",
+              "name_en": "Danny",
+              "look": "man about 29, short brown hair, gray hoodie, jeans, white sneakers"
+            }
+          ],
+          "camera": "pull-out"
+        },
+        {
+          "at": 6,
+          "type": "scene",
+          "scene": "Close-up of Danny glancing at his gym bag with a guilty smile, a small thought bubble of a dumbbell.",
+          "char": false,
+          "cast": [
+            {
+              "id": "danny",
+              "name_en": "Danny",
+              "look": "man about 29, short brown hair, gray hoodie, jeans, white sneakers"
+            }
+          ],
+          "camera": "push-in"
+        },
+        {
+          "at": 7,
+          "type": "scene",
+          "scene": "Danny's phone lying quietly face down on a table, afternoon light.",
+          "char": false,
+          "camera": "pan-left"
+        },
+        {
+          "at": 8,
+          "type": "scene",
+          "scene": "Small coins marching steadily from Danny's phone along a dotted line toward a gym building, like a ticking clock.",
+          "char": false,
+          "camera": "pan-right"
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "section": "The Answer",
+      "narration": "So who gets Danny's money? If his club is franchised, it pays the company a royalty. It also buys machines from the company or its required vendors. Danny's no-show doesn't break that chain. The chain keeps moving whether or not he runs a single mile. His club still gets paid, and the company still collects. Follow the dollar and you find a franchise business, not just a gym. So the honest answer is that some stays at the club, and some travels up the chain.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Top-down money map: Danny's coin travels to a gym building, then splits toward a royalty office and an equipment warehouse, narrator tracing it.",
+          "char": true,
+          "camera": "rise"
+        },
+        {
+          "at": 1,
+          "type": "scene",
+          "scene": "Medium shot of a gym building with a thin arrow of coins flowing up toward a corporate office, clean infographic style.",
+          "char": false,
+          "camera": "pan-right"
+        },
+        {
+          "at": 2,
+          "type": "scene",
+          "scene": "Medium shot of an arrow from a gym building to a warehouse full of treadmills and a purchase order in transit.",
+          "char": false,
+          "camera": "pan-left"
+        },
+        {
+          "at": 3,
+          "type": "scene",
+          "scene": "Close-up of Danny glancing at his phone held in one hand with a calm face, the narrator gently shrugging beside him.",
+          "char": true,
+          "cast": [
+            {
+              "id": "danny",
+              "name_en": "Danny",
+              "look": "man about 29, short brown hair, gray hoodie, jeans, white sneakers"
+            }
+          ],
+          "camera": "push-in-left"
+        },
+        {
+          "at": 4,
+          "type": "scene",
+          "scene": "A set of big linked gears turning smoothly, with a tiny gym, an office and a warehouse sitting on the gears.",
+          "char": false,
+          "camera": "push-in"
+        },
+        {
+          "at": 5,
+          "type": "scene",
+          "scene": "A club owner at the front desk smiling as a coin lands in a cash drawer, the gym floor calm behind him.",
+          "char": false,
+          "camera": "pan-right"
+        },
+        {
+          "at": 6,
+          "type": "scene",
+          "scene": "The narrator walking along a row of franchise gym buildings tracing a glowing coin path, a nodding expression.",
+          "char": true,
+          "camera": "pull-out"
+        },
+        {
+          "at": 7,
+          "type": "scene",
+          "scene": "A single coin splitting in two, one half dropping into a gym cash drawer and the other floating up to an office tower.",
+          "char": false,
+          "camera": "rise"
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "section": "Your Move",
+      "narration": "Here's what you can do. Put your annual fee date in your calendar, since it's billed once a year. Then be honest about how often you'll really go. And compare what you pay per visit with other options near you. Fees vary by club and plan, so read your own agreement first. This isn't financial advice. It takes five minutes, and it could save you real money.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Medium shot of the narrator holding a phone with both hands, a small bell icon glowing above it, friendly smile in a bright room.",
+          "char": true,
+          "camera": "push-in"
+        },
+        {
+          "at": 1,
+          "type": "scene",
+          "scene": "Close-up of a desk calendar seen at an angle with one square circled in red, a small bell beside it.",
+          "char": false,
+          "camera": "push-in-left"
+        },
+        {
+          "at": 2,
+          "type": "scene",
+          "scene": "Medium shot of Danny at a table writing tally marks in a notebook with a pen, thoughtful expression.",
+          "char": false,
+          "cast": [
+            {
+              "id": "danny",
+              "name_en": "Danny",
+              "look": "man about 29, short brown hair, gray hoodie, jeans, white sneakers"
+            }
+          ],
+          "camera": "pan-right"
+        },
+        {
+          "at": 3,
+          "type": "list",
+          "title": "Before you join",
+          "items": [
+            "Note the annual fee date",
+            "Be honest about visits",
+            "Compare per-visit prices"
+          ]
+        },
+        {
+          "at": 4,
+          "type": "scene",
+          "scene": "Close-up of a person's finger tracing a line on a printed membership agreement with a pen in hand, no readable words.",
+          "char": false,
+          "camera": "push-in"
+        },
+        {
+          "at": 5,
+          "type": "stamp",
+          "text": "NOT ADVICE",
+          "sub": "Read your own agreement"
+        },
+        {
+          "at": 6,
+          "type": "scene",
+          "scene": "Danny smiling and checking a wristwatch at a tidy desk, a finished checklist with all boxes ticked beside him.",
+          "char": false,
+          "cast": [
+            {
+              "id": "danny",
+              "name_en": "Danny",
+              "look": "man about 29, short brown hair, gray hoodie, jeans, white sneakers"
+            }
+          ],
+          "camera": "pull-out"
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "section": "Your Move",
+      "narration": "Danny's fifteen dollars bought him an open door. Whether he walks through it four times a week or never, that open door is what the gym business is built around. The rest of the money map, the royalties and the machines, flows from there. The next time a gym offers you a low monthly price, ask who is on the other end of each dollar. I'm Margo, and if you like seeing where the money really goes, subscribe. Thanks for following the money with me.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Wide shot of a gym entrance with an open glass door glowing in the morning light and Danny's coat hanging on a peg inside, warm hopeful mood.",
+          "char": false,
+          "cast": [
+            {
+              "id": "danny",
+              "name_en": "Danny",
+              "look": "man about 29, short brown hair, gray hoodie, jeans, white sneakers"
+            }
+          ],
+          "camera": "push-in"
+        },
+        {
+          "at": 1,
+          "type": "scene",
+          "scene": "Close-up of the open door with a faint coin symbol shining in its glass, the narrator smiling knowingly beside it.",
+          "char": true,
+          "camera": "push-in-left"
+        },
+        {
+          "at": 2,
+          "type": "scene",
+          "scene": "Wide money map with glowing arrows flowing from a gym to an office tower and a warehouse, clean and satisfying.",
+          "char": false,
+          "camera": "rise"
+        },
+        {
+          "at": 3,
+          "type": "scene",
+          "scene": "The narrator raising one curious eyebrow while a trail of small coins floats out of a phone held in her hand.",
+          "char": true,
+          "camera": "pan-left"
+        },
+        {
+          "at": 4,
+          "type": "scene",
+          "scene": "Medium shot of the narrator waving at the camera with a warm smile in front of the simple money map, a subscribe-bell icon floating beside.",
+          "char": true,
+          "camera": "pull-out"
+        },
+        {
+          "at": 5,
+          "type": "scene",
+          "scene": "Closing shot of the gym entrance at golden hour with the narrator walking away down the street, content and relaxed.",
+          "char": true,
+          "camera": "pull-out"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Planet Fitness, Inc. Form 10-K for fiscal year 2025",
+      "url": "https://www.sec.gov/Archives/edgar/data/1637207/000163720726000011/plnt-20251231.htm",
+      "used_for": "2025 revenue ($1,324.1M) and segments (franchise $468.0M, company-owned $546.1M, equipment $310.1M); shares of revenue (41%, 35%, 23%, 59% combined) are calculated from these; 20.8M members; 2,896 clubs (2,604 franchise); Classic $15, $49 annual fee; 7% royalty; 20,000 sq ft clubs; equipment replacement every 5-9 years; franchisees buy equipment from the company or required vendors; January joins higher; 'a portion of our member base does not regularly use our clubs'; no cardio time limits. Members-per-club figure (about 7,200) is the narrator's own division, not a company number."
+    },
+    {
+      "title": "Planet Fitness Q3 2026 results press release (Form 8-K), Nov 5, 2026",
+      "url": "https://www.sec.gov/Archives/edgar/data/0001637207/000163720726000047/plntq32026pressreleaseex991.htm",
+      "used_for": "Sept 30, 2026: about 21.5M members, 2,962 clubs; Q3 revenue $360.0M (+9.0%); segment revenue (franchise $129.6M, company-owned $142.7M, equipment $87.6M)"
+    },
+    {
+      "title": "Planet Fitness investor relations: SEC filings and financial reports",
+      "url": "https://investor.planetfitness.com/financials/sec-filings",
+      "used_for": "Where viewers can find the company's latest quarterly and annual reports to check for numbers newer than September 30, 2026; general context on the franchise and equipment business model described in the filings"
+    }
+  ],
+  "shorts": [
+    {
+      "scene_ids": [
+        12,
+        13,
+        14
+      ],
+      "hook_narration": "Almost a quarter of this gym giant's revenue comes from selling machines.",
+      "hook_text": "THE MACHINE BUSINESS",
+      "hook_audio": {
+        "wav": "short_hook_1.wav",
+        "duration": 4.3,
+        "sentences": [
+          {
+            "text": "Almost a quarter of this gym giant's revenue comes from selling machines.",
+            "start": 0.0,
+            "end": 3.7
+          }
+        ]
+      }
+    },
+    {
+      "scene_ids": [
+        4,
+        5,
+        6
+      ],
+      "hook_narration": "Planet Fitness's filing says some members don't regularly use its clubs. Here's the math.",
+      "hook_text": "MEMBERS WHO NEVER SHOW UP",
+      "hook_audio": {
+        "wav": "short_hook_2.wav",
+        "duration": 5.47,
+        "sentences": [
+          {
+            "text": "Planet Fitness's filing says some members don't regularly use its clubs.",
+            "start": 0.0,
+            "end": 4.049
+          },
+          {
+            "text": "Here's the math.",
+            "start": 4.309,
+            "end": 4.87
+          }
+        ]
+      }
+    }
+  ],
+  "thumbnail_idea": {
+    "lines": [
+      {
+        "text": "THEY WANT YOU",
+        "style": "plain"
+      },
+      {
+        "text": "TO SKIP THE GYM",
+        "style": "box_red"
+      }
+    ],
+    "scene": "The host looking shocked and pointing at a huge empty treadmill in the lower left, with stacks of cash piled beside it, a calendar showing January on the wall, no written text in the picture.",
+    "text": "YOU SKIP IT THEY GET PAID $15 GYM?",
+    "highlight": "PAID"
+  }
+}

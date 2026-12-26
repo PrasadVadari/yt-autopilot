@@ -1,0 +1,20 @@
+{
+  "ok": false,
+  "problems": [
+    "video: one picture stays 15 s without a cut at 6:13 (limit 14 s) - viewers get bored; remake when pictures are available"
+  ],
+  "warnings": [
+    "board: scene 4: one picture stays 10s (aim for a change every 3-5 s)",
+    "hook: first sentence has 23 words (aim for at most 14)",
+    "hook: the first scene is longer than 16 seconds"
+  ],
+  "checks": {
+    "narration": {
+      "longest_silence_s": 1.0,
+      "clipped_share": 0.0,
+      "seconds": 505.3
+    },
+    "longest_picture_hold": 15.0,
+    "final_seconds": 505.3
+  }
+}

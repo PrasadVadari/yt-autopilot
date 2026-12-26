@@ -1,0 +1,38 @@
+{
+  "chosen": {
+    "topic": "Why movie theaters barely make money on movies",
+    "angle": "The ticket mostly goes to the studio; the theater is really a popcorn and soda shop with a giant screen attached. PROOF THIS FORMAT WORKS: paradox \"makes money from X, not Y\" format, as The Real Reason SpaceX Makes Billions (It's Not Rockets) (1.4M views, 3.4K-sub channel). VERIFY WITH CURRENT SOURCES BEFORE USING (use the newest figures; drop any you cannot confirm): AMC latest 10-K - admissions vs food and beverage revenue and film exhibition costs as share of admissions; concession cost of goods %; average ticket price and average concession spend per patron; how revenue split changes over a film's run",
+    "why_now": "holiday blockbuster season",
+    "key_sources": [
+      "https://investor.amctheatres.com/"
+    ],
+    "proof": "paradox \"makes money from X, not Y\" format, as The Real Reason SpaceX Makes Billions (It's Not Rockets) (1.4M views, 3.4K-sub channel)",
+    "must_check": [
+      "AMC latest 10-K - admissions vs food and beverage revenue and film exhibition costs as share of admissions",
+      "concession cost of goods %",
+      "average ticket price and average concession spend per patron",
+      "how revenue split changes over a film's run"
+    ],
+    "risk_notes": "none",
+    "score": "queued",
+    "structure": "then vs now: how the company made money 20 years ago and today"
+  },
+  "candidates": [
+    {
+      "topic": "Why movie theaters barely make money on movies",
+      "angle": "The ticket mostly goes to the studio; the theater is really a popcorn and soda shop with a giant screen attached. PROOF THIS FORMAT WORKS: paradox \"makes money from X, not Y\" format, as The Real Reason SpaceX Makes Billions (It's Not Rockets) (1.4M views, 3.4K-sub channel). VERIFY WITH CURRENT SOURCES BEFORE USING (use the newest figures; drop any you cannot confirm): AMC latest 10-K - admissions vs food and beverage revenue and film exhibition costs as share of admissions; concession cost of goods %; average ticket price and average concession spend per patron; how revenue split changes over a film's run",
+      "why_now": "holiday blockbuster season",
+      "key_sources": [
+        "https://investor.amctheatres.com/"
+      ],
+      "proof": "paradox \"makes money from X, not Y\" format, as The Real Reason SpaceX Makes Billions (It's Not Rockets) (1.4M views, 3.4K-sub channel)",
+      "must_check": [
+        "AMC latest 10-K - admissions vs food and beverage revenue and film exhibition costs as share of admissions",
+        "concession cost of goods %",
+        "average ticket price and average concession spend per patron",
+        "how revenue split changes over a film's run"
+      ],
+      "risk_notes": "none"
+    }
+  ]
+}

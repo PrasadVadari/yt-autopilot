@@ -1,0 +1,13 @@
+{
+  "issues_found": [
+    "I didn't run web searches. I checked every figure by arithmetic against the listed sources, and no newer data was available to me.",
+    "The title and thumbnail overclaimed that theaters earn their money from popcorn, not movies. In Q3 2026 tickets and snacks left AMC about the same per guest, so both now say popcorn earns as much as the movie.",
+    "Scene 3 said most of the ticket goes to the studio. The data says about half, so I corrected it.",
+    "I removed the unsupported claim that attendance jumped 28%. It isn't in the listed sources.",
+    "The summary said the split was the same as twenty years ago. It was 53% then and about 50% now, so I fixed it.",
+    "Screen numbers now match the narration: 13 vs 12.73, 476.5, 18.2 vs 18, 19.2 vs 19, and the $62 tally.",
+    "Scene 8 now says 'sixty-two' to match the $62 tally. The Q3 2026 figures are dated, and 'today' now reads 'this year's third quarter'.",
+    "I removed the filler 'Stay to the end', the odd 'not financial advice' line, and the unsourced 'nobody splits the popcorn money' phrasing.",
+    "The script was about 670 words, below the 750-word minimum. It's now about 760, with all scenes kept."
+  ]
+}

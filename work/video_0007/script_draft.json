@@ -1,0 +1,876 @@
+{
+  "working_title": "Why Movie Theaters Make Their Money From Popcorn, Not Movies",
+  "summary": "Dana takes her two kids to a holiday blockbuster and follows her $62 night dollar by dollar. AMC's own filings show the studio takes about half of every ticket and the snack counter earns the theater about as much as the tickets do, the same split as twenty years ago but with a bigger snack share.",
+  "open_loop": "A movie ticket costs about thirteen dollars but the theater keeps only about half, so how does it stay open and who really gets Dana's money?",
+  "cast": [
+    {
+      "id": "dana",
+      "name": "Dana",
+      "role": "parent taking her kids to a holiday movie",
+      "color": "purple",
+      "hat": false
+    },
+    {
+      "id": "eli",
+      "name": "Eli",
+      "role": "Dana's 10-year-old son",
+      "color": "orange",
+      "hat": false
+    },
+    {
+      "id": "zoe",
+      "name": "Zoe",
+      "role": "Dana's 8-year-old daughter",
+      "color": "teal",
+      "hat": false
+    }
+  ],
+  "scenes": [
+    {
+      "id": 1,
+      "section": "The ticket",
+      "narration": "A movie ticket costs about thirteen dollars, but the theater keeps only about half. So how does it stay open? Stay to the end, and you'll see who really gets your money.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Close-up of a single cartoon movie ticket stub glowing on a dark theater seat armrest, a giant screen blurred behind it. Dramatic, curious mood.",
+          "char": false,
+          "camera": "push-in"
+        },
+        {
+          "at": 0,
+          "word": "thirteen",
+          "type": "number",
+          "value": 12.73,
+          "from": 0,
+          "prefix": "$",
+          "suffix": "",
+          "unit": "",
+          "label": "Average AMC ticket, Q3 2026"
+        },
+        {
+          "at": 0,
+          "word": "keeps",
+          "type": "scene",
+          "hook": true,
+          "scene": "Medium shot of a theater clerk's hands holding a ticket torn exactly in half, one half going to the left and one to the right. Bright lobby.",
+          "char": false,
+          "camera": "pull-out"
+        },
+        {
+          "at": 1,
+          "type": "scene",
+          "scene": "Wide shot of a busy movie theater lobby with a glowing empty ticket booth and dim lights, the narrator tilting her head with a puzzled expression, one hand on chin.",
+          "char": true,
+          "camera": "pan-right"
+        },
+        {
+          "at": 1,
+          "word": "stay",
+          "type": "scene",
+          "hook": true,
+          "scene": "Close-up of a question-mark shaped shadow on a theater wall beside a glowing exit sign shape, mysterious mood.",
+          "char": false,
+          "camera": "push-in"
+        },
+        {
+          "at": 2,
+          "type": "scene",
+          "scene": "Medium shot of the narrator in a theater aisle pointing forward toward the big screen with a confident smile, rows of empty red seats around her.",
+          "char": true,
+          "camera": "push-in-left"
+        },
+        {
+          "at": 2,
+          "word": "who",
+          "type": "scene",
+          "hook": true,
+          "scene": "Top-down view of a pile of coins and bills split into three unlabeled glowing piles on a dark table, hand of a shadowy figure reaching in.",
+          "char": false,
+          "camera": "rise"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "section": "The ticket",
+      "narration": "Meet Dana. Tonight, she's taking her two kids to the big holiday movie. She assumes the tickets pay for everything. Seats, screen, staff. Simple, right?",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Medium shot of a warm suburban car parked outside a bright theater building at dusk, a mother and two kids stepping out with winter coats, cheerful mood.",
+          "char": false,
+          "cast": [
+            {
+              "id": "dana",
+              "name_en": "Dana",
+              "look": "woman in her late thirties, shoulder-length brown hair, purple puffy winter coat and jeans"
+            },
+            {
+              "id": "eli",
+              "name_en": "Eli",
+              "look": "ten-year-old boy, short dark hair, orange hoodie and sneakers"
+            },
+            {
+              "id": "zoe",
+              "name_en": "Zoe",
+              "look": "eight-year-old girl, two braids, teal jacket and boots"
+            }
+          ],
+          "camera": "pan-left"
+        },
+        {
+          "at": 2,
+          "word": "everything",
+          "type": "scene",
+          "scene": "Close-up of Dana holding three tickets in one hand and counting on the fingers of the other with a confident smile, theater lobby glow behind her.",
+          "char": false,
+          "cast": [
+            {
+              "id": "dana",
+              "name_en": "Dana",
+              "look": "woman in her late thirties, shoulder-length brown hair, purple puffy winter coat and jeans"
+            }
+          ],
+          "camera": "push-in"
+        },
+        {
+          "at": 3,
+          "type": "scene",
+          "scene": "Wide shot of a theater auditorium with plush seats, a big blank screen and a projector beam, showing what the tickets seem to pay for.",
+          "char": false,
+          "camera": "pull-out"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "section": "The ticket",
+      "narration": "Here's the twist. Most of that ticket money belongs to the studio that made the movie.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Medium shot of the narrator holding up one finger with a sly smile beside a split-level cartoon money map: a film studio building on the right, a theater building on the left.",
+          "char": true,
+          "camera": "push-in"
+        },
+        {
+          "at": 1,
+          "word": "studio",
+          "type": "scene",
+          "scene": "Wide shot of a big movie studio lot with soundstage buildings and a cart of film reels, arrows of coins flowing toward it from a small theater building.",
+          "char": false,
+          "camera": "pan-right"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "section": "The split",
+      "narration": "AMC is America's biggest theater chain. In the third quarter of twenty twenty-six, it sold nine hundred fifty-three million dollars in tickets. It paid about four hundred seventy-six million of that to the studios. That's fifty cents of every ticket dollar.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Wide shot of a large multiplex theater building with a label reading nothing, glowing marquee shapes only, parking lot full of cars at night.",
+          "char": false,
+          "camera": "pull-out"
+        },
+        {
+          "at": 1,
+          "type": "scene",
+          "scene": "Top-down view of a wide cash register drawer overflowing with bills and coins, golden glow, mood of big money coming in.",
+          "char": false,
+          "camera": "rise"
+        },
+        {
+          "at": 2,
+          "type": "scene",
+          "scene": "Medium shot of a cartoon armored truck backing out of the theater loading dock toward a distant movie studio building, bags of money loaded.",
+          "char": false,
+          "camera": "pan-left"
+        },
+        {
+          "at": 2,
+          "word": "studios",
+          "type": "number",
+          "value": 476.5,
+          "from": 0,
+          "prefix": "$",
+          "suffix": "M",
+          "unit": "",
+          "label": "Paid to studios in one quarter",
+          "react": "shock"
+        },
+        {
+          "at": 3,
+          "type": "scene",
+          "scene": "Close-up of a dollar bill torn cleanly in half on a table, the narrator's hands holding each half, calm expression.",
+          "char": true,
+          "camera": "push-in"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "section": "The split",
+      "narration": "Dana buys three tickets at AMC's average price, twelve dollars seventy-three each. That's thirty-eight dollars. About nineteen of it goes straight back to the studio. Her family hasn't even sat down yet.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Over-the-shoulder shot of Dana at a ticket kiosk tapping a card, Eli and Zoe bouncing excitedly beside her, bright lobby with popcorn smell in the air.",
+          "char": false,
+          "cast": [
+            {
+              "id": "dana",
+              "name_en": "Dana",
+              "look": "woman in her late thirties, shoulder-length brown hair, purple puffy winter coat and jeans"
+            },
+            {
+              "id": "eli",
+              "name_en": "Eli",
+              "look": "ten-year-old boy, short dark hair, orange hoodie and sneakers"
+            },
+            {
+              "id": "zoe",
+              "name_en": "Zoe",
+              "look": "eight-year-old girl, two braids, teal jacket and boots"
+            }
+          ],
+          "camera": "push-in"
+        },
+        {
+          "at": 1,
+          "word": "thirty-eight",
+          "type": "number",
+          "tally": true,
+          "label": "Dana's bill",
+          "value": 38,
+          "prefix": "$"
+        },
+        {
+          "at": 2,
+          "type": "scene",
+          "scene": "Medium shot of a cartoon arrow of coins curving from Dana's hand through the theater wall toward a distant film studio building across a skyline.",
+          "char": false,
+          "camera": "pan-right"
+        },
+        {
+          "at": 3,
+          "type": "scene",
+          "scene": "Wide shot of Dana and the kids standing in the lobby, not yet seated, the kids pointing at the snack counter, Dana looking amused.",
+          "char": false,
+          "cast": [
+            {
+              "id": "dana",
+              "name_en": "Dana",
+              "look": "woman in her late thirties, shoulder-length brown hair, purple puffy winter coat and jeans"
+            },
+            {
+              "id": "eli",
+              "name_en": "Eli",
+              "look": "ten-year-old boy, short dark hair, orange hoodie and sneakers"
+            },
+            {
+              "id": "zoe",
+              "name_en": "Zoe",
+              "look": "eight-year-old girl, two braids, teal jacket and boots"
+            }
+          ],
+          "camera": "pan-left"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "section": "The split",
+      "narration": "Why so much? Because theaters don't buy movies. They rent them. AMC's annual report says the fees are based on how each film does at the box office. And seven big studios supplied about eighty-three percent of its U.S. ticket sales in twenty twenty-five.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Medium shot of the narrator at a rental counter handing a film reel across to a studio clerk, like renting a car, curious expression.",
+          "char": true,
+          "camera": "push-in"
+        },
+        {
+          "at": 2,
+          "type": "scene",
+          "scene": "Close-up of a film reel tied with a rental tag on a shelf, the tag shaped like a percent sign without any text.",
+          "char": false,
+          "camera": "push-in-left"
+        },
+        {
+          "at": 3,
+          "type": "scene",
+          "scene": "Wide shot of a box office turnstile with a long line of moviegoers, a cheerful meter beside it rising with each ticket sold.",
+          "char": false,
+          "camera": "pan-right"
+        },
+        {
+          "at": 4,
+          "word": "seven",
+          "type": "scene",
+          "scene": "Wide shot of seven large studio buildings lined up along a hillside, each with a different roof color, a small theater building at their feet.",
+          "char": false,
+          "camera": "rise"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "section": "The split",
+      "narration": "So after the studio's share, one ticket leaves AMC about six dollars thirty-seven. That has to cover rent, power, workers, and the person who mops up spilled soda. It's thin. Dana doesn't know it yet, but the real money is about to appear.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Close-up of a hand holding six dollar coins and a few bills, the hand small against a big cartoon pile of costs behind it, mood of tightness.",
+          "char": false,
+          "camera": "push-in"
+        },
+        {
+          "at": 1,
+          "type": "scene",
+          "scene": "Medium shot of a theater worker in a plain uniform mopping a sticky floor in an empty auditorium, a spilled cup nearby, tired but patient.",
+          "char": false,
+          "camera": "pan-left"
+        },
+        {
+          "at": 2,
+          "type": "scene",
+          "scene": "Medium shot of the narrator holding a tiny coin between two fingers and squinting at it with a skeptical look.",
+          "char": true,
+          "camera": "push-in"
+        },
+        {
+          "at": 3,
+          "word": "appear",
+          "type": "scene",
+          "scene": "Wide shot of the glowing snack counter at the end of a lobby, warm light and steam rising from a popcorn machine, a spotlight on it.",
+          "char": false,
+          "camera": "push-in"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "section": "The popcorn",
+      "narration": "Now the kids spot the snack counter. A tub of popcorn. Two sodas. In that same quarter, the average guest spent seven dollars eighty-seven on food and drinks. For Dana's family of three, that's about twenty-four dollars.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Medium shot of Eli and Zoe pressing their hands to the glass of a snack counter, eyes wide, Dana behind them smiling and shrugging with both palms up.",
+          "char": false,
+          "cast": [
+            {
+              "id": "dana",
+              "name_en": "Dana",
+              "look": "woman in her late thirties, shoulder-length brown hair, purple puffy winter coat and jeans"
+            },
+            {
+              "id": "eli",
+              "name_en": "Eli",
+              "look": "ten-year-old boy, short dark hair, orange hoodie and sneakers"
+            },
+            {
+              "id": "zoe",
+              "name_en": "Zoe",
+              "look": "eight-year-old girl, two braids, teal jacket and boots"
+            }
+          ],
+          "camera": "push-in"
+        },
+        {
+          "at": 1,
+          "type": "scene",
+          "scene": "Close-up of a huge striped popcorn tub overflowing next to two big soda cups with straws, bright and tempting.",
+          "char": false,
+          "camera": "pull-out"
+        },
+        {
+          "at": 3,
+          "type": "scene",
+          "scene": "Wide shot of the snack counter with a cashier ringing up the order while Dana taps her card, the narrator watching beside her with raised eyebrows.",
+          "char": true,
+          "camera": "pan-right"
+        },
+        {
+          "at": 3,
+          "word": "twenty-four",
+          "type": "number",
+          "tally": true,
+          "label": "Dana's bill",
+          "value": 62,
+          "prefix": "$",
+          "react": "facepalm"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "section": "The popcorn",
+      "narration": "Here's the secret. Popcorn is cheap to make. In that quarter, AMC spent one hundred seven million dollars on food and drink costs, and sold five hundred eighty-nine million. That's about eighteen cents of cost on every snack dollar.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Close-up of the narrator leaning in toward the camera with a finger to her lips, sharing a secret, popcorn machine glowing behind her.",
+          "char": true,
+          "camera": "push-in"
+        },
+        {
+          "at": 1,
+          "type": "scene",
+          "scene": "Close-up of a scoop pouring a tiny pile of dry corn kernels into a popping machine, kernels bursting into a huge cloud of popcorn.",
+          "char": false,
+          "camera": "rise"
+        },
+        {
+          "at": 2,
+          "type": "scene",
+          "scene": "Wide shot of a warehouse shelf with small boxes of supplies beside a huge stack of cash bags, small versus large contrast.",
+          "char": false,
+          "camera": "pan-left"
+        },
+        {
+          "at": 3,
+          "word": "eighteen",
+          "type": "number",
+          "value": 18.2,
+          "from": 0,
+          "prefix": "",
+          "suffix": "%",
+          "unit": "",
+          "label": "Cost share of each snack dollar",
+          "react": "eyebrow"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "section": "The popcorn",
+      "narration": "Now do the math per guest. A ticket leaves the theater about six dollars thirty-seven. Snacks leave about six dollars forty-four. Yes, the snack stand earned slightly more than the movie. And food was only thirty-four percent of AMC's sales.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Medium shot of the narrator at a chalkboard-style money map with two arrows, one from a ticket and one from a popcorn tub, holding chalk with one hand.",
+          "char": true,
+          "camera": "push-in"
+        },
+        {
+          "at": 1,
+          "word": "ticket",
+          "type": "scene",
+          "scene": "Close-up of a single ticket on a small scale pan, the pan slightly lower than empty, neutral lighting.",
+          "char": false,
+          "camera": "push-in-left"
+        },
+        {
+          "at": 2,
+          "word": "Snacks",
+          "type": "versus",
+          "title": "Left per guest in Q3 2026",
+          "left": {
+            "icon": "ticket",
+            "label": "Ticket",
+            "value": "$6.37"
+          },
+          "right": {
+            "icon": "coffee",
+            "label": "Snacks",
+            "value": "$6.44"
+          }
+        },
+        {
+          "at": 3,
+          "type": "scene",
+          "scene": "Medium shot of the narrator laughing, holding a popcorn tub on one arm and a movie ticket in the other hand, tub slightly higher.",
+          "char": true,
+          "camera": "pull-out"
+        },
+        {
+          "at": 4,
+          "type": "scene",
+          "scene": "Top-down view of a pie shape with a smaller one-third slice glowing in the shape of a popcorn tub, other slices dim.",
+          "char": false,
+          "camera": "rise"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "section": "Then vs now",
+      "narration": "Was it always like this? Let's rewind to two thousand five. In the nine months ending December of that year, the older AMC company reported eight hundred twenty-three million dollars in ticket sales. Studios took about fifty-three percent. Today it's about fifty.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Wide shot of an old-fashioned theater lobby from two thousand five, boxy ticket booth, film posters shapes without text, clunky popcorn machine, warm sepia tone.",
+          "char": false,
+          "camera": "pan-left"
+        },
+        {
+          "at": 1,
+          "type": "scene",
+          "scene": "Medium shot of the narrator turning a big calendar page backward with both hands, an amazed expression, old-style lobby behind her.",
+          "char": true,
+          "camera": "push-in"
+        },
+        {
+          "at": 2,
+          "type": "scene",
+          "scene": "Close-up of a stack of old paper tickets and a bulky cash drawer, retro look, golden light.",
+          "char": false,
+          "camera": "push-in-left"
+        },
+        {
+          "at": 3,
+          "word": "fifty-three",
+          "type": "scene",
+          "scene": "Wide shot of a cartoon seesaw with a studio building on one end and a theater on the other, almost balanced, theater slightly lower.",
+          "char": false,
+          "camera": "pull-out"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "section": "Then vs now",
+      "narration": "Snacks did change. In two thousand five, concessions brought in about twenty-seven percent of sales, and cost only eleven percent of the price. Today food is thirty-four percent of sales. Costs crept up to about eighteen percent, but the share keeps growing. These periods differ, so treat it as a trend.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Medium shot of the old popcorn machine on the left and a modern big-tub popcorn counter on the right, the narrator between them pointing to the modern one.",
+          "char": true,
+          "camera": "pan-right"
+        },
+        {
+          "at": 1,
+          "word": "twenty-seven",
+          "type": "bars",
+          "title": "Food share of sales",
+          "prefix": "",
+          "suffix": "%",
+          "items": [
+            {
+              "label": "2005",
+              "value": 27
+            },
+            {
+              "label": "2026",
+              "value": 34
+            }
+          ]
+        },
+        {
+          "at": 3,
+          "type": "scene",
+          "scene": "Close-up of a small price tag swinging off a popcorn tub, a few kernels falling, a hand adding a little weight to it.",
+          "char": false,
+          "camera": "push-in"
+        },
+        {
+          "at": 4,
+          "word": "differ",
+          "type": "scene",
+          "scene": "Medium shot of the narrator shrugging with both palms up and a fair-minded smile, two calendars floating beside her marked only by simple icons.",
+          "char": true,
+          "camera": "pull-out"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "section": "Why it works",
+      "narration": "So why push snacks so hard? Think about it. The studio's cut is based on tickets. Nobody splits the popcorn money with Hollywood. Every extra tub stays with the theater.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Medium shot of a theater worker pointing to a bigger combo size on a menu board made of pictures only, cheerful lobby, customers in line.",
+          "char": false,
+          "camera": "pan-right"
+        },
+        {
+          "at": 2,
+          "type": "scene",
+          "scene": "Wide shot of a money map: arrow from a ticket splits into two paths toward studio and theater, while the popcorn arrow goes only to the theater.",
+          "char": false,
+          "camera": "pull-out"
+        },
+        {
+          "at": 3,
+          "word": "Every",
+          "type": "scene",
+          "scene": "Close-up of the narrator hugging a giant popcorn tub protectively with both arms and a playful smirk.",
+          "char": true,
+          "camera": "push-in"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "section": "Why it works",
+      "narration": "Even a big year is thin. Attendance jumped twenty-eight percent in that third quarter, to nearly seventy-five million people. Yet AMC still reported a net loss of about nineteen million dollars for the first nine months of twenty twenty-six. Crowds help. They don't guarantee profit.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Wide shot of a packed theater auditorium, every seat full, audience silhouettes laughing under screen light.",
+          "char": false,
+          "camera": "pan-left"
+        },
+        {
+          "at": 1,
+          "type": "scene",
+          "scene": "Top-down view of a huge crowd streaming through theater doors toward ticket turnstiles, bustling energy.",
+          "char": false,
+          "camera": "rise"
+        },
+        {
+          "at": 2,
+          "word": "net",
+          "type": "number",
+          "value": 19.2,
+          "from": 0,
+          "prefix": "-$",
+          "suffix": "M",
+          "unit": "",
+          "label": "AMC net result, nine months 2026"
+        },
+        {
+          "at": 3,
+          "type": "scene",
+          "scene": "Medium shot of the narrator holding a sagging balloon labeled with nothing, shrugging with both palms up, thoughtful look.",
+          "char": true,
+          "camera": "push-in"
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "section": "Why it works",
+      "narration": "Now, holiday season. Big movies mean big crowds. AMC's fourth-quarter numbers usually arrive in late winter, so I can't tell you this holiday's exact split. But the pattern is clear.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Wide shot of a theater exterior at night with snow falling, a long line of families in winter coats outside, string lights on the building.",
+          "char": false,
+          "camera": "pan-right"
+        },
+        {
+          "at": 2,
+          "type": "scene",
+          "scene": "Close-up of a desk calendar with a pencil circling a late-winter date, no readable text, only simple marks.",
+          "char": false,
+          "camera": "push-in"
+        },
+        {
+          "at": 3,
+          "type": "scene",
+          "scene": "Medium shot of the narrator nodding confidently and pointing at a simple money map on a whiteboard.",
+          "char": true,
+          "camera": "push-in-left"
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "section": "Payoff",
+      "narration": "Back to Dana's sixty-two dollar night. About nineteen dollars went to the studio. About nineteen stayed with the theater from tickets. About nineteen more stayed from snacks. The last four paid for the corn, soda, and cups. Three equal slices, and one was popcorn.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Wide shot of Dana and the kids seated in a cozy dark theater with a tub of popcorn and sodas, faces lit by the screen, happy.",
+          "char": false,
+          "cast": [
+            {
+              "id": "dana",
+              "name_en": "Dana",
+              "look": "woman in her late thirties, shoulder-length brown hair, purple puffy winter coat and jeans"
+            },
+            {
+              "id": "eli",
+              "name_en": "Eli",
+              "look": "ten-year-old boy, short dark hair, orange hoodie and sneakers"
+            },
+            {
+              "id": "zoe",
+              "name_en": "Zoe",
+              "look": "eight-year-old girl, two braids, teal jacket and boots"
+            }
+          ],
+          "camera": "pull-out"
+        },
+        {
+          "at": 1,
+          "type": "scene",
+          "scene": "Medium shot of a film studio building catching a falling stream of coins from the sky, a modest pile forming at its door.",
+          "char": false,
+          "camera": "push-in"
+        },
+        {
+          "at": 2,
+          "type": "scene",
+          "scene": "Medium shot of a theater building with a ticket booth, a modest pile of coins at its door of the same size.",
+          "char": false,
+          "camera": "pan-left"
+        },
+        {
+          "at": 3,
+          "type": "scene",
+          "scene": "Medium shot of a snack counter building with a popcorn machine on its roof, an equal pile of coins at its door, narrator pointing amazed.",
+          "char": true,
+          "camera": "pan-right"
+        },
+        {
+          "at": 4,
+          "word": "popcorn",
+          "type": "number",
+          "tally": true,
+          "label": "Theater snack profit",
+          "value": 19,
+          "prefix": "$",
+          "react": "nod"
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "section": "Takeaway",
+      "narration": "Here's something you can use. Share one tub, or eat before you go, and you shrink the part of the bill the theater leans on most. Or enjoy the popcorn. Your choice. This is education, not financial advice.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Medium shot of the narrator holding one popcorn tub with Dana and the kids sharing it from both sides, everyone smiling in the lobby.",
+          "char": true,
+          "cast": [
+            {
+              "id": "dana",
+              "name_en": "Dana",
+              "look": "woman in her late thirties, shoulder-length brown hair, purple puffy winter coat and jeans"
+            },
+            {
+              "id": "eli",
+              "name_en": "Eli",
+              "look": "ten-year-old boy, short dark hair, orange hoodie and sneakers"
+            }
+          ],
+          "camera": "push-in"
+        },
+        {
+          "at": 1,
+          "word": "eat",
+          "type": "scene",
+          "scene": "Close-up of a kitchen table with a sandwich and a bowl of fruit being packed into a tote bag before a movie night, cozy home lighting.",
+          "char": false,
+          "camera": "pan-left"
+        },
+        {
+          "at": 3,
+          "type": "scene",
+          "scene": "Medium shot of the narrator giving a relaxed thumbs up with one hand and holding a small popcorn bucket with the other, easygoing smile.",
+          "char": true,
+          "camera": "pull-out"
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "section": "Takeaway",
+      "narration": "The movie gets you in the door. The popcorn is the other half of the business. I'm Margo, and if you like following the money, subscribe for the next one.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Wide shot of the dark theater from the back, glowing screen at the front and a small bright snack counter in the lobby behind, balanced composition.",
+          "char": false,
+          "camera": "pull-out"
+        },
+        {
+          "at": 1,
+          "type": "scene",
+          "scene": "Close-up of the narrator holding a popcorn tub up like a trophy with a warm smile, screen glow behind her.",
+          "char": true,
+          "camera": "push-in"
+        },
+        {
+          "at": 2,
+          "word": "subscribe",
+          "type": "scene",
+          "scene": "Medium shot of the narrator waving with one hand and pointing to the corner with the other, friendly smile, lobby background.",
+          "char": true,
+          "camera": "pan-right"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "AMC Q3 2026 earnings summary (Stock Titan)",
+      "url": "https://www.stocktitan.net/articles/amc-q3-2026-earnings-record-revenue-net-profit",
+      "used_for": "Q3 2026 admissions $953.5M, F&B $589.4M, total revenue $1,711.1M, attendance 74.9M, avg ticket $12.73, F&B per patron $7.87, nine-month net loss $19.2M"
+    },
+    {
+      "title": "AMC Form 10-Q for the quarter ended September 30, 2026 (SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1411579/000141157926000075/amc-20260930x10q.htm",
+      "used_for": "Q3 2026 film exhibition costs $476.5M and food and beverage costs $107.1M; Q3 2025 comparison (percentages are calculated from reported dollars)"
+    },
+    {
+      "title": "AMC Form 10-K for fiscal year 2025 (SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1411579/000141157926000016/amc-20251231x10k.htm",
+      "used_for": "Film rental fees based on each film's box office performance; seven largest distributors about 83% of U.S. admissions revenue in 2025"
+    },
+    {
+      "title": "AMC Entertainment Form 10-Q for the quarter ended December 29, 2005 (SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/722077/000104746906001860/a2167176z10-q.htm",
+      "used_for": "39 weeks to Dec 29, 2005: admissions $823.4M, concessions $325.6M, total revenues $1,222.5M, film exhibition costs $440.1M, concession costs $35.9M (shares calculated)"
+    }
+  ],
+  "shorts": [
+    {
+      "scene_ids": [
+        9,
+        10
+      ],
+      "hook_narration": "The popcorn stand earns more than the movie ticket. Here's the math.",
+      "hook_text": "POPCORN BEATS THE TICKET"
+    },
+    {
+      "scene_ids": [
+        5,
+        6,
+        7
+      ],
+      "hook_narration": "Half of every movie ticket never stays at the theater.",
+      "hook_text": "WHERE YOUR TICKET GOES"
+    }
+  ],
+  "thumbnail_idea": {
+    "lines": [
+      {
+        "text": "THEATERS SELL",
+        "style": "plain"
+      },
+      {
+        "text": "POPCORN, NOT MOVIES",
+        "style": "box_red"
+      }
+    ],
+    "scene": "The narrator looks shocked and points at a giant overflowing popcorn tub in the lower left, a glowing movie screen behind her with a tiny ticket stub in her other hand. No written text.",
+    "text": "THEATERS SELL POPCORN, NOT MOVIES",
+    "highlight": "POPCORN",
+    "doodle": "popcorn tub"
+  }
+}

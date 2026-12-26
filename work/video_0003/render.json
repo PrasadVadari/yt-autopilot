@@ -1,0 +1,65 @@
+{
+  "final": "final.mp4",
+  "seconds": 505.3,
+  "captions": "captions_hi.srt",
+  "chapters": [
+    [
+      0.0,
+      "The January Promise"
+    ],
+    [
+      68.84,
+      "Danny's Bill"
+    ],
+    [
+      119.38,
+      "The January Rush"
+    ],
+    [
+      195.44,
+      "Where the Dollar Goes"
+    ],
+    [
+      272.68,
+      "The Quiet Engine"
+    ],
+    [
+      370.35,
+      "Today's Numbers"
+    ],
+    [
+      398.49,
+      "Danny's Choice"
+    ],
+    [
+      424.13,
+      "The Answer"
+    ],
+    [
+      455.66,
+      "Your Move"
+    ]
+  ],
+  "scene_starts": [
+    0.0,
+    26.415,
+    49.807,
+    68.839,
+    96.365,
+    119.379,
+    146.175,
+    171.328,
+    195.444,
+    215.421,
+    247.157,
+    272.676,
+    301.631,
+    325.064,
+    347.658,
+    370.352,
+    398.49,
+    424.13,
+    455.658,
+    479.049
+  ]
+}

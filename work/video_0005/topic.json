@@ -1,0 +1,44 @@
+{
+  "chosen": {
+    "topic": "Why China's $10,000 electric car terrifies American carmakers",
+    "angle": "BYD sells a small EV for about $10,000 in China - follow the money (batteries made in-house, cheap factories, government support, scale) and show why Detroit and Tesla answered with tariffs instead of price cuts. PROOF THIS FORMAT WORKS: the biggest pattern in our research - China's $40 Speakers Just Destroyed JBL's $68 Billion Empire (5.1M views on a 16K-sub channel), China's $3 Glasses Are Destroying a $165 Billion Monopoly (1.0M), The real reason BYD's cars are so cheap (423K on 9K subs). VERIFY WITH CURRENT SOURCES BEFORE USING (use the newest figures; drop any you cannot confirm): BYD Seagull (Dolphin Mini) starting price in China in yuan and dollars (date it); BYD vs Tesla global EV sales for the latest full year; share of battery cost in an EV and that BYD makes its own batteries; current US tariff on Chinese EVs; average new EV price in the US (Kelley Blue Book); any subsidy figures only from a named study",
+    "why_now": "Chinese EVs spreading worldwide; tariff fights in the news",
+    "key_sources": [
+      "https://www.bydglobal.com/",
+      "https://www.kbb.com/"
+    ],
+    "proof": "the biggest pattern in our research - China's $40 Speakers Just Destroyed JBL's $68 Billion Empire (5.1M views on a 16K-sub channel), China's $3 Glasses Are Destroying a $165 Billion Monopoly (1.0M), The real reason BYD's cars are so cheap (423K on 9K subs)",
+    "must_check": [
+      "BYD Seagull (Dolphin Mini) starting price in China in yuan and dollars (date it)",
+      "BYD vs Tesla global EV sales for the latest full year",
+      "share of battery cost in an EV and that BYD makes its own batteries",
+      "current US tariff on Chinese EVs",
+      "average new EV price in the US (Kelley Blue Book)",
+      "any subsidy figures only from a named study"
+    ],
+    "risk_notes": "none",
+    "score": "queued",
+    "structure": "follow one dollar: one customer purchase traced to every party that gets a cut"
+  },
+  "candidates": [
+    {
+      "topic": "Why China's $10,000 electric car terrifies American carmakers",
+      "angle": "BYD sells a small EV for about $10,000 in China - follow the money (batteries made in-house, cheap factories, government support, scale) and show why Detroit and Tesla answered with tariffs instead of price cuts. PROOF THIS FORMAT WORKS: the biggest pattern in our research - China's $40 Speakers Just Destroyed JBL's $68 Billion Empire (5.1M views on a 16K-sub channel), China's $3 Glasses Are Destroying a $165 Billion Monopoly (1.0M), The real reason BYD's cars are so cheap (423K on 9K subs). VERIFY WITH CURRENT SOURCES BEFORE USING (use the newest figures; drop any you cannot confirm): BYD Seagull (Dolphin Mini) starting price in China in yuan and dollars (date it); BYD vs Tesla global EV sales for the latest full year; share of battery cost in an EV and that BYD makes its own batteries; current US tariff on Chinese EVs; average new EV price in the US (Kelley Blue Book); any subsidy figures only from a named study",
+      "why_now": "Chinese EVs spreading worldwide; tariff fights in the news",
+      "key_sources": [
+        "https://www.bydglobal.com/",
+        "https://www.kbb.com/"
+      ],
+      "proof": "the biggest pattern in our research - China's $40 Speakers Just Destroyed JBL's $68 Billion Empire (5.1M views on a 16K-sub channel), China's $3 Glasses Are Destroying a $165 Billion Monopoly (1.0M), The real reason BYD's cars are so cheap (423K on 9K subs)",
+      "must_check": [
+        "BYD Seagull (Dolphin Mini) starting price in China in yuan and dollars (date it)",
+        "BYD vs Tesla global EV sales for the latest full year",
+        "share of battery cost in an EV and that BYD makes its own batteries",
+        "current US tariff on Chinese EVs",
+        "average new EV price in the US (Kelley Blue Book)",
+        "any subsidy figures only from a named study"
+      ],
+      "risk_notes": "none"
+    }
+  ]
+}

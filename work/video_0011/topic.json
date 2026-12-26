@@ -1,0 +1,38 @@
+{
+  "chosen": {
+    "topic": "How car dealerships make money (it's not selling cars)",
+    "angle": "The new car is close to break-even; the money is in financing, warranties, trade-ins and the service bay - follow one buyer's $45,000 purchase. PROOF THIS FORMAT WORKS: it-is-not-X paradox format (The Real Reason SpaceX Makes Billions (It's Not Rockets) 1.4M views on a 3.4K-sub channel). VERIFY WITH CURRENT SOURCES BEFORE USING (use the newest figures; drop any you cannot confirm): NADA Data latest - average dealership gross profit split new vehicle vs used vs service and parts vs finance and insurance; average new-car gross margin; average F&I profit per vehicle (public dealer group 10-K such as AutoNation or Lithia); average new car transaction price (Kelley Blue Book)",
+    "why_now": "year-end car deals and New Year sales events",
+    "key_sources": [
+      "https://www.nada.org/nada-data"
+    ],
+    "proof": "it-is-not-X paradox format (The Real Reason SpaceX Makes Billions (It's Not Rockets) 1.4M views on a 3.4K-sub channel)",
+    "must_check": [
+      "NADA Data latest - average dealership gross profit split new vehicle vs used vs service and parts vs finance and insurance",
+      "average new-car gross margin",
+      "average F&I profit per vehicle (public dealer group 10-K such as AutoNation or Lithia)",
+      "average new car transaction price (Kelley Blue Book)"
+    ],
+    "risk_notes": "none",
+    "score": "queued",
+    "structure": "the one product that pays for everything: the quiet profit engine behind the famous one"
+  },
+  "candidates": [
+    {
+      "topic": "How car dealerships make money (it's not selling cars)",
+      "angle": "The new car is close to break-even; the money is in financing, warranties, trade-ins and the service bay - follow one buyer's $45,000 purchase. PROOF THIS FORMAT WORKS: it-is-not-X paradox format (The Real Reason SpaceX Makes Billions (It's Not Rockets) 1.4M views on a 3.4K-sub channel). VERIFY WITH CURRENT SOURCES BEFORE USING (use the newest figures; drop any you cannot confirm): NADA Data latest - average dealership gross profit split new vehicle vs used vs service and parts vs finance and insurance; average new-car gross margin; average F&I profit per vehicle (public dealer group 10-K such as AutoNation or Lithia); average new car transaction price (Kelley Blue Book)",
+      "why_now": "year-end car deals and New Year sales events",
+      "key_sources": [
+        "https://www.nada.org/nada-data"
+      ],
+      "proof": "it-is-not-X paradox format (The Real Reason SpaceX Makes Billions (It's Not Rockets) 1.4M views on a 3.4K-sub channel)",
+      "must_check": [
+        "NADA Data latest - average dealership gross profit split new vehicle vs used vs service and parts vs finance and insurance",
+        "average new-car gross margin",
+        "average F&I profit per vehicle (public dealer group 10-K such as AutoNation or Lithia)",
+        "average new car transaction price (Kelley Blue Book)"
+      ],
+      "risk_notes": "none"
+    }
+  ]
+}

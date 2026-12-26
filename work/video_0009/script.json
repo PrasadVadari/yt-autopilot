@@ -1,0 +1,1278 @@
+{
+  "working_title": "The $94-an-Hour Math Behind a Free Casino Drink",
+  "summary": "Dana heads to Las Vegas believing free drinks mean the casino likes her, then learns her comps are priced from what she is expected to lose. A money map of MGM Resorts shows each revenue stream and ends on the twist that comped rooms and drinks can be booked as revenue, paid for out of gambling money.",
+  "open_loop": "If the casino drink is free, who is really paying for it, and how much?",
+  "cast": [
+    {
+      "id": "dana",
+      "name": "Dana",
+      "name_en": "Dana",
+      "role": "dental hygienist on a three-night Vegas trip",
+      "color": "teal",
+      "hat": false,
+      "look": "woman in her early thirties, shoulder-length curly brown hair, mustard sweater, blue jeans, white sneakers"
+    },
+    {
+      "id": "marco",
+      "name": "Marco",
+      "name_en": "Marco",
+      "role": "Dana's friend who plays blackjack",
+      "color": "orange",
+      "hat": false,
+      "look": "man in his mid thirties, short black hair, trimmed beard, gray henley shirt, dark jeans"
+    }
+  ],
+  "scenes": [
+    {
+      "id": 1,
+      "section": "The free drink",
+      "narration": "Your free casino drink can cost ninety-four dollars an hour. The server won't charge you. The slot machine will. So what does free really cost you?",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Extreme close-up of a frosty free cocktail being set down on a casino ledge, a woman's eyes glancing at it with delight",
+          "cast": [
+            "dana"
+          ],
+          "camera": "push-in"
+        },
+        {
+          "at": 0,
+          "word": "casino",
+          "type": "scene",
+          "hook": true,
+          "scene": "Close-up of a cocktail server's tray lowering a free drink beside a glowing slot machine, a woman's hand on the spin button, warm casino lights",
+          "camera": "push-in"
+        },
+        {
+          "at": 0,
+          "word": "ninety-four",
+          "type": "number",
+          "value": 94,
+          "from": 0,
+          "prefix": "$",
+          "suffix": "/hr",
+          "label": "Behind a free drink",
+          "react": "shock"
+        },
+        {
+          "at": 1,
+          "type": "scene",
+          "scene": "Medium shot of a smiling cocktail server raising an open palm to decline payment on a casino floor, holding a drink tray",
+          "cast": [],
+          "camera": "pan-right"
+        },
+        {
+          "at": 2,
+          "type": "scene",
+          "hook": true,
+          "scene": "Low-angle close-up of a tall slot machine looming with bright blank reels, almost like it is grinning, dark casino around it",
+          "camera": "rise"
+        },
+        {
+          "at": 3,
+          "type": "scene",
+          "scene": "Close-up of the narrator holding a cocktail glass in one hand and an open empty wallet in the other, eyebrows raised",
+          "char": true,
+          "camera": "push-in-left"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "section": "The free drink",
+      "narration": "Dana has three nights in Vegas. She thinks free drinks mean the casino likes her. She's picturing free cocktails, maybe a free room, and a host who remembers her name. By the end, you'll know who really pays.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Wide shot of a woman pulling a small suitcase along a sunny Las Vegas sidewalk toward tall resort towers, excited face",
+          "cast": [
+            "dana"
+          ],
+          "camera": "pan-right"
+        },
+        {
+          "at": 1,
+          "word": "She",
+          "type": "scene",
+          "scene": "Medium shot of a woman raising a free cocktail happily at a slot machine, little hearts floating around the glass",
+          "cast": [
+            "dana"
+          ],
+          "camera": "push-in"
+        },
+        {
+          "at": 2,
+          "word": "host",
+          "type": "scene",
+          "scene": "Medium shot of a friendly casino host in a suit welcoming a woman and handing her a room keycard",
+          "cast": [
+            "dana"
+          ],
+          "camera": "pan-left"
+        },
+        {
+          "at": 3,
+          "word": "end",
+          "type": "scene",
+          "scene": "Medium shot of the narrator unrolling a large blank paper map with simple building and arrow drawings on a table",
+          "char": true,
+          "camera": "pull-out"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "section": "The free drink",
+      "narration": "First surprise. You might picture a giant money machine made almost entirely of slots and tables. At MGM's Strip resorts, casino revenue was just twenty-four percent of the total in twenty twenty-five. So what's the rest?",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Close-up of the narrator leaning in with one finger raised, sly smile, casino lights blurred behind",
+          "char": true,
+          "camera": "push-in"
+        },
+        {
+          "at": 1,
+          "word": "machine",
+          "type": "scene",
+          "scene": "Wide shot of an imaginary giant machine built from slot cabinets and card tables, coins pouring from its chute",
+          "camera": "rise"
+        },
+        {
+          "at": 2,
+          "word": "twenty-four",
+          "type": "number",
+          "value": 24,
+          "from": 0,
+          "suffix": "%",
+          "label": "Casino share, MGM Strip 2025"
+        },
+        {
+          "at": 3,
+          "word": "rest",
+          "type": "scene",
+          "scene": "Wide shot of a grand resort cut open like a dollhouse showing hotel rooms, restaurants, a theater, shops and a casino floor",
+          "camera": "pull-out"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "section": "The money map",
+      "narration": "Let's follow MGM's money for twenty twenty-five. First stop on the Strip: shows, shops and other extras. That's about one point three billion dollars. Say Dana buys a show ticket. Her money lands right here. That line is simply what people pay for the extras.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Top-down shot of the narrator drawing a simple money map with a marker, a resort building in the center and empty arrows around it",
+          "char": true,
+          "camera": "push-in"
+        },
+        {
+          "at": 1,
+          "word": "shows",
+          "type": "scene",
+          "scene": "Wide shot of a packed Las Vegas theater with acrobats on a brightly lit stage and a few retail shop windows at the entrance",
+          "camera": "pan-left"
+        },
+        {
+          "at": 2,
+          "word": "billion",
+          "type": "scene",
+          "scene": "Top-down shot of a theater ticket booth model on the money map with a modest stack of coins beside it",
+          "camera": "push-in"
+        },
+        {
+          "at": 3,
+          "word": "ticket",
+          "type": "scene",
+          "scene": "Medium shot of a woman holding a blank show ticket with both hands at a theater box office, delighted",
+          "cast": [
+            "dana"
+          ],
+          "camera": "push-in"
+        },
+        {
+          "at": 4,
+          "word": "money",
+          "type": "scene",
+          "scene": "Close-up of a hand-drawn arrow on a paper map carrying a few coins from a woman figure to a theater icon",
+          "camera": "pan-right"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "section": "The money map",
+      "narration": "That's just one small arrow. Food and drinks on the Strip brought about two point three billion dollars. Every paid cocktail lands there. Remember that word, paid. Dana's free drink is about to get strange.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Top-down shot of a hand-drawn money map with one thin arrow from a theater icon to a resort building",
+          "camera": "pull-out"
+        },
+        {
+          "at": 1,
+          "word": "Food",
+          "type": "scene",
+          "scene": "Wide shot of a busy upscale casino resort restaurant and bar, servers carrying plates and glasses",
+          "camera": "pan-right"
+        },
+        {
+          "at": 1,
+          "word": "billion",
+          "type": "scene",
+          "scene": "Top-down shot of a thick arrow of coins flowing from a dinner plate and cocktail glass into a resort building model",
+          "camera": "push-in"
+        },
+        {
+          "at": 2,
+          "word": "cocktail",
+          "type": "scene",
+          "scene": "Close-up of a big burger and a cocktail on a restaurant table beside a payment card and a receipt seen from the side",
+          "camera": "push-in"
+        },
+        {
+          "at": 3,
+          "word": "paid",
+          "type": "scene",
+          "scene": "Close-up of a hand tapping a payment card on a small reader beside a cocktail on a bar",
+          "camera": "push-in-left"
+        },
+        {
+          "at": 4,
+          "word": "strange",
+          "type": "scene",
+          "scene": "Close-up of a single cocktail glass glowing oddly on a casino ledge, the narrator peeking from behind with one raised eyebrow",
+          "char": true,
+          "camera": "push-in-left"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "section": "The money map",
+      "narration": "Guess the biggest Strip arrow. It's rooms, about two point nine billion dollars. That beats casino revenue. And it's not just MGM. At big Strip casinos, in the year to June twenty twenty-five, rooms booked seven point one billion dollars. Casino revenue was five point five billion.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Medium shot of the narrator hovering a marker over several empty arrows on the money map, with a playful guessing look",
+          "char": true,
+          "camera": "push-in"
+        },
+        {
+          "at": 1,
+          "word": "rooms",
+          "type": "scene",
+          "scene": "Wide shot of a towering resort hotel at dusk with hundreds of lit windows, one thick golden arrow of coins flowing into it",
+          "camera": "rise"
+        },
+        {
+          "at": 2,
+          "word": "beats",
+          "type": "scene",
+          "scene": "Medium shot of the narrator looking surprised, comparing a tall stack of hotel keycards with a shorter stack of casino chips",
+          "char": true,
+          "camera": "push-in"
+        },
+        {
+          "at": 4,
+          "word": "Strip",
+          "type": "scene",
+          "scene": "Wide aerial view of the Las Vegas Strip lined with many large resorts under an evening sky",
+          "camera": "pan-left"
+        },
+        {
+          "at": 4,
+          "word": "rooms",
+          "type": "scene",
+          "scene": "Side view of a balance scale with a heavy pile of hotel keycards outweighing a smaller pile of casino chips",
+          "camera": "push-in"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "section": "The house edge",
+      "narration": "MGM's Strip casino revenue was about two billion dollars. So is gambling a sideshow? Not at all. It's why the freebies exist. And the freebies run on one number, the house edge. That's the share of each bet the casino expects to keep.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "bars",
+          "title": "MGM Strip revenue, 2025",
+          "prefix": "$",
+          "suffix": "B",
+          "items": [
+            {
+              "label": "Rooms",
+              "value": 2.9
+            },
+            {
+              "label": "Food, drink",
+              "value": 2.3
+            },
+            {
+              "label": "Casino",
+              "value": 2.0
+            },
+            {
+              "label": "Shows, other",
+              "value": 1.3
+            }
+          ]
+        },
+        {
+          "at": 1,
+          "word": "sideshow",
+          "type": "scene",
+          "scene": "Medium shot of a woman shrugging with both palms up in a hotel lobby, the casino entrance glowing behind her",
+          "cast": [
+            "dana"
+          ],
+          "camera": "pan-right"
+        },
+        {
+          "at": 2,
+          "word": "Not",
+          "type": "scene",
+          "scene": "Close-up of the narrator shaking one finger with a knowing look, a bright casino floor behind",
+          "char": true,
+          "camera": "push-in"
+        },
+        {
+          "at": 3,
+          "word": "freebies",
+          "type": "scene",
+          "scene": "Wide shot of a casino floor where a server delivers drinks and a staff member hands a room keycard to a seated player",
+          "camera": "pan-left"
+        },
+        {
+          "at": 4,
+          "word": "edge",
+          "type": "scene",
+          "scene": "Close-up of a casino chip balanced on the very edge of a green felt table, dramatic side light",
+          "camera": "push-in"
+        },
+        {
+          "at": 5,
+          "word": "share",
+          "type": "scene",
+          "scene": "Top-down close-up of a dealer's rake pulling a small slice of chips away from a larger pile on green felt",
+          "camera": "push-in-left"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "section": "The house edge",
+      "narration": "Which game would you pick? It matters. American roulette keeps five point two six percent on nearly every bet. Blackjack can keep under one percent, with fair rules and perfect basic strategy. And MGM's Strip slots, in twenty twenty-five, kept nine point four percent of every dollar played. On a thousand dollars of bets, that's ninety-four dollars on slots, about fifty-three on roulette, and under ten at that blackjack table.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Wide shot of a casino floor with a roulette table, a blackjack table and a row of slot machines side by side",
+          "camera": "pan-right"
+        },
+        {
+          "at": 2,
+          "word": "roulette",
+          "type": "scene",
+          "scene": "Medium shot of a roulette wheel with two green pockets clearly visible and a croupier's hand releasing the ball",
+          "camera": "push-in"
+        },
+        {
+          "at": 3,
+          "word": "Blackjack",
+          "type": "scene",
+          "scene": "Over-the-shoulder shot of a man studying two cards at a blackjack table, focused expression, dealer across",
+          "cast": [
+            "marco"
+          ],
+          "camera": "push-in-left"
+        },
+        {
+          "at": 4,
+          "word": "slots",
+          "type": "scene",
+          "scene": "Long low shot down a row of glowing slot machines, coins symbolically streaming back into the cabinets",
+          "camera": "rise"
+        },
+        {
+          "at": 5,
+          "word": "thousand",
+          "type": "scene",
+          "scene": "Top-down shot of three chip piles of clearly different sizes beside a slot lever, a roulette ball and two playing cards",
+          "camera": "pull-out"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "section": "Dana's math",
+      "narration": "Dana picks slots. Say she bets two dollars a spin, five hundred spins an hour. That sends one thousand dollars through the machine. At that nine point four percent, she should expect to lose about ninety-four dollars an hour. Wait, says Dana, I don't have a thousand dollars. But here's the catch. She doesn't need it. Small wins get bet again.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Medium shot of a woman settling happily onto a stool in front of a slot machine, purse on her lap",
+          "cast": [
+            "dana"
+          ],
+          "camera": "push-in"
+        },
+        {
+          "at": 1,
+          "word": "two",
+          "type": "scene",
+          "scene": "Close-up of one finger pressing a large round spin button, reels blurring with motion",
+          "camera": "push-in"
+        },
+        {
+          "at": 2,
+          "word": "thousand",
+          "type": "scene",
+          "scene": "Side view of a long stream of coins and bills looping through a slot machine",
+          "camera": "pan-right"
+        },
+        {
+          "at": 3,
+          "word": "ninety-four",
+          "type": "scene",
+          "scene": "Close-up of a small stack of chips sliding away from a woman's hand toward a slot machine",
+          "cast": [
+            "dana"
+          ],
+          "camera": "push-in-left"
+        },
+        {
+          "at": 4,
+          "word": "Wait",
+          "type": "scene",
+          "scene": "Close-up of a woman peering into her small purse holding it open with both hands, puzzled",
+          "cast": [
+            "dana"
+          ],
+          "camera": "push-in"
+        },
+        {
+          "at": 5,
+          "word": "catch",
+          "type": "scene",
+          "scene": "Medium shot of the narrator pointing to a circular arrow drawn around a slot machine on a chalkboard",
+          "char": true,
+          "camera": "push-in"
+        },
+        {
+          "at": 7,
+          "word": "again",
+          "type": "scene",
+          "scene": "Close-up of a few coins dropping from a slot tray and curving straight back into the machine",
+          "camera": "push-in-left"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "section": "Dana's math",
+      "narration": "Now flip to the casino's side. Multiply the house edge by everything you bet. That's theoretical loss, or theo. It isn't what you actually lose tonight. It's what the math expects over time. Bet size, speed and hours all feed it. Her player card helps track it. Four hours makes about three hundred seventy-six dollars.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Wide shot of a quiet casino back office with staff at desks watching simple charts on monitors seen from the side",
+          "camera": "pan-right"
+        },
+        {
+          "at": 1,
+          "word": "Multiply",
+          "type": "scene",
+          "scene": "Medium shot of the narrator at a chalkboard with drawings of a chip, a clock and a percent symbol, pointing with one hand",
+          "char": true,
+          "camera": "push-in"
+        },
+        {
+          "at": 2,
+          "word": "theo",
+          "type": "scene",
+          "scene": "Close-up of a casino analyst's hand circling a simple downward line on a paper chart",
+          "camera": "push-in"
+        },
+        {
+          "at": 3,
+          "word": "tonight",
+          "type": "scene",
+          "scene": "Medium shot of a pair of dice tumbling in midair over a felt table, unpredictable motion",
+          "camera": "rise"
+        },
+        {
+          "at": 5,
+          "word": "speed",
+          "type": "scene",
+          "scene": "Close-up of a clock beside a slot machine with fast blurred reels and a small stack of chips",
+          "camera": "pan-left"
+        },
+        {
+          "at": 6,
+          "word": "card",
+          "type": "scene",
+          "scene": "Close-up of a plain loyalty card sliding into the reader slot of a slot machine, small light turning green",
+          "camera": "push-in"
+        },
+        {
+          "at": 7,
+          "word": "seventy-six",
+          "type": "scene",
+          "scene": "Wide shot of a woman at a slot machine with a wall clock behind her, a growing pile of chips drifting to the casino side",
+          "cast": [
+            "dana"
+          ],
+          "camera": "pull-out"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "section": "The comp budget",
+      "narration": "And here's the reveal. From that theo comes the gift budget. Back in twenty twenty-three, one casino tech executive put the typical rate near twenty percent. It can run from ten percent to over fifty. For Dana, that's about seventy-five dollars for four hours. The other three hundred or so stays outside her gift budget.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Medium shot of the narrator pulling back a red curtain to reveal a small wrapped gift box, dramatic light",
+          "char": true,
+          "camera": "push-in"
+        },
+        {
+          "at": 1,
+          "word": "gift",
+          "type": "scene",
+          "scene": "Medium shot of a casino host in a suit placing a small wrapped gift box beside a large pile of chips on a desk",
+          "camera": "push-in"
+        },
+        {
+          "at": 2,
+          "word": "percent",
+          "type": "scene",
+          "scene": "Close-up of a hand separating one chip from a neat group of five chips on a desk",
+          "camera": "push-in-left"
+        },
+        {
+          "at": 3,
+          "word": "fifty",
+          "type": "scene",
+          "scene": "Top-down shot of a round pie split so one small slice sits apart, surrounded by casino chips",
+          "camera": "pull-out"
+        },
+        {
+          "at": 4,
+          "word": "seventy-five",
+          "type": "number",
+          "value": 75,
+          "from": 0,
+          "prefix": "$",
+          "label": "4-hour comp budget at 20% (2023 rate)",
+          "react": "eyebrow"
+        },
+        {
+          "at": 5,
+          "word": "outside",
+          "type": "scene",
+          "scene": "Top-down shot of a large chip pile on the casino side of a table and a small gift box on the player side",
+          "camera": "pan-right"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "section": "The comp budget",
+      "narration": "Dana's smile fades. That drink isn't a thank you. It's funded by money she's expected to lose. And it has a job: keeping her in the seat. One more half hour at her pace adds forty-seven dollars of expected loss. So the longer she stays, the more that free glass can cost her.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Close-up of a woman accepting a cocktail with one hand, her smile fading into doubt",
+          "cast": [
+            "dana"
+          ],
+          "camera": "push-in"
+        },
+        {
+          "at": 1,
+          "word": "thank",
+          "type": "scene",
+          "scene": "Close-up of a cocktail glass wrapped in a gift ribbon that is coming undone",
+          "camera": "push-in"
+        },
+        {
+          "at": 2,
+          "word": "funded",
+          "type": "scene",
+          "scene": "Side view of coins flowing from a slot machine into a pipe that pours into a cocktail glass",
+          "camera": "pan-right"
+        },
+        {
+          "at": 3,
+          "word": "seat",
+          "type": "scene",
+          "scene": "Medium shot of a woman half rising from her stool, then noticing a server arriving with a fresh drink",
+          "cast": [
+            "dana"
+          ],
+          "camera": "push-in-left"
+        },
+        {
+          "at": 4,
+          "word": "forty-seven",
+          "type": "scene",
+          "scene": "Close-up of a wall clock hand sweeping forward while chips slide off a ledge beside a slot machine",
+          "camera": "pan-left"
+        },
+        {
+          "at": 5,
+          "word": "longer",
+          "type": "scene",
+          "scene": "Wide shot of a woman seated at a slot machine as several empty glasses line up beside her",
+          "cast": [
+            "dana"
+          ],
+          "camera": "pull-out"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "section": "The comp budget",
+      "narration": "Her friend Marco isn't impressed. He plays blackjack perfectly, so why do his perks feel thin? Same formula. His game's house edge is under one percent, so equal bets mean far less expected loss. On a thousand dollars of bets, his is under ten dollars. Comps don't reward fun. They reward expected loss.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Medium shot of a man with crossed arms beside a woman holding a drink at a casino bar, he looks skeptical",
+          "cast": [
+            "marco",
+            "dana"
+          ],
+          "camera": "pan-left"
+        },
+        {
+          "at": 1,
+          "word": "blackjack",
+          "type": "scene",
+          "scene": "Wide shot of a man playing confidently at a blackjack table while a drink server walks past without stopping",
+          "cast": [
+            "marco"
+          ],
+          "camera": "pan-right"
+        },
+        {
+          "at": 2,
+          "word": "formula",
+          "type": "scene",
+          "scene": "Medium shot of the narrator holding up two identical calculators, one in each hand",
+          "char": true,
+          "camera": "push-in"
+        },
+        {
+          "at": 3,
+          "word": "less",
+          "type": "scene",
+          "scene": "Top-down shot of two chip piles side by side on felt, one tiny and one much larger",
+          "camera": "pull-out"
+        },
+        {
+          "at": 4,
+          "word": "thousand",
+          "type": "scene",
+          "scene": "Close-up of a man's hand with a single small chip beside a tall stack of his wagered chips",
+          "cast": [
+            "marco"
+          ],
+          "camera": "push-in-left"
+        },
+        {
+          "at": 5,
+          "word": "fun",
+          "type": "scene",
+          "scene": "Medium shot of the narrator laughing at a party blower and confetti beside a slot machine, then pointing at a chip stack",
+          "char": true,
+          "camera": "push-in"
+        },
+        {
+          "at": 6,
+          "word": "loss",
+          "type": "scene",
+          "scene": "Side view of a conveyor carrying chips into a box that pushes out wrapped gifts",
+          "camera": "pan-right"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "section": "Night three",
+      "narration": "By night three, Dana has played twelve hours. Her expected loss is about one thousand one hundred twenty-eight dollars. Her comps, at twenty percent, are about two hundred twenty-six dollars. But could she still win? Sure, luck swings hard. Over one short trip, anything can happen. The casino isn't worried. It has millions of spins.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Wide shot of a tired woman still at a slot machine late at night, several empty glasses beside her",
+          "cast": [
+            "dana"
+          ],
+          "camera": "pull-out"
+        },
+        {
+          "at": 1,
+          "word": "twenty-eight",
+          "type": "scene",
+          "scene": "Close-up of a woman staring at a thin, nearly empty wallet under dim casino light",
+          "cast": [
+            "dana"
+          ],
+          "camera": "push-in"
+        },
+        {
+          "at": 2,
+          "word": "comps",
+          "type": "scene",
+          "scene": "Close-up of a woman holding a buffet plate in both hands, staring at it thoughtfully",
+          "cast": [
+            "dana"
+          ],
+          "camera": "push-in"
+        },
+        {
+          "at": 3,
+          "word": "win",
+          "type": "scene",
+          "scene": "Medium shot of a woman throwing both arms up as a slot machine flashes a jackpot light",
+          "cast": [
+            "dana"
+          ],
+          "camera": "rise"
+        },
+        {
+          "at": 5,
+          "word": "anything",
+          "type": "scene",
+          "scene": "Close-up of a coin spinning in midair above a slot tray",
+          "camera": "push-in-left"
+        },
+        {
+          "at": 6,
+          "word": "casino",
+          "type": "scene",
+          "scene": "Wide shot of a calm casino manager on a balcony overlooking hundreds of slot machines",
+          "camera": "pan-left"
+        },
+        {
+          "at": 7,
+          "word": "millions",
+          "type": "scene",
+          "scene": "Very wide overhead shot of endless rows of glowing slot machines stretching into the distance",
+          "camera": "pull-out"
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "section": "MGM wants more",
+      "narration": "And MGM is leaning harder on casino offers. In summer twenty twenty-six, room rates on its Strip fell. Casino revenue there rose eight percent from a year earlier. In October, MGM told investors its casino marketing mix went from twenty percent to a little over thirty.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Wide shot of a resort entrance with a doorman welcoming arriving guests toward a bright casino floor",
+          "camera": "push-in"
+        },
+        {
+          "at": 1,
+          "word": "rates",
+          "type": "scene",
+          "scene": "Medium shot of a quiet hotel front desk in bright summer light with a clerk and few guests",
+          "camera": "pan-right"
+        },
+        {
+          "at": 2,
+          "word": "eight",
+          "type": "scene",
+          "scene": "Wide shot of a livelier casino floor with more players gathering around tables",
+          "camera": "rise"
+        },
+        {
+          "at": 3,
+          "word": "investors",
+          "type": "scene",
+          "scene": "Medium shot of the narrator in a meeting room pointing at a simple pie chart whose one slice grows",
+          "char": true,
+          "camera": "push-in"
+        },
+        {
+          "at": 3,
+          "word": "thirty",
+          "type": "scene",
+          "scene": "Top-down shot of a round table pie model as a hand slides a larger slice into place",
+          "camera": "push-in-left"
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "section": "The rest of the map",
+      "narration": "Still, the Strip is under half of MGM. In twenty twenty-five, its other American casino resorts brought in about three point eight billion dollars. MGM's own online business added about six hundred fifty million. Corporate and other added about two hundred million. So plenty of MGM's money never passes through Las Vegas.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Top-down shot of a simple money map on a table, the Strip resort building now only one of several buildings",
+          "camera": "pull-out"
+        },
+        {
+          "at": 1,
+          "word": "other",
+          "type": "scene",
+          "scene": "Wide shot of a regional casino resort beside a highway and trees under a cloudy American sky, cars in the lot",
+          "camera": "pan-left"
+        },
+        {
+          "at": 2,
+          "word": "online",
+          "type": "scene",
+          "scene": "Medium shot of a man on a living room couch holding a phone with both hands, colorful casino chip icons floating above",
+          "camera": "push-in"
+        },
+        {
+          "at": 3,
+          "word": "Corporate",
+          "type": "scene",
+          "scene": "Wide shot of a modest office building with a few lit windows and one thin coin arrow leading to it",
+          "camera": "rise"
+        },
+        {
+          "at": 4,
+          "word": "Vegas",
+          "type": "scene",
+          "scene": "Wide view of a distant Las Vegas skyline with coin arrows flowing past it from other places",
+          "camera": "pan-right"
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "section": "The rest of the map",
+      "narration": "Now for a twist. Fly to Macau. MGM China brought in about four and a half billion dollars. Its casinos alone booked three point nine billion, nearly double MGM's Strip casinos. MGM owns about fifty-six percent of that business. All together, the map totals seventeen and a half billion.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Medium shot of the narrator boarding a plane stairway, looking back with a mischievous grin",
+          "char": true,
+          "camera": "rise"
+        },
+        {
+          "at": 1,
+          "word": "Macau",
+          "type": "scene",
+          "scene": "Wide shot of Macau's waterfront at night with a large curved golden casino resort and city lights",
+          "camera": "pan-right"
+        },
+        {
+          "at": 2,
+          "word": "billion",
+          "type": "scene",
+          "scene": "Wide shot of a grand glittering casino atrium in Macau filled with guests",
+          "camera": "push-in"
+        },
+        {
+          "at": 3,
+          "word": "double",
+          "type": "scene",
+          "scene": "Side view of two chip towers on a table, one nearly twice as tall as the other",
+          "camera": "rise"
+        },
+        {
+          "at": 4,
+          "word": "owns",
+          "type": "scene",
+          "scene": "Top-down shot of a resort building model split by a ribbon into two parts, one slightly bigger, hands off the table",
+          "camera": "push-in"
+        },
+        {
+          "at": 5,
+          "word": "seventeen",
+          "type": "scene",
+          "scene": "Top-down shot of the whole money map with every building and arrow filled in",
+          "camera": "pull-out"
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "section": "Where it goes",
+      "narration": "So how much does MGM keep? First, about two point three billion went to rent, because MGM leases many resorts. That rent alone is roughly thirteen cents of every revenue dollar. Staff, supplies, taxes and interest take big bites too. Profit for MGM's own shareholders was about one cent per dollar, in a year with a one-time write-down.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Top-down shot of the money map with arrows now flowing outward from the central building",
+          "camera": "pull-out"
+        },
+        {
+          "at": 1,
+          "word": "leases",
+          "type": "scene",
+          "scene": "Medium shot of a resort manager holding a large old-fashioned key and handing a bag of coins to a landlord outside a tower",
+          "camera": "push-in"
+        },
+        {
+          "at": 2,
+          "word": "cents",
+          "type": "scene",
+          "scene": "Close-up of a hand pulling a small group of coins away from a larger row of coins",
+          "camera": "push-in-left"
+        },
+        {
+          "at": 3,
+          "word": "Staff",
+          "type": "scene",
+          "scene": "Wide shot of dealers, cooks and housekeepers at work in a resort service corridor",
+          "camera": "pan-right"
+        },
+        {
+          "at": 4,
+          "word": "cent",
+          "type": "number",
+          "value": 1,
+          "from": 0,
+          "suffix": "¢",
+          "label": "Shareholder profit per revenue dollar, 2025",
+          "react": "thinking"
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "section": "The hidden line",
+      "narration": "Now the strangest line on the map. In twenty twenty-five, MGM's Strip tables and slots won about three point eight billion dollars. Yet Strip casino revenue shows only two billion. That's a gap of about one point eight billion. So where did the rest go?",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Close-up of the narrator holding a magnifying glass over one arrow on the money map, intrigued",
+          "char": true,
+          "camera": "push-in"
+        },
+        {
+          "at": 1,
+          "word": "won",
+          "type": "scene",
+          "scene": "Wide shot of a huge mountain of casino chips beside card tables and slot machines",
+          "camera": "rise"
+        },
+        {
+          "at": 2,
+          "word": "only",
+          "type": "versus",
+          "title": "MGM Strip, 2025",
+          "left": {
+            "icon": "coins",
+            "label": "Tables and slots won",
+            "value": "$3.8B"
+          },
+          "right": {
+            "icon": "file-invoice",
+            "label": "Casino revenue",
+            "value": "$2.0B"
+          }
+        },
+        {
+          "at": 3,
+          "word": "gap",
+          "type": "scene",
+          "scene": "Side view of two chip towers with a clear empty space above the shorter one, a hand measuring the difference",
+          "camera": "push-in"
+        },
+        {
+          "at": 4,
+          "word": "rest",
+          "type": "scene",
+          "scene": "Medium shot of a woman looking around a hotel hallway, puzzled, holding her room keycard",
+          "cast": [
+            "dana"
+          ],
+          "camera": "pan-left"
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "section": "The hidden line",
+      "narration": "MGM's filings explain part of it. Comp a room to a gambler, and some gambling money moves to the room line. Food works the same way, so remember \"paid\"? MGM doesn't say how much of that gap is comps. But Dana's free room would show up as room revenue. So the casino line is smaller than what the tables and slots won.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Close-up of the narrator opening a thick bound report seen from the side, eyes widening",
+          "char": true,
+          "camera": "push-in"
+        },
+        {
+          "at": 1,
+          "word": "moves",
+          "type": "scene",
+          "scene": "Side view of a hand sliding a stack of chips from a casino table model across to a hotel bed model",
+          "camera": "pan-right"
+        },
+        {
+          "at": 2,
+          "word": "Food",
+          "type": "scene",
+          "scene": "Side view of a stack of chips sliding from a card table model to a dinner plate model",
+          "camera": "pan-right"
+        },
+        {
+          "at": 3,
+          "word": "gap",
+          "type": "scene",
+          "scene": "Medium shot of the narrator shrugging beside a closed envelope on a desk",
+          "char": true,
+          "camera": "push-in-left"
+        },
+        {
+          "at": 4,
+          "word": "room",
+          "type": "scene",
+          "scene": "Medium shot of a woman opening a hotel room door with a keycard as a few chips trail behind her into the room",
+          "cast": [
+            "dana"
+          ],
+          "camera": "push-in"
+        },
+        {
+          "at": 5,
+          "word": "smaller",
+          "type": "scene",
+          "scene": "Top-down shot of a large chip pile divided, with portions moved toward a bed model and a plate model",
+          "camera": "pull-out"
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "section": "Who pays",
+      "narration": "So who pays for Dana's drink? Dana does, through the math, win or lose that night. Her pace carries about ninety-four dollars of expected loss an hour. Free is just the label. Before your trip, multiply your bet, bets per hour, hours and house edge. Do it before you sit down, while it's still just a number. If that number stings, bet smaller, slow down, or leave sooner.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Close-up of the same free cocktail beside the slot machine from the opening, the woman looking at it knowingly",
+          "cast": [
+            "dana"
+          ],
+          "camera": "push-in"
+        },
+        {
+          "at": 1,
+          "word": "math",
+          "type": "scene",
+          "scene": "Medium shot of a woman smiling wryly and raising the glass toward the slot machine",
+          "cast": [
+            "dana"
+          ],
+          "camera": "push-in-left"
+        },
+        {
+          "at": 2,
+          "word": "ninety-four",
+          "type": "scene",
+          "scene": "Close-up of chips trickling steadily from a woman's side of a ledge into a slot machine beside a clock",
+          "camera": "pan-right"
+        },
+        {
+          "at": 3,
+          "word": "label",
+          "type": "scene",
+          "scene": "Close-up of a blank gift tag tied to the stem of a cocktail glass",
+          "camera": "push-in"
+        },
+        {
+          "at": 4,
+          "word": "multiply",
+          "type": "list",
+          "title": "Your expected loss",
+          "items": [
+            "Bet size",
+            "Bets per hour",
+            "Hours played",
+            "House edge"
+          ]
+        },
+        {
+          "at": 5,
+          "word": "sit",
+          "type": "scene",
+          "scene": "Medium shot of a woman at a hotel room desk working on a small calculator before heading out",
+          "cast": [
+            "dana"
+          ],
+          "camera": "push-in"
+        },
+        {
+          "at": 6,
+          "word": "stings",
+          "type": "scene",
+          "scene": "Wide shot of a woman standing up from the slot machine, taking her purse and walking toward a sunny exit",
+          "cast": [
+            "dana"
+          ],
+          "camera": "pull-out"
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "section": "Who pays",
+      "narration": "Enjoy the drink if you like it. Just don't let it set your clock. I'm Margo, and if you like following the money, subscribe.",
+      "beats": [
+        {
+          "at": 0,
+          "type": "scene",
+          "scene": "Medium shot of a woman toasting with a friend on a balcony overlooking the Las Vegas Strip at sunset",
+          "cast": [
+            "dana",
+            "marco"
+          ],
+          "camera": "pull-out"
+        },
+        {
+          "at": 1,
+          "word": "clock",
+          "type": "scene",
+          "scene": "Close-up of a wristwatch on an arm resting beside a half-finished cocktail",
+          "camera": "push-in"
+        },
+        {
+          "at": 2,
+          "word": "Margo",
+          "type": "scene",
+          "scene": "Medium shot of the narrator waving with one hand and smiling warmly in front of a finished money map",
+          "char": true,
+          "camera": "push-in"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "MGM Resorts International Form 10-K for 2025 (SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/789570/000078957026000018/mgm-20251231.htm",
+      "used_for": "2025 revenue by segment and type, Strip table and slot win, slot win percentage, rent expense, net income, goodwill impairment, MGM China ownership"
+    },
+    {
+      "title": "MGM Resorts Q3 2026 earnings release (SEC 8-K)",
+      "url": "https://www.sec.gov/Archives/edgar/data/0000789570/000078957026000106/mgmex991q32026earningrelea.htm",
+      "used_for": "Q3 2026 Strip casino revenue up 8% and lower room rates"
+    },
+    {
+      "title": "MGM Resorts Q3 2026 earnings call transcript (Motley Fool)",
+      "url": "https://www.fool.com/earnings/call-transcripts/2026/10/29/mgm-resorts-mgm-q3-2026-earnings-call-transcript/",
+      "used_for": "Casino marketing mix rising from 20% to a little over 30%"
+    },
+    {
+      "title": "MGM Resorts Form 10-Q, March 2018 (SEC)",
+      "url": "https://www.sec.gov/Archives/edgar/data/789570/000156459018011065/mgm-10q_20180331.htm",
+      "used_for": "Accounting policy: comps and loyalty value allocated from casino revenue to rooms, food and other lines"
+    },
+    {
+      "title": "FOX5: Nevada casinos report $1.7 billion net income for fiscal 2025",
+      "url": "https://www.fox5vegas.com/2026/06/10/report-nevada-casinos-report-17-billion-net-income-fiscal-year-2025/",
+      "used_for": "Nevada Gaming Control Board Strip total and gaming revenue, year to June 2025"
+    },
+    {
+      "title": "Bettors Insider: Las Vegas Strip fiscal 2025 results",
+      "url": "https://bettorsinsider.com/casino/2026/06/11/las-vegas-strip-casinos-report-81-net-income-decline-in-fiscal-2025-as-costs-rise/",
+      "used_for": "Strip room revenue of $7.1B versus gaming revenue of $5.5B"
+    },
+    {
+      "title": "CDC Gaming: Operators get new tools to figure bottom line on player offers (January 2023)",
+      "url": "https://cdcgaming.com/operators-get-new-tools-to-figure-bottom-line-on-player-offers/",
+      "used_for": "Typical comp reinvestment near 20% of theo, range 10% to over 50%"
+    },
+    {
+      "title": "Wikipedia: Comps (casino)",
+      "url": "https://en.wikipedia.org/wiki/Comps_(casino)",
+      "used_for": "Theoretical loss formula and player card tracking"
+    },
+    {
+      "title": "Responsible Gambling Council: Cost to play roulette",
+      "url": "https://responsiblegambling.org/cost2play/roulette/",
+      "used_for": "5.26% house edge on double-zero roulette"
+    },
+    {
+      "title": "Stanford course project: blackjack card counting simulation",
+      "url": "https://graphics.stanford.edu/~billyc/class/vis_win0304/as2/",
+      "used_for": "Blackjack house edge under 1% with basic strategy under its stated rules"
+    }
+  ],
+  "shorts": [
+    {
+      "scene_ids": [
+        9,
+        10
+      ],
+      "hook_narration": "Two dollar spins can quietly cost ninety-four dollars an hour.",
+      "hook_text": "$2 SPINS, $94 AN HOUR",
+      "hook_audio": {
+        "wav": "short_hook_1.wav",
+        "duration": 4.306,
+        "sentences": [
+          {
+            "text": "Two dollar spins can quietly cost ninety-four dollars an hour.",
+            "start": 0.0,
+            "end": 3.706
+          }
+        ]
+      }
+    },
+    {
+      "scene_ids": [
+        19,
+        20
+      ],
+      "hook_narration": "Your free casino room can show up as revenue.",
+      "hook_text": "FREE ROOM = REVENUE?",
+      "hook_audio": {
+        "wav": "short_hook_2.wav",
+        "duration": 2.951,
+        "sentences": [
+          {
+            "text": "Your free casino room can show up as revenue.",
+            "start": 0.0,
+            "end": 2.351
+          }
+        ]
+      }
+    }
+  ],
+  "thumbnail_idea": {
+    "lines": [
+      {
+        "text": "THAT FREE DRINK",
+        "style": "plain"
+      },
+      {
+        "text": "$94 AN HOUR",
+        "style": "box_yellow"
+      }
+    ],
+    "scene": "The narrator, eyes wide and mouth open in shock, holds a long blank receipt beside a glowing slot machine, with a large free cocktail big in the lower left, warm casino lights behind",
+    "text": "THAT FREE DRINK $94 AN HOUR",
+    "highlight": "$94",
+    "doodle": "person"
+  }
+}

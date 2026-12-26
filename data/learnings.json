@@ -1,0 +1,32 @@
+{
+  "insights": [
+    "All three videos have very little reach (1, 4 and 9 views; 14 views and about 3 watch minutes in total), so differences between topics, titles, structures or lengths are noise, not patterns.",
+    "Early retention looks weak across all three (average view 6s, 21s and 35s; 1.4% to 11% viewed). With so few viewers, this is only a tentative sign that the openings are not holding people.",
+    "The college video has the most views (9) and the highest average view percentage (10.95%). It is also the oldest (14 days vs 5) and the shortest (5.3 min), so its topic, title and structure cannot be credited.",
+    "No 30-second, halfway or drop-off data is available, so no retention moment can be linked to what the narrator was saying.",
+    "No video has gained a subscriber or a like yet. Revenue data is unavailable."
+  ],
+  "do_more": [
+    "Test familiar US consumer brands or habits with a clear money paradox, such as why a cheap item or an unused membership is so profitable (hypothesis, not yet proven)",
+    "Keep testing several topic types and structures so that later comparisons have something to work with",
+    "Name a recognizable company in the topic where possible, in line with the channel's 'famous companies' promise (none of the three videos does)"
+  ],
+  "avoid": [
+    "Spending the first 15 seconds on greetings, channel intros or background before the payoff (general best practice, not shown by this data)",
+    "Opening without a concrete number that backs up the title's promise (general best practice)",
+    "Dropping or scaling up any topic or structure based on these view counts",
+    "Long lists of revenue streams with no tension or reveal between items (general best practice)"
+  ],
+  "title_patterns": [
+    "No proven pattern yet. 'Why X... and Y still loses' (a specific number plus a contradiction) had the most views, but it is confounded by age and too small a sample to trust.",
+    "Worth testing: a famous company name, one specific number and a surprising contradiction"
+  ],
+  "best_structures": [
+    "None established. 'The money map: biggest surprise last' has the highest average view percentage so far, on only 9 views, so treat it as a candidate to retest."
+  ],
+  "hook_advice": "Untested advice, since there is no hook data: state the most surprising number in the first sentence, show within 10 seconds that it answers the title, then pose one open question that is resolved later. Skip intros and definitions. Check still_watching_at_30s once it is available.",
+  "ideal_length_minutes": 6,
+  "confidence": "low",
+  "updated_at": "2026-12-25T21:28:27.491598+00:00",
+  "based_on_videos": 3
+}

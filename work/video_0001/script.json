@@ -1,0 +1,774 @@
+{
+  "working_title": "Why Private Colleges Discount Tuition 57% and Football Still Loses Millions",
+  "summary": "Dana opens her daughter's acceptance letter and follows every dollar a private university collects, from the discounted tuition to endowment income, government grants, dorms and athletics. The biggest surprise comes last: the stream everyone pictures as a cash machine is a bill that students' tuition helps cover.",
+  "open_loop": "Where does a college's money really come from, and which revenue stream is the big surprise?",
+  "cast": [
+    {
+      "id": "dana",
+      "name": "Dana",
+      "role": "parent of a high school senior",
+      "color": "purple",
+      "hat": false
+    },
+    {
+      "id": "ava",
+      "name": "Ava",
+      "role": "high school senior",
+      "color": "orange",
+      "hat": false
+    }
+  ],
+  "scenes": [
+    {
+      "id": 1,
+      "section": "The Letter",
+      "narration": "Private colleges are on track to knock fifty-seven percent off tuition for freshmen. That's a June twenty twenty-six estimate. Sounds like a giant sale, right?",
+      "board": [
+        {
+          "at": 0,
+          "type": "counter",
+          "label": "est. discount, 2025-26",
+          "from": 0,
+          "to": 57,
+          "unit": "%",
+          "prefix": ""
+        },
+        {
+          "at": 1,
+          "type": "text",
+          "text": "A giant sale?",
+          "pos": "bottom",
+          "size": "big",
+          "color": "red",
+          "word": "sale"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "section": "The Letter",
+      "narration": "Meet Dana. Her daughter Ava just opened an acceptance letter with a scary sticker price. Dana's stomach drops. Who is really paying, and where does all that money go?",
+      "board": [
+        {
+          "at": 0,
+          "type": "person",
+          "id": "d",
+          "who": "dana",
+          "mood": "worried",
+          "pos": "left",
+          "word": "Dana"
+        },
+        {
+          "at": 1,
+          "type": "object",
+          "id": "u",
+          "kind": "school",
+          "label": "State of Mind University",
+          "value": "Sticker: $100",
+          "color": "blue",
+          "pos": "right",
+          "word": "sticker"
+        },
+        {
+          "at": 2,
+          "type": "bubble",
+          "who": "d",
+          "text": "Who is really paying?",
+          "word": "paying"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "section": "The Letter",
+      "narration": "By the end, you'll see the biggest surprise on the money map. Small surprise first: almost nobody pays that sticker price.",
+      "board": [
+        {
+          "at": 0,
+          "type": "object",
+          "id": "q",
+          "kind": "money_bag",
+          "label": "???",
+          "color": "green",
+          "pos": "right",
+          "word": "surprise"
+        },
+        {
+          "at": 0,
+          "type": "text",
+          "text": "The money map",
+          "pos": "top",
+          "size": "big",
+          "word": "map"
+        },
+        {
+          "at": 1,
+          "type": "object",
+          "id": "u",
+          "kind": "school",
+          "label": "State of Mind University",
+          "value": "Sticker: $100",
+          "color": "blue",
+          "pos": "left",
+          "word": "sticker"
+        },
+        {
+          "at": 1,
+          "type": "cross",
+          "target": "u",
+          "word": "nobody"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "section": "Stream 1: Tuition",
+      "narration": "Stream one: tuition. Dana assumes families pay the sticker price. Wrong. NACUBO estimates private nonprofit colleges will discount new freshmen's tuition by fifty-seven point one percent for the twenty twenty-five to twenty twenty-six school year. It's a preliminary number, released in June twenty twenty-six.",
+      "board": [
+        {
+          "at": 0,
+          "type": "object",
+          "id": "t",
+          "kind": "school",
+          "label": "Tuition",
+          "color": "blue",
+          "pos": "center",
+          "word": "tuition"
+        },
+        {
+          "at": 1,
+          "type": "person",
+          "id": "d",
+          "who": "dana",
+          "mood": "neutral",
+          "pos": "left",
+          "word": "Dana"
+        },
+        {
+          "at": 2,
+          "type": "counter",
+          "label": "est. freshman discount, 2025-26",
+          "from": 0,
+          "to": 57.1,
+          "unit": "%",
+          "prefix": "",
+          "word": "fifty-seven"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "section": "Stream 1: Tuition",
+      "narration": "Picture a one hundred dollar sticker price. A new freshman pays about forty-three dollars. The college hands back the rest as its own scholarships. Ninety percent of new freshmen got some of this aid. Dana lets out a breath. Maybe the letter isn't the real bill.",
+      "board": [
+        {
+          "at": 0,
+          "type": "compare",
+          "left": {
+            "label": "Sticker",
+            "value": 100
+          },
+          "right": {
+            "label": "Freshman pays",
+            "value": 43
+          },
+          "unit": "",
+          "prefix": "$",
+          "word": "forty-three"
+        },
+        {
+          "at": 2,
+          "type": "text",
+          "text": "90% got aid",
+          "pos": "bottom",
+          "size": "big",
+          "color": "green",
+          "word": "Ninety"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "section": "Stream 1: Tuition",
+      "narration": "So what do families really pay? The College Board's newest report says that for twenty twenty-six to twenty twenty-seven, private nonprofit students pay about seventeen thousand three hundred dollars in net tuition and fees. In-state students at public four-year schools pay about nineteen hundred. Ava's jaw drops at that gap.",
+      "board": [
+        {
+          "at": 0,
+          "type": "stack",
+          "id": "s1",
+          "label": "Private nonprofit net, 2026-27",
+          "value": 17.3,
+          "unit": "K",
+          "color": "blue",
+          "prefix": "$",
+          "word": "seventeen"
+        },
+        {
+          "at": 1,
+          "type": "stack",
+          "id": "s2",
+          "label": "Public in-state net, 2026-27",
+          "value": 1.9,
+          "unit": "K",
+          "color": "green",
+          "prefix": "$",
+          "word": "nineteen"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "section": "Stream 1: Tuition",
+      "narration": "Here's the catch. Colleges keep discounting more, yet net tuition revenue per student fell one point nine percent after inflation in twenty twenty-four to twenty twenty-five. They hand out more and collect less. So where does the rest of the money come from?",
+      "board": [
+        {
+          "at": 0,
+          "type": "object",
+          "id": "u2",
+          "kind": "school",
+          "label": "College",
+          "color": "blue",
+          "pos": "center",
+          "word": "catch"
+        },
+        {
+          "at": 1,
+          "type": "object",
+          "id": "cd",
+          "kind": "chart_down",
+          "label": "Net tuition -1.9%",
+          "color": "red",
+          "pos": "right",
+          "word": "fell"
+        },
+        {
+          "at": 2,
+          "type": "text",
+          "text": "More aid, less cash",
+          "pos": "bottom",
+          "size": "big",
+          "color": "red",
+          "word": "less"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "section": "Stream 2: Government",
+      "narration": "Stream two: government money. Dana figures that's the giant one. At public universities, she's right. NCES says government grants, contracts and state funding were forty percent of five hundred thirty-nine billion dollars in twenty twenty to twenty twenty-one. That's its latest full breakdown. But Ava's school is private. So what pays the bills there?",
+      "board": [
+        {
+          "at": 0,
+          "type": "object",
+          "id": "g",
+          "kind": "government",
+          "label": "Government",
+          "color": "grey",
+          "pos": "left",
+          "word": "government"
+        },
+        {
+          "at": 1,
+          "type": "object",
+          "id": "pu",
+          "kind": "school",
+          "label": "Public university, 2020-21",
+          "value": "$539B total",
+          "color": "green",
+          "pos": "right",
+          "word": "universities"
+        },
+        {
+          "at": 2,
+          "type": "flow",
+          "from": "g",
+          "to": "pu",
+          "label": "40%",
+          "word": "forty"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "section": "Stream 3: Investments",
+      "narration": "Now private nonprofits. In that same year, their total revenue was four hundred thirty-eight billion dollars. Their biggest single source wasn't tuition. It was investments, at forty-six percent. Dana freezes. Think about it.",
+      "board": [
+        {
+          "at": 0,
+          "type": "object",
+          "id": "pr",
+          "kind": "school",
+          "label": "Private nonprofits, 2020-21",
+          "value": "$438B",
+          "color": "blue",
+          "pos": "center",
+          "word": "private"
+        },
+        {
+          "at": 2,
+          "type": "counter",
+          "label": "revenue from investments",
+          "from": 0,
+          "to": 46,
+          "unit": "%",
+          "prefix": "",
+          "word": "investments"
+        },
+        {
+          "at": 3,
+          "type": "person",
+          "id": "d",
+          "who": "dana",
+          "mood": "shocked",
+          "pos": "left",
+          "word": "Dana"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "section": "Stream 3: Investments",
+      "narration": "Don't picture one giant vault, though. Investment gains swing wildly from year to year, so one year isn't a rule. In fiscal twenty twenty-five, endowments covered fifteen point two percent of college operating budgets. Helpful, but nowhere near the whole bill.",
+      "board": [
+        {
+          "at": 0,
+          "type": "object",
+          "id": "v",
+          "kind": "bank",
+          "label": "Endowment",
+          "color": "orange",
+          "pos": "center",
+          "word": "vault"
+        },
+        {
+          "at": 1,
+          "type": "object",
+          "id": "cu",
+          "kind": "chart_up",
+          "label": "Gains swing",
+          "color": "green",
+          "pos": "right",
+          "word": "gains"
+        },
+        {
+          "at": 2,
+          "type": "text",
+          "text": "15.2% of budgets, FY2025",
+          "pos": "bottom",
+          "size": "big",
+          "color": "green",
+          "word": "fifteen"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "section": "Stream 3: Investments",
+      "narration": "How much do schools pull out? NACUBO and Commonfund found they spent about four point nine percent of their endowments that year. Total withdrawals hit thirty-three point four billion dollars, up eleven percent. That's an average across six hundred fifty-seven schools. Yours may differ.",
+      "board": [
+        {
+          "at": 0,
+          "type": "counter",
+          "label": "endowment spent, FY2025",
+          "from": 0,
+          "to": 4.9,
+          "unit": "%",
+          "prefix": "",
+          "word": "four"
+        },
+        {
+          "at": 1,
+          "type": "stack",
+          "id": "w",
+          "label": "Withdrawals",
+          "value": 33.4,
+          "unit": "B",
+          "color": "green",
+          "prefix": "$",
+          "word": "thirty-three"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "section": "Stream 4: Housing",
+      "narration": "Stream four: dorms and dining. NCES calls these auxiliary enterprises. They're self-supporting businesses, like residence halls and food services. So Dana's room and board bill isn't a favor. It's a revenue line.",
+      "board": [
+        {
+          "at": 0,
+          "type": "object",
+          "id": "h",
+          "kind": "house",
+          "label": "Dorms & dining",
+          "color": "orange",
+          "pos": "center",
+          "word": "dorms"
+        },
+        {
+          "at": 2,
+          "type": "person",
+          "id": "d",
+          "who": "dana",
+          "mood": "worried",
+          "pos": "left",
+          "word": "Dana's"
+        },
+        {
+          "at": 3,
+          "type": "flow",
+          "from": "d",
+          "to": "h",
+          "label": "room & board",
+          "word": "revenue"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "section": "Stream 5: Athletics",
+      "narration": "Last stream: athletics. Ava's friend says the football stadium pays for scholarships. Dana pictures ticket sales, TV deals and bright lights, all printing cash. Guess how many big-time athletic programs actually earn more than they spend.",
+      "board": [
+        {
+          "at": 0,
+          "type": "object",
+          "id": "st",
+          "kind": "building",
+          "label": "Stadium",
+          "color": "red",
+          "pos": "center",
+          "word": "athletics"
+        },
+        {
+          "at": 1,
+          "type": "person",
+          "id": "a",
+          "who": "ava",
+          "mood": "happy",
+          "pos": "left",
+          "word": "Ava's"
+        },
+        {
+          "at": 2,
+          "type": "object",
+          "id": "c",
+          "kind": "coins",
+          "label": "Cash machine?",
+          "color": "green",
+          "pos": "right",
+          "word": "cash"
+        },
+        {
+          "at": 3,
+          "type": "text",
+          "text": "How many earn a profit?",
+          "pos": "bottom",
+          "word": "Guess"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "section": "Stream 5: Athletics",
+      "narration": "The Government Accountability Office checked twenty twenty-three to twenty twenty-four, in a July twenty twenty-six report. Division One schools spent twenty point eight billion dollars on athletics. They generated thirteen point one billion. Ninety-four percent spent more than they earned. Not a typo.",
+      "board": [
+        {
+          "at": 0,
+          "type": "stack",
+          "id": "e",
+          "label": "Spent, 2023-24",
+          "value": 20.8,
+          "unit": "B",
+          "color": "red",
+          "prefix": "$",
+          "word": "twenty"
+        },
+        {
+          "at": 1,
+          "type": "stack",
+          "id": "r",
+          "label": "Generated",
+          "value": 13.1,
+          "unit": "B",
+          "color": "green",
+          "prefix": "$",
+          "word": "thirteen"
+        },
+        {
+          "at": 2,
+          "type": "text",
+          "text": "94% lose money",
+          "pos": "bottom",
+          "size": "big",
+          "color": "red",
+          "word": "Ninety-four"
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "section": "Stream 5: Athletics",
+      "narration": "The gap was seven point two billion dollars. Who covers it? Colleges, with their own money, which can include student fees. The typical gap was twenty point six million dollars, up from twelve point three million a decade earlier. It's getting worse.",
+      "board": [
+        {
+          "at": 0,
+          "type": "counter",
+          "label": "gap covered by colleges",
+          "from": 0,
+          "to": 7.2,
+          "unit": "B",
+          "prefix": "$",
+          "word": "seven"
+        },
+        {
+          "at": 1,
+          "type": "person",
+          "id": "d",
+          "who": "dana",
+          "mood": "shocked",
+          "pos": "left",
+          "word": "Colleges"
+        },
+        {
+          "at": 1,
+          "type": "object",
+          "id": "st",
+          "kind": "building",
+          "label": "Stadium",
+          "color": "red",
+          "pos": "right",
+          "word": "fees"
+        },
+        {
+          "at": 2,
+          "type": "flow",
+          "from": "d",
+          "to": "st",
+          "label": "college funds & fees",
+          "word": "fees"
+        },
+        {
+          "at": 3,
+          "type": "compare",
+          "left": {
+            "label": "Median gap, a decade ago",
+            "value": 12.3
+          },
+          "right": {
+            "label": "Median gap, 2023-24",
+            "value": 20.6
+          },
+          "unit": "M",
+          "prefix": "$",
+          "word": "twenty"
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "section": "The Full Map",
+      "narration": "So here's the whole map. Tuition, discounted by about half. Government grants. Investment income. Dorms and dining. And athletics, which flows backward: money from the college and its students goes out to fund the games.",
+      "board": [
+        {
+          "at": 0,
+          "type": "object",
+          "id": "m1",
+          "kind": "school",
+          "label": "Tuition",
+          "color": "blue",
+          "pos": "left",
+          "word": "Tuition"
+        },
+        {
+          "at": 1,
+          "type": "object",
+          "id": "m2",
+          "kind": "government",
+          "label": "Grants",
+          "color": "grey",
+          "pos": "center",
+          "word": "grants"
+        },
+        {
+          "at": 4,
+          "type": "object",
+          "id": "m3",
+          "kind": "building",
+          "label": "Athletics",
+          "color": "red",
+          "pos": "right",
+          "word": "athletics"
+        },
+        {
+          "at": 4,
+          "type": "arrow",
+          "from": "m1",
+          "to": "m3",
+          "label": "money out",
+          "word": "backward"
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "section": "The Full Map",
+      "narration": "So who really gets the money? Dana's family pays a discounted price. Part of it may help fund a stadium Ava never enters. The glamorous stream isn't a cash machine. It's a bill. Remember that giant sale? Somebody is paying for the lights.",
+      "board": [
+        {
+          "at": 0,
+          "type": "person",
+          "id": "d",
+          "who": "dana",
+          "mood": "shocked",
+          "pos": "left",
+          "word": "who"
+        },
+        {
+          "at": 2,
+          "type": "object",
+          "id": "st2",
+          "kind": "building",
+          "label": "Stadium",
+          "color": "red",
+          "pos": "right",
+          "word": "stadium"
+        },
+        {
+          "at": 3,
+          "type": "text",
+          "text": "Not a cash machine. A bill.",
+          "pos": "bottom",
+          "size": "big",
+          "color": "red",
+          "word": "bill"
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "section": "Takeaway",
+      "narration": "Your takeaway: ignore the sticker price. Ask each college for its net price, and ask what athletics fees you pay. This is education, not financial advice. Follow the money before you sign. Subscribe if you want the next map.",
+      "board": [
+        {
+          "at": 0,
+          "type": "object",
+          "id": "u",
+          "kind": "school",
+          "label": "Sticker price",
+          "color": "blue",
+          "pos": "left",
+          "word": "sticker"
+        },
+        {
+          "at": 0,
+          "type": "cross",
+          "target": "u",
+          "word": "ignore"
+        },
+        {
+          "at": 1,
+          "type": "object",
+          "id": "doc",
+          "kind": "document",
+          "label": "Net price",
+          "color": "green",
+          "pos": "center",
+          "word": "net"
+        },
+        {
+          "at": 3,
+          "type": "text",
+          "text": "Follow the money",
+          "pos": "bottom",
+          "size": "big",
+          "color": "green",
+          "word": "Follow"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Higher Ed Dive: Tuition discount rate reaches 57% for private nonprofits, NACUBO says (June 1, 2026)",
+      "url": "https://www.highereddive.com/news/tuition-discount-rate-reaches-57-for-private-nonprofits-nacubo-says/821554/",
+      "used_for": "Preliminary 57.1% freshman discount rate 2025-26, 90% of freshmen got aid, net tuition revenue down 1.9%, 258 institutions"
+    },
+    {
+      "title": "NASFAA: What Students Actually Paid to Attend College in 2026-27 (College Board Trends in College Pricing 2026 coverage)",
+      "url": "https://www.nasfaa.org/news-item/40313/What_Students_Actually_Paid_to_Attend_College_in_2026-27",
+      "used_for": "2026-27 net tuition and fees: about $17,280 private nonprofit four-year, about $1,920 public four-year in-state"
+    },
+    {
+      "title": "NCES Condition of Education: Postsecondary Institution Revenues",
+      "url": "https://nces.ed.gov/programs/coe/indicator/cud/postsecondary-institution-revenues",
+      "used_for": "2020-21 revenue: public $539B, 40% government; private nonprofit $438B, 46% investments"
+    },
+    {
+      "title": "NCES Condition of Education: Postsecondary Institution Expenditures",
+      "url": "https://nces.ed.gov/programs/coe/indicator/cud/postsecondary-institution-expenditures",
+      "used_for": "Definition of auxiliary enterprises (residence halls, food services)"
+    },
+    {
+      "title": "2025 NACUBO-Commonfund Study of Endowments (via AI-CIO summary)",
+      "url": "https://www.ai-cio.com/news/turbulent-year-university-endowments-report-average-return/",
+      "used_for": "FY2025: 657 institutions, 15.2% of operating budgets, 4.9% effective spending rate, $33.4B withdrawals"
+    },
+    {
+      "title": "GAO-26-108640 Division I athletics finances (July 2026)",
+      "url": "https://www.gao.gov/products/gao-26-108640",
+      "used_for": "2023-24: $20.8B spent, $13.1B generated, 94% spent more, $7.2B college contribution, median gap $20.6M vs $12.3M a decade earlier"
+    }
+  ],
+  "shorts": [
+    {
+      "scene_ids": [
+        13,
+        14,
+        15
+      ],
+      "hook_narration": "Ninety-four percent of big college athletic programs spend more than they earn.",
+      "hook_text": "STADIUMS LOSE MONEY",
+      "hook_audio": {
+        "wav": "short_hook_1.wav",
+        "duration": 5.83,
+        "sentences": [
+          {
+            "text": "Ninety-four percent of big college athletic programs spend more than they earn.",
+            "start": 0.0,
+            "end": 5.41
+          }
+        ]
+      }
+    },
+    {
+      "scene_ids": [
+        1,
+        2,
+        4,
+        5
+      ],
+      "hook_narration": "Private colleges are on track to knock fifty-seven percent off sticker price. Here's who really pays.",
+      "hook_text": "NOBODY PAYS STICKER PRICE",
+      "hook_audio": {
+        "wav": "short_hook_2.wav",
+        "duration": 7.52,
+        "sentences": [
+          {
+            "text": "Private colleges are on track to knock fifty-seven percent off sticker price.",
+            "start": 0.0,
+            "end": 5.154
+          },
+          {
+            "text": "Here's who really pays.",
+            "start": 5.414,
+            "end": 7.1
+          }
+        ]
+      }
+    }
+  ],
+  "thumbnail_idea": {
+    "text": "57% OFF",
+    "highlight": "57%",
+    "doodle": "school"
+  }
+}

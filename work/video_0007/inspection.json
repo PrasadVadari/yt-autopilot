@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "problems": [],
+  "warnings": [
+    "hook: the first scene is longer than 16 seconds"
+  ],
+  "checks": {
+    "narration": {
+      "longest_silence_s": 1.05,
+      "clipped_share": 0.0,
+      "seconds": 360.4
+    },
+    "longest_picture_hold": 11.6,
+    "final_seconds": 360.4
+  }
+}

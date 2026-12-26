@@ -1,0 +1,12 @@
+{
+  "issues_found": [
+    "Scene 6: College Board net-price figures were from the 2025-26 report. Replaced them with the 2026-27 report (released this month) and dated them. I could only confirm those figures through press coverage and NASFAA, not the primary report.",
+    "Scene 12: narration said 'Stream three' for the fourth stream. Fixed to 'Stream four'.",
+    "Scenes 1, 4, 5: the 57.1% discount rate is a preliminary NACUBO estimate from June 2026. Now labeled an estimate and dated in narration, not stated as current fact.",
+    "Scene 9: added the year (2020-21) to the NCES figures so they are not read as current.",
+    "Scene 15: claim that the gap was 'largely' covered by tuition and fees was not supported by the listed source. Softened to 'can include student fees', and the board flow label was changed to match.",
+    "Scene 18: cross target 'x' pointed to a nonexistent object. Changed to 'u'. Also tightened the closing so it is no longer an investment-style or sales line.",
+    "Title: 57% applies to private nonprofits' new freshmen, not all colleges. Title corrected to say private colleges.",
+    "Voice: shortened long sentences and removed filler. Sources list updated."
+  ]
+}

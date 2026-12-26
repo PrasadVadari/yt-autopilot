@@ -1,0 +1,11 @@
+{
+  "changes": [
+    "Scene 1 now opens with a 13-word hook carrying the 57% number, and the counter appears at 0 seconds.",
+    "Scenes 1-3 total about 75 words. Dana's worry and the promise of a payoff come early, along with a small surprise (nobody pays the sticker price).",
+    "Added reactions, questions to the viewer and 'here's the catch' twists, and cut some abstract talk.",
+    "Total narration is about 790 words, within the 750-900 target. The open loop is planted in scenes 2-3 and paid off in scene 17.",
+    "Fixed board ids: scenes 3, 15 and 18 now define the objects they reference (u, d, st).",
+    "Reordered the scene 3 board so each item appears when it is spoken.",
+    "Facts, numbers and sources are unchanged."
+  ]
+}

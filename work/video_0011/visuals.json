@@ -1,0 +1,341 @@
+{
+  "scenes": [
+    {
+      "id": 1,
+      "type": "board",
+      "mode": "clip",
+      "clip": "visuals/scene_001/board.mp4",
+      "duration": 14.338,
+      "dir": "visuals/scene_001",
+      "holds": {
+        "longest": 5.1,
+        "at": 0.0,
+        "first": "/home/runner/work/yt-autopilot/yt-autopilot/work/money-behind-brands/video_0011/art/s001_00.jpg",
+        "first_len": 5.1,
+        "last": "/home/runner/work/yt-autopilot/yt-autopilot/work/money-behind-brands/video_0011/art/s001_05.jpg",
+        "last_len": 1.82
+      }
+    },
+    {
+      "id": 2,
+      "type": "board",
+      "mode": "clip",
+      "clip": "visuals/scene_002/board.mp4",
+      "duration": 7.3,
+      "dir": "visuals/scene_002",
+      "holds": {
+        "longest": 3.54,
+        "at": 3.76,
+        "first": "/home/runner/work/yt-autopilot/yt-autopilot/work/money-behind-brands/video_0011/art/s002_00.jpg",
+        "first_len": 1.38,
+        "last": "/home/runner/work/yt-autopilot/yt-autopilot/work/money-behind-brands/video_0011/art/s002_02.jpg",
+        "last_len": 3.54
+      }
+    },
+    {
+      "id": 3,
+      "type": "board",
+      "mode": "clip",
+      "clip": "visuals/scene_003/board.mp4",
+      "duration": 7.644,
+      "dir": "visuals/scene_003",
+      "holds": {
+        "longest": 4.66,
+        "at": 1.9,
+        "first": "/home/runner/work/yt-autopilot/yt-autopilot/work/money-behind-brands/video_0011/art/s003_00.jpg",
+        "first_len": 1.9,
+        "last": "/home/runner/work/yt-autopilot/yt-autopilot/work/money-behind-brands/video_0011/art/s003_03.jpg",
+        "last_len": 1.08
+      }
+    },
+    {
+      "id": 4,
+      "type": "board",
+      "mode": "clip",
+      "clip": "visuals/scene_004/board.mp4",
+      "duration": 13.753,
+      "dir": "visuals/scene_004",
+      "holds": {
+        "longest": 5.9,
+        "at": 1.82,
+        "first": "/home/runner/work/yt-autopilot/yt-autopilot/work/money-behind-brands/video_0011/art/s004_00.jpg",
+        "first_len": 1.82,
+        "last": "/home/runner/work/yt-autopilot/yt-autopilot/work/money-behind-brands/video_0011/art/s004_04.jpg",
+        "last_len": 2.17
+      }
+    },
+    {
+      "id": 5,
+      "type": "board",
+      "mode": "clip",
+      "clip": "visuals/scene_005/board.mp4",
+      "duration": 17.263,
+      "dir": "visuals/scene_005",
+      "holds": {
+        "longest": 5.16,
+        "at": 7.32,
+        "first": "/home/runner/work/yt-autopilot/yt-autopilot/work/money-behind-brands/video_0011/art/s005_00.jpg",
+        "first_len": 5.01,
+        "last": "/home/runner/work/yt-autopilot/yt-autopilot/work/money-behind-brands/video_0011/art/s005_05.jpg",
+        "last_len": 2.22
+      }
+    },
+    {
+      "id": 6,
+      "type": "board",
+      "mode": "clip",
+      "clip": "visuals/scene_006/board.mp4",
+      "duration": 19.982,
+      "dir": "visuals/scene_006",
+      "holds": {
+        "longest": 9.12,
+        "at": 0.0,
+        "first": "/home/runner/work/yt-autopilot/yt-autopilot/work/money-behind-brands/video_0011/art/s006_00.jpg",
+        "first_len": 9.12,
+        "last": "/home/runner/work/yt-autopilot/yt-autopilot/work/money-behind-brands/video_0011/art/s006_05.jpg",
+        "last_len": 3.44
+      }
+    },
+    {
+      "id": 7,
+      "type": "board",
+      "mode": "clip",
+      "clip": "visuals/scene_007/board.mp4",
+      "duration": 21.171,
+      "dir": "visuals/scene_007",
+      "holds": {
+        "longest": 5.24,
+        "at": 0.0,
+        "first": "/home/runner/work/yt-autopilot/yt-autopilot/work/money-behind-brands/video_0011/art/s007_00.jpg",
+        "first_len": 5.24,
+        "last": "/home/runner/work/yt-autopilot/yt-autopilot/work/money-behind-brands/video_0011/art/s007_06.jpg",
+        "last_len": 3.25
+      }
+    },
+    {
+      "id": 8,
+      "type": "board",
+      "mode": "clip",
+      "clip": "visuals/scene_008/board.mp4",
+      "duration": 23.276,
+      "dir": "visuals/scene_008",
+      "holds": {
+        "longest": 9.56,
+        "at": 0.0,
+        "first": "/home/runner/work/yt-autopilot/yt-autopilot/work/money-behind-brands/video_0011/art/s008_00.jpg",
+        "first_len": 9.56,
+        "last": "/home/runner/work/yt-autopilot/yt-autopilot/work/money-behind-brands/video_0011/art/s008_06.jpg",
+        "last_len": 4.78
+      }
+    },
+    {
+      "id": 9,
+      "type": "board",
+      "mode": "clip",
+      "clip": "visuals/scene_009/board.mp4",
+      "duration": 23.425,
+      "dir": "visuals/scene_009",
+      "holds": {
+        "longest": 7.45,
+        "at": 15.98,
+        "first": "/home/runner/work/yt-autopilot/yt-autopilot/work/money-behind-brands/video_0011/art/s009_00.jpg",
+        "first_len": 2.46,
+        "last": "/home/runner/work/yt-autopilot/yt-autopilot/work/money-behind-brands/video_0011/art/s009_06.jpg",
+        "last_len": 7.45
+      }
+    },
+    {
+      "id": 10,
+      "type": "board",
+      "mode": "clip",
+      "clip": "visuals/scene_010/board.mp4",
+      "duration": 26.725,
+      "dir": "visuals/scene_010",
+      "holds": {
+        "longest": 7.34,
+        "at": 0.0,
+        "first": "/home/runner/work/yt-autopilot/yt-autopilot/work/money-behind-brands/video_0011/art/s010_00.jpg",
+        "first_len": 7.34,
+        "last": "/home/runner/work/yt-autopilot/yt-autopilot/work/money-behind-brands/video_0011/art/s010_06.jpg",
+        "last_len": 1.86
+      }
+    },
+    {
+      "id": 11,
+      "type": "board",
+      "mode": "clip",
+      "clip": "visuals/scene_011/board.mp4",
+      "duration": 16.225,
+      "dir": "visuals/scene_011",
+      "holds": {
+        "longest": 6.34,
+        "at": 6.98,
+        "first": "/home/runner/work/yt-autopilot/yt-autopilot/work/money-behind-brands/video_0011/art/s011_00.jpg",
+        "first_len": 2.22,
+        "last": "/home/runner/work/yt-autopilot/yt-autopilot/work/money-behind-brands/video_0011/art/s011_05.jpg",
+        "last_len": 1.11
+      }
+    },
+    {
+      "id": 12,
+      "type": "board",
+      "mode": "clip",
+      "clip": "visuals/scene_012/board.mp4",
+      "duration": 18.737,
+      "dir": "visuals/scene_012",
+      "holds": {
+        "longest": 6.1,
+        "at": 12.64,
+        "first": "/home/runner/work/yt-autopilot/yt-autopilot/work/money-behind-brands/video_0011/art/s012_00.jpg",
+        "first_len": 2.92,
+        "last": "/home/runner/work/yt-autopilot/yt-autopilot/work/money-behind-brands/video_0011/art/s012_05.jpg",
+        "last_len": 6.1
+      }
+    },
+    {
+      "id": 13,
+      "type": "board",
+      "mode": "clip",
+      "clip": "visuals/scene_013/board.mp4",
+      "duration": 16.88,
+      "dir": "visuals/scene_013",
+      "holds": {
+        "longest": 4.82,
+        "at": 2.44,
+        "first": "/home/runner/work/yt-autopilot/yt-autopilot/work/money-behind-brands/video_0011/art/s013_00.jpg",
+        "first_len": 2.44,
+        "last": "/home/runner/work/yt-autopilot/yt-autopilot/work/money-behind-brands/video_0011/art/s013_05.jpg",
+        "last_len": 3.74
+      }
+    },
+    {
+      "id": 14,
+      "type": "board",
+      "mode": "clip",
+      "clip": "visuals/scene_014/board.mp4",
+      "duration": 19.208,
+      "dir": "visuals/scene_014",
+      "holds": {
+        "longest": 9.09,
+        "at": 10.12,
+        "first": "/home/runner/work/yt-autopilot/yt-autopilot/work/money-behind-brands/video_0011/art/s014_00.jpg",
+        "first_len": 4.26,
+        "last": "/home/runner/work/yt-autopilot/yt-autopilot/work/money-behind-brands/video_0011/art/s014_04.jpg",
+        "last_len": 9.09
+      }
+    },
+    {
+      "id": 15,
+      "type": "board",
+      "mode": "clip",
+      "clip": "visuals/scene_015/board.mp4",
+      "duration": 20.59,
+      "dir": "visuals/scene_015",
+      "holds": {
+        "longest": 7.49,
+        "at": 0.0,
+        "first": "/home/runner/work/yt-autopilot/yt-autopilot/work/money-behind-brands/video_0011/art/s015_00.jpg",
+        "first_len": 7.49,
+        "last": "/home/runner/work/yt-autopilot/yt-autopilot/work/money-behind-brands/video_0011/art/s015_06.jpg",
+        "last_len": 4.01
+      }
+    },
+    {
+      "id": 16,
+      "type": "board",
+      "mode": "clip",
+      "clip": "visuals/scene_016/board.mp4",
+      "duration": 18.218,
+      "dir": "visuals/scene_016",
+      "holds": {
+        "longest": 4.62,
+        "at": 7.24,
+        "first": "/home/runner/work/yt-autopilot/yt-autopilot/work/money-behind-brands/video_0011/art/s016_00.jpg",
+        "first_len": 3.46,
+        "last": "/home/runner/work/yt-autopilot/yt-autopilot/work/money-behind-brands/video_0011/art/s016_07.jpg",
+        "last_len": 2.3
+      }
+    },
+    {
+      "id": 17,
+      "type": "board",
+      "mode": "clip",
+      "clip": "visuals/scene_017/board.mp4",
+      "duration": 20.681,
+      "dir": "visuals/scene_017",
+      "holds": {
+        "longest": 9.1,
+        "at": 6.94,
+        "first": "/home/runner/work/yt-autopilot/yt-autopilot/work/money-behind-brands/video_0011/art/s017_00.jpg",
+        "first_len": 2.16,
+        "last": "/home/runner/work/yt-autopilot/yt-autopilot/work/money-behind-brands/video_0011/art/s017_04.jpg",
+        "last_len": 4.64
+      }
+    },
+    {
+      "id": 18,
+      "type": "board",
+      "mode": "clip",
+      "clip": "visuals/scene_018/board.mp4",
+      "duration": 21.272,
+      "dir": "visuals/scene_018",
+      "holds": {
+        "longest": 9.17,
+        "at": 5.51,
+        "first": "/home/runner/work/yt-autopilot/yt-autopilot/work/money-behind-brands/video_0011/art/s018_00.jpg",
+        "first_len": 5.51,
+        "last": "/home/runner/work/yt-autopilot/yt-autopilot/work/money-behind-brands/video_0011/art/s018_05.jpg",
+        "last_len": 1.05
+      }
+    },
+    {
+      "id": 19,
+      "type": "board",
+      "mode": "clip",
+      "clip": "visuals/scene_019/board.mp4",
+      "duration": 23.089,
+      "dir": "visuals/scene_019",
+      "holds": {
+        "longest": 5.82,
+        "at": 0.0,
+        "first": "/home/runner/work/yt-autopilot/yt-autopilot/work/money-behind-brands/video_0011/art/s019_00.jpg",
+        "first_len": 5.82,
+        "last": "/home/runner/work/yt-autopilot/yt-autopilot/work/money-behind-brands/video_0011/art/s019_04.jpg",
+        "last_len": 5.47
+      }
+    },
+    {
+      "id": 20,
+      "type": "board",
+      "mode": "clip",
+      "clip": "visuals/scene_020/board.mp4",
+      "duration": 17.157,
+      "dir": "visuals/scene_020",
+      "holds": {
+        "longest": 4.5,
+        "at": 5.34,
+        "first": "/home/runner/work/yt-autopilot/yt-autopilot/work/money-behind-brands/video_0011/art/s020_00.jpg",
+        "first_len": 3.3,
+        "last": "/home/runner/work/yt-autopilot/yt-autopilot/work/money-behind-brands/video_0011/art/s020_04.jpg",
+        "last_len": 3.4
+      }
+    }
+  ],
+  "credits": [],
+  "art": {
+    "made": 105,
+    "reused": 0,
+    "failed": 1,
+    "cast": 3,
+    "error": "HTTP 400: [{'message': 'AiError: AiError: Your output has been flagged. Please choose another prompt / input image combination (72c185ff-268f-49ca-bb70-008a5f9ff60e)', 'code': 3030}]",
+    "reactions_made": 1,
+    "tally": 3,
+    "react": 3,
+    "checked": 105,
+    "redrawn": 10,
+    "still_bad": 6,
+    "planned": 106,
+    "neurons": 8576.39,
+    "depth": 108
+  }
+}
