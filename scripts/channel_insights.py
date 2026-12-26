@@ -36,8 +36,8 @@ for name in sorted(k for k in secrets if k.startswith("YOUTUBE_TOKEN_JSON")):
         ids = [row[0] for row in r.get("rows", [])]
         titles = {}
         if ids:
-            for v in yt.videos().list(part="snippet", id=",".join(ids)).execute().get("items", []):
-                titles[v["id"]] = v["snippet"]["title"][:55]
+            for v in yt.videos().list(part="snippet,status", id=",".join(ids)).execute().get("items", []):
+                titles[v["id"]] = f'{v["id"]} [{v["status"]["privacyStatus"]}] ' + v["snippet"]["title"][:55]
         for row in r.get("rows", []):
             print(f"  {titles.get(row[0], row[0])} | views={row[1]} avg_watch={row[2]}s avg%={row[3]:.0f} subs+={row[4]}")
     except Exception as e:
